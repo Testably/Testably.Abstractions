@@ -1,5 +1,6 @@
 ﻿using System;
 using Testably.Abstractions.RandomSystem;
+using Testably.Abstractions.Testing.FileSystem;
 using Testably.Abstractions.Testing.Storage;
 
 namespace Testably.Abstractions.Testing.Helpers;
@@ -42,6 +43,26 @@ internal static class FileSystemExtensions
 
 		string destinationPath =
 			$"{destination.FullPath}{location.FullPath.Substring(source.FullPath.Length)}";
+		// Both parts are already normalized full paths, so resolving the combination again would not change it,
+		// unless the destination ends with a separator (e.g. a root) or is on a network share.
+		string destinationFullPath = destination.FullPath;
+		if (destinationFullPath.Length > 0 &&
+		    destinationFullPath[destinationFullPath.Length - 1] != fileSystem.Execute.Path.DirectorySeparatorChar &&
+		    !destinationPath.IsUncPath(fileSystem))
+		{
+			// The drive of `destination` was chosen before its path was resolved, so it is wrong for a relative
+			// destination on another drive than the main drive.
+			IStorageDrive? drive = destination.Drive;
+			if (drive is not DriveInfoMock driveInfo ||
+			    !destinationPath.StartsWith(driveInfo.GetName(), StringComparison.OrdinalIgnoreCase))
+			{
+				drive = fileSystem.Storage.GetDrive(destinationPath) ?? fileSystem.Storage.MainDrive;
+			}
+
+			// `GetLocation` also uses the path as the friendly name.
+			return InMemoryLocation.New(fileSystem, drive, destinationPath, destinationPath);
+		}
+
 		IStorageLocation destinationLocation =
 			fileSystem.Storage.GetLocation(destinationPath, location.FriendlyName);
 		return destinationLocation;

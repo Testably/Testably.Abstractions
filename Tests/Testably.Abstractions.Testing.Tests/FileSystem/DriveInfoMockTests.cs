@@ -126,6 +126,26 @@ public class DriveInfoMockTests
 	}
 
 	[Test]
+	public async Task AvailableFreeSpace_WhenMovingDirectoryToRelativePathOnOtherDrive_ShouldStayOnThatDrive()
+	{
+		Skip.IfNot(Test.RunsOnWindows, "Linux does not support different drives.");
+		FileSystem.WithDrive("D");
+		IDriveInfo mainDrive = FileSystem.GetDefaultDrive();
+		IDriveInfo otherDrive = FileSystem.DriveInfo.New("D");
+		long mainFreeSpace = mainDrive.AvailableFreeSpace;
+		FileSystem.Directory.CreateDirectory(@"D:\work\source");
+		FileSystem.File.WriteAllText(@"D:\work\source\file.txt", "some content");
+		FileSystem.Directory.SetCurrentDirectory(@"D:\work");
+		long otherFreeSpace = otherDrive.AvailableFreeSpace;
+
+		FileSystem.Directory.Move(@"D:\work\source", "dest");
+
+		await That(otherDrive).HasAvailableFreeSpace(otherFreeSpace)
+			.Because("the moved file stays on drive D:");
+		await That(mainDrive).HasAvailableFreeSpace(mainFreeSpace);
+	}
+
+	[Test]
 	[Arguments(@"//foo", @"//foo")]
 	[Arguments(@"//foo/bar", @"//foo")]
 	[Arguments(@"//foo/bar/xyz", @"//foo")]
