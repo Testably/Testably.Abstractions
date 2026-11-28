@@ -40,6 +40,7 @@ internal sealed class FileMock : IFile
 			.File.RegisterMethod(nameof(AppendAllBytes),
 				path, bytes);
 
+		_ = bytes ?? throw new ArgumentNullException(nameof(bytes));
 		IStorageContainer container =
 			_fileSystem.Storage.GetOrCreateContainer(
 				_fileSystem.Storage.GetLocation(
@@ -82,6 +83,7 @@ internal sealed class FileMock : IFile
 			.File.RegisterMethod(nameof(AppendAllBytesAsync),
 				path, bytes, cancellationToken);
 
+		_ = bytes ?? throw new ArgumentNullException(nameof(bytes));
 		ThrowIfCancelled(cancellationToken);
 		AppendAllBytes(path, bytes);
 		return Task.CompletedTask;
