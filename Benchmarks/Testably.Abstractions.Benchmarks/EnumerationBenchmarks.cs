@@ -7,18 +7,21 @@ namespace Testably.Abstractions.Benchmarks;
 /// <summary>
 ///     Recursively enumerates a file system with <see cref="N" /> files in folders of ten, half of them <c>.txt</c>.
 /// </summary>
-public class EnumerationBenchmarks : BenchmarksBase
+/// <remarks>
+///     Each <see cref="N" /> has its own class, because the <c>[InvocationCount]</c> depends on it.
+/// </remarks>
+public abstract class EnumerationBenchmarks : BenchmarksBase
 {
 	private const int FilesPerFolder = 10;
 
 	private SioaTesting.MockFileSystem _systemIOAbstractions = null!;
 	private MockFileSystem _testably = null!;
 
-	[Params(10, 1000)] public int N { get; set; }
+	public abstract int N { get; set; }
 
 	[Params("*", "*.txt")] public string Pattern { get; set; } = "*";
 
-	[GlobalSetup]
+	[IterationSetup]
 	public void Setup()
 	{
 		_testably = new MockFileSystem();

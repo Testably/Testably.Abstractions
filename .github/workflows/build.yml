@@ -150,7 +150,13 @@ jobs:
             matrix:
                 benchmark:
                     - CompleteTestBenchmarks
-                    - EnumerationBenchmarks
+                    - DirectoryTreeBenchmarks
+                    - Enumeration10Benchmarks
+                    - Enumeration1000Benchmarks
+                    - FileInfoBenchmarks
+                    - FileRoundTripBenchmarks
+                    - FileStreamBenchmarks
+                    - InitializationBenchmarks
                     - MockCreationBenchmarks
         runs-on: ubuntu-latest
         env:
