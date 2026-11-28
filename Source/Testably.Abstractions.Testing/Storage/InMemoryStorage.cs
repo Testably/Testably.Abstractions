@@ -26,6 +26,16 @@ internal sealed class InMemoryStorage : IStorage
 		_fileHandles = new();
 
 	/// <summary>
+	///     Guards adding and removing file handles, so that no handle is added to the handles of a file after they
+	///     were removed together with the last handle.
+	/// </summary>
+#if NET9_0_OR_GREATER
+	private readonly Lock _fileHandlesLock = new();
+#else
+	private readonly object _fileHandlesLock = new();
+#endif
+
+	/// <summary>
 	///     Created once, so that a file handle needs no closure to release its access.
 	/// </summary>
 	private readonly Action<long, object> _releaseAccess;
@@ -801,21 +811,15 @@ internal sealed class InMemoryStorage : IStorage
 			long handleKey = Interlocked.Increment(ref _lastFileHandleKey);
 			FileHandle handle = new(_fileSystem, handleKey, key, _releaseAccess,
 				access, share, deleteAccess);
-			// Like `AddOrUpdate`, but without allocating its factory closures on every access.
-			while (true)
+			lock (_fileHandlesLock)
 			{
-				if (_fileHandles.TryGetValue(key, out ConcurrentDictionary<long, FileHandle>? handles))
+				if (!_fileHandles.TryGetValue(key, out ConcurrentDictionary<long, FileHandle>? handles))
 				{
-					handles.TryAdd(handleKey, handle);
-					break;
+					handles = new ConcurrentDictionary<long, FileHandle>(1, 1);
+					_fileHandles.TryAdd(key, handles);
 				}
 
-				ConcurrentDictionary<long, FileHandle> newHandles = new(1, 1);
-				newHandles.TryAdd(handleKey, handle);
-				if (_fileHandles.TryAdd(key, newHandles))
-				{
-					break;
-				}
+				handles.TryAdd(handleKey, handle);
 			}
 
 			fileHandle = handle;
@@ -831,12 +835,15 @@ internal sealed class InMemoryStorage : IStorage
 
 	private void ReleaseAccess(long handleKey, object key)
 	{
-		if (_fileHandles.TryGetValue(key, out ConcurrentDictionary<long, FileHandle>? dict))
+		lock (_fileHandlesLock)
 		{
-			dict.TryRemove(handleKey, out _);
-			if (dict.IsEmpty)
+			if (_fileHandles.TryGetValue(key, out ConcurrentDictionary<long, FileHandle>? dict))
 			{
-				_fileHandles.TryRemove(key, out _);
+				dict.TryRemove(handleKey, out _);
+				if (dict.IsEmpty)
+				{
+					_fileHandles.TryRemove(key, out _);
+				}
 			}
 		}
 	}
