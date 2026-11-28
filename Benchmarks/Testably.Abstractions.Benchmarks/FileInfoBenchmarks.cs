@@ -8,12 +8,13 @@ namespace Testably.Abstractions.Benchmarks;
 /// <summary>
 ///     Inspects the metadata of a file, like code that decides whether a file is new or large enough to process.
 /// </summary>
+[InvocationCount(65536)]
 public class FileInfoBenchmarks : BenchmarksBase
 {
 	private SioaTesting.MockFileSystem _systemIOAbstractions = null!;
 	private MockFileSystem _testably = null!;
 
-	[GlobalSetup]
+	[IterationSetup]
 	public void Setup()
 	{
 		_testably = new MockFileSystem();
@@ -25,14 +26,14 @@ public class FileInfoBenchmarks : BenchmarksBase
 	}
 
 	[Benchmark(Baseline = true)]
-	public object Inspect_Testably()
+	public (bool, long, DateTime, string, string?) Inspect_Testably()
 		=> Inspect(_testably);
 
 	[Benchmark]
-	public object Inspect_SystemIOAbstractions()
+	public (bool, long, DateTime, string, string?) Inspect_SystemIOAbstractions()
 		=> Inspect(_systemIOAbstractions);
 
-	private static object Inspect(IFileSystem fileSystem)
+	private static (bool, long, DateTime, string, string?) Inspect(IFileSystem fileSystem)
 	{
 		IFileInfo file = fileSystem.FileInfo.New(Path.Combine("data", "report.csv"));
 		return (file.Exists, file.Length, file.LastWriteTimeUtc, file.Name, file.DirectoryName);

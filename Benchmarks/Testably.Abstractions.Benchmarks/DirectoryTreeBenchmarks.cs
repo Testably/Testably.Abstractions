@@ -8,12 +8,13 @@ namespace Testably.Abstractions.Benchmarks;
 /// <summary>
 ///     Moves a directory with 10 subdirectories of 10 files each and moves it back, like code that archives a folder.
 /// </summary>
+[InvocationCount(512)]
 public class DirectoryTreeBenchmarks : BenchmarksBase
 {
 	private SioaTesting.MockFileSystem _systemIOAbstractions = null!;
 	private MockFileSystem _testably = null!;
 
-	[GlobalSetup]
+	[IterationSetup]
 	public void Setup()
 	{
 		_testably = new MockFileSystem();

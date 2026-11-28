@@ -8,6 +8,7 @@ namespace Testably.Abstractions.Benchmarks;
 ///     Writes a text file of <see cref="Size" /> characters and reads it back, like code that stores and loads a
 ///     configuration or a document.
 /// </summary>
+[InvocationCount(4096)]
 public class FileRoundTripBenchmarks : BenchmarksBase
 {
 	private string _content = null!;
@@ -17,9 +18,12 @@ public class FileRoundTripBenchmarks : BenchmarksBase
 	[Params(1024, 65536)] public int Size { get; set; }
 
 	[GlobalSetup]
+	public void GlobalSetup()
+		=> _content = new string('x', Size);
+
+	[IterationSetup]
 	public void Setup()
 	{
-		_content = new string('x', Size);
 		_testably = new MockFileSystem();
 		_systemIOAbstractions = new SioaTesting.MockFileSystem();
 	}

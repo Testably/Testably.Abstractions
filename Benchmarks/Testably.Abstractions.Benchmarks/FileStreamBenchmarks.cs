@@ -9,6 +9,7 @@ namespace Testably.Abstractions.Benchmarks;
 ///     Writes 64 KB through a file stream in chunks of 4 KB and reads it back the same way, like code that copies or
 ///     hashes a file.
 /// </summary>
+[InvocationCount(2048)]
 public class FileStreamBenchmarks : BenchmarksBase
 {
 	private const int ChunkSize = 4096;
@@ -18,7 +19,7 @@ public class FileStreamBenchmarks : BenchmarksBase
 	private SioaTesting.MockFileSystem _systemIOAbstractions = null!;
 	private MockFileSystem _testably = null!;
 
-	[GlobalSetup]
+	[IterationSetup]
 	public void Setup()
 	{
 		_testably = new MockFileSystem();
