@@ -38,7 +38,8 @@ static class BenchmarkReport
 	static readonly string[] BenchmarkOrder =
 	[
 		"CompleteTestBenchmarks", "InitializationBenchmarks", "MockCreationBenchmarks", "FileRoundTripBenchmarks",
-		"FileInfoBenchmarks", "FileStreamBenchmarks", "DirectoryTreeBenchmarks", "EnumerationBenchmarks",
+		"FileInfoBenchmarks", "FileStreamBenchmarks", "DirectoryTreeBenchmarks", "Enumeration10Benchmarks",
+		"Enumeration1000Benchmarks",
 	];
 
 	/// <param name="mainCommitUrl">The link to the commit of <c>main</c> that ran, or <see langword="null" /> when it is unknown.</param>
