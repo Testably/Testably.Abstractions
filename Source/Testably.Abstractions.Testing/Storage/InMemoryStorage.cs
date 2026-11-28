@@ -1137,6 +1137,40 @@ internal sealed class InMemoryStorage : IStorage
 	}
 #endif
 
+	/// <summary>
+	///     Returns the direct children of the <paramref name="location" /> in the same order as a top-level
+	///     <see cref="EnumerateLocations" /> with the default options, which sorts all descendants before it skips the
+	///     nested ones.
+	/// </summary>
+	private List<IStorageLocation> GetDirectChildren(IStorageLocation location)
+	{
+#if FEATURE_FILESYSTEM_RANDOMACCESS
+		_fileSystem.SafeFileHandleRegistry.ReleaseClosedHandles();
+#endif
+		char separator = _fileSystem.Execute.Path.DirectorySeparatorChar;
+		string separatorText = separator.ToString();
+		string fullPath = location.FullPath;
+		string prefix = fullPath.Length > 0 && fullPath[fullPath.Length - 1] == separator
+			? fullPath
+			: fullPath + separator;
+		List<IStorageLocation> children = [];
+		// Enumerating the dictionary itself avoids the snapshot of all keys that `Keys` would allocate.
+		foreach (KeyValuePair<IStorageLocation, IStorageContainer> item in _containers)
+		{
+			IStorageLocation key = item.Key;
+			string path = key.FullPath;
+			if (path.Length > prefix.Length &&
+			    path.StartsWith(prefix, _fileSystem.Execute.StringComparisonMode) &&
+			    !key.Equals(location) &&
+			    path.IndexOf(separatorText, prefix.Length, StringComparison.Ordinal) is var index && (index < 0 || index == path.Length - 1))
+			{
+				children.Add(key);
+			}
+		}
+
+		return children.OrderBy(x => x.FullPath).ToList();
+	}
+
 	private bool IsAccessGrantedDuringEnumeration(string fullPath,
 		IFileSystemExtensibility extensibility,
 		EnumerationOptions enumerationOptions)
@@ -1197,7 +1231,7 @@ internal sealed class InMemoryStorage : IStorage
 		// A file has no children, and enumerating them would scan all containers once per moved file.
 		List<IStorageLocation> children = container.Type == FileSystemTypes.File
 			? []
-			: EnumerateLocations(source, FileSystemTypes.DirectoryOrFile, false).ToList();
+			: GetDirectChildren(source);
 		if (children.Any() && !recursive)
 		{
 			throw ExceptionFactory.DirectoryNotEmpty(_fileSystem.Execute, source.FullPath);
