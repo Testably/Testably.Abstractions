@@ -140,6 +140,20 @@ public class AppendAllBytesAsyncTests(FileSystemTestData testData) : FileSystemT
 
 	[Test]
 	[AutoArguments]
+	public async Task AppendAllBytesAsync_WhenBytesAreNull_ShouldThrowArgumentNullException(
+		string path)
+	{
+		async Task Act()
+		{
+			await FileSystem.File.AppendAllBytesAsync(path, null!, CancellationToken);
+		}
+
+		await That(Act).Throws<ArgumentNullException>().WithParamName("bytes");
+		await That(FileSystem.File.Exists(path)).IsFalse();
+	}
+
+	[Test]
+	[AutoArguments]
 	public async Task
 		AppendAllBytesAsync_WhenDirectoryWithSameNameExists_ShouldThrowUnauthorizedAccessException(
 			string path, byte[] bytes)
