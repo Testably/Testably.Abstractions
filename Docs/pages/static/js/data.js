@@ -12,11 +12,18 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 13:54:18 2026 \u002B0100",
         "message": "docs: list migration, benchmarks and changelog last in the sidebar (#1246)"
+      },
+      {
+        "sha": "d554fb35a1653fdaeeb5eef654043ebefde800c1",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 16:39:25 2026 \u002B0100",
+        "message": "perf: avoid boxing in AdjustTimes and per-miss allocations in NullContainer (#1244)"
       }
     ],
     "labels": [
       "18dc6f84",
-      "8a973810"
+      "8a973810",
+      "d554fb35"
     ],
     "datasets": [
       {
@@ -24,7 +31,8 @@ window.BENCHMARK_DATA = {
         "unit": "ns",
         "data": [
           90815.49308894231,
-          116557.3568359375
+          116557.3568359375,
+          83024.0362141927
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -37,7 +45,8 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           114699,
-          114699
+          114699,
+          113699
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -53,7 +62,8 @@ window.BENCHMARK_DATA = {
         "unit": "ns",
         "data": [
           73660.97040264423,
-          118830.13169642857
+          118830.13169642857,
+          70835.3853515625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -66,7 +76,8 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           170699,
-          170700
+          170700,
+          170699
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -92,11 +103,18 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 13:54:18 2026 \u002B0100",
         "message": "docs: list migration, benchmarks and changelog last in the sidebar (#1246)"
+      },
+      {
+        "sha": "d554fb35a1653fdaeeb5eef654043ebefde800c1",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 16:39:25 2026 \u002B0100",
+        "message": "perf: avoid boxing in AdjustTimes and per-miss allocations in NullContainer (#1244)"
       }
     ],
     "labels": [
       "18dc6f84",
-      "8a973810"
+      "8a973810",
+      "d554fb35"
     ],
     "datasets": [
       {
@@ -104,7 +122,8 @@ window.BENCHMARK_DATA = {
         "unit": "ns",
         "data": [
           7550.577056884766,
-          4362.400796450102
+          4362.400796450102,
+          4460.491538492838
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -116,6 +135,7 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
+          6040,
           6040,
           6040
         ],
@@ -133,7 +153,8 @@ window.BENCHMARK_DATA = {
         "unit": "ns",
         "data": [
           5898.923741658528,
-          3280.531248855591
+          3280.531248855591,
+          3144.2673482259115
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -145,6 +166,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4024,
           4024,
           4024
         ],
@@ -172,11 +194,18 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 13:54:18 2026 \u002B0100",
         "message": "docs: list migration, benchmarks and changelog last in the sidebar (#1246)"
+      },
+      {
+        "sha": "d554fb35a1653fdaeeb5eef654043ebefde800c1",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 16:39:25 2026 \u002B0100",
+        "message": "perf: avoid boxing in AdjustTimes and per-miss allocations in NullContainer (#1244)"
       }
     ],
     "labels": [
       "18dc6f84",
-      "8a973810"
+      "8a973810",
+      "d554fb35"
     ],
     "datasets": [
       {
@@ -184,7 +213,8 @@ window.BENCHMARK_DATA = {
         "unit": "ns",
         "data": [
           7730.804481506348,
-          4498.408233055701
+          4498.408233055701,
+          4332.064102172852
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -196,6 +226,7 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
+          5720,
           5720,
           5720
         ],
@@ -213,7 +244,8 @@ window.BENCHMARK_DATA = {
         "unit": "ns",
         "data": [
           8892.343344370523,
-          4979.911379300631
+          4979.911379300631,
+          4880.9429931640625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -225,6 +257,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4344,
           4344,
           4344
         ],
@@ -252,11 +285,18 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 13:54:18 2026 \u002B0100",
         "message": "docs: list migration, benchmarks and changelog last in the sidebar (#1246)"
+      },
+      {
+        "sha": "d554fb35a1653fdaeeb5eef654043ebefde800c1",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 16:39:25 2026 \u002B0100",
+        "message": "perf: avoid boxing in AdjustTimes and per-miss allocations in NullContainer (#1244)"
       }
     ],
     "labels": [
       "18dc6f84",
-      "8a973810"
+      "8a973810",
+      "d554fb35"
     ],
     "datasets": [
       {
@@ -264,7 +304,8 @@ window.BENCHMARK_DATA = {
         "unit": "ns",
         "data": [
           876866.1480887277,
-          478755.91636439733
+          478755.91636439733,
+          466292.928780692
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -277,6 +318,7 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           326949,
+          326950,
           326950
         ],
         "borderColor": "#63A2AC",
@@ -293,7 +335,8 @@ window.BENCHMARK_DATA = {
         "unit": "ns",
         "data": [
           379627.4311686198,
-          191123.2173508864
+          191123.2173508864,
+          182151.01782226562
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -306,6 +349,7 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           72138,
+          72136,
           72136
         ],
         "borderColor": "#A052B0",
@@ -332,11 +376,18 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 13:54:18 2026 \u002B0100",
         "message": "docs: list migration, benchmarks and changelog last in the sidebar (#1246)"
+      },
+      {
+        "sha": "d554fb35a1653fdaeeb5eef654043ebefde800c1",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 16:39:25 2026 \u002B0100",
+        "message": "perf: avoid boxing in AdjustTimes and per-miss allocations in NullContainer (#1244)"
       }
     ],
     "labels": [
       "18dc6f84",
-      "8a973810"
+      "8a973810",
+      "d554fb35"
     ],
     "datasets": [
       {
@@ -344,7 +395,8 @@ window.BENCHMARK_DATA = {
         "unit": "ns",
         "data": [
           892115.8911830357,
-          490873.63127790176
+          490873.63127790176,
+          477046.9509684245
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -357,7 +409,8 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           291349,
-          291349
+          291349,
+          291350
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -373,7 +426,8 @@ window.BENCHMARK_DATA = {
         "unit": "ns",
         "data": [
           664904.094140625,
-          369230.4501604353
+          369230.4501604353,
+          358178.89114815847
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -386,6 +440,7 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           68501,
+          68498,
           68498
         ],
         "borderColor": "#A052B0",
@@ -412,11 +467,18 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 13:54:18 2026 \u002B0100",
         "message": "docs: list migration, benchmarks and changelog last in the sidebar (#1246)"
+      },
+      {
+        "sha": "d554fb35a1653fdaeeb5eef654043ebefde800c1",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 16:39:25 2026 \u002B0100",
+        "message": "perf: avoid boxing in AdjustTimes and per-miss allocations in NullContainer (#1244)"
       }
     ],
     "labels": [
       "18dc6f84",
-      "8a973810"
+      "8a973810",
+      "d554fb35"
     ],
     "datasets": [
       {
@@ -424,7 +486,8 @@ window.BENCHMARK_DATA = {
         "unit": "ns",
         "data": [
           3873.015458170573,
-          4330.15598042806
+          4330.15598042806,
+          4356.95914662679
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -436,6 +499,7 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
+          16344,
           16344,
           16344
         ],
@@ -453,7 +517,8 @@ window.BENCHMARK_DATA = {
         "unit": "ns",
         "data": [
           4368.570028577532,
-          3817.576567077637
+          3817.576567077637,
+          3943.783376057943
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -465,6 +530,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          8344,
           8344,
           8344
         ],
