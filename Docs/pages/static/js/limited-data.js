@@ -54,6 +54,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 22:44:40 2026 \u002B0100",
         "message": "perf: avoid boxing and allocations in the statistics gate (#1245)"
+      },
+      {
+        "sha": "79fcd07d53c8ab4a1aa85c5507aad69de6612ce3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 23:30:03 2026 \u002B0100",
+        "message": "perf: find only the direct children of a moved directory (#1254)"
       }
     ],
     "labels": [
@@ -65,7 +71,8 @@ window.BENCHMARK_DATA = {
       "281bf1cc",
       "fa51e30f",
       "ee20965d",
-      "39a69647"
+      "39a69647",
+      "79fcd07d"
     ],
     "datasets": [
       {
@@ -80,7 +87,8 @@ window.BENCHMARK_DATA = {
           85516.76722935268,
           89415.31227463942,
           100528.51832682292,
-          98216.57666015625
+          98216.57666015625,
+          78199.28155048077
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -100,6 +108,7 @@ window.BENCHMARK_DATA = {
           113611,
           113611,
           91523,
+          87050,
           87050
         ],
         "borderColor": "#63A2AC",
@@ -123,7 +132,8 @@ window.BENCHMARK_DATA = {
           72710.16807454427,
           75305.74851888021,
           113986.93366350446,
-          111561.86940354567
+          111561.86940354567,
+          77819.41668294271
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -143,7 +153,8 @@ window.BENCHMARK_DATA = {
           170699,
           170699,
           170700,
-          170700
+          170700,
+          170699
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -211,6 +222,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 22:44:40 2026 \u002B0100",
         "message": "perf: avoid boxing and allocations in the statistics gate (#1245)"
+      },
+      {
+        "sha": "79fcd07d53c8ab4a1aa85c5507aad69de6612ce3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 23:30:03 2026 \u002B0100",
+        "message": "perf: find only the direct children of a moved directory (#1254)"
       }
     ],
     "labels": [
@@ -222,7 +239,8 @@ window.BENCHMARK_DATA = {
       "281bf1cc",
       "fa51e30f",
       "ee20965d",
-      "39a69647"
+      "39a69647",
+      "79fcd07d"
     ],
     "datasets": [
       {
@@ -237,7 +255,8 @@ window.BENCHMARK_DATA = {
           7125.18950007512,
           6081.637459891183,
           5886.178949991862,
-          5531.493281437801
+          5531.493281437801,
+          4142.117671086238
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -257,6 +276,7 @@ window.BENCHMARK_DATA = {
           6072,
           6072,
           5696,
+          5520,
           5520
         ],
         "borderColor": "#63A2AC",
@@ -280,7 +300,8 @@ window.BENCHMARK_DATA = {
           6470.888131277902,
           4793.603533063616,
           4592.7413330078125,
-          4630.6385826697715
+          4630.6385826697715,
+          3296.930733235677
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -292,6 +313,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4024,
           4024,
           4024,
           4024,
@@ -368,6 +390,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 22:44:40 2026 \u002B0100",
         "message": "perf: avoid boxing and allocations in the statistics gate (#1245)"
+      },
+      {
+        "sha": "79fcd07d53c8ab4a1aa85c5507aad69de6612ce3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 23:30:03 2026 \u002B0100",
+        "message": "perf: find only the direct children of a moved directory (#1254)"
       }
     ],
     "labels": [
@@ -379,7 +407,8 @@ window.BENCHMARK_DATA = {
       "281bf1cc",
       "fa51e30f",
       "ee20965d",
-      "39a69647"
+      "39a69647",
+      "79fcd07d"
     ],
     "datasets": [
       {
@@ -394,7 +423,8 @@ window.BENCHMARK_DATA = {
           7151.390664236887,
           6081.5754961286275,
           6046.177844238281,
-          6271.823554405799
+          6271.823554405799,
+          4518.323451450893
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -414,6 +444,7 @@ window.BENCHMARK_DATA = {
           5752,
           5752,
           5376,
+          5200,
           5200
         ],
         "borderColor": "#63A2AC",
@@ -437,7 +468,8 @@ window.BENCHMARK_DATA = {
           10265.361335167518,
           7507.2728271484375,
           7208.8968177208535,
-          7168.888080303485
+          7168.888080303485,
+          5186.792851374699
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -449,6 +481,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4344,
           4344,
           4344,
           4344,
@@ -525,6 +558,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 22:44:40 2026 \u002B0100",
         "message": "perf: avoid boxing and allocations in the statistics gate (#1245)"
+      },
+      {
+        "sha": "79fcd07d53c8ab4a1aa85c5507aad69de6612ce3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 23:30:03 2026 \u002B0100",
+        "message": "perf: find only the direct children of a moved directory (#1254)"
       }
     ],
     "labels": [
@@ -536,7 +575,8 @@ window.BENCHMARK_DATA = {
       "281bf1cc",
       "fa51e30f",
       "ee20965d",
-      "39a69647"
+      "39a69647",
+      "79fcd07d"
     ],
     "datasets": [
       {
@@ -551,7 +591,8 @@ window.BENCHMARK_DATA = {
           680309.0935997596,
           678223.6828125,
           899941.2528645833,
-          925776.1099609375
+          925776.1099609375,
+          898133.9924479167
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -571,6 +612,7 @@ window.BENCHMARK_DATA = {
           326974,
           326970,
           326597,
+          326421,
           326421
         ],
         "borderColor": "#63A2AC",
@@ -594,7 +636,8 @@ window.BENCHMARK_DATA = {
           284387.58111979166,
           260463.16781850962,
           362281.27223557694,
-          401410.07061298075
+          401410.07061298075,
+          391391.71695963544
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -614,7 +657,8 @@ window.BENCHMARK_DATA = {
           72114,
           72114,
           72114,
-          72114
+          72114,
+          72113
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -682,6 +726,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 22:44:40 2026 \u002B0100",
         "message": "perf: avoid boxing and allocations in the statistics gate (#1245)"
+      },
+      {
+        "sha": "79fcd07d53c8ab4a1aa85c5507aad69de6612ce3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 23:30:03 2026 \u002B0100",
+        "message": "perf: find only the direct children of a moved directory (#1254)"
       }
     ],
     "labels": [
@@ -693,7 +743,8 @@ window.BENCHMARK_DATA = {
       "281bf1cc",
       "fa51e30f",
       "ee20965d",
-      "39a69647"
+      "39a69647",
+      "79fcd07d"
     ],
     "datasets": [
       {
@@ -708,7 +759,8 @@ window.BENCHMARK_DATA = {
           693305.6254507211,
           687372.2986653646,
           914003.3134765625,
-          937458.1565755209
+          937458.1565755209,
+          906170.2257254465
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -728,6 +780,7 @@ window.BENCHMARK_DATA = {
           291382,
           291380,
           291007,
+          290831,
           290831
         ],
         "borderColor": "#63A2AC",
@@ -751,7 +804,8 @@ window.BENCHMARK_DATA = {
           526275.2681790865,
           474186.4696514423,
           673524.3858173077,
-          727191.0085100447
+          727191.0085100447,
+          723485.5883413461
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -771,7 +825,8 @@ window.BENCHMARK_DATA = {
           68474,
           68474,
           68474,
-          68473
+          68473,
+          68474
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -839,6 +894,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 22:44:40 2026 \u002B0100",
         "message": "perf: avoid boxing and allocations in the statistics gate (#1245)"
+      },
+      {
+        "sha": "79fcd07d53c8ab4a1aa85c5507aad69de6612ce3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 23:30:03 2026 \u002B0100",
+        "message": "perf: find only the direct children of a moved directory (#1254)"
       }
     ],
     "labels": [
@@ -850,7 +911,8 @@ window.BENCHMARK_DATA = {
       "281bf1cc",
       "fa51e30f",
       "ee20965d",
-      "39a69647"
+      "39a69647",
+      "79fcd07d"
     ],
     "datasets": [
       {
@@ -865,7 +927,8 @@ window.BENCHMARK_DATA = {
           4244.0099889119465,
           2984.3352040608725,
           2733.3376562935964,
-          2856.0228167215982
+          2856.0228167215982,
+          4767.010438537598
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -885,6 +948,7 @@ window.BENCHMARK_DATA = {
           16344,
           16344,
           7584,
+          7184,
           7184
         ],
         "borderColor": "#63A2AC",
@@ -908,7 +972,8 @@ window.BENCHMARK_DATA = {
           3957.778362819127,
           2780.3713919321694,
           3701.8034249623615,
-          4100.714330546061
+          4100.714330546061,
+          3609.845932006836
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -920,6 +985,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          8344,
           8344,
           8344,
           8344,
@@ -966,13 +1032,20 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 22:44:40 2026 \u002B0100",
         "message": "perf: avoid boxing and allocations in the statistics gate (#1245)"
+      },
+      {
+        "sha": "79fcd07d53c8ab4a1aa85c5507aad69de6612ce3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 23:30:03 2026 \u002B0100",
+        "message": "perf: find only the direct children of a moved directory (#1254)"
       }
     ],
     "labels": [
       "281bf1cc",
       "fa51e30f",
       "ee20965d",
-      "39a69647"
+      "39a69647",
+      "79fcd07d"
     ],
     "datasets": [
       {
@@ -982,7 +1055,8 @@ window.BENCHMARK_DATA = {
           49987.863525390625,
           54723.47385817308,
           65521.205826822916,
-          38859.10345052083
+          38859.10345052083,
+          48243.63002232143
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -997,6 +1071,7 @@ window.BENCHMARK_DATA = {
           214988,
           214991,
           214236,
+          207727,
           207727
         ],
         "borderColor": "#63A2AC",
@@ -1015,7 +1090,8 @@ window.BENCHMARK_DATA = {
           64492.20703125,
           95724.866015625,
           97265.32649739583,
-          62156.70676832933
+          62156.70676832933,
+          117805.47160993304
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1027,6 +1103,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          334515,
           334515,
           334515,
           334515,
@@ -1068,13 +1145,20 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 22:44:40 2026 \u002B0100",
         "message": "perf: avoid boxing and allocations in the statistics gate (#1245)"
+      },
+      {
+        "sha": "79fcd07d53c8ab4a1aa85c5507aad69de6612ce3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 23:30:03 2026 \u002B0100",
+        "message": "perf: find only the direct children of a moved directory (#1254)"
       }
     ],
     "labels": [
       "281bf1cc",
       "fa51e30f",
       "ee20965d",
-      "39a69647"
+      "39a69647",
+      "79fcd07d"
     ],
     "datasets": [
       {
@@ -1084,7 +1168,8 @@ window.BENCHMARK_DATA = {
           2239.0643524169923,
           3410.1318222045898,
           4181.82209777832,
-          2297.1222381591797
+          2297.1222381591797,
+          2472.8761352539063
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1099,6 +1184,7 @@ window.BENCHMARK_DATA = {
           2856,
           2856,
           2856,
+          1800,
           1800
         ],
         "borderColor": "#63A2AC",
@@ -1117,7 +1203,8 @@ window.BENCHMARK_DATA = {
           980.2374857584635,
           1485.1717661539712,
           1790.705002339681,
-          1491.504030080942
+          1491.504030080942,
+          1328.1156992594401
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1129,6 +1216,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          2616,
           2616,
           2616,
           2616,
@@ -1170,13 +1258,20 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 22:44:40 2026 \u002B0100",
         "message": "perf: avoid boxing and allocations in the statistics gate (#1245)"
+      },
+      {
+        "sha": "79fcd07d53c8ab4a1aa85c5507aad69de6612ce3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 23:30:03 2026 \u002B0100",
+        "message": "perf: find only the direct children of a moved directory (#1254)"
       }
     ],
     "labels": [
       "281bf1cc",
       "fa51e30f",
       "ee20965d",
-      "39a69647"
+      "39a69647",
+      "79fcd07d"
     ],
     "datasets": [
       {
@@ -1186,7 +1281,8 @@ window.BENCHMARK_DATA = {
           15043.368896484375,
           9453.661165364583,
           7858.5506591796875,
-          12138.660758463542
+          12138.660758463542,
+          9477.219140625
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1201,7 +1297,8 @@ window.BENCHMARK_DATA = {
           13393,
           13393,
           12657,
-          12546
+          12546,
+          12305
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1219,7 +1316,8 @@ window.BENCHMARK_DATA = {
           6427.530338541666,
           8184.676114908854,
           9751.715250651041,
-          8529.359340122768
+          8529.359340122768,
+          8566.941845703124
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1234,7 +1332,8 @@ window.BENCHMARK_DATA = {
           17302,
           16937,
           16937,
-          17003
+          17003,
+          16937
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1272,13 +1371,20 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 22:44:40 2026 \u002B0100",
         "message": "perf: avoid boxing and allocations in the statistics gate (#1245)"
+      },
+      {
+        "sha": "79fcd07d53c8ab4a1aa85c5507aad69de6612ce3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 23:30:03 2026 \u002B0100",
+        "message": "perf: find only the direct children of a moved directory (#1254)"
       }
     ],
     "labels": [
       "281bf1cc",
       "fa51e30f",
       "ee20965d",
-      "39a69647"
+      "39a69647",
+      "79fcd07d"
     ],
     "datasets": [
       {
@@ -1288,7 +1394,8 @@ window.BENCHMARK_DATA = {
           164375.10815429688,
           159150.7074544271,
           165329.7353690011,
-          133589.38147786458
+          133589.38147786458,
+          173742.4031982422
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1303,7 +1410,8 @@ window.BENCHMARK_DATA = {
           414774,
           414775,
           414023,
-          413670
+          413670,
+          413671
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1321,7 +1429,8 @@ window.BENCHMARK_DATA = {
           63162.10939127604,
           74778.34749348958,
           71567.82048688616,
-          47287.19982096354
+          47287.19982096354,
+          71641.94657389323
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1336,7 +1445,8 @@ window.BENCHMARK_DATA = {
           418292,
           418292,
           418292,
-          418291
+          418291,
+          418292
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1374,13 +1484,20 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 22:44:40 2026 \u002B0100",
         "message": "perf: avoid boxing and allocations in the statistics gate (#1245)"
+      },
+      {
+        "sha": "79fcd07d53c8ab4a1aa85c5507aad69de6612ce3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 23:30:03 2026 \u002B0100",
+        "message": "perf: find only the direct children of a moved directory (#1254)"
       }
     ],
     "labels": [
       "281bf1cc",
       "fa51e30f",
       "ee20965d",
-      "39a69647"
+      "39a69647",
+      "79fcd07d"
     ],
     "datasets": [
       {
@@ -1390,7 +1507,8 @@ window.BENCHMARK_DATA = {
           43691.93149977464,
           34759.920710637016,
           36842.825721153844,
-          51558.802760532926
+          51558.802760532926,
+          38431.94948323568
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1405,6 +1523,7 @@ window.BENCHMARK_DATA = {
           66753,
           66753,
           57993,
+          56393,
           56393
         ],
         "borderColor": "#63A2AC",
@@ -1423,7 +1542,8 @@ window.BENCHMARK_DATA = {
           22490.56621500651,
           17371.19305419922,
           21312.654110717773,
-          31860.229850260417
+          31860.229850260417,
+          22550.016768391928
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1435,6 +1555,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          49760,
           49760,
           49760,
           49760,
@@ -1476,13 +1597,20 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 22:44:40 2026 \u002B0100",
         "message": "perf: avoid boxing and allocations in the statistics gate (#1245)"
+      },
+      {
+        "sha": "79fcd07d53c8ab4a1aa85c5507aad69de6612ce3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 23:30:03 2026 \u002B0100",
+        "message": "perf: find only the direct children of a moved directory (#1254)"
       }
     ],
     "labels": [
       "281bf1cc",
       "fa51e30f",
       "ee20965d",
-      "39a69647"
+      "39a69647",
+      "79fcd07d"
     ],
     "datasets": [
       {
@@ -1492,7 +1620,8 @@ window.BENCHMARK_DATA = {
           359237.49137369794,
           285589.3126046317,
           305044.9337239583,
-          419537.89393833705
+          419537.89393833705,
+          314701.4044015067
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1507,7 +1636,8 @@ window.BENCHMARK_DATA = {
           459535,
           459151,
           450487,
-          448742
+          448742,
+          448310
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1525,7 +1655,8 @@ window.BENCHMARK_DATA = {
           175199.6931966146,
           135556.71069335938,
           167745.51548258463,
-          253537.17794095553
+          253537.17794095553,
+          176661.02118791852
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1540,7 +1671,8 @@ window.BENCHMARK_DATA = {
           402209,
           402209,
           402209,
-          402210
+          402210,
+          402209
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1578,13 +1710,20 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 22:44:40 2026 \u002B0100",
         "message": "perf: avoid boxing and allocations in the statistics gate (#1245)"
+      },
+      {
+        "sha": "79fcd07d53c8ab4a1aa85c5507aad69de6612ce3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 23:30:03 2026 \u002B0100",
+        "message": "perf: find only the direct children of a moved directory (#1254)"
       }
     ],
     "labels": [
       "281bf1cc",
       "fa51e30f",
       "ee20965d",
-      "39a69647"
+      "39a69647",
+      "79fcd07d"
     ],
     "datasets": [
       {
@@ -1594,7 +1733,8 @@ window.BENCHMARK_DATA = {
           1112368.59765625,
           929283.5263671875,
           866216.9860491072,
-          800747.0132161458
+          800747.0132161458,
+          456628.99834735575
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1609,7 +1749,8 @@ window.BENCHMARK_DATA = {
           579548,
           579548,
           467658,
-          467301
+          467301,
+          303189
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1627,7 +1768,8 @@ window.BENCHMARK_DATA = {
           59514.357682291666,
           45741.08909254808,
           45818.19231770833,
-          45020.00013020833
+          45020.00013020833,
+          53490.95452008928
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1642,6 +1784,7 @@ window.BENCHMARK_DATA = {
           109178,
           109177,
           109178,
+          109177,
           109177
         ],
         "borderColor": "#A052B0",
