@@ -14,7 +14,10 @@ internal sealed class TimerFactoryMock : ITimerFactory, ITimerHandler
 	private readonly MockTimeSystem _mockTimeSystem;
 	private readonly bool _autoAdvance;
 	private TimerStrategy _timerStrategy;
-	private readonly ConcurrentDictionary<int, TimerMock> _timers = new();
+	/// <summary>
+	///     Most tests create no or few timers, so a single lock suffices instead of one per processor.
+	/// </summary>
+	private readonly ConcurrentDictionary<int, TimerMock> _timers = new(1, 1);
 	private int _nextIndex = -1;
 
 	internal TimerFactoryMock(MockTimeSystem timeSystem, bool autoAdvance)
