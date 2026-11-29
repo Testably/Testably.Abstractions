@@ -6,18 +6,16 @@ namespace Testably.Abstractions.Testing.Storage;
 internal sealed class FileHandle : IStorageAccessHandle
 {
 	public static IStorageAccessHandle Ignore { get; } = new IgnoreFileHandle();
-	private readonly object _accessKey;
 	private readonly MockFileSystem _fileSystem;
-	private readonly long _key;
-	private readonly Action<long, object> _releaseCallback;
+	private readonly Action<FileHandle> _releaseCallback;
 
-	public FileHandle(MockFileSystem fileSystem, long key, object accessKey,
-		Action<long, object> releaseCallback,
+	public FileHandle(MockFileSystem fileSystem, object accessKey,
+		Action<FileHandle> releaseCallback,
 		FileAccess access,
 		FileShare share, bool deleteAccess)
 	{
 		_fileSystem = fileSystem;
-		_accessKey = accessKey;
+		AccessKey = accessKey;
 		_releaseCallback = releaseCallback;
 		Access = access;
 		DeleteAccess = deleteAccess;
@@ -31,9 +29,27 @@ internal sealed class FileHandle : IStorageAccessHandle
 				? FileShare.None
 				: FileShare.ReadWrite;
 		}
-
-		_key = key;
 	}
+
+	/// <summary>
+	///     The key under which the handles of the file are registered.
+	/// </summary>
+	public object AccessKey { get; }
+
+	/// <summary>
+	///     Whether the handle is still registered, so that disposing it twice releases it only once.
+	/// </summary>
+	public bool IsRegistered { get; set; }
+
+	/// <summary>
+	///     The next open handle of the same file, so that registering a handle needs no collection per file.
+	/// </summary>
+	public FileHandle? Next { get; set; }
+
+	/// <summary>
+	///     The previous open handle of the same file, so that releasing a handle needs no search.
+	/// </summary>
+	public FileHandle? Previous { get; set; }
 
 	#region IStorageAccessHandle Members
 
@@ -49,7 +65,7 @@ internal sealed class FileHandle : IStorageAccessHandle
 	/// <inheritdoc cref="IDisposable.Dispose()" />
 	public void Dispose()
 	{
-		_releaseCallback.Invoke(_key, _accessKey);
+		_releaseCallback.Invoke(this);
 	}
 
 	#endregion

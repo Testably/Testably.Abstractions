@@ -20,14 +20,13 @@ internal sealed class InMemoryStorage : IStorage
 		_containers = new();
 
 	/// <summary>
-	///     The open file handles, keyed by the file instead of its path, so that all hard links to a file share them.
+	///     The first open file handle (linked via <see cref="FileHandle.Next" />), keyed by the file instead of its path,
+	///     so that all hard links to a file share them.
 	/// </summary>
-	private readonly ConcurrentDictionary<object, ConcurrentDictionary<long, FileHandle>>
-		_fileHandles = new();
+	private readonly Dictionary<object, FileHandle> _fileHandles = new();
 
 	/// <summary>
-	///     Guards adding and removing file handles, so that no handle is added to the handles of a file after they
-	///     were removed together with the last handle.
+	///     Guards all access to <see cref="_fileHandles" />, so that checking and registering a handle is atomic.
 	/// </summary>
 #if NET9_0_OR_GREATER
 	private readonly Lock _fileHandlesLock = new();
@@ -38,12 +37,7 @@ internal sealed class InMemoryStorage : IStorage
 	/// <summary>
 	///     Created once, so that a file handle needs no closure to release its access.
 	/// </summary>
-	private readonly Action<long, object> _releaseAccess;
-
-	/// <summary>
-	///     A cheap unique key per file handle, as a random <see cref="Guid" /> is costly to create.
-	/// </summary>
-	private long _lastFileHandleKey;
+	private readonly Action<FileHandle> _releaseAccess;
 
 	private readonly List<(GlobPattern, bool, FileVersionInfoContainer)>
 		_fileVersions = new();
@@ -817,67 +811,68 @@ internal sealed class InMemoryStorage : IStorage
 		_fileSystem.SafeFileHandleRegistry.ReleaseClosedHandles();
 #endif
 		object key = GetAccessKey(container);
-		if (CanGetAccess(key, access, share, deleteAccess, ignoreFileShare))
+		lock (_fileHandlesLock)
 		{
-			long handleKey = Interlocked.Increment(ref _lastFileHandleKey);
-			FileHandle handle = new(_fileSystem, handleKey, key, _releaseAccess,
-				access, share, deleteAccess);
-			lock (_fileHandlesLock)
+			_fileHandles.TryGetValue(key, out FileHandle? first);
+			for (FileHandle? handle = first; handle != null; handle = handle.Next)
 			{
-				if (!_fileHandles.TryGetValue(key, out ConcurrentDictionary<long, FileHandle>? handles))
+				if (!handle.GrantAccess(access, share, deleteAccess, ignoreFileShare))
 				{
-					handles = new ConcurrentDictionary<long, FileHandle>(1, 1);
-					_fileHandles.TryAdd(key, handles);
+					fileHandle = null;
+					return false;
 				}
-
-				handles.TryAdd(handleKey, handle);
 			}
 
-			fileHandle = handle;
+			fileHandle = new FileHandle(_fileSystem, key, _releaseAccess,
+				access, share, deleteAccess)
+			{
+				IsRegistered = true,
+				Next = first,
+			};
+			if (first != null)
+			{
+				first.Previous = fileHandle;
+			}
+
+			_fileHandles[key] = fileHandle;
 			return true;
 		}
-
-		fileHandle = null;
-		return false;
 	}
 
 	private static object GetAccessKey(IStorageContainer container)
 		=> (container as InMemoryContainer)?.AccessKey ?? container;
 
-	private void ReleaseAccess(long handleKey, object key)
+	private void ReleaseAccess(FileHandle fileHandle)
 	{
 		lock (_fileHandlesLock)
 		{
-			if (_fileHandles.TryGetValue(key, out ConcurrentDictionary<long, FileHandle>? dict))
+			if (!fileHandle.IsRegistered)
 			{
-				dict.TryRemove(handleKey, out _);
-				if (dict.IsEmpty)
-				{
-					_fileHandles.TryRemove(key, out _);
-				}
+				return;
 			}
-		}
-	}
 
-	private bool CanGetAccess(
-		object key,
-		FileAccess access,
-		FileShare share,
-		bool deleteAccess,
-		bool ignoreFileShare)
-	{
-		if (_fileHandles.TryGetValue(key, out ConcurrentDictionary<long, FileHandle>? dict))
-		{
-			foreach (KeyValuePair<long, FileHandle> fileHandle in dict)
+			fileHandle.IsRegistered = false;
+			if (fileHandle.Next != null)
 			{
-				if (!fileHandle.Value.GrantAccess(access, share, deleteAccess, ignoreFileShare))
-				{
-					return false;
-				}
+				fileHandle.Next.Previous = fileHandle.Previous;
 			}
-		}
 
-		return true;
+			if (fileHandle.Previous != null)
+			{
+				fileHandle.Previous.Next = fileHandle.Next;
+			}
+			else if (fileHandle.Next != null)
+			{
+				_fileHandles[fileHandle.AccessKey] = fileHandle.Next;
+			}
+			else
+			{
+				_fileHandles.Remove(fileHandle.AccessKey);
+			}
+
+			fileHandle.Next = null;
+			fileHandle.Previous = null;
+		}
 	}
 
 	#endregion
@@ -1421,10 +1416,18 @@ internal sealed class InMemoryStorage : IStorage
 
 	private void ThrowIfHeldOpenOnUnix(IStorageContainer container, IStorageLocation location)
 	{
-		if (!_fileSystem.Execute.IsWindows &&
-		    _fileHandles.TryGetValue(GetAccessKey(container),
-			    out ConcurrentDictionary<long, FileHandle>? handles) &&
-		    !handles.IsEmpty)
+		if (_fileSystem.Execute.IsWindows)
+		{
+			return;
+		}
+
+		bool isHeldOpen;
+		lock (_fileHandlesLock)
+		{
+			isHeldOpen = _fileHandles.ContainsKey(GetAccessKey(container));
+		}
+
+		if (isHeldOpen)
 		{
 			throw ExceptionFactory.ProcessCannotAccessTheFile(location.FullPath,
 				-2147024864);

@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.IO;
 using System.Text;
+using System.Threading;
 
 namespace Testably.Abstractions.Tests.FileSystem.FileStream;
 
@@ -181,6 +182,75 @@ public class FileAccessTests(FileSystemTestData testData) : FileSystemTestBase(t
 		{
 			await That(Act).DoesNotThrow();
 		}
+	}
+
+	[Test]
+	[Arguments(0)]
+	[Arguments(1)]
+	[Arguments(2)]
+	public async Task FileAccess_ClosingOneOfThreeStreams_ShouldKeepTheOthersOpen(int closedIndex)
+	{
+		Skip.IfNot(Test.RunsOnWindows,
+			"Only Windows refuses an exclusive stream while shared streams are open.");
+
+		string path = "foo.txt";
+		FileSystem.File.WriteAllText(path, "bar");
+		FileSystemStream[] streams =
+		[
+			FileSystem.FileStream.New(path, FileMode.Open, FileAccess.Read, FileShare.Read),
+			FileSystem.FileStream.New(path, FileMode.Open, FileAccess.Read, FileShare.Read),
+			FileSystem.FileStream.New(path, FileMode.Open, FileAccess.Read, FileShare.Read),
+		];
+
+		void OpenExclusively()
+		{
+			using FileSystemStream _ = FileSystem.FileStream.New(path, FileMode.Open,
+				FileAccess.ReadWrite, FileShare.None);
+		}
+
+		streams[closedIndex].Dispose();
+		// Disposing a stream twice must not release the access of another stream.
+		streams[closedIndex].Dispose();
+
+		await That(OpenExclusively).Throws<IOException>();
+
+		foreach (FileSystemStream stream in streams)
+		{
+			stream.Dispose();
+		}
+
+		await That(OpenExclusively).DoesNotThrow();
+	}
+
+	[Test]
+	public async Task FileAccess_CompetingExclusiveStreams_ShouldOnlyGrantOne()
+	{
+		string path = "foo.txt";
+		FileSystem.File.WriteAllText(path, "bar");
+		ConcurrentBag<FileSystemStream> openedStreams = [];
+		int failures = 0;
+
+		Parallel.For(0, 50, _ =>
+		{
+			try
+			{
+				openedStreams.Add(FileSystem.FileStream.New(path, FileMode.Open,
+					FileAccess.ReadWrite, FileShare.None));
+			}
+			catch (IOException)
+			{
+				Interlocked.Increment(ref failures);
+			}
+		});
+
+		int openedCount = openedStreams.Count;
+		foreach (FileSystemStream stream in openedStreams)
+		{
+			stream.Dispose();
+		}
+
+		await That(openedCount).IsEqualTo(1);
+		await That(failures).IsEqualTo(49);
 	}
 
 	[Test]
