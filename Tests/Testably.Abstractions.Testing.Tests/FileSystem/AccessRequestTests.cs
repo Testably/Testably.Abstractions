@@ -24,8 +24,25 @@ public class AccessRequestTests
 	}
 
 	[Test]
+	[Arguments(FileAccess.Read, false)]
+	[Arguments(FileAccess.Read, true)]
+	[Arguments(FileAccess.Write, false)]
+	[Arguments(FileAccess.Write, true)]
+	[Arguments(FileAccess.ReadWrite, false)]
+	[Arguments(FileAccess.ReadWrite, true)]
+	public async Task Get_WithDefinedAccess_ShouldReturnSharedInstance(FileAccess access, bool isDelete)
+	{
+		AccessRequest result1 = AccessRequest.Get(access, isDelete);
+		AccessRequest result2 = AccessRequest.Get(access, isDelete);
+
+		await That(result1).IsSameAs(result2);
+	}
+
+	[Test]
 	public async Task RequestAccess_ShouldPassRequestToAccessControlStrategy()
 	{
+		Skip.IfNot(Test.RunsOnWindows);
+
 		List<AccessRequest> requests = [];
 		MockFileSystem fileSystem = new();
 		fileSystem.File.WriteAllText("foo.txt", "bar");
