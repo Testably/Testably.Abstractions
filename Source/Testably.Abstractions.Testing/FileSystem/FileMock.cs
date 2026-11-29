@@ -1820,9 +1820,21 @@ internal sealed class FileMock : IFile
 				append ? FileAccess.ReadWrite : FileAccess.Write,
 				FileStreamFactoryMock.DefaultShare))
 			{
-				// The encoded bytes are not shared with the caller, so they can be stored without a copy.
-				byte[] bytes = (encoding ?? Encoding.UTF8).GetBytes(contents);
-				if (!append || container.GetBytes().Length == 0)
+				bool overwrite = !append || container.GetBytes().Length == 0;
+				byte[] bytes;
+				try
+				{
+					// The encoded bytes are not shared with the caller, so they can be stored without a copy.
+					bytes = (encoding ?? Encoding.UTF8).GetBytes(contents);
+				}
+				catch (EncoderFallbackException) when (overwrite)
+				{
+					// The real file system clears the file before the encoding fails.
+					container.WriteBytes(encoding?.GetPreamble() ?? []);
+					throw;
+				}
+
+				if (overwrite)
 				{
 					container.WriteBytes(encoding is null ? bytes : WithPreamble(encoding, bytes));
 				}

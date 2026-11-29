@@ -39,6 +39,21 @@ public class WriteAllTextTests(FileSystemTestData testData) : FileSystemTestBase
 
 	[Test]
 	[AutoArguments]
+	public async Task WriteAllText_PreviousFile_WhenEncodingFails_ShouldClearFile(string path)
+	{
+		FileSystem.File.WriteAllText(path, "foo");
+
+		void Act()
+		{
+			FileSystem.File.WriteAllText(path, "\uD800", new UTF8Encoding(false, true));
+		}
+
+		await That(Act).Throws<EncoderFallbackException>();
+		await That(FileSystem.File.ReadAllBytes(path)).IsEmpty();
+	}
+
+	[Test]
+	[AutoArguments]
 	public async Task WriteAllText_ShouldAdjustTimes(string path, string contents)
 	{
 		SkipIfLongRunningTestsShouldBeSkipped();
