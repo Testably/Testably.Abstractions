@@ -42,10 +42,12 @@ internal static class FilePlatformIndependenceExtensions
 		}
 
 		// `.` does not match a newline, but `$` also matches before a final newline.
-		int newLineIndex = path.IndexOf("\n", 2, StringComparison.Ordinal);
-		if (newLineIndex >= 0 && newLineIndex != path.Length - 1)
+		for (int i = 2; i < path.Length - 1; i++)
 		{
-			return path;
+			if (path[i] == '\n')
+			{
+				return path;
+			}
 		}
 
 		return path.Substring(2);
