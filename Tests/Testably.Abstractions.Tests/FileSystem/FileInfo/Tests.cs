@@ -45,6 +45,28 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 	}
 
 	[Test]
+	public async Task DirectoryName_InRoot_ShouldReturnRoot()
+	{
+		string root = FileSystem.Path.GetPathRoot(FileSystem.Directory.GetCurrentDirectory())!;
+		IFileInfo sut = FileSystem.FileInfo.New(FileSystem.Path.Combine(root, "a.txt"));
+
+		await That(sut.DirectoryName).IsEqualTo(root);
+		await That(sut.Directory?.FullName).IsEqualTo(root);
+	}
+
+	[Test]
+	[Arguments("foo/bar.txt")]
+	[Arguments("foo/bar/baz.txt")]
+	[Arguments("../bar.txt")]
+	public async Task DirectoryName_ShouldBeFullNameOfDirectory(string path)
+	{
+		IFileInfo sut = FileSystem.FileInfo.New(path);
+
+		await That(sut.DirectoryName).IsEqualTo(sut.Directory?.FullName);
+		await That(sut.DirectoryName).IsEqualTo(FileSystem.Path.GetDirectoryName(sut.FullName));
+	}
+
+	[Test]
 	public async Task DirectoryName_ShouldReturnNameOfParentDirectory()
 	{
 		IFileSystemDirectoryInitializer<IFileSystem> initialized =
