@@ -30,6 +30,27 @@ public class FilePlatformIndependenceExtensionsTests
 		await That(path).IsEqualTo(expectedPath);
 	}
 
+#if CAN_SIMULATE_OTHER_OS
+	[Test]
+	[Arguments("C:/foo", "/foo")]
+	[Arguments("z:", "")]
+	[Arguments("C:/foo\n", "/foo\n")]
+	[Arguments("C:/foo\nbar", "C:/foo\nbar")]
+	[Arguments("1:/foo", "1:/foo")]
+	[Arguments("ä:/foo", "ä:/foo")]
+	[Arguments("C/foo", "C/foo")]
+	[Arguments("C", "C")]
+	public async Task NormalizePath_Unix_ShouldOnlyRemoveLeadingDriveLetter(string path,
+		string expectedPath)
+	{
+		MockFileSystem fileSystem = new(o => o.SimulatingOperatingSystem(SimulationMode.Linux));
+
+		string result = path.NormalizePath(fileSystem);
+
+		await That(result).IsEqualTo(expectedPath);
+	}
+#endif
+
 	[Test]
 	[AutoArguments]
 	public async Task NormalizePath_Unix_ShouldReplaceAltDirectorySeparatorChar(
