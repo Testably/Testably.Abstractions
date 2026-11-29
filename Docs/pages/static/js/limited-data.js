@@ -36,6 +36,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
         "message": "ci: add benchmarks for realistic file system usage (#1247)"
+      },
+      {
+        "sha": "fa51e30ffcaeb114b55ee7d69bb1e452c7f0ab93",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 20:14:54 2026 \u002B0100",
+        "message": "perf: append bytes with a block copy instead of LINQ (#1251)"
       }
     ],
     "labels": [
@@ -44,7 +50,8 @@ window.BENCHMARK_DATA = {
       "d554fb35",
       "08688d5f",
       "d6001d7d",
-      "281bf1cc"
+      "281bf1cc",
+      "fa51e30f"
     ],
     "datasets": [
       {
@@ -56,7 +63,8 @@ window.BENCHMARK_DATA = {
           83024.0362141927,
           125978.25885881696,
           112291.30416666667,
-          85516.76722935268
+          85516.76722935268,
+          89415.31227463942
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -71,6 +79,7 @@ window.BENCHMARK_DATA = {
           114699,
           114699,
           113699,
+          113611,
           113611,
           113611,
           113611
@@ -93,7 +102,8 @@ window.BENCHMARK_DATA = {
           70835.3853515625,
           117364.02378627232,
           107761.44315592448,
-          72710.16807454427
+          72710.16807454427,
+          75305.74851888021
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -109,6 +119,7 @@ window.BENCHMARK_DATA = {
           170700,
           170699,
           170700,
+          170699,
           170699,
           170699
         ],
@@ -160,6 +171,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
         "message": "ci: add benchmarks for realistic file system usage (#1247)"
+      },
+      {
+        "sha": "fa51e30ffcaeb114b55ee7d69bb1e452c7f0ab93",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 20:14:54 2026 \u002B0100",
+        "message": "perf: append bytes with a block copy instead of LINQ (#1251)"
       }
     ],
     "labels": [
@@ -168,7 +185,8 @@ window.BENCHMARK_DATA = {
       "d554fb35",
       "08688d5f",
       "d6001d7d",
-      "281bf1cc"
+      "281bf1cc",
+      "fa51e30f"
     ],
     "datasets": [
       {
@@ -180,7 +198,8 @@ window.BENCHMARK_DATA = {
           4460.491538492838,
           6410.253675333659,
           7990.957745143345,
-          7125.18950007512
+          7125.18950007512,
+          6081.637459891183
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -197,6 +216,7 @@ window.BENCHMARK_DATA = {
           6040,
           6040,
           6040,
+          6072,
           6072
         ],
         "borderColor": "#63A2AC",
@@ -217,7 +237,8 @@ window.BENCHMARK_DATA = {
           3144.2673482259115,
           4643.859964643206,
           6850.7497767130535,
-          6470.888131277902
+          6470.888131277902,
+          4793.603533063616
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -229,6 +250,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4024,
           4024,
           4024,
           4024,
@@ -284,6 +306,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
         "message": "ci: add benchmarks for realistic file system usage (#1247)"
+      },
+      {
+        "sha": "fa51e30ffcaeb114b55ee7d69bb1e452c7f0ab93",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 20:14:54 2026 \u002B0100",
+        "message": "perf: append bytes with a block copy instead of LINQ (#1251)"
       }
     ],
     "labels": [
@@ -292,7 +320,8 @@ window.BENCHMARK_DATA = {
       "d554fb35",
       "08688d5f",
       "d6001d7d",
-      "281bf1cc"
+      "281bf1cc",
+      "fa51e30f"
     ],
     "datasets": [
       {
@@ -304,7 +333,8 @@ window.BENCHMARK_DATA = {
           4332.064102172852,
           6348.926529475621,
           8761.940542093913,
-          7151.390664236887
+          7151.390664236887,
+          6081.5754961286275
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -321,6 +351,7 @@ window.BENCHMARK_DATA = {
           5720,
           5720,
           5720,
+          5752,
           5752
         ],
         "borderColor": "#63A2AC",
@@ -341,7 +372,8 @@ window.BENCHMARK_DATA = {
           4880.9429931640625,
           7203.838280359904,
           11557.201964823405,
-          10265.361335167518
+          10265.361335167518,
+          7507.2728271484375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -353,6 +385,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4344,
           4344,
           4344,
           4344,
@@ -408,6 +441,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
         "message": "ci: add benchmarks for realistic file system usage (#1247)"
+      },
+      {
+        "sha": "fa51e30ffcaeb114b55ee7d69bb1e452c7f0ab93",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 20:14:54 2026 \u002B0100",
+        "message": "perf: append bytes with a block copy instead of LINQ (#1251)"
       }
     ],
     "labels": [
@@ -416,7 +455,8 @@ window.BENCHMARK_DATA = {
       "d554fb35",
       "08688d5f",
       "d6001d7d",
-      "281bf1cc"
+      "281bf1cc",
+      "fa51e30f"
     ],
     "datasets": [
       {
@@ -428,7 +468,8 @@ window.BENCHMARK_DATA = {
           466292.928780692,
           705252.2022181919,
           969562.2145647322,
-          680309.0935997596
+          680309.0935997596,
+          678223.6828125
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -445,7 +486,8 @@ window.BENCHMARK_DATA = {
           326950,
           326953,
           326958,
-          326974
+          326974,
+          326970
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -465,7 +507,8 @@ window.BENCHMARK_DATA = {
           182151.01782226562,
           287028.46168870194,
           435919.858586238,
-          284387.58111979166
+          284387.58111979166,
+          260463.16781850962
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -482,6 +525,7 @@ window.BENCHMARK_DATA = {
           72136,
           72138,
           72138,
+          72114,
           72114
         ],
         "borderColor": "#A052B0",
@@ -532,6 +576,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
         "message": "ci: add benchmarks for realistic file system usage (#1247)"
+      },
+      {
+        "sha": "fa51e30ffcaeb114b55ee7d69bb1e452c7f0ab93",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 20:14:54 2026 \u002B0100",
+        "message": "perf: append bytes with a block copy instead of LINQ (#1251)"
       }
     ],
     "labels": [
@@ -540,7 +590,8 @@ window.BENCHMARK_DATA = {
       "d554fb35",
       "08688d5f",
       "d6001d7d",
-      "281bf1cc"
+      "281bf1cc",
+      "fa51e30f"
     ],
     "datasets": [
       {
@@ -552,7 +603,8 @@ window.BENCHMARK_DATA = {
           477046.9509684245,
           716742.6134765625,
           1004090.7448381697,
-          693305.6254507211
+          693305.6254507211,
+          687372.2986653646
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -569,7 +621,8 @@ window.BENCHMARK_DATA = {
           291350,
           291352,
           291356,
-          291382
+          291382,
+          291380
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -589,7 +642,8 @@ window.BENCHMARK_DATA = {
           358178.89114815847,
           523241.9098307292,
           861299.5257161459,
-          526275.2681790865
+          526275.2681790865,
+          474186.4696514423
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -606,6 +660,7 @@ window.BENCHMARK_DATA = {
           68498,
           68501,
           68501,
+          68474,
           68474
         ],
         "borderColor": "#A052B0",
@@ -656,6 +711,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
         "message": "ci: add benchmarks for realistic file system usage (#1247)"
+      },
+      {
+        "sha": "fa51e30ffcaeb114b55ee7d69bb1e452c7f0ab93",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 20:14:54 2026 \u002B0100",
+        "message": "perf: append bytes with a block copy instead of LINQ (#1251)"
       }
     ],
     "labels": [
@@ -664,7 +725,8 @@ window.BENCHMARK_DATA = {
       "d554fb35",
       "08688d5f",
       "d6001d7d",
-      "281bf1cc"
+      "281bf1cc",
+      "fa51e30f"
     ],
     "datasets": [
       {
@@ -676,7 +738,8 @@ window.BENCHMARK_DATA = {
           4356.95914662679,
           4835.509000338041,
           5329.926654052734,
-          4244.0099889119465
+          4244.0099889119465,
+          2984.3352040608725
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -688,6 +751,7 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
+          16344,
           16344,
           16344,
           16344,
@@ -713,7 +777,8 @@ window.BENCHMARK_DATA = {
           3943.783376057943,
           5171.465235900879,
           5079.625560215542,
-          3957.778362819127
+          3957.778362819127,
+          2780.3713919321694
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -725,6 +790,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          8344,
           8344,
           8344,
           8344,
@@ -750,17 +816,25 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
         "message": "ci: add benchmarks for realistic file system usage (#1247)"
+      },
+      {
+        "sha": "fa51e30ffcaeb114b55ee7d69bb1e452c7f0ab93",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 20:14:54 2026 \u002B0100",
+        "message": "perf: append bytes with a block copy instead of LINQ (#1251)"
       }
     ],
     "labels": [
-      "281bf1cc"
+      "281bf1cc",
+      "fa51e30f"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          49987.863525390625
+          49987.863525390625,
+          54723.47385817308
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -772,7 +846,8 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          214988
+          214988,
+          214991
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -787,7 +862,8 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          64492.20703125
+          64492.20703125,
+          95724.866015625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -799,6 +875,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          334515,
           334515
         ],
         "borderColor": "#A052B0",
@@ -819,17 +896,25 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
         "message": "ci: add benchmarks for realistic file system usage (#1247)"
+      },
+      {
+        "sha": "fa51e30ffcaeb114b55ee7d69bb1e452c7f0ab93",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 20:14:54 2026 \u002B0100",
+        "message": "perf: append bytes with a block copy instead of LINQ (#1251)"
       }
     ],
     "labels": [
-      "281bf1cc"
+      "281bf1cc",
+      "fa51e30f"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          2239.0643524169923
+          2239.0643524169923,
+          3410.1318222045898
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -841,6 +926,7 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
+          2856,
           2856
         ],
         "borderColor": "#63A2AC",
@@ -856,7 +942,8 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          980.2374857584635
+          980.2374857584635,
+          1485.1717661539712
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -868,6 +955,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          2616,
           2616
         ],
         "borderColor": "#A052B0",
@@ -888,17 +976,25 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
         "message": "ci: add benchmarks for realistic file system usage (#1247)"
+      },
+      {
+        "sha": "fa51e30ffcaeb114b55ee7d69bb1e452c7f0ab93",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 20:14:54 2026 \u002B0100",
+        "message": "perf: append bytes with a block copy instead of LINQ (#1251)"
       }
     ],
     "labels": [
-      "281bf1cc"
+      "281bf1cc",
+      "fa51e30f"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          15043.368896484375
+          15043.368896484375,
+          9453.661165364583
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -910,6 +1006,7 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
+          13393,
           13393
         ],
         "borderColor": "#63A2AC",
@@ -925,7 +1022,8 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          6427.530338541666
+          6427.530338541666,
+          8184.676114908854
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -937,7 +1035,8 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          17302
+          17302,
+          16937
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -957,17 +1056,25 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
         "message": "ci: add benchmarks for realistic file system usage (#1247)"
+      },
+      {
+        "sha": "fa51e30ffcaeb114b55ee7d69bb1e452c7f0ab93",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 20:14:54 2026 \u002B0100",
+        "message": "perf: append bytes with a block copy instead of LINQ (#1251)"
       }
     ],
     "labels": [
-      "281bf1cc"
+      "281bf1cc",
+      "fa51e30f"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          164375.10815429688
+          164375.10815429688,
+          159150.7074544271
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -979,7 +1086,8 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          414774
+          414774,
+          414775
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -994,7 +1102,8 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          63162.10939127604
+          63162.10939127604,
+          74778.34749348958
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1006,6 +1115,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          418292,
           418292
         ],
         "borderColor": "#A052B0",
@@ -1026,17 +1136,25 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
         "message": "ci: add benchmarks for realistic file system usage (#1247)"
+      },
+      {
+        "sha": "fa51e30ffcaeb114b55ee7d69bb1e452c7f0ab93",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 20:14:54 2026 \u002B0100",
+        "message": "perf: append bytes with a block copy instead of LINQ (#1251)"
       }
     ],
     "labels": [
-      "281bf1cc"
+      "281bf1cc",
+      "fa51e30f"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          43691.93149977464
+          43691.93149977464,
+          34759.920710637016
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1048,6 +1166,7 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
+          66753,
           66753
         ],
         "borderColor": "#63A2AC",
@@ -1063,7 +1182,8 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          22490.56621500651
+          22490.56621500651,
+          17371.19305419922
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1075,6 +1195,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          49760,
           49760
         ],
         "borderColor": "#A052B0",
@@ -1095,17 +1216,25 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
         "message": "ci: add benchmarks for realistic file system usage (#1247)"
+      },
+      {
+        "sha": "fa51e30ffcaeb114b55ee7d69bb1e452c7f0ab93",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 20:14:54 2026 \u002B0100",
+        "message": "perf: append bytes with a block copy instead of LINQ (#1251)"
       }
     ],
     "labels": [
-      "281bf1cc"
+      "281bf1cc",
+      "fa51e30f"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          359237.49137369794
+          359237.49137369794,
+          285589.3126046317
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1117,7 +1246,8 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          459535
+          459535,
+          459151
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1132,7 +1262,8 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          175199.6931966146
+          175199.6931966146,
+          135556.71069335938
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1144,6 +1275,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          402209,
           402209
         ],
         "borderColor": "#A052B0",
@@ -1164,17 +1296,25 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
         "message": "ci: add benchmarks for realistic file system usage (#1247)"
+      },
+      {
+        "sha": "fa51e30ffcaeb114b55ee7d69bb1e452c7f0ab93",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 20:14:54 2026 \u002B0100",
+        "message": "perf: append bytes with a block copy instead of LINQ (#1251)"
       }
     ],
     "labels": [
-      "281bf1cc"
+      "281bf1cc",
+      "fa51e30f"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          1112368.59765625
+          1112368.59765625,
+          929283.5263671875
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1186,6 +1326,7 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
+          579548,
           579548
         ],
         "borderColor": "#63A2AC",
@@ -1201,7 +1342,8 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          59514.357682291666
+          59514.357682291666,
+          45741.08909254808
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1213,7 +1355,8 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          109178
+          109178,
+          109177
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
