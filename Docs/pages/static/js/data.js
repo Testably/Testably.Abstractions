@@ -144,6 +144,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:29:17 2026 \u002B0100",
         "message": "perf: compute \u0060FileInfo.DirectoryName\u0060 without creating a \u0060DirectoryInfo\u0060 (#1272)"
+      },
+      {
+        "sha": "2bcdf9223e3d2f4f6b0ad63968fe4caa235f8c8b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
+        "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
       }
     ],
     "labels": [
@@ -170,7 +176,8 @@ window.BENCHMARK_DATA = {
       "1fae172f",
       "6570ec40",
       "f80be137",
-      "709ecbd2"
+      "709ecbd2",
+      "2bcdf922"
     ],
     "datasets": [
       {
@@ -200,7 +207,8 @@ window.BENCHMARK_DATA = {
           31379.767643229166,
           34946.02021484375,
           32549.880769856773,
-          21187.82990722656
+          21187.82990722656,
+          21767.322910853796
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -235,7 +243,8 @@ window.BENCHMARK_DATA = {
           47232,
           44000,
           43025,
-          43025
+          43025,
+          42496
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -273,7 +282,8 @@ window.BENCHMARK_DATA = {
           114198.99098307292,
           115365.59695870536,
           106481.60741373697,
-          74198.19776204428
+          74198.19776204428,
+          95311.07585797991
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -304,6 +314,7 @@ window.BENCHMARK_DATA = {
           170699,
           170699,
           170698,
+          170699,
           170699,
           170699,
           170699,
@@ -466,6 +477,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:29:17 2026 \u002B0100",
         "message": "perf: compute \u0060FileInfo.DirectoryName\u0060 without creating a \u0060DirectoryInfo\u0060 (#1272)"
+      },
+      {
+        "sha": "2bcdf9223e3d2f4f6b0ad63968fe4caa235f8c8b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
+        "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
       }
     ],
     "labels": [
@@ -492,7 +509,8 @@ window.BENCHMARK_DATA = {
       "1fae172f",
       "6570ec40",
       "f80be137",
-      "709ecbd2"
+      "709ecbd2",
+      "2bcdf922"
     ],
     "datasets": [
       {
@@ -522,7 +540,8 @@ window.BENCHMARK_DATA = {
           4335.60923414964,
           5964.152328491211,
           4496.441680908203,
-          3376.952662876674
+          3376.952662876674,
+          5118.036198933919
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -556,6 +575,7 @@ window.BENCHMARK_DATA = {
           4976,
           4976,
           4832,
+          4488,
           4488,
           4488
         ],
@@ -595,7 +615,8 @@ window.BENCHMARK_DATA = {
           4073.7250225360576,
           5785.510427621694,
           4098.2916015625,
-          3107.892830403646
+          3107.892830403646,
+          5723.4682050432475
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -607,6 +628,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4024,
           4024,
           4024,
           4024,
@@ -788,6 +810,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:29:17 2026 \u002B0100",
         "message": "perf: compute \u0060FileInfo.DirectoryName\u0060 without creating a \u0060DirectoryInfo\u0060 (#1272)"
+      },
+      {
+        "sha": "2bcdf9223e3d2f4f6b0ad63968fe4caa235f8c8b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
+        "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
       }
     ],
     "labels": [
@@ -814,7 +842,8 @@ window.BENCHMARK_DATA = {
       "1fae172f",
       "6570ec40",
       "f80be137",
-      "709ecbd2"
+      "709ecbd2",
+      "2bcdf922"
     ],
     "datasets": [
       {
@@ -844,7 +873,8 @@ window.BENCHMARK_DATA = {
           4573.236598423549,
           6195.0357032189,
           4207.531780536358,
-          3318.75051007952
+          3318.75051007952,
+          5057.129856989934
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -878,6 +908,7 @@ window.BENCHMARK_DATA = {
           4656,
           4656,
           4512,
+          4040,
           4040,
           4040
         ],
@@ -917,7 +948,8 @@ window.BENCHMARK_DATA = {
           6598.064644949777,
           9801.028240497295,
           6711.696313476563,
-          4815.63177054269
+          4815.63177054269,
+          9344.01366780599
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -929,6 +961,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4344,
           4344,
           4344,
           4344,
@@ -1110,6 +1143,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:29:17 2026 \u002B0100",
         "message": "perf: compute \u0060FileInfo.DirectoryName\u0060 without creating a \u0060DirectoryInfo\u0060 (#1272)"
+      },
+      {
+        "sha": "2bcdf9223e3d2f4f6b0ad63968fe4caa235f8c8b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
+        "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
       }
     ],
     "labels": [
@@ -1136,7 +1175,8 @@ window.BENCHMARK_DATA = {
       "1fae172f",
       "6570ec40",
       "f80be137",
-      "709ecbd2"
+      "709ecbd2",
+      "2bcdf922"
     ],
     "datasets": [
       {
@@ -1166,7 +1206,8 @@ window.BENCHMARK_DATA = {
           562785.6125837053,
           676099.0417131697,
           866701.5188337053,
-          877866.0052734375
+          877866.0052734375,
+          496497.2950520833
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1200,6 +1241,7 @@ window.BENCHMARK_DATA = {
           315577,
           315577,
           309889,
+          274697,
           274697,
           274697
         ],
@@ -1239,7 +1281,8 @@ window.BENCHMARK_DATA = {
           164262.78483072916,
           229693.60911458332,
           327720.11944110575,
-          320345.6317608173
+          320345.6317608173,
+          153582.60638020834
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1274,7 +1317,8 @@ window.BENCHMARK_DATA = {
           72106,
           72112,
           72114,
-          72112
+          72112,
+          72104
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1432,6 +1476,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:29:17 2026 \u002B0100",
         "message": "perf: compute \u0060FileInfo.DirectoryName\u0060 without creating a \u0060DirectoryInfo\u0060 (#1272)"
+      },
+      {
+        "sha": "2bcdf9223e3d2f4f6b0ad63968fe4caa235f8c8b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
+        "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
       }
     ],
     "labels": [
@@ -1458,7 +1508,8 @@ window.BENCHMARK_DATA = {
       "1fae172f",
       "6570ec40",
       "f80be137",
-      "709ecbd2"
+      "709ecbd2",
+      "2bcdf922"
     ],
     "datasets": [
       {
@@ -1488,7 +1539,8 @@ window.BENCHMARK_DATA = {
           566892.4735677083,
           673750.7804129465,
           823689.1897135417,
-          856945.4383138021
+          856945.4383138021,
+          480534.578515625
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1523,7 +1575,8 @@ window.BENCHMARK_DATA = {
           279987,
           274298,
           223139,
-          223139
+          223139,
+          223138
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1561,7 +1614,8 @@ window.BENCHMARK_DATA = {
           355272.90973772324,
           469222.357421875,
           679933.9761117789,
-          659880.1121651785
+          659880.1121651785,
+          313851.26682692306
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1596,7 +1650,8 @@ window.BENCHMARK_DATA = {
           68467,
           68474,
           68474,
-          68474
+          68474,
+          68467
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1754,6 +1809,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:29:17 2026 \u002B0100",
         "message": "perf: compute \u0060FileInfo.DirectoryName\u0060 without creating a \u0060DirectoryInfo\u0060 (#1272)"
+      },
+      {
+        "sha": "2bcdf9223e3d2f4f6b0ad63968fe4caa235f8c8b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
+        "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
       }
     ],
     "labels": [
@@ -1780,7 +1841,8 @@ window.BENCHMARK_DATA = {
       "1fae172f",
       "6570ec40",
       "f80be137",
-      "709ecbd2"
+      "709ecbd2",
+      "2bcdf922"
     ],
     "datasets": [
       {
@@ -1810,7 +1872,8 @@ window.BENCHMARK_DATA = {
           1513.2558199564617,
           840.0977745056152,
           1497.660494486491,
-          1166.6768140157064
+          1166.6768140157064,
+          1442.6878023783365
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1843,6 +1906,7 @@ window.BENCHMARK_DATA = {
           6144,
           6144,
           6144,
+          6088,
           6088,
           6088,
           6088
@@ -1883,7 +1947,8 @@ window.BENCHMARK_DATA = {
           5323.679370625814,
           3060.9971256256104,
           5300.32666179112,
-          3954.768149784633
+          3954.768149784633,
+          5441.258261460524
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1895,6 +1960,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          8344,
           8344,
           8344,
           8344,
@@ -2046,6 +2112,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:29:17 2026 \u002B0100",
         "message": "perf: compute \u0060FileInfo.DirectoryName\u0060 without creating a \u0060DirectoryInfo\u0060 (#1272)"
+      },
+      {
+        "sha": "2bcdf9223e3d2f4f6b0ad63968fe4caa235f8c8b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
+        "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
       }
     ],
     "labels": [
@@ -2067,7 +2139,8 @@ window.BENCHMARK_DATA = {
       "1fae172f",
       "6570ec40",
       "f80be137",
-      "709ecbd2"
+      "709ecbd2",
+      "2bcdf922"
     ],
     "datasets": [
       {
@@ -2092,7 +2165,8 @@ window.BENCHMARK_DATA = {
           49144.73102213542,
           46352.31201171875,
           44262.86880258413,
-          33816.83760579427
+          33816.83760579427,
+          55406.753580729164
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2120,6 +2194,7 @@ window.BENCHMARK_DATA = {
           206510,
           206507,
           206507,
+          206395,
           206395,
           206395,
           206395
@@ -2155,7 +2230,8 @@ window.BENCHMARK_DATA = {
           80207.25406901042,
           121667.60579427083,
           89255.35017903645,
-          71142.72021484375
+          71142.72021484375,
+          98389.69737025669
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2185,7 +2261,8 @@ window.BENCHMARK_DATA = {
           334515,
           334515,
           334515,
-          334514
+          334514,
+          334515
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2313,6 +2390,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:29:17 2026 \u002B0100",
         "message": "perf: compute \u0060FileInfo.DirectoryName\u0060 without creating a \u0060DirectoryInfo\u0060 (#1272)"
+      },
+      {
+        "sha": "2bcdf9223e3d2f4f6b0ad63968fe4caa235f8c8b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
+        "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
       }
     ],
     "labels": [
@@ -2334,7 +2417,8 @@ window.BENCHMARK_DATA = {
       "1fae172f",
       "6570ec40",
       "f80be137",
-      "709ecbd2"
+      "709ecbd2",
+      "2bcdf922"
     ],
     "datasets": [
       {
@@ -2359,7 +2443,8 @@ window.BENCHMARK_DATA = {
           2793.067389351981,
           1864.189117940267,
           2065.744534301758,
-          2328.238880411784
+          2328.238880411784,
+          2440.356969393217
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2389,6 +2474,7 @@ window.BENCHMARK_DATA = {
           1800,
           1720,
           1720,
+          1648,
           1648
         ],
         "borderColor": "#63A2AC",
@@ -2422,7 +2508,8 @@ window.BENCHMARK_DATA = {
           1997.070111955915,
           1506.275827026367,
           1425.3048945835658,
-          1488.0313885028545
+          1488.0313885028545,
+          1919.1144175211589
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2434,6 +2521,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          2616,
           2616,
           2616,
           2616,
@@ -2580,6 +2668,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:29:17 2026 \u002B0100",
         "message": "perf: compute \u0060FileInfo.DirectoryName\u0060 without creating a \u0060DirectoryInfo\u0060 (#1272)"
+      },
+      {
+        "sha": "2bcdf9223e3d2f4f6b0ad63968fe4caa235f8c8b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
+        "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
       }
     ],
     "labels": [
@@ -2601,7 +2695,8 @@ window.BENCHMARK_DATA = {
       "1fae172f",
       "6570ec40",
       "f80be137",
-      "709ecbd2"
+      "709ecbd2",
+      "2bcdf922"
     ],
     "datasets": [
       {
@@ -2626,7 +2721,8 @@ window.BENCHMARK_DATA = {
           7883.174853515625,
           7443.914290364583,
           9364.806982421875,
-          9612.169368489584
+          9612.169368489584,
+          10892.806111653646
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2656,7 +2752,8 @@ window.BENCHMARK_DATA = {
           4825,
           4529,
           4529,
-          4529
+          4529,
+          4409
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2689,7 +2786,8 @@ window.BENCHMARK_DATA = {
           8335.454996744791,
           7695.156070963541,
           6464.861226399739,
-          5755.9603271484375
+          5755.9603271484375,
+          8399.095735677083
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2719,7 +2817,8 @@ window.BENCHMARK_DATA = {
           16937,
           16937,
           16937,
-          17465
+          17465,
+          16937
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2847,6 +2946,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:29:17 2026 \u002B0100",
         "message": "perf: compute \u0060FileInfo.DirectoryName\u0060 without creating a \u0060DirectoryInfo\u0060 (#1272)"
+      },
+      {
+        "sha": "2bcdf9223e3d2f4f6b0ad63968fe4caa235f8c8b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
+        "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
       }
     ],
     "labels": [
@@ -2868,7 +2973,8 @@ window.BENCHMARK_DATA = {
       "1fae172f",
       "6570ec40",
       "f80be137",
-      "709ecbd2"
+      "709ecbd2",
+      "2bcdf922"
     ],
     "datasets": [
       {
@@ -2893,7 +2999,8 @@ window.BENCHMARK_DATA = {
           96843.56740025112,
           96389.49268391928,
           116681.0487467448,
-          94733.07599283854
+          94733.07599283854,
+          114198.22814941406
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2923,7 +3030,8 @@ window.BENCHMARK_DATA = {
           198429,
           198197,
           198197,
-          198197
+          198197,
+          198077
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2956,7 +3064,8 @@ window.BENCHMARK_DATA = {
           60677.243383789064,
           58008.13960148738,
           71393.23671875,
-          56436.42396647135
+          56436.42396647135,
+          75062.06154087612
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2984,6 +3093,7 @@ window.BENCHMARK_DATA = {
           418291,
           418291,
           418291,
+          418292,
           418292,
           418292,
           418292
@@ -3114,6 +3224,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:29:17 2026 \u002B0100",
         "message": "perf: compute \u0060FileInfo.DirectoryName\u0060 without creating a \u0060DirectoryInfo\u0060 (#1272)"
+      },
+      {
+        "sha": "2bcdf9223e3d2f4f6b0ad63968fe4caa235f8c8b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
+        "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
       }
     ],
     "labels": [
@@ -3135,7 +3251,8 @@ window.BENCHMARK_DATA = {
       "1fae172f",
       "6570ec40",
       "f80be137",
-      "709ecbd2"
+      "709ecbd2",
+      "2bcdf922"
     ],
     "datasets": [
       {
@@ -3160,7 +3277,8 @@ window.BENCHMARK_DATA = {
           36632.2361731896,
           32955.64161464146,
           35587.812526157926,
-          19494.515454973494
+          19494.515454973494,
+          18053.528505765476
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3190,7 +3308,8 @@ window.BENCHMARK_DATA = {
           51232,
           45072,
           45072,
-          45072
+          45072,
+          44192
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3223,7 +3342,8 @@ window.BENCHMARK_DATA = {
           31063.998077392578,
           30889.9495980399,
           33800.77888590495,
-          18284.338813194863
+          18284.338813194863,
+          17240.70937347412
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3235,6 +3355,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          49760,
           49760,
           49760,
           49760,
@@ -3381,6 +3502,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:29:17 2026 \u002B0100",
         "message": "perf: compute \u0060FileInfo.DirectoryName\u0060 without creating a \u0060DirectoryInfo\u0060 (#1272)"
+      },
+      {
+        "sha": "2bcdf9223e3d2f4f6b0ad63968fe4caa235f8c8b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
+        "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
       }
     ],
     "labels": [
@@ -3402,7 +3529,8 @@ window.BENCHMARK_DATA = {
       "1fae172f",
       "6570ec40",
       "f80be137",
-      "709ecbd2"
+      "709ecbd2",
+      "2bcdf922"
     ],
     "datasets": [
       {
@@ -3427,7 +3555,8 @@ window.BENCHMARK_DATA = {
           301030.9025390625,
           262278.9300292969,
           281582.0123046875,
-          161062.60510253906
+          161062.60510253906,
+          148500.36748395648
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3457,7 +3586,8 @@ window.BENCHMARK_DATA = {
           411698,
           355042,
           355186,
-          355185
+          355185,
+          341353
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3490,7 +3620,8 @@ window.BENCHMARK_DATA = {
           243580.7861328125,
           243447.0541294643,
           264213.1951032366,
-          140902.36341271034
+          140902.36341271034,
+          131891.36563546318
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3520,6 +3651,7 @@ window.BENCHMARK_DATA = {
           402210,
           402209,
           402210,
+          402209,
           402209
         ],
         "borderColor": "#A052B0",
@@ -3648,6 +3780,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:29:17 2026 \u002B0100",
         "message": "perf: compute \u0060FileInfo.DirectoryName\u0060 without creating a \u0060DirectoryInfo\u0060 (#1272)"
+      },
+      {
+        "sha": "2bcdf9223e3d2f4f6b0ad63968fe4caa235f8c8b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
+        "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
       }
     ],
     "labels": [
@@ -3669,7 +3807,8 @@ window.BENCHMARK_DATA = {
       "1fae172f",
       "6570ec40",
       "f80be137",
-      "709ecbd2"
+      "709ecbd2",
+      "2bcdf922"
     ],
     "datasets": [
       {
@@ -3694,7 +3833,8 @@ window.BENCHMARK_DATA = {
           211209.46707589287,
           119693.724609375,
           133816.90924479166,
-          118308.873046875
+          118308.873046875,
+          134148.8046875
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3724,7 +3864,8 @@ window.BENCHMARK_DATA = {
           139332,
           133585,
           133604,
-          133585
+          133585,
+          133612
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3757,7 +3898,8 @@ window.BENCHMARK_DATA = {
           45884.2314453125,
           56593.947916666664,
           48836.384765625,
-          46740.65087890625
+          46740.65087890625,
+          46699.42565104167
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3787,7 +3929,8 @@ window.BENCHMARK_DATA = {
           109177,
           109177,
           109177,
-          109177
+          109177,
+          109176
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
