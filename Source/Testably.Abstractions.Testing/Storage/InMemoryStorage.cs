@@ -596,7 +596,8 @@ internal sealed class InMemoryStorage : IStorage
 		{
 			foreach (Rollback rollback in rollbacks)
 			{
-				rollback.Execute();
+				MoveInternal(rollback.Destination, rollback.Source, true, false,
+					rollback.SourceType);
 			}
 
 			throw;
@@ -1264,7 +1265,7 @@ internal sealed class InMemoryStorage : IStorage
 		List<IStorageLocation> children = container.Type == FileSystemTypes.File
 			? []
 			: GetDirectChildren(source);
-		if (children.Any() && !recursive)
+		if (children.Count > 0 && !recursive)
 		{
 			throw ExceptionFactory.DirectoryNotEmpty(_fileSystem.Execute, source.FullPath);
 		}
@@ -1273,16 +1274,13 @@ internal sealed class InMemoryStorage : IStorage
 			ignoreFileShare: true,
 			hResult: sourceType == FileSystemTypes.Directory ? -2147024891 : -2147024864))
 		{
-			if (children.Any())
+			foreach (IStorageLocation child in children)
 			{
-				foreach (IStorageLocation child in children)
-				{
-					IStorageLocation childDestination = _fileSystem
-						.GetMoveLocation(child, source, destination);
-					MoveInternal(child, childDestination, overwrite, recursive: true,
-						sourceType,
-						rollbacks: rollbacks);
-				}
+				IStorageLocation childDestination = _fileSystem
+					.GetMoveLocation(child, source, destination);
+				MoveInternal(child, childDestination, overwrite, recursive: true,
+					sourceType,
+					rollbacks: rollbacks);
 			}
 
 			ChangeDescription fileSystemChange =
@@ -1311,8 +1309,7 @@ internal sealed class InMemoryStorage : IStorage
 						sourceContainer.Attributes |= FileAttributes.Archive;
 					}
 
-					rollbacks?.Add(new Rollback(() => MoveInternal(destination, source, true, false,
-						sourceType)));
+					rollbacks?.Add(new Rollback(destination, source, sourceType));
 					_fileSystem.ChangeHandler.NotifyCompletedChange(fileSystemChange);
 					return destination;
 				}
@@ -1576,18 +1573,22 @@ internal sealed class InMemoryStorage : IStorage
 		}
 	}
 
-	private sealed class Rollback
+	/// <summary>
+	///     A struct instead of a closure, as capturing the parameters would allocate on every call of
+	///     <see cref="MoveInternal" />, even when nothing is moved.
+	/// </summary>
+	private readonly struct Rollback
 	{
-		private readonly Action _onRollback;
-
-		public Rollback(Action onRollback)
+		public Rollback(IStorageLocation destination, IStorageLocation source,
+			FileSystemTypes? sourceType)
 		{
-			_onRollback = onRollback;
+			Destination = destination;
+			Source = source;
+			SourceType = sourceType;
 		}
 
-		public void Execute()
-		{
-			_onRollback.Invoke();
-		}
+		public IStorageLocation Destination { get; }
+		public IStorageLocation Source { get; }
+		public FileSystemTypes? SourceType { get; }
 	}
 }

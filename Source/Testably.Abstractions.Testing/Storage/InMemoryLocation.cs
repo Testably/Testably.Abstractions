@@ -8,6 +8,8 @@ internal sealed class InMemoryLocation : IStorageLocation
 {
 	private readonly MockFileSystem _fileSystem;
 
+	private readonly int _hashCode;
+
 	private readonly string _key;
 
 	private InMemoryLocation(
@@ -21,6 +23,14 @@ internal sealed class InMemoryLocation : IStorageLocation
 			.NormalizePath(_fileSystem)
 			.TrimOnWindows(_fileSystem);
 		_key = NormalizeKey(_fileSystem, FullPath);
+		// A location is looked up in the storage several times, so the hash code is computed only once.
+#if NETSTANDARD2_0
+		#pragma warning disable MA0021 // Use StringComparer.GetHashCode
+		_hashCode = _key.ToLowerInvariant().GetHashCode();
+		#pragma warning restore MA0021 // Use StringComparer.GetHashCode
+#else
+		_hashCode = _key.GetHashCode(_fileSystem.Execute.StringComparisonMode);
+#endif
 		if (_fileSystem.Execute.IsNetFramework)
 		{
 			friendlyName = friendlyName.TrimOnWindows(_fileSystem);
@@ -78,17 +88,9 @@ internal sealed class InMemoryLocation : IStorageLocation
 		=> ReferenceEquals(this, obj) ||
 		   (obj is IStorageLocation other && Equals(other));
 
-#if NETSTANDARD2_0
 	/// <inheritdoc cref="object.GetHashCode()" />
 	public override int GetHashCode()
-		#pragma warning disable MA0021 // Use StringComparer.GetHashCode
-		=> _key.ToLowerInvariant().GetHashCode();
-	#pragma warning restore MA0021 // Use StringComparer.GetHashCode
-#else
-	/// <inheritdoc cref="object.GetHashCode()" />
-	public override int GetHashCode()
-		=> _key.GetHashCode(_fileSystem.Execute.StringComparisonMode);
-#endif
+		=> _hashCode;
 
 	/// <inheritdoc cref="IStorageLocation.GetParent()" />
 	public IStorageLocation? GetParent()
