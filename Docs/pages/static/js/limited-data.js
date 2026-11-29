@@ -66,6 +66,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
         "message": "perf: create the destination location of a moved entry without resolving it again (#1256)"
+      },
+      {
+        "sha": "3d33235c7d2d73829e39620f10255c766f3890c4",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 23:40:39 2026 \u002B0100",
+        "message": "perf: look up the usual drive roots without creating a drive (#1249)"
       }
     ],
     "labels": [
@@ -79,7 +85,8 @@ window.BENCHMARK_DATA = {
       "ee20965d",
       "39a69647",
       "79fcd07d",
-      "94bde4e6"
+      "94bde4e6",
+      "3d33235c"
     ],
     "datasets": [
       {
@@ -96,7 +103,8 @@ window.BENCHMARK_DATA = {
           100528.51832682292,
           98216.57666015625,
           78199.28155048077,
-          98897.51134314903
+          98897.51134314903,
+          47850.30677083333
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -118,7 +126,8 @@ window.BENCHMARK_DATA = {
           91523,
           87050,
           87050,
-          87051
+          87051,
+          86425
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -143,7 +152,8 @@ window.BENCHMARK_DATA = {
           113986.93366350446,
           111561.86940354567,
           77819.41668294271,
-          113990.11901041666
+          113990.11901041666,
+          80892.72030436198
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -165,7 +175,8 @@ window.BENCHMARK_DATA = {
           170700,
           170700,
           170699,
-          170700
+          170700,
+          170697
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -245,6 +256,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
         "message": "perf: create the destination location of a moved entry without resolving it again (#1256)"
+      },
+      {
+        "sha": "3d33235c7d2d73829e39620f10255c766f3890c4",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 23:40:39 2026 \u002B0100",
+        "message": "perf: look up the usual drive roots without creating a drive (#1249)"
       }
     ],
     "labels": [
@@ -258,7 +275,8 @@ window.BENCHMARK_DATA = {
       "ee20965d",
       "39a69647",
       "79fcd07d",
-      "94bde4e6"
+      "94bde4e6",
+      "3d33235c"
     ],
     "datasets": [
       {
@@ -275,7 +293,8 @@ window.BENCHMARK_DATA = {
           5886.178949991862,
           5531.493281437801,
           4142.117671086238,
-          7390.478306361607
+          7390.478306361607,
+          6119.926845005581
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -297,7 +316,8 @@ window.BENCHMARK_DATA = {
           5696,
           5520,
           5520,
-          5520
+          5520,
+          5416
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -322,7 +342,8 @@ window.BENCHMARK_DATA = {
           4592.7413330078125,
           4630.6385826697715,
           3296.930733235677,
-          6412.695861816406
+          6412.695861816406,
+          4677.336752755301
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -334,6 +355,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4024,
           4024,
           4024,
           4024,
@@ -424,6 +446,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
         "message": "perf: create the destination location of a moved entry without resolving it again (#1256)"
+      },
+      {
+        "sha": "3d33235c7d2d73829e39620f10255c766f3890c4",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 23:40:39 2026 \u002B0100",
+        "message": "perf: look up the usual drive roots without creating a drive (#1249)"
       }
     ],
     "labels": [
@@ -437,7 +465,8 @@ window.BENCHMARK_DATA = {
       "ee20965d",
       "39a69647",
       "79fcd07d",
-      "94bde4e6"
+      "94bde4e6",
+      "3d33235c"
     ],
     "datasets": [
       {
@@ -454,7 +483,8 @@ window.BENCHMARK_DATA = {
           6046.177844238281,
           6271.823554405799,
           4518.323451450893,
-          7556.248164585659
+          7556.248164585659,
+          6260.452425130208
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -476,7 +506,8 @@ window.BENCHMARK_DATA = {
           5376,
           5200,
           5200,
-          5200
+          5200,
+          5096
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -501,7 +532,8 @@ window.BENCHMARK_DATA = {
           7208.8968177208535,
           7168.888080303485,
           5186.792851374699,
-          9973.449632917132
+          9973.449632917132,
+          7192.773057204026
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -513,6 +545,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4344,
           4344,
           4344,
           4344,
@@ -603,6 +636,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
         "message": "perf: create the destination location of a moved entry without resolving it again (#1256)"
+      },
+      {
+        "sha": "3d33235c7d2d73829e39620f10255c766f3890c4",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 23:40:39 2026 \u002B0100",
+        "message": "perf: look up the usual drive roots without creating a drive (#1249)"
       }
     ],
     "labels": [
@@ -616,7 +655,8 @@ window.BENCHMARK_DATA = {
       "ee20965d",
       "39a69647",
       "79fcd07d",
-      "94bde4e6"
+      "94bde4e6",
+      "3d33235c"
     ],
     "datasets": [
       {
@@ -633,7 +673,8 @@ window.BENCHMARK_DATA = {
           899941.2528645833,
           925776.1099609375,
           898133.9924479167,
-          880612.9916015625
+          880612.9916015625,
+          904833.0289963942
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -655,7 +696,8 @@ window.BENCHMARK_DATA = {
           326597,
           326421,
           326421,
-          326420
+          326420,
+          316021
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -680,7 +722,8 @@ window.BENCHMARK_DATA = {
           362281.27223557694,
           401410.07061298075,
           391391.71695963544,
-          335204.50646033656
+          335204.50646033656,
+          408303.1580528846
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -702,6 +745,7 @@ window.BENCHMARK_DATA = {
           72114,
           72114,
           72113,
+          72114,
           72114
         ],
         "borderColor": "#A052B0",
@@ -782,6 +826,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
         "message": "perf: create the destination location of a moved entry without resolving it again (#1256)"
+      },
+      {
+        "sha": "3d33235c7d2d73829e39620f10255c766f3890c4",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 23:40:39 2026 \u002B0100",
+        "message": "perf: look up the usual drive roots without creating a drive (#1249)"
       }
     ],
     "labels": [
@@ -795,7 +845,8 @@ window.BENCHMARK_DATA = {
       "ee20965d",
       "39a69647",
       "79fcd07d",
-      "94bde4e6"
+      "94bde4e6",
+      "3d33235c"
     ],
     "datasets": [
       {
@@ -812,7 +863,8 @@ window.BENCHMARK_DATA = {
           914003.3134765625,
           937458.1565755209,
           906170.2257254465,
-          907511.2972005209
+          907511.2972005209,
+          924132.925641741
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -834,7 +886,8 @@ window.BENCHMARK_DATA = {
           291007,
           290831,
           290831,
-          290829
+          290829,
+          280431
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -859,7 +912,8 @@ window.BENCHMARK_DATA = {
           673524.3858173077,
           727191.0085100447,
           723485.5883413461,
-          652806.7996651785
+          652806.7996651785,
+          746918.4945591518
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -881,7 +935,8 @@ window.BENCHMARK_DATA = {
           68474,
           68473,
           68474,
-          68473
+          68473,
+          68474
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -961,6 +1016,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
         "message": "perf: create the destination location of a moved entry without resolving it again (#1256)"
+      },
+      {
+        "sha": "3d33235c7d2d73829e39620f10255c766f3890c4",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 23:40:39 2026 \u002B0100",
+        "message": "perf: look up the usual drive roots without creating a drive (#1249)"
       }
     ],
     "labels": [
@@ -974,7 +1035,8 @@ window.BENCHMARK_DATA = {
       "ee20965d",
       "39a69647",
       "79fcd07d",
-      "94bde4e6"
+      "94bde4e6",
+      "3d33235c"
     ],
     "datasets": [
       {
@@ -991,7 +1053,8 @@ window.BENCHMARK_DATA = {
           2733.3376562935964,
           2856.0228167215982,
           4767.010438537598,
-          4396.538684300014
+          4396.538684300014,
+          3385.5241322835286
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1011,6 +1074,7 @@ window.BENCHMARK_DATA = {
           16344,
           16344,
           7584,
+          7184,
           7184,
           7184,
           7184
@@ -1038,7 +1102,8 @@ window.BENCHMARK_DATA = {
           3701.8034249623615,
           4100.714330546061,
           3609.845932006836,
-          5575.043641226633
+          5575.043641226633,
+          5291.219116755894
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1050,6 +1115,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          8344,
           8344,
           8344,
           8344,
@@ -1110,6 +1176,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
         "message": "perf: create the destination location of a moved entry without resolving it again (#1256)"
+      },
+      {
+        "sha": "3d33235c7d2d73829e39620f10255c766f3890c4",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 23:40:39 2026 \u002B0100",
+        "message": "perf: look up the usual drive roots without creating a drive (#1249)"
       }
     ],
     "labels": [
@@ -1118,7 +1190,8 @@ window.BENCHMARK_DATA = {
       "ee20965d",
       "39a69647",
       "79fcd07d",
-      "94bde4e6"
+      "94bde4e6",
+      "3d33235c"
     ],
     "datasets": [
       {
@@ -1130,7 +1203,8 @@ window.BENCHMARK_DATA = {
           65521.205826822916,
           38859.10345052083,
           48243.63002232143,
-          45776.04291992188
+          45776.04291992188,
+          26005.41336495536
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1147,7 +1221,8 @@ window.BENCHMARK_DATA = {
           214236,
           207727,
           207727,
-          207724
+          207724,
+          207519
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1167,7 +1242,8 @@ window.BENCHMARK_DATA = {
           97265.32649739583,
           62156.70676832933,
           117805.47160993304,
-          75686.53867885044
+          75686.53867885044,
+          47839.283970424105
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1184,7 +1260,8 @@ window.BENCHMARK_DATA = {
           334515,
           334515,
           334515,
-          334515
+          334515,
+          334514
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1234,6 +1311,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
         "message": "perf: create the destination location of a moved entry without resolving it again (#1256)"
+      },
+      {
+        "sha": "3d33235c7d2d73829e39620f10255c766f3890c4",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 23:40:39 2026 \u002B0100",
+        "message": "perf: look up the usual drive roots without creating a drive (#1249)"
       }
     ],
     "labels": [
@@ -1242,7 +1325,8 @@ window.BENCHMARK_DATA = {
       "ee20965d",
       "39a69647",
       "79fcd07d",
-      "94bde4e6"
+      "94bde4e6",
+      "3d33235c"
     ],
     "datasets": [
       {
@@ -1254,7 +1338,8 @@ window.BENCHMARK_DATA = {
           4181.82209777832,
           2297.1222381591797,
           2472.8761352539063,
-          1778.0447194417318
+          1778.0447194417318,
+          2924.6928067888534
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1269,6 +1354,7 @@ window.BENCHMARK_DATA = {
           2856,
           2856,
           2856,
+          1800,
           1800,
           1800,
           1800
@@ -1291,7 +1377,8 @@ window.BENCHMARK_DATA = {
           1790.705002339681,
           1491.504030080942,
           1328.1156992594401,
-          995.8516041682317
+          995.8516041682317,
+          1965.2507792881556
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1303,6 +1390,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          2616,
           2616,
           2616,
           2616,
@@ -1358,6 +1446,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
         "message": "perf: create the destination location of a moved entry without resolving it again (#1256)"
+      },
+      {
+        "sha": "3d33235c7d2d73829e39620f10255c766f3890c4",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 23:40:39 2026 \u002B0100",
+        "message": "perf: look up the usual drive roots without creating a drive (#1249)"
       }
     ],
     "labels": [
@@ -1366,7 +1460,8 @@ window.BENCHMARK_DATA = {
       "ee20965d",
       "39a69647",
       "79fcd07d",
-      "94bde4e6"
+      "94bde4e6",
+      "3d33235c"
     ],
     "datasets": [
       {
@@ -1378,7 +1473,8 @@ window.BENCHMARK_DATA = {
           7858.5506591796875,
           12138.660758463542,
           9477.219140625,
-          10071.533317057292
+          10071.533317057292,
+          9147.936873372395
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1395,6 +1491,7 @@ window.BENCHMARK_DATA = {
           12657,
           12546,
           12305,
+          12289,
           12289
         ],
         "borderColor": "#63A2AC",
@@ -1415,7 +1512,8 @@ window.BENCHMARK_DATA = {
           9751.715250651041,
           8529.359340122768,
           8566.941845703124,
-          6185.245833333333
+          6185.245833333333,
+          8749.516780598959
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1432,7 +1530,8 @@ window.BENCHMARK_DATA = {
           16937,
           17003,
           16937,
-          16936
+          16936,
+          16937
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1482,6 +1581,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
         "message": "perf: create the destination location of a moved entry without resolving it again (#1256)"
+      },
+      {
+        "sha": "3d33235c7d2d73829e39620f10255c766f3890c4",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 23:40:39 2026 \u002B0100",
+        "message": "perf: look up the usual drive roots without creating a drive (#1249)"
       }
     ],
     "labels": [
@@ -1490,7 +1595,8 @@ window.BENCHMARK_DATA = {
       "ee20965d",
       "39a69647",
       "79fcd07d",
-      "94bde4e6"
+      "94bde4e6",
+      "3d33235c"
     ],
     "datasets": [
       {
@@ -1502,7 +1608,8 @@ window.BENCHMARK_DATA = {
           165329.7353690011,
           133589.38147786458,
           173742.4031982422,
-          102638.64903041294
+          102638.64903041294,
+          124649.66706194196
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1518,6 +1625,7 @@ window.BENCHMARK_DATA = {
           414775,
           414023,
           413670,
+          413671,
           413671,
           413671
         ],
@@ -1539,7 +1647,8 @@ window.BENCHMARK_DATA = {
           71567.82048688616,
           47287.19982096354,
           71641.94657389323,
-          56105.03897530692
+          56105.03897530692,
+          60141.30938313802
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1555,6 +1664,7 @@ window.BENCHMARK_DATA = {
           418292,
           418292,
           418291,
+          418292,
           418292,
           418292
         ],
@@ -1606,6 +1716,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
         "message": "perf: create the destination location of a moved entry without resolving it again (#1256)"
+      },
+      {
+        "sha": "3d33235c7d2d73829e39620f10255c766f3890c4",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 23:40:39 2026 \u002B0100",
+        "message": "perf: look up the usual drive roots without creating a drive (#1249)"
       }
     ],
     "labels": [
@@ -1614,7 +1730,8 @@ window.BENCHMARK_DATA = {
       "ee20965d",
       "39a69647",
       "79fcd07d",
-      "94bde4e6"
+      "94bde4e6",
+      "3d33235c"
     ],
     "datasets": [
       {
@@ -1626,7 +1743,8 @@ window.BENCHMARK_DATA = {
           36842.825721153844,
           51558.802760532926,
           38431.94948323568,
-          37550.32959798177
+          37550.32959798177,
+          34330.7521080604
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1643,7 +1761,8 @@ window.BENCHMARK_DATA = {
           57993,
           56393,
           56393,
-          56393
+          56393,
+          52753
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1663,7 +1782,8 @@ window.BENCHMARK_DATA = {
           21312.654110717773,
           31860.229850260417,
           22550.016768391928,
-          22401.01004246303
+          22401.01004246303,
+          21133.098497663224
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1675,6 +1795,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          49760,
           49760,
           49760,
           49760,
@@ -1730,6 +1851,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
         "message": "perf: create the destination location of a moved entry without resolving it again (#1256)"
+      },
+      {
+        "sha": "3d33235c7d2d73829e39620f10255c766f3890c4",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 23:40:39 2026 \u002B0100",
+        "message": "perf: look up the usual drive roots without creating a drive (#1249)"
       }
     ],
     "labels": [
@@ -1738,7 +1865,8 @@ window.BENCHMARK_DATA = {
       "ee20965d",
       "39a69647",
       "79fcd07d",
-      "94bde4e6"
+      "94bde4e6",
+      "3d33235c"
     ],
     "datasets": [
       {
@@ -1750,7 +1878,8 @@ window.BENCHMARK_DATA = {
           305044.9337239583,
           419537.89393833705,
           314701.4044015067,
-          317452.46822916664
+          317452.46822916664,
+          284086.2998395647
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1767,7 +1896,8 @@ window.BENCHMARK_DATA = {
           450487,
           448742,
           448310,
-          449222
+          449222,
+          417070
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1787,7 +1917,8 @@ window.BENCHMARK_DATA = {
           167745.51548258463,
           253537.17794095553,
           176661.02118791852,
-          178011.4560546875
+          178011.4560546875,
+          163167.78153170072
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1803,6 +1934,7 @@ window.BENCHMARK_DATA = {
           402209,
           402209,
           402210,
+          402209,
           402209,
           402209
         ],
@@ -1854,6 +1986,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
         "message": "perf: create the destination location of a moved entry without resolving it again (#1256)"
+      },
+      {
+        "sha": "3d33235c7d2d73829e39620f10255c766f3890c4",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 23:40:39 2026 \u002B0100",
+        "message": "perf: look up the usual drive roots without creating a drive (#1249)"
       }
     ],
     "labels": [
@@ -1862,7 +2000,8 @@ window.BENCHMARK_DATA = {
       "ee20965d",
       "39a69647",
       "79fcd07d",
-      "94bde4e6"
+      "94bde4e6",
+      "3d33235c"
     ],
     "datasets": [
       {
@@ -1874,7 +2013,8 @@ window.BENCHMARK_DATA = {
           866216.9860491072,
           800747.0132161458,
           456628.99834735575,
-          483161.4356863839
+          483161.4356863839,
+          589927.8522385817
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1891,7 +2031,8 @@ window.BENCHMARK_DATA = {
           467658,
           467301,
           303189,
-          267992
+          267992,
+          267784
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1911,7 +2052,8 @@ window.BENCHMARK_DATA = {
           45818.19231770833,
           45020.00013020833,
           53490.95452008928,
-          43120.376652644234
+          43120.376652644234,
+          59882.56849888393
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1926,6 +2068,7 @@ window.BENCHMARK_DATA = {
           109178,
           109177,
           109178,
+          109177,
           109177,
           109177,
           109177
