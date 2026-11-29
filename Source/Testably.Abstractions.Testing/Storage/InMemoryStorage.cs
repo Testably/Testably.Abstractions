@@ -1595,19 +1595,17 @@ internal sealed class InMemoryStorage : IStorage
 		{
 			return;
 		}
-		
-		string? currentDirectory
-			= _fileSystem.Directory.GetCurrentDirectory().NormalizePath(_fileSystem)
-			  + _fileSystem.Path.DirectorySeparatorChar;
 
-		string fullPathWithSeparator = fullPath + _fileSystem.Path.DirectorySeparatorChar;
-
-		if (currentDirectory.Equals(fullPathWithSeparator, _fileSystem.Execute.StringComparisonMode))
+		// Runs for every moved directory, so the paths are compared without appending a separator to them.
+		string currentDirectory = CurrentDirectory.NormalizePath(_fileSystem);
+		if (currentDirectory.Equals(fullPath, _fileSystem.Execute.StringComparisonMode))
 		{
 			throw ExceptionFactory.FileSharingViolation();
 		}
 
-		if (currentDirectory.StartsWith(fullPathWithSeparator, _fileSystem.Execute.StringComparisonMode))
+		if (currentDirectory.Length > fullPath.Length &&
+		    currentDirectory[fullPath.Length] == _fileSystem.Execute.Path.DirectorySeparatorChar &&
+		    currentDirectory.StartsWith(fullPath, _fileSystem.Execute.StringComparisonMode))
 		{
 			throw ExceptionFactory.IOAccessDenied(fullPath);
 		}
