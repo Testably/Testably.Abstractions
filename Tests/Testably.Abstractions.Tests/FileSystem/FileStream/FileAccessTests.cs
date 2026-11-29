@@ -70,11 +70,20 @@ public class FileAccessTests(FileSystemTestData testData) : FileSystemTestBase(t
 				access2, share2);
 		}
 
-		// On Unix, `FileShare.None` takes an exclusive `flock`, which fails with `EWOULDBLOCK`.
-		int expectedHResult = Test.RunsOnWindows ? -2147024864 : Test.RunsOnMac ? 35 : 11;
+		int expectedHResult = -2147024864;
+		if (Test.RunsOnLinux)
+		{
+			expectedHResult = 11;
+		}
+		else if (Test.RunsOnMac)
+		{
+			expectedHResult = 35;
+		}
+
 		await That(Act).Throws<IOException>()
 			.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(path)}'").And
-			.WithHResult(expectedHResult);
+			.WithHResult(expectedHResult)
+			.Because("on Unix, `FileShare.None` takes an exclusive `flock`, which fails with `EWOULDBLOCK`");
 	}
 
 	[Test]
