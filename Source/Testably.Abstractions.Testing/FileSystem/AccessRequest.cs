@@ -46,7 +46,18 @@ public sealed class AccessRequest
 	}
 
 	internal static AccessRequest Get(FileAccess access, bool isDelete)
-		=> access is FileAccess.Read or FileAccess.Write or FileAccess.ReadWrite
-			? Shared[(((int)access - 1) * 2) + (isDelete ? 1 : 0)]
-			: new AccessRequest(access, isDelete);
+	{
+		if (access is not (FileAccess.Read or FileAccess.Write or FileAccess.ReadWrite))
+		{
+			return new AccessRequest(access, isDelete);
+		}
+
+		int index = ((int)access - 1) * 2;
+		if (isDelete)
+		{
+			index++;
+		}
+
+		return Shared[index];
+	}
 }
