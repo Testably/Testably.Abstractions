@@ -156,6 +156,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
         "message": "perf: store property statistics as values (#1267)"
+      },
+      {
+        "sha": "4a34d2ff0fa370f77fe696d391939ff7c760a7fe",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 17:08:17 2026 \u002B0100",
+        "message": "perf: create the drive and timer dictionaries with a single lock (#1270)"
       }
     ],
     "labels": [
@@ -184,7 +190,8 @@ window.BENCHMARK_DATA = {
       "f80be137",
       "709ecbd2",
       "2bcdf922",
-      "5f68db4b"
+      "5f68db4b",
+      "4a34d2ff"
     ],
     "datasets": [
       {
@@ -216,7 +223,8 @@ window.BENCHMARK_DATA = {
           32549.880769856773,
           21187.82990722656,
           21767.322910853796,
-          32687.614510091145
+          32687.614510091145,
+          35797.09047154018
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -253,7 +261,8 @@ window.BENCHMARK_DATA = {
           43025,
           43025,
           42496,
-          42497
+          42497,
+          41744
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -293,7 +302,8 @@ window.BENCHMARK_DATA = {
           106481.60741373697,
           74198.19776204428,
           95311.07585797991,
-          112987.68293108259
+          112987.68293108259,
+          118425.38895089286
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -330,7 +340,8 @@ window.BENCHMARK_DATA = {
           170699,
           170699,
           170699,
-          170700
+          170700,
+          170699
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -500,6 +511,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
         "message": "perf: store property statistics as values (#1267)"
+      },
+      {
+        "sha": "4a34d2ff0fa370f77fe696d391939ff7c760a7fe",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 17:08:17 2026 \u002B0100",
+        "message": "perf: create the drive and timer dictionaries with a single lock (#1270)"
       }
     ],
     "labels": [
@@ -528,7 +545,8 @@ window.BENCHMARK_DATA = {
       "f80be137",
       "709ecbd2",
       "2bcdf922",
-      "5f68db4b"
+      "5f68db4b",
+      "4a34d2ff"
     ],
     "datasets": [
       {
@@ -560,7 +578,8 @@ window.BENCHMARK_DATA = {
           4496.441680908203,
           3376.952662876674,
           5118.036198933919,
-          4823.082503255208
+          4823.082503255208,
+          5675.743225097656
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -594,6 +613,7 @@ window.BENCHMARK_DATA = {
           4976,
           4976,
           4832,
+          4488,
           4488,
           4488,
           4488,
@@ -637,7 +657,8 @@ window.BENCHMARK_DATA = {
           4098.2916015625,
           3107.892830403646,
           5723.4682050432475,
-          3554.3106219951924
+          3554.3106219951924,
+          5769.6480058942525
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -649,6 +670,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4024,
           4024,
           4024,
           4024,
@@ -844,6 +866,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
         "message": "perf: store property statistics as values (#1267)"
+      },
+      {
+        "sha": "4a34d2ff0fa370f77fe696d391939ff7c760a7fe",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 17:08:17 2026 \u002B0100",
+        "message": "perf: create the drive and timer dictionaries with a single lock (#1270)"
       }
     ],
     "labels": [
@@ -872,7 +900,8 @@ window.BENCHMARK_DATA = {
       "f80be137",
       "709ecbd2",
       "2bcdf922",
-      "5f68db4b"
+      "5f68db4b",
+      "4a34d2ff"
     ],
     "datasets": [
       {
@@ -904,7 +933,8 @@ window.BENCHMARK_DATA = {
           4207.531780536358,
           3318.75051007952,
           5057.129856989934,
-          4002.3312639508927
+          4002.3312639508927,
+          5291.998862130301
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -938,6 +968,7 @@ window.BENCHMARK_DATA = {
           4656,
           4656,
           4512,
+          4040,
           4040,
           4040,
           4040,
@@ -981,7 +1012,8 @@ window.BENCHMARK_DATA = {
           6711.696313476563,
           4815.63177054269,
           9344.01366780599,
-          5738.231039864676
+          5738.231039864676,
+          9591.07717191256
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -993,6 +1025,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4344,
           4344,
           4344,
           4344,
@@ -1188,6 +1221,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
         "message": "perf: store property statistics as values (#1267)"
+      },
+      {
+        "sha": "4a34d2ff0fa370f77fe696d391939ff7c760a7fe",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 17:08:17 2026 \u002B0100",
+        "message": "perf: create the drive and timer dictionaries with a single lock (#1270)"
       }
     ],
     "labels": [
@@ -1216,7 +1255,8 @@ window.BENCHMARK_DATA = {
       "f80be137",
       "709ecbd2",
       "2bcdf922",
-      "5f68db4b"
+      "5f68db4b",
+      "4a34d2ff"
     ],
     "datasets": [
       {
@@ -1248,7 +1288,8 @@ window.BENCHMARK_DATA = {
           866701.5188337053,
           877866.0052734375,
           496497.2950520833,
-          873561.7243088942
+          873561.7243088942,
+          475186.8641183036
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1282,6 +1323,7 @@ window.BENCHMARK_DATA = {
           315577,
           315577,
           309889,
+          274697,
           274697,
           274697,
           274697,
@@ -1325,7 +1367,8 @@ window.BENCHMARK_DATA = {
           327720.11944110575,
           320345.6317608173,
           153582.60638020834,
-          314974.00615985575
+          314974.00615985575,
+          159111.2880108173
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1362,7 +1405,8 @@ window.BENCHMARK_DATA = {
           72114,
           72112,
           72104,
-          72114
+          72114,
+          72107
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1532,6 +1576,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
         "message": "perf: store property statistics as values (#1267)"
+      },
+      {
+        "sha": "4a34d2ff0fa370f77fe696d391939ff7c760a7fe",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 17:08:17 2026 \u002B0100",
+        "message": "perf: create the drive and timer dictionaries with a single lock (#1270)"
       }
     ],
     "labels": [
@@ -1560,7 +1610,8 @@ window.BENCHMARK_DATA = {
       "f80be137",
       "709ecbd2",
       "2bcdf922",
-      "5f68db4b"
+      "5f68db4b",
+      "4a34d2ff"
     ],
     "datasets": [
       {
@@ -1592,7 +1643,8 @@ window.BENCHMARK_DATA = {
           823689.1897135417,
           856945.4383138021,
           480534.578515625,
-          860897.6379743303
+          860897.6379743303,
+          468249.959375
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1629,6 +1681,7 @@ window.BENCHMARK_DATA = {
           223139,
           223139,
           223138,
+          223139,
           223139
         ],
         "borderColor": "#63A2AC",
@@ -1669,7 +1722,8 @@ window.BENCHMARK_DATA = {
           679933.9761117789,
           659880.1121651785,
           313851.26682692306,
-          662423.3586774553
+          662423.3586774553,
+          335167.4662109375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1706,7 +1760,8 @@ window.BENCHMARK_DATA = {
           68474,
           68474,
           68467,
-          68474
+          68474,
+          68464
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1876,6 +1931,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
         "message": "perf: store property statistics as values (#1267)"
+      },
+      {
+        "sha": "4a34d2ff0fa370f77fe696d391939ff7c760a7fe",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 17:08:17 2026 \u002B0100",
+        "message": "perf: create the drive and timer dictionaries with a single lock (#1270)"
       }
     ],
     "labels": [
@@ -1904,7 +1965,8 @@ window.BENCHMARK_DATA = {
       "f80be137",
       "709ecbd2",
       "2bcdf922",
-      "5f68db4b"
+      "5f68db4b",
+      "4a34d2ff"
     ],
     "datasets": [
       {
@@ -1936,7 +1998,8 @@ window.BENCHMARK_DATA = {
           1497.660494486491,
           1166.6768140157064,
           1442.6878023783365,
-          1413.983209101359
+          1413.983209101359,
+          1989.6943702697754
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1973,7 +2036,8 @@ window.BENCHMARK_DATA = {
           6088,
           6088,
           6088,
-          6088
+          6088,
+          5336
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2013,7 +2077,8 @@ window.BENCHMARK_DATA = {
           5300.32666179112,
           3954.768149784633,
           5441.258261460524,
-          5311.877397664388
+          5311.877397664388,
+          4124.148174830845
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2025,6 +2090,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          8344,
           8344,
           8344,
           8344,
@@ -2190,6 +2256,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
         "message": "perf: store property statistics as values (#1267)"
+      },
+      {
+        "sha": "4a34d2ff0fa370f77fe696d391939ff7c760a7fe",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 17:08:17 2026 \u002B0100",
+        "message": "perf: create the drive and timer dictionaries with a single lock (#1270)"
       }
     ],
     "labels": [
@@ -2213,7 +2285,8 @@ window.BENCHMARK_DATA = {
       "f80be137",
       "709ecbd2",
       "2bcdf922",
-      "5f68db4b"
+      "5f68db4b",
+      "4a34d2ff"
     ],
     "datasets": [
       {
@@ -2240,7 +2313,8 @@ window.BENCHMARK_DATA = {
           44262.86880258413,
           33816.83760579427,
           55406.753580729164,
-          45225.253743489586
+          45225.253743489586,
+          48800.05465494792
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2268,6 +2342,7 @@ window.BENCHMARK_DATA = {
           206510,
           206507,
           206507,
+          206395,
           206395,
           206395,
           206395,
@@ -2307,7 +2382,8 @@ window.BENCHMARK_DATA = {
           89255.35017903645,
           71142.72021484375,
           98389.69737025669,
-          114887.35180664062
+          114887.35180664062,
+          82287.25022786458
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2338,6 +2414,7 @@ window.BENCHMARK_DATA = {
           334515,
           334515,
           334514,
+          334515,
           334515,
           334515
         ],
@@ -2479,6 +2556,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
         "message": "perf: store property statistics as values (#1267)"
+      },
+      {
+        "sha": "4a34d2ff0fa370f77fe696d391939ff7c760a7fe",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 17:08:17 2026 \u002B0100",
+        "message": "perf: create the drive and timer dictionaries with a single lock (#1270)"
       }
     ],
     "labels": [
@@ -2502,7 +2585,8 @@ window.BENCHMARK_DATA = {
       "f80be137",
       "709ecbd2",
       "2bcdf922",
-      "5f68db4b"
+      "5f68db4b",
+      "4a34d2ff"
     ],
     "datasets": [
       {
@@ -2529,7 +2613,8 @@ window.BENCHMARK_DATA = {
           2065.744534301758,
           2328.238880411784,
           2440.356969393217,
-          1259.7991808377778
+          1259.7991808377778,
+          1149.2732489449638
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2561,6 +2646,7 @@ window.BENCHMARK_DATA = {
           1720,
           1648,
           1648,
+          1552,
           1552
         ],
         "borderColor": "#63A2AC",
@@ -2596,7 +2682,8 @@ window.BENCHMARK_DATA = {
           1425.3048945835658,
           1488.0313885028545,
           1919.1144175211589,
-          1434.682856968471
+          1434.682856968471,
+          1118.1563354492187
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2608,6 +2695,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          2616,
           2616,
           2616,
           2616,
@@ -2768,6 +2856,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
         "message": "perf: store property statistics as values (#1267)"
+      },
+      {
+        "sha": "4a34d2ff0fa370f77fe696d391939ff7c760a7fe",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 17:08:17 2026 \u002B0100",
+        "message": "perf: create the drive and timer dictionaries with a single lock (#1270)"
       }
     ],
     "labels": [
@@ -2791,7 +2885,8 @@ window.BENCHMARK_DATA = {
       "f80be137",
       "709ecbd2",
       "2bcdf922",
-      "5f68db4b"
+      "5f68db4b",
+      "4a34d2ff"
     ],
     "datasets": [
       {
@@ -2818,7 +2913,8 @@ window.BENCHMARK_DATA = {
           9364.806982421875,
           9612.169368489584,
           10892.806111653646,
-          6299.555794270834
+          6299.555794270834,
+          8595.726318359375
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2849,6 +2945,7 @@ window.BENCHMARK_DATA = {
           4529,
           4529,
           4529,
+          4409,
           4409,
           4409
         ],
@@ -2885,7 +2982,8 @@ window.BENCHMARK_DATA = {
           6464.861226399739,
           5755.9603271484375,
           8399.095735677083,
-          8707.46630859375
+          8707.46630859375,
+          8203.873486328124
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2916,6 +3014,7 @@ window.BENCHMARK_DATA = {
           16937,
           16937,
           17465,
+          16937,
           16937,
           16937
         ],
@@ -3057,6 +3156,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
         "message": "perf: store property statistics as values (#1267)"
+      },
+      {
+        "sha": "4a34d2ff0fa370f77fe696d391939ff7c760a7fe",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 17:08:17 2026 \u002B0100",
+        "message": "perf: create the drive and timer dictionaries with a single lock (#1270)"
       }
     ],
     "labels": [
@@ -3080,7 +3185,8 @@ window.BENCHMARK_DATA = {
       "f80be137",
       "709ecbd2",
       "2bcdf922",
-      "5f68db4b"
+      "5f68db4b",
+      "4a34d2ff"
     ],
     "datasets": [
       {
@@ -3107,7 +3213,8 @@ window.BENCHMARK_DATA = {
           116681.0487467448,
           94733.07599283854,
           114198.22814941406,
-          73310.93243815104
+          73310.93243815104,
+          116784.64875139509
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3138,6 +3245,7 @@ window.BENCHMARK_DATA = {
           198197,
           198197,
           198197,
+          198077,
           198077,
           198077
         ],
@@ -3174,7 +3282,8 @@ window.BENCHMARK_DATA = {
           71393.23671875,
           56436.42396647135,
           75062.06154087612,
-          64836.68076171875
+          64836.68076171875,
+          79618.73487955729
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3202,6 +3311,7 @@ window.BENCHMARK_DATA = {
           418291,
           418291,
           418291,
+          418292,
           418292,
           418292,
           418292,
@@ -3346,6 +3456,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
         "message": "perf: store property statistics as values (#1267)"
+      },
+      {
+        "sha": "4a34d2ff0fa370f77fe696d391939ff7c760a7fe",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 17:08:17 2026 \u002B0100",
+        "message": "perf: create the drive and timer dictionaries with a single lock (#1270)"
       }
     ],
     "labels": [
@@ -3369,7 +3485,8 @@ window.BENCHMARK_DATA = {
       "f80be137",
       "709ecbd2",
       "2bcdf922",
-      "5f68db4b"
+      "5f68db4b",
+      "4a34d2ff"
     ],
     "datasets": [
       {
@@ -3396,7 +3513,8 @@ window.BENCHMARK_DATA = {
           35587.812526157926,
           19494.515454973494,
           18053.528505765476,
-          28242.637958233172
+          28242.637958233172,
+          18139.050935872398
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3428,7 +3546,8 @@ window.BENCHMARK_DATA = {
           45072,
           45072,
           44192,
-          44192
+          44192,
+          43440
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3463,7 +3582,8 @@ window.BENCHMARK_DATA = {
           33800.77888590495,
           18284.338813194863,
           17240.70937347412,
-          34886.195024762834
+          34886.195024762834,
+          17605.56149902344
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3475,6 +3595,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          49760,
           49760,
           49760,
           49760,
@@ -3635,6 +3756,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
         "message": "perf: store property statistics as values (#1267)"
+      },
+      {
+        "sha": "4a34d2ff0fa370f77fe696d391939ff7c760a7fe",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 17:08:17 2026 \u002B0100",
+        "message": "perf: create the drive and timer dictionaries with a single lock (#1270)"
       }
     ],
     "labels": [
@@ -3658,7 +3785,8 @@ window.BENCHMARK_DATA = {
       "f80be137",
       "709ecbd2",
       "2bcdf922",
-      "5f68db4b"
+      "5f68db4b",
+      "4a34d2ff"
     ],
     "datasets": [
       {
@@ -3685,7 +3813,8 @@ window.BENCHMARK_DATA = {
           281582.0123046875,
           161062.60510253906,
           148500.36748395648,
-          226282.6029750279
+          226282.6029750279,
+          152090.44861653645
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3717,7 +3846,8 @@ window.BENCHMARK_DATA = {
           355186,
           355185,
           341353,
-          343321
+          343321,
+          350369
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3752,7 +3882,8 @@ window.BENCHMARK_DATA = {
           264213.1951032366,
           140902.36341271034,
           131891.36563546318,
-          282376.510811942
+          282376.510811942,
+          129298.23301188152
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3784,7 +3915,8 @@ window.BENCHMARK_DATA = {
           402210,
           402209,
           402209,
-          402210
+          402210,
+          402209
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3924,6 +4056,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
         "message": "perf: store property statistics as values (#1267)"
+      },
+      {
+        "sha": "4a34d2ff0fa370f77fe696d391939ff7c760a7fe",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 17:08:17 2026 \u002B0100",
+        "message": "perf: create the drive and timer dictionaries with a single lock (#1270)"
       }
     ],
     "labels": [
@@ -3947,7 +4085,8 @@ window.BENCHMARK_DATA = {
       "f80be137",
       "709ecbd2",
       "2bcdf922",
-      "5f68db4b"
+      "5f68db4b",
+      "4a34d2ff"
     ],
     "datasets": [
       {
@@ -3974,7 +4113,8 @@ window.BENCHMARK_DATA = {
           133816.90924479166,
           118308.873046875,
           134148.8046875,
-          148711.9425455729
+          148711.9425455729,
+          123835.90401785714
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4005,6 +4145,7 @@ window.BENCHMARK_DATA = {
           133585,
           133604,
           133585,
+          133612,
           133612,
           133612
         ],
@@ -4041,7 +4182,8 @@ window.BENCHMARK_DATA = {
           48836.384765625,
           46740.65087890625,
           46699.42565104167,
-          63406.99713541667
+          63406.99713541667,
+          40748.2802734375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4073,7 +4215,8 @@ window.BENCHMARK_DATA = {
           109177,
           109177,
           109176,
-          109173
+          109173,
+          109177
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
