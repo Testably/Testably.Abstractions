@@ -47,7 +47,7 @@ internal sealed class FileInfoMock
 				.FileInfo.RegisterPathProperty(Location.FullPath,
 					nameof(DirectoryName), PropertyAccess.Get);
 
-			return Directory?.FullName;
+			return Location.GetParent()?.FullPath;
 		}
 	}
 
