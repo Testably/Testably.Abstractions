@@ -47,6 +47,28 @@ internal static class EnumerationOptionsHelper
 	public static bool MatchesPattern(Execute execute, EnumerationOptions enumerationOptions,
 		string name,
 		string searchString)
+		=> MatchesPreparedPattern(execute, enumerationOptions, name,
+			PrepareSearchPattern(execute, enumerationOptions, searchString));
+
+	/// <summary>
+	///     Translates the <paramref name="searchString" /> once, so that an enumeration does not translate it again for
+	///     every item it matches with <see cref="MatchesPreparedPattern" />.
+	/// </summary>
+	public static string PrepareSearchPattern(Execute execute,
+		EnumerationOptions enumerationOptions,
+		string searchString)
+		=> enumerationOptions.MatchType == MatchType.Win32 &&
+		   !(execute.IsNetFramework && searchString == "")
+			? SimplifyExpression(execute, searchString)
+			: searchString;
+
+	/// <summary>
+	///     Matches the <paramref name="name" /> against a search string from <see cref="PrepareSearchPattern" />.
+	/// </summary>
+	public static bool MatchesPreparedPattern(Execute execute,
+		EnumerationOptions enumerationOptions,
+		string name,
+		string preparedSearchString)
 	{
 		bool ignoreCase =
 			(enumerationOptions.MatchCasing == MatchCasing.PlatformDefault &&
@@ -55,8 +77,8 @@ internal static class EnumerationOptionsHelper
 
 		return enumerationOptions.MatchType switch
 		{
-			MatchType.Simple => MatchPattern(execute, searchString, name, ignoreCase, false),
-			MatchType.Win32 => MatchPattern(execute, searchString, name, ignoreCase, true),
+			MatchType.Simple => MatchPattern(execute, preparedSearchString, name, ignoreCase, false),
+			MatchType.Win32 => MatchPattern(execute, preparedSearchString, name, ignoreCase, true),
 			_ => throw new ArgumentOutOfRangeException(nameof(enumerationOptions)),
 		};
 	}
@@ -128,7 +150,6 @@ internal static class EnumerationOptionsHelper
 
 		if (useExtendedWildcards)
 		{
-			searchString = SimplifyExpression(execute, searchString);
 			return FileSystemName.MatchesWin32Expression(searchString,
 				name, ignoreCase);
 		}
