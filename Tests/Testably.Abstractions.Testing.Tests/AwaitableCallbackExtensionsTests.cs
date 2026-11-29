@@ -24,7 +24,7 @@ public class AwaitableCallbackExtensionsTests
 
 			ChangeDescription[] results = await sut
 				.ToAsyncEnumerable(cancellationToken: cancellationToken)
-				.Take(6)
+				.Take(5)
 				.ToArrayAsync(cancellationToken: cancellationToken);
 
 			await That(results[0]).IsEquivalentTo(new
@@ -39,13 +39,19 @@ public class AwaitableCallbackExtensionsTests
 				FileSystemType = FileSystemTypes.File,
 				Name = "Test/abc.txt",
 			});
-			await That(results[4]).IsEquivalentTo(new
+			await That(results[2]).IsEquivalentTo(new
+			{
+				ChangeType = WatcherChangeTypes.Changed,
+				FileSystemType = FileSystemTypes.File,
+				Name = "Test/abc.txt",
+			});
+			await That(results[3]).IsEquivalentTo(new
 			{
 				ChangeType = WatcherChangeTypes.Deleted,
 				FileSystemType = FileSystemTypes.File,
 				Name = "Test/abc.txt",
 			});
-			await That(results[5]).IsEquivalentTo(new
+			await That(results[4]).IsEquivalentTo(new
 			{
 				ChangeType = WatcherChangeTypes.Deleted,
 				FileSystemType = FileSystemTypes.Directory,

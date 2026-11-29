@@ -1820,33 +1820,44 @@ internal sealed class FileMock : IFile
 				append ? FileAccess.ReadWrite : FileAccess.Write,
 				FileStreamFactoryMock.DefaultShare))
 			{
-				if (encoding is not null && (!append || container.GetBytes().Length == 0))
+				bool overwrite = !append || container.GetBytes().Length == 0;
+				byte[] bytes;
+				try
 				{
-					container.WriteBytes(encoding.GetPreamble());
+					// The encoded bytes are not shared with the caller, so they can be stored without a copy.
+					bytes = (encoding ?? Encoding.UTF8).GetBytes(contents);
 				}
-				else if (!append)
+				catch (EncoderFallbackException) when (overwrite)
 				{
-					container.WriteBytes([]);
+					// The real file system clears the file before the encoding fails.
+					container.WriteBytes(encoding?.GetPreamble() ?? []);
+					throw;
 				}
-				encoding ??= Encoding.UTF8;
-				WriteEncodedBytes(container, encoding.GetBytes(contents));
+
+				if (overwrite)
+				{
+					container.WriteBytes(encoding is null ? bytes : WithPreamble(encoding, bytes));
+				}
+				else
+				{
+					container.AppendBytes(bytes);
+				}
 			}
 		}
 	}
 
-	/// <summary>
-	///     The encoded bytes are not shared with the caller, so they can be stored without a copy.
-	/// </summary>
-	private static void WriteEncodedBytes(IStorageContainer container, byte[] bytes)
+	private static byte[] WithPreamble(Encoding encoding, byte[] bytes)
 	{
-		if (container.GetBytes().Length == 0)
+		byte[] preamble = encoding.GetPreamble();
+		if (preamble.Length == 0)
 		{
-			container.WriteBytes(bytes);
+			return bytes;
 		}
-		else
-		{
-			container.AppendBytes(bytes);
-		}
+
+		byte[] result = new byte[preamble.Length + bytes.Length];
+		Array.Copy(preamble, result, preamble.Length);
+		Array.Copy(bytes, 0, result, preamble.Length, bytes.Length);
+		return result;
 	}
 
 #if FEATURE_FILESYSTEM_ASYNC
