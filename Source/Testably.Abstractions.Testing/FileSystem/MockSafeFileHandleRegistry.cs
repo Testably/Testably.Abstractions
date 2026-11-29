@@ -50,8 +50,9 @@ internal sealed class MockSafeFileHandleRegistry
 	/// <summary>
 	///     Looks up handles by reference instead of by their value, and does not keep them alive, so that a handle
 	///     which is never disposed is still released once it is collected.
+	///     Created on first use (under the lock), as it is costly to collect and most mocks never create a handle.
 	/// </summary>
-	private readonly ConditionalWeakTable<SafeFileHandle, Entry> _handles = new();
+	private ConditionalWeakTable<SafeFileHandle, Entry>? _handles;
 #if NET9_0_OR_GREATER
 	private readonly System.Threading.Lock _lock = new();
 #else
@@ -140,7 +141,7 @@ internal sealed class MockSafeFileHandleRegistry
 			SafeFileHandle handle = new(value, ownsHandle: false);
 			Entry entry = createEntry(handle);
 			_entries.Add(entry);
-			_handles.Add(handle, entry);
+			(_handles ??= new ConditionalWeakTable<SafeFileHandle, Entry>()).Add(handle, entry);
 			_hasWork = true;
 			return handle;
 		}
@@ -297,7 +298,7 @@ internal sealed class MockSafeFileHandleRegistry
 
 		lock (_lock)
 		{
-			if (_handles.TryGetValue(handle, out Entry? entry))
+			if (_handles != null && _handles.TryGetValue(handle, out Entry? entry))
 			{
 				if (handle.IsClosed)
 				{
