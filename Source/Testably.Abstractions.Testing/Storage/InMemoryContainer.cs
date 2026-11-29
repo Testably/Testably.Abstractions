@@ -245,7 +245,7 @@ internal sealed class InMemoryContainer : IStorageContainer
 		}
 
 		throw ExceptionFactory.ProcessCannotAccessTheFile(_location.FullPath,
-			hResult ?? -2147024864);
+			hResult ?? GetSharingViolationHResult());
 	}
 
 	/// <inheritdoc cref="IStorageContainer.UpdateLocation(IStorageLocation)" />
@@ -268,6 +268,24 @@ internal sealed class InMemoryContainer : IStorageContainer
 		Array.Copy(currentBytes, newBytes, currentBytes.Length);
 		Array.Copy(buffer, index, newBytes, offset, count);
 		WriteBytesInternal(newBytes, new BytesChangedEventArgs(newBytes, offset, count));
+	}
+
+	/// <summary>
+	///     On Unix, a failed `flock` reports the raw `EWOULDBLOCK` error number as HResult.
+	/// </summary>
+	private int GetSharingViolationHResult()
+	{
+		if (_fileSystem.Execute.IsLinux)
+		{
+			return 11;
+		}
+
+		if (_fileSystem.Execute.IsMac)
+		{
+			return 35;
+		}
+
+		return -2147024864;
 	}
 
 	private void WriteBytesInternal(byte[] bytes, EventArgs eventArgs)
