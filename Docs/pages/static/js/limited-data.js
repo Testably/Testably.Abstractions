@@ -120,6 +120,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
         "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
+      },
+      {
+        "sha": "1fae172f80b5a3f046122d1fb9846f19c01e5994",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 10:08:27 2026 \u002B0100",
+        "message": "perf: store the encoded text in \u0060WriteAllText\u0060 without a second copy (#1264)"
       }
     ],
     "labels": [
@@ -142,7 +148,8 @@ window.BENCHMARK_DATA = {
       "8d5c18b4",
       "3079559a",
       "122b203f",
-      "31962d6b"
+      "31962d6b",
+      "1fae172f"
     ],
     "datasets": [
       {
@@ -168,7 +175,8 @@ window.BENCHMARK_DATA = {
           29079.109436035156,
           40260.059309895834,
           19645.400597205527,
-          37193.49668666295
+          37193.49668666295,
+          31379.767643229166
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -199,7 +207,8 @@ window.BENCHMARK_DATA = {
           48145,
           47488,
           47425,
-          47489
+          47489,
+          47232
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -233,7 +242,8 @@ window.BENCHMARK_DATA = {
           76446.17185756138,
           114734.18225911459,
           50714.55106608073,
-          108562.04222005208
+          108562.04222005208,
+          114198.99098307292
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -264,6 +274,7 @@ window.BENCHMARK_DATA = {
           170699,
           170699,
           170698,
+          170699,
           170699
         ],
         "borderColor": "#A052B0",
@@ -398,6 +409,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
         "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
+      },
+      {
+        "sha": "1fae172f80b5a3f046122d1fb9846f19c01e5994",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 10:08:27 2026 \u002B0100",
+        "message": "perf: store the encoded text in \u0060WriteAllText\u0060 without a second copy (#1264)"
       }
     ],
     "labels": [
@@ -420,7 +437,8 @@ window.BENCHMARK_DATA = {
       "8d5c18b4",
       "3079559a",
       "122b203f",
-      "31962d6b"
+      "31962d6b",
+      "1fae172f"
     ],
     "datasets": [
       {
@@ -446,7 +464,8 @@ window.BENCHMARK_DATA = {
           6328.705202542818,
           3931.3827689034597,
           3850.0262189592636,
-          4027.8762868245444
+          4027.8762868245444,
+          4335.60923414964
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -473,6 +492,7 @@ window.BENCHMARK_DATA = {
           5416,
           5272,
           5272,
+          4976,
           4976,
           4976,
           4976,
@@ -511,7 +531,8 @@ window.BENCHMARK_DATA = {
           6912.524069649832,
           4351.248570033482,
           4229.158559945913,
-          4145.700256347656
+          4145.700256347656,
+          4073.7250225360576
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -523,6 +544,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4024,
           4024,
           4024,
           4024,
@@ -676,6 +698,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
         "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
+      },
+      {
+        "sha": "1fae172f80b5a3f046122d1fb9846f19c01e5994",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 10:08:27 2026 \u002B0100",
+        "message": "perf: store the encoded text in \u0060WriteAllText\u0060 without a second copy (#1264)"
       }
     ],
     "labels": [
@@ -698,7 +726,8 @@ window.BENCHMARK_DATA = {
       "8d5c18b4",
       "3079559a",
       "122b203f",
-      "31962d6b"
+      "31962d6b",
+      "1fae172f"
     ],
     "datasets": [
       {
@@ -724,7 +753,8 @@ window.BENCHMARK_DATA = {
           5902.424163818359,
           3915.55411202567,
           3808.3729945591517,
-          4218.34368460519
+          4218.34368460519,
+          4573.236598423549
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -751,6 +781,7 @@ window.BENCHMARK_DATA = {
           5096,
           4952,
           4952,
+          4656,
           4656,
           4656,
           4656,
@@ -789,7 +820,8 @@ window.BENCHMARK_DATA = {
           10297.772453894982,
           6670.365616861979,
           6494.2589765276225,
-          6526.3597462972
+          6526.3597462972,
+          6598.064644949777
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -801,6 +833,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4344,
           4344,
           4344,
           4344,
@@ -954,6 +987,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
         "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
+      },
+      {
+        "sha": "1fae172f80b5a3f046122d1fb9846f19c01e5994",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 10:08:27 2026 \u002B0100",
+        "message": "perf: store the encoded text in \u0060WriteAllText\u0060 without a second copy (#1264)"
       }
     ],
     "labels": [
@@ -976,7 +1015,8 @@ window.BENCHMARK_DATA = {
       "8d5c18b4",
       "3079559a",
       "122b203f",
-      "31962d6b"
+      "31962d6b",
+      "1fae172f"
     ],
     "datasets": [
       {
@@ -1002,7 +1042,8 @@ window.BENCHMARK_DATA = {
           505538.66180889425,
           713929.7262834822,
           888916.5775240385,
-          634275.990234375
+          634275.990234375,
+          562785.6125837053
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1033,6 +1074,7 @@ window.BENCHMARK_DATA = {
           315581,
           315581,
           315581,
+          315577,
           315577
         ],
         "borderColor": "#63A2AC",
@@ -1067,7 +1109,8 @@ window.BENCHMARK_DATA = {
           191162.18763950892,
           291894.67893629806,
           428196.55572916666,
-          187606.4418247768
+          187606.4418247768,
+          164262.78483072916
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1098,7 +1141,8 @@ window.BENCHMARK_DATA = {
           72145,
           72105,
           72114,
-          72114
+          72114,
+          72106
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1232,6 +1276,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
         "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
+      },
+      {
+        "sha": "1fae172f80b5a3f046122d1fb9846f19c01e5994",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 10:08:27 2026 \u002B0100",
+        "message": "perf: store the encoded text in \u0060WriteAllText\u0060 without a second copy (#1264)"
       }
     ],
     "labels": [
@@ -1254,7 +1304,8 @@ window.BENCHMARK_DATA = {
       "8d5c18b4",
       "3079559a",
       "122b203f",
-      "31962d6b"
+      "31962d6b",
+      "1fae172f"
     ],
     "datasets": [
       {
@@ -1280,7 +1331,8 @@ window.BENCHMARK_DATA = {
           509394.8982979911,
           717082.735952524,
           888275.3220402644,
-          645510.9989483173
+          645510.9989483173,
+          566892.4735677083
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1311,6 +1363,7 @@ window.BENCHMARK_DATA = {
           279981,
           279989,
           279991,
+          279987,
           279987
         ],
         "borderColor": "#63A2AC",
@@ -1345,7 +1398,8 @@ window.BENCHMARK_DATA = {
           364025.6571514423,
           530192.6920572916,
           738012.4827473959,
-          388603.2978515625
+          388603.2978515625,
+          355272.90973772324
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1376,7 +1430,8 @@ window.BENCHMARK_DATA = {
           68496,
           68464,
           68474,
-          68474
+          68474,
+          68467
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1510,6 +1565,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
         "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
+      },
+      {
+        "sha": "1fae172f80b5a3f046122d1fb9846f19c01e5994",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 10:08:27 2026 \u002B0100",
+        "message": "perf: store the encoded text in \u0060WriteAllText\u0060 without a second copy (#1264)"
       }
     ],
     "labels": [
@@ -1532,7 +1593,8 @@ window.BENCHMARK_DATA = {
       "8d5c18b4",
       "3079559a",
       "122b203f",
-      "31962d6b"
+      "31962d6b",
+      "1fae172f"
     ],
     "datasets": [
       {
@@ -1558,7 +1620,8 @@ window.BENCHMARK_DATA = {
           3171.143601826259,
           1233.0625038146973,
           1606.9934069315593,
-          1488.1727155049641
+          1488.1727155049641,
+          1513.2558199564617
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1587,6 +1650,7 @@ window.BENCHMARK_DATA = {
           7312,
           6800,
           6800,
+          6144,
           6144,
           6144,
           6144
@@ -1623,7 +1687,8 @@ window.BENCHMARK_DATA = {
           5032.942026265462,
           3944.5932174682616,
           5804.513086591448,
-          5057.932474772136
+          5057.932474772136,
+          5323.679370625814
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1635,6 +1700,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          8344,
           8344,
           8344,
           8344,
@@ -1758,6 +1824,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
         "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
+      },
+      {
+        "sha": "1fae172f80b5a3f046122d1fb9846f19c01e5994",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 10:08:27 2026 \u002B0100",
+        "message": "perf: store the encoded text in \u0060WriteAllText\u0060 without a second copy (#1264)"
       }
     ],
     "labels": [
@@ -1775,7 +1847,8 @@ window.BENCHMARK_DATA = {
       "8d5c18b4",
       "3079559a",
       "122b203f",
-      "31962d6b"
+      "31962d6b",
+      "1fae172f"
     ],
     "datasets": [
       {
@@ -1796,7 +1869,8 @@ window.BENCHMARK_DATA = {
           50904.27627328726,
           36596.77765764509,
           29993.291080729166,
-          32967.83802083333
+          32967.83802083333,
+          49144.73102213542
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1822,6 +1896,7 @@ window.BENCHMARK_DATA = {
           206508,
           206510,
           206510,
+          206507,
           206507
         ],
         "borderColor": "#63A2AC",
@@ -1851,7 +1926,8 @@ window.BENCHMARK_DATA = {
           95130.29674479166,
           71991.53932542067,
           49877.96009114583,
-          54008.2578125
+          54008.2578125,
+          80207.25406901042
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1877,6 +1953,7 @@ window.BENCHMARK_DATA = {
           334515,
           334515,
           334513,
+          334515,
           334515
         ],
         "borderColor": "#A052B0",
@@ -1981,6 +2058,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
         "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
+      },
+      {
+        "sha": "1fae172f80b5a3f046122d1fb9846f19c01e5994",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 10:08:27 2026 \u002B0100",
+        "message": "perf: store the encoded text in \u0060WriteAllText\u0060 without a second copy (#1264)"
       }
     ],
     "labels": [
@@ -1998,7 +2081,8 @@ window.BENCHMARK_DATA = {
       "8d5c18b4",
       "3079559a",
       "122b203f",
-      "31962d6b"
+      "31962d6b",
+      "1fae172f"
     ],
     "datasets": [
       {
@@ -2019,7 +2103,8 @@ window.BENCHMARK_DATA = {
           2059.662282307943,
           2577.579823811849,
           2385.9879216512045,
-          2251.4211523873464
+          2251.4211523873464,
+          2793.067389351981
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2034,6 +2119,7 @@ window.BENCHMARK_DATA = {
           2856,
           2856,
           2856,
+          1800,
           1800,
           1800,
           1800,
@@ -2074,7 +2160,8 @@ window.BENCHMARK_DATA = {
           1437.0707041422527,
           1387.7786451067243,
           1371.6072474888392,
-          1356.097392155574
+          1356.097392155574,
+          1997.070111955915
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2086,6 +2173,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          2616,
           2616,
           2616,
           2616,
@@ -2204,6 +2292,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
         "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
+      },
+      {
+        "sha": "1fae172f80b5a3f046122d1fb9846f19c01e5994",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 10:08:27 2026 \u002B0100",
+        "message": "perf: store the encoded text in \u0060WriteAllText\u0060 without a second copy (#1264)"
       }
     ],
     "labels": [
@@ -2221,7 +2315,8 @@ window.BENCHMARK_DATA = {
       "8d5c18b4",
       "3079559a",
       "122b203f",
-      "31962d6b"
+      "31962d6b",
+      "1fae172f"
     ],
     "datasets": [
       {
@@ -2242,7 +2337,8 @@ window.BENCHMARK_DATA = {
           7635.512141927084,
           10023.253759765625,
           5694.222998046875,
-          7328.8393961588545
+          7328.8393961588545,
+          7883.174853515625
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2268,7 +2364,8 @@ window.BENCHMARK_DATA = {
           5873,
           5873,
           5873,
-          5873
+          5873,
+          4825
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2297,7 +2394,8 @@ window.BENCHMARK_DATA = {
           11518.332779947918,
           6653.677095853365,
           11000.516292317709,
-          4334.378275553386
+          4334.378275553386,
+          8335.454996744791
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2323,7 +2421,8 @@ window.BENCHMARK_DATA = {
           16937,
           17465,
           17257,
-          17513
+          17513,
+          16937
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2427,6 +2526,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
         "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
+      },
+      {
+        "sha": "1fae172f80b5a3f046122d1fb9846f19c01e5994",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 10:08:27 2026 \u002B0100",
+        "message": "perf: store the encoded text in \u0060WriteAllText\u0060 without a second copy (#1264)"
       }
     ],
     "labels": [
@@ -2444,7 +2549,8 @@ window.BENCHMARK_DATA = {
       "8d5c18b4",
       "3079559a",
       "122b203f",
-      "31962d6b"
+      "31962d6b",
+      "1fae172f"
     ],
     "datasets": [
       {
@@ -2465,7 +2571,8 @@ window.BENCHMARK_DATA = {
           125755.60393880209,
           101196.07709209736,
           78873.31378580729,
-          77816.65520368304
+          77816.65520368304,
+          96843.56740025112
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2491,7 +2598,8 @@ window.BENCHMARK_DATA = {
           263999,
           263998,
           263997,
-          263988
+          263988,
+          198429
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2520,7 +2628,8 @@ window.BENCHMARK_DATA = {
           73695.96166992188,
           61413.79165039062,
           56434.30522460937,
-          40227.2967703683
+          40227.2967703683,
+          60677.243383789064
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2545,6 +2654,7 @@ window.BENCHMARK_DATA = {
           418292,
           418292,
           418292,
+          418291,
           418291,
           418291
         ],
@@ -2650,6 +2760,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
         "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
+      },
+      {
+        "sha": "1fae172f80b5a3f046122d1fb9846f19c01e5994",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 10:08:27 2026 \u002B0100",
+        "message": "perf: store the encoded text in \u0060WriteAllText\u0060 without a second copy (#1264)"
       }
     ],
     "labels": [
@@ -2667,7 +2783,8 @@ window.BENCHMARK_DATA = {
       "8d5c18b4",
       "3079559a",
       "122b203f",
-      "31962d6b"
+      "31962d6b",
+      "1fae172f"
     ],
     "datasets": [
       {
@@ -2688,7 +2805,8 @@ window.BENCHMARK_DATA = {
           34671.40150334285,
           42882.76402994792,
           33471.64412144252,
-          25740.822581699915
+          25740.822581699915,
+          36632.2361731896
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2714,7 +2832,8 @@ window.BENCHMARK_DATA = {
           52369,
           51713,
           51713,
-          51712
+          51712,
+          51232
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2743,7 +2862,8 @@ window.BENCHMARK_DATA = {
           21973.543763224283,
           28048.346868896486,
           21479.945914713542,
-          27614.65373433431
+          27614.65373433431,
+          31063.998077392578
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2755,6 +2875,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          49760,
           49760,
           49760,
           49760,
@@ -2873,6 +2994,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
         "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
+      },
+      {
+        "sha": "1fae172f80b5a3f046122d1fb9846f19c01e5994",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 10:08:27 2026 \u002B0100",
+        "message": "perf: store the encoded text in \u0060WriteAllText\u0060 without a second copy (#1264)"
       }
     ],
     "labels": [
@@ -2890,7 +3017,8 @@ window.BENCHMARK_DATA = {
       "8d5c18b4",
       "3079559a",
       "122b203f",
-      "31962d6b"
+      "31962d6b",
+      "1fae172f"
     ],
     "datasets": [
       {
@@ -2911,7 +3039,8 @@ window.BENCHMARK_DATA = {
           286750.1679338728,
           346740.9656808036,
           283493.7646158854,
-          212072.20567908653
+          212072.20567908653,
+          301030.9025390625
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2937,7 +3066,8 @@ window.BENCHMARK_DATA = {
           417406,
           416696,
           415736,
-          415393
+          415393,
+          411698
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2966,7 +3096,8 @@ window.BENCHMARK_DATA = {
           175631.88497488838,
           215804.7359375,
           168958.7169189453,
-          225439.7198404948
+          225439.7198404948,
+          243580.7861328125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2992,7 +3123,8 @@ window.BENCHMARK_DATA = {
           402209,
           402209,
           402209,
-          402209
+          402209,
+          402210
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3096,6 +3228,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
         "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
+      },
+      {
+        "sha": "1fae172f80b5a3f046122d1fb9846f19c01e5994",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 10:08:27 2026 \u002B0100",
+        "message": "perf: store the encoded text in \u0060WriteAllText\u0060 without a second copy (#1264)"
       }
     ],
     "labels": [
@@ -3113,7 +3251,8 @@ window.BENCHMARK_DATA = {
       "8d5c18b4",
       "3079559a",
       "122b203f",
-      "31962d6b"
+      "31962d6b",
+      "1fae172f"
     ],
     "datasets": [
       {
@@ -3134,7 +3273,8 @@ window.BENCHMARK_DATA = {
           253193.5171875,
           261901.076953125,
           304941.78782552085,
-          266158.9329427083
+          266158.9329427083,
+          211209.46707589287
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3160,6 +3300,7 @@ window.BENCHMARK_DATA = {
           170102,
           170102,
           139334,
+          139332,
           139332
         ],
         "borderColor": "#63A2AC",
@@ -3189,7 +3330,8 @@ window.BENCHMARK_DATA = {
           46832.411946614586,
           53526.6845703125,
           79144.1765625,
-          61682.696965144234
+          61682.696965144234,
+          45884.2314453125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3212,6 +3354,7 @@ window.BENCHMARK_DATA = {
           109177,
           109177,
           109176,
+          109177,
           109177,
           109177,
           109177,
