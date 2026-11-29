@@ -96,6 +96,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 07:06:16 2026 \u002B0100",
         "message": "perf: register file handles in a linked list instead of a concurrent dictionary per file (#1260)"
+      },
+      {
+        "sha": "8d5c18b466d819898ff8e2c1c73e65f1f98dfd89",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 07:25:26 2026 \u002B0100",
+        "message": "fix: refuse an exclusive stream on Linux and macOS while the file is open (#1262)"
       }
     ],
     "labels": [
@@ -114,7 +120,8 @@ window.BENCHMARK_DATA = {
       "47bc74cd",
       "712f009c",
       "35ebff5e",
-      "70cb8b3f"
+      "70cb8b3f",
+      "8d5c18b4"
     ],
     "datasets": [
       {
@@ -136,7 +143,8 @@ window.BENCHMARK_DATA = {
           75419.04176432292,
           39223.326334635414,
           54432.25385742188,
-          44365.912817382814
+          44365.912817382814,
+          29079.109436035156
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -163,6 +171,7 @@ window.BENCHMARK_DATA = {
           86490,
           80266,
           59474,
+          48145,
           48145
         ],
         "borderColor": "#63A2AC",
@@ -193,7 +202,8 @@ window.BENCHMARK_DATA = {
           70500.23137555804,
           75032.71643066406,
           105456.7861328125,
-          110498.37377929688
+          110498.37377929688,
+          76446.17185756138
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -220,7 +230,8 @@ window.BENCHMARK_DATA = {
           170699,
           170699,
           170700,
-          170700
+          170700,
+          170699
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -330,6 +341,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 07:06:16 2026 \u002B0100",
         "message": "perf: register file handles in a linked list instead of a concurrent dictionary per file (#1260)"
+      },
+      {
+        "sha": "8d5c18b466d819898ff8e2c1c73e65f1f98dfd89",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 07:25:26 2026 \u002B0100",
+        "message": "fix: refuse an exclusive stream on Linux and macOS while the file is open (#1262)"
       }
     ],
     "labels": [
@@ -348,7 +365,8 @@ window.BENCHMARK_DATA = {
       "47bc74cd",
       "712f009c",
       "35ebff5e",
-      "70cb8b3f"
+      "70cb8b3f",
+      "8d5c18b4"
     ],
     "datasets": [
       {
@@ -370,7 +388,8 @@ window.BENCHMARK_DATA = {
           5591.535451253255,
           4620.128873384916,
           6261.4191331129805,
-          3715.5713829627402
+          3715.5713829627402,
+          6328.705202542818
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -397,6 +416,7 @@ window.BENCHMARK_DATA = {
           5416,
           5272,
           5272,
+          4976,
           4976
         ],
         "borderColor": "#63A2AC",
@@ -427,7 +447,8 @@ window.BENCHMARK_DATA = {
           4710.131998697917,
           3723.534658578726,
           6504.266575404576,
-          4259.844130295974
+          4259.844130295974,
+          6912.524069649832
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -439,6 +460,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4024,
           4024,
           4024,
           4024,
@@ -564,6 +586,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 07:06:16 2026 \u002B0100",
         "message": "perf: register file handles in a linked list instead of a concurrent dictionary per file (#1260)"
+      },
+      {
+        "sha": "8d5c18b466d819898ff8e2c1c73e65f1f98dfd89",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 07:25:26 2026 \u002B0100",
+        "message": "fix: refuse an exclusive stream on Linux and macOS while the file is open (#1262)"
       }
     ],
     "labels": [
@@ -582,7 +610,8 @@ window.BENCHMARK_DATA = {
       "47bc74cd",
       "712f009c",
       "35ebff5e",
-      "70cb8b3f"
+      "70cb8b3f",
+      "8d5c18b4"
     ],
     "datasets": [
       {
@@ -604,7 +633,8 @@ window.BENCHMARK_DATA = {
           5972.920994059245,
           3733.3077596028647,
           6318.696911621094,
-          3678.067927433894
+          3678.067927433894,
+          5902.424163818359
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -631,6 +661,7 @@ window.BENCHMARK_DATA = {
           5096,
           4952,
           4952,
+          4656,
           4656
         ],
         "borderColor": "#63A2AC",
@@ -661,7 +692,8 @@ window.BENCHMARK_DATA = {
           7370.486301967076,
           5802.101728166853,
           10179.656702677408,
-          6662.042137732873
+          6662.042137732873,
+          10297.772453894982
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -673,6 +705,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4344,
           4344,
           4344,
           4344,
@@ -798,6 +831,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 07:06:16 2026 \u002B0100",
         "message": "perf: register file handles in a linked list instead of a concurrent dictionary per file (#1260)"
+      },
+      {
+        "sha": "8d5c18b466d819898ff8e2c1c73e65f1f98dfd89",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 07:25:26 2026 \u002B0100",
+        "message": "fix: refuse an exclusive stream on Linux and macOS while the file is open (#1262)"
       }
     ],
     "labels": [
@@ -816,7 +855,8 @@ window.BENCHMARK_DATA = {
       "47bc74cd",
       "712f009c",
       "35ebff5e",
-      "70cb8b3f"
+      "70cb8b3f",
+      "8d5c18b4"
     ],
     "datasets": [
       {
@@ -838,7 +878,8 @@ window.BENCHMARK_DATA = {
           910590.4231770834,
           903652.2493990385,
           873246.5987079327,
-          879934.4210379465
+          879934.4210379465,
+          505538.66180889425
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -865,6 +906,7 @@ window.BENCHMARK_DATA = {
           316021,
           315877,
           315877,
+          315581,
           315581
         ],
         "borderColor": "#63A2AC",
@@ -895,7 +937,8 @@ window.BENCHMARK_DATA = {
           422373.8875,
           404676.4755108173,
           400626.43915264425,
-          399269.90985576925
+          399269.90985576925,
+          191162.18763950892
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -922,7 +965,8 @@ window.BENCHMARK_DATA = {
           72114,
           72114,
           72114,
-          72114
+          72114,
+          72145
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1032,6 +1076,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 07:06:16 2026 \u002B0100",
         "message": "perf: register file handles in a linked list instead of a concurrent dictionary per file (#1260)"
+      },
+      {
+        "sha": "8d5c18b466d819898ff8e2c1c73e65f1f98dfd89",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 07:25:26 2026 \u002B0100",
+        "message": "fix: refuse an exclusive stream on Linux and macOS while the file is open (#1262)"
       }
     ],
     "labels": [
@@ -1050,7 +1100,8 @@ window.BENCHMARK_DATA = {
       "47bc74cd",
       "712f009c",
       "35ebff5e",
-      "70cb8b3f"
+      "70cb8b3f",
+      "8d5c18b4"
     ],
     "datasets": [
       {
@@ -1072,7 +1123,8 @@ window.BENCHMARK_DATA = {
           923515.6277901785,
           915637.7671274039,
           891006.0291666667,
-          898288.3713942308
+          898288.3713942308,
+          509394.8982979911
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1099,7 +1151,8 @@ window.BENCHMARK_DATA = {
           280431,
           280287,
           280287,
-          279991
+          279991,
+          279981
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1129,7 +1182,8 @@ window.BENCHMARK_DATA = {
           758382.1411830357,
           756968.15859375,
           757461.1646205357,
-          732352.3901041667
+          732352.3901041667,
+          364025.6571514423
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1156,7 +1210,8 @@ window.BENCHMARK_DATA = {
           68474,
           68474,
           68474,
-          68474
+          68474,
+          68496
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1266,6 +1321,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 07:06:16 2026 \u002B0100",
         "message": "perf: register file handles in a linked list instead of a concurrent dictionary per file (#1260)"
+      },
+      {
+        "sha": "8d5c18b466d819898ff8e2c1c73e65f1f98dfd89",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 07:25:26 2026 \u002B0100",
+        "message": "fix: refuse an exclusive stream on Linux and macOS while the file is open (#1262)"
       }
     ],
     "labels": [
@@ -1284,7 +1345,8 @@ window.BENCHMARK_DATA = {
       "47bc74cd",
       "712f009c",
       "35ebff5e",
-      "70cb8b3f"
+      "70cb8b3f",
+      "8d5c18b4"
     ],
     "datasets": [
       {
@@ -1306,7 +1368,8 @@ window.BENCHMARK_DATA = {
           2009.4695381164552,
           3700.397867475237,
           5189.448301587786,
-          4876.151696886335
+          4876.151696886335,
+          3171.143601826259
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1333,6 +1396,7 @@ window.BENCHMARK_DATA = {
           7184,
           7312,
           7312,
+          6800,
           6800
         ],
         "borderColor": "#63A2AC",
@@ -1363,7 +1427,8 @@ window.BENCHMARK_DATA = {
           2770.4625186920166,
           3581.409721883138,
           4697.295085362026,
-          4690.8671226501465
+          4690.8671226501465,
+          5032.942026265462
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1375,6 +1440,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          8344,
           8344,
           8344,
           8344,
@@ -1470,6 +1536,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 07:06:16 2026 \u002B0100",
         "message": "perf: register file handles in a linked list instead of a concurrent dictionary per file (#1260)"
+      },
+      {
+        "sha": "8d5c18b466d819898ff8e2c1c73e65f1f98dfd89",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 07:25:26 2026 \u002B0100",
+        "message": "fix: refuse an exclusive stream on Linux and macOS while the file is open (#1262)"
       }
     ],
     "labels": [
@@ -1483,7 +1555,8 @@ window.BENCHMARK_DATA = {
       "47bc74cd",
       "712f009c",
       "35ebff5e",
-      "70cb8b3f"
+      "70cb8b3f",
+      "8d5c18b4"
     ],
     "datasets": [
       {
@@ -1500,7 +1573,8 @@ window.BENCHMARK_DATA = {
           47636.60874720982,
           52304.856608072914,
           36800.685546875,
-          35721.57610212053
+          35721.57610212053,
+          50904.27627328726
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1522,7 +1596,8 @@ window.BENCHMARK_DATA = {
           207519,
           207102,
           207100,
-          206510
+          206510,
+          206508
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1547,7 +1622,8 @@ window.BENCHMARK_DATA = {
           123203.29949079241,
           111823.19934895834,
           109023.28606305804,
-          71307.83897181919
+          71307.83897181919,
+          95130.29674479166
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1566,6 +1642,7 @@ window.BENCHMARK_DATA = {
           334515,
           334515,
           334514,
+          334515,
           334515,
           334515,
           334515,
@@ -1649,6 +1726,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 07:06:16 2026 \u002B0100",
         "message": "perf: register file handles in a linked list instead of a concurrent dictionary per file (#1260)"
+      },
+      {
+        "sha": "8d5c18b466d819898ff8e2c1c73e65f1f98dfd89",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 07:25:26 2026 \u002B0100",
+        "message": "fix: refuse an exclusive stream on Linux and macOS while the file is open (#1262)"
       }
     ],
     "labels": [
@@ -1662,7 +1745,8 @@ window.BENCHMARK_DATA = {
       "47bc74cd",
       "712f009c",
       "35ebff5e",
-      "70cb8b3f"
+      "70cb8b3f",
+      "8d5c18b4"
     ],
     "datasets": [
       {
@@ -1679,7 +1763,8 @@ window.BENCHMARK_DATA = {
           2869.5454762776694,
           2425.479183959961,
           3679.6792327880858,
-          3396.2389842442103
+          3396.2389842442103,
+          2059.662282307943
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1694,6 +1779,7 @@ window.BENCHMARK_DATA = {
           2856,
           2856,
           2856,
+          1800,
           1800,
           1800,
           1800,
@@ -1726,7 +1812,8 @@ window.BENCHMARK_DATA = {
           1928.5013682047527,
           1307.732236735026,
           1885.4306041172572,
-          1800.3996058872767
+          1800.3996058872767,
+          1437.0707041422527
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1738,6 +1825,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          2616,
           2616,
           2616,
           2616,
@@ -1828,6 +1916,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 07:06:16 2026 \u002B0100",
         "message": "perf: register file handles in a linked list instead of a concurrent dictionary per file (#1260)"
+      },
+      {
+        "sha": "8d5c18b466d819898ff8e2c1c73e65f1f98dfd89",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 07:25:26 2026 \u002B0100",
+        "message": "fix: refuse an exclusive stream on Linux and macOS while the file is open (#1262)"
       }
     ],
     "labels": [
@@ -1841,7 +1935,8 @@ window.BENCHMARK_DATA = {
       "47bc74cd",
       "712f009c",
       "35ebff5e",
-      "70cb8b3f"
+      "70cb8b3f",
+      "8d5c18b4"
     ],
     "datasets": [
       {
@@ -1858,7 +1953,8 @@ window.BENCHMARK_DATA = {
           10514.22021484375,
           9593.791878255208,
           8120.008024088542,
-          8692.974772135416
+          8692.974772135416,
+          7635.512141927084
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1880,6 +1976,7 @@ window.BENCHMARK_DATA = {
           12289,
           12001,
           6465,
+          5873,
           5873
         ],
         "borderColor": "#63A2AC",
@@ -1905,7 +2002,8 @@ window.BENCHMARK_DATA = {
           4364.158063616072,
           8599.216552734375,
           8854.608154296875,
-          9169.908186848957
+          9169.908186848957,
+          11518.332779947918
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1926,6 +2024,7 @@ window.BENCHMARK_DATA = {
           16937,
           16936,
           16936,
+          16937,
           16937,
           16937
         ],
@@ -2007,6 +2106,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 07:06:16 2026 \u002B0100",
         "message": "perf: register file handles in a linked list instead of a concurrent dictionary per file (#1260)"
+      },
+      {
+        "sha": "8d5c18b466d819898ff8e2c1c73e65f1f98dfd89",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 07:25:26 2026 \u002B0100",
+        "message": "fix: refuse an exclusive stream on Linux and macOS while the file is open (#1262)"
       }
     ],
     "labels": [
@@ -2020,7 +2125,8 @@ window.BENCHMARK_DATA = {
       "47bc74cd",
       "712f009c",
       "35ebff5e",
-      "70cb8b3f"
+      "70cb8b3f",
+      "8d5c18b4"
     ],
     "datasets": [
       {
@@ -2037,7 +2143,8 @@ window.BENCHMARK_DATA = {
           109477.10708821614,
           107444.09563337054,
           106581.78267996652,
-          98897.78004807692
+          98897.78004807692,
+          125755.60393880209
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2059,7 +2166,8 @@ window.BENCHMARK_DATA = {
           413670,
           413254,
           264590,
-          263998
+          263998,
+          263999
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2084,7 +2192,8 @@ window.BENCHMARK_DATA = {
           39658.13432617187,
           39566.421638997395,
           67079.22284807477,
-          57130.38336588542
+          57130.38336588542,
+          73695.96166992188
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2100,6 +2209,7 @@ window.BENCHMARK_DATA = {
           418292,
           418292,
           418291,
+          418292,
           418292,
           418292,
           418292,
@@ -2186,6 +2296,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 07:06:16 2026 \u002B0100",
         "message": "perf: register file handles in a linked list instead of a concurrent dictionary per file (#1260)"
+      },
+      {
+        "sha": "8d5c18b466d819898ff8e2c1c73e65f1f98dfd89",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 07:25:26 2026 \u002B0100",
+        "message": "fix: refuse an exclusive stream on Linux and macOS while the file is open (#1262)"
       }
     ],
     "labels": [
@@ -2199,7 +2315,8 @@ window.BENCHMARK_DATA = {
       "47bc74cd",
       "712f009c",
       "35ebff5e",
-      "70cb8b3f"
+      "70cb8b3f",
+      "8d5c18b4"
     ],
     "datasets": [
       {
@@ -2216,7 +2333,8 @@ window.BENCHMARK_DATA = {
           49819.89513346354,
           49662.60712541853,
           24455.56306893485,
-          34317.15242513021
+          34317.15242513021,
+          34671.40150334285
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2238,6 +2356,7 @@ window.BENCHMARK_DATA = {
           52753,
           52881,
           52881,
+          52369,
           52369
         ],
         "borderColor": "#63A2AC",
@@ -2263,7 +2382,8 @@ window.BENCHMARK_DATA = {
           31028.694204477164,
           31826.098310198104,
           17561.10549316406,
-          22009.90234273275
+          22009.90234273275,
+          21973.543763224283
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2275,6 +2395,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          49760,
           49760,
           49760,
           49760,
@@ -2365,6 +2486,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 07:06:16 2026 \u002B0100",
         "message": "perf: register file handles in a linked list instead of a concurrent dictionary per file (#1260)"
+      },
+      {
+        "sha": "8d5c18b466d819898ff8e2c1c73e65f1f98dfd89",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 07:25:26 2026 \u002B0100",
+        "message": "fix: refuse an exclusive stream on Linux and macOS while the file is open (#1262)"
       }
     ],
     "labels": [
@@ -2378,7 +2505,8 @@ window.BENCHMARK_DATA = {
       "47bc74cd",
       "712f009c",
       "35ebff5e",
-      "70cb8b3f"
+      "70cb8b3f",
+      "8d5c18b4"
     ],
     "datasets": [
       {
@@ -2395,7 +2523,8 @@ window.BENCHMARK_DATA = {
           396864.94203404017,
           394537.67561848956,
           215335.28701171876,
-          280603.2873372396
+          280603.2873372396,
+          286750.1679338728
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2417,7 +2546,8 @@ window.BENCHMARK_DATA = {
           417310,
           415950,
           416190,
-          416686
+          416686,
+          417406
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2442,7 +2572,8 @@ window.BENCHMARK_DATA = {
           244068.99142252604,
           252447.49169921875,
           127410.20148577009,
-          170436.0555013021
+          170436.0555013021,
+          175631.88497488838
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2463,6 +2594,7 @@ window.BENCHMARK_DATA = {
           402209,
           402209,
           402210,
+          402209,
           402209,
           402209
         ],
@@ -2544,6 +2676,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 07:06:16 2026 \u002B0100",
         "message": "perf: register file handles in a linked list instead of a concurrent dictionary per file (#1260)"
+      },
+      {
+        "sha": "8d5c18b466d819898ff8e2c1c73e65f1f98dfd89",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 07:25:26 2026 \u002B0100",
+        "message": "fix: refuse an exclusive stream on Linux and macOS while the file is open (#1262)"
       }
     ],
     "labels": [
@@ -2557,7 +2695,8 @@ window.BENCHMARK_DATA = {
       "47bc74cd",
       "712f009c",
       "35ebff5e",
-      "70cb8b3f"
+      "70cb8b3f",
+      "8d5c18b4"
     ],
     "datasets": [
       {
@@ -2574,7 +2713,8 @@ window.BENCHMARK_DATA = {
           462903.69991629466,
           350680.27734375,
           278568.939453125,
-          196323.57513020834
+          196323.57513020834,
+          253193.5171875
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2596,6 +2736,7 @@ window.BENCHMARK_DATA = {
           267781,
           235813,
           235796,
+          170102,
           170102
         ],
         "borderColor": "#63A2AC",
@@ -2621,7 +2762,8 @@ window.BENCHMARK_DATA = {
           55910.799729567305,
           58304.14166666667,
           44288.996256510414,
-          45684.842447916664
+          45684.842447916664,
+          46832.411946614586
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2643,7 +2785,8 @@ window.BENCHMARK_DATA = {
           109177,
           109177,
           109177,
-          109176
+          109176,
+          109177
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
