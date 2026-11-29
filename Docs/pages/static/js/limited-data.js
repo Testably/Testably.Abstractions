@@ -30,6 +30,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 19:41:09 2026 \u002B0100",
         "message": "perf: create the parent directory of an initialized file only when it is missing (#1250)"
+      },
+      {
+        "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
+        "message": "ci: add benchmarks for realistic file system usage (#1247)"
       }
     ],
     "labels": [
@@ -37,7 +43,8 @@ window.BENCHMARK_DATA = {
       "8a973810",
       "d554fb35",
       "08688d5f",
-      "d6001d7d"
+      "d6001d7d",
+      "281bf1cc"
     ],
     "datasets": [
       {
@@ -48,7 +55,8 @@ window.BENCHMARK_DATA = {
           116557.3568359375,
           83024.0362141927,
           125978.25885881696,
-          112291.30416666667
+          112291.30416666667,
+          85516.76722935268
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -63,6 +71,7 @@ window.BENCHMARK_DATA = {
           114699,
           114699,
           113699,
+          113611,
           113611,
           113611
         ],
@@ -83,7 +92,8 @@ window.BENCHMARK_DATA = {
           118830.13169642857,
           70835.3853515625,
           117364.02378627232,
-          107761.44315592448
+          107761.44315592448,
+          72710.16807454427
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -99,6 +109,7 @@ window.BENCHMARK_DATA = {
           170700,
           170699,
           170700,
+          170699,
           170699
         ],
         "borderColor": "#A052B0",
@@ -143,6 +154,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 19:41:09 2026 \u002B0100",
         "message": "perf: create the parent directory of an initialized file only when it is missing (#1250)"
+      },
+      {
+        "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
+        "message": "ci: add benchmarks for realistic file system usage (#1247)"
       }
     ],
     "labels": [
@@ -150,7 +167,8 @@ window.BENCHMARK_DATA = {
       "8a973810",
       "d554fb35",
       "08688d5f",
-      "d6001d7d"
+      "d6001d7d",
+      "281bf1cc"
     ],
     "datasets": [
       {
@@ -161,7 +179,8 @@ window.BENCHMARK_DATA = {
           4362.400796450102,
           4460.491538492838,
           6410.253675333659,
-          7990.957745143345
+          7990.957745143345,
+          7125.18950007512
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -177,7 +196,8 @@ window.BENCHMARK_DATA = {
           6040,
           6040,
           6040,
-          6040
+          6040,
+          6072
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -196,7 +216,8 @@ window.BENCHMARK_DATA = {
           3280.531248855591,
           3144.2673482259115,
           4643.859964643206,
-          6850.7497767130535
+          6850.7497767130535,
+          6470.888131277902
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -208,6 +229,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4024,
           4024,
           4024,
           4024,
@@ -256,6 +278,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 19:41:09 2026 \u002B0100",
         "message": "perf: create the parent directory of an initialized file only when it is missing (#1250)"
+      },
+      {
+        "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
+        "message": "ci: add benchmarks for realistic file system usage (#1247)"
       }
     ],
     "labels": [
@@ -263,7 +291,8 @@ window.BENCHMARK_DATA = {
       "8a973810",
       "d554fb35",
       "08688d5f",
-      "d6001d7d"
+      "d6001d7d",
+      "281bf1cc"
     ],
     "datasets": [
       {
@@ -274,7 +303,8 @@ window.BENCHMARK_DATA = {
           4498.408233055701,
           4332.064102172852,
           6348.926529475621,
-          8761.940542093913
+          8761.940542093913,
+          7151.390664236887
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -290,7 +320,8 @@ window.BENCHMARK_DATA = {
           5720,
           5720,
           5720,
-          5720
+          5720,
+          5752
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -309,7 +340,8 @@ window.BENCHMARK_DATA = {
           4979.911379300631,
           4880.9429931640625,
           7203.838280359904,
-          11557.201964823405
+          11557.201964823405,
+          10265.361335167518
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -321,6 +353,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4344,
           4344,
           4344,
           4344,
@@ -369,6 +402,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 19:41:09 2026 \u002B0100",
         "message": "perf: create the parent directory of an initialized file only when it is missing (#1250)"
+      },
+      {
+        "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
+        "message": "ci: add benchmarks for realistic file system usage (#1247)"
       }
     ],
     "labels": [
@@ -376,7 +415,8 @@ window.BENCHMARK_DATA = {
       "8a973810",
       "d554fb35",
       "08688d5f",
-      "d6001d7d"
+      "d6001d7d",
+      "281bf1cc"
     ],
     "datasets": [
       {
@@ -387,7 +427,8 @@ window.BENCHMARK_DATA = {
           478755.91636439733,
           466292.928780692,
           705252.2022181919,
-          969562.2145647322
+          969562.2145647322,
+          680309.0935997596
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -403,7 +444,8 @@ window.BENCHMARK_DATA = {
           326950,
           326950,
           326953,
-          326958
+          326958,
+          326974
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -422,7 +464,8 @@ window.BENCHMARK_DATA = {
           191123.2173508864,
           182151.01782226562,
           287028.46168870194,
-          435919.858586238
+          435919.858586238,
+          284387.58111979166
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -438,7 +481,8 @@ window.BENCHMARK_DATA = {
           72136,
           72136,
           72138,
-          72138
+          72138,
+          72114
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -482,6 +526,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 19:41:09 2026 \u002B0100",
         "message": "perf: create the parent directory of an initialized file only when it is missing (#1250)"
+      },
+      {
+        "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
+        "message": "ci: add benchmarks for realistic file system usage (#1247)"
       }
     ],
     "labels": [
@@ -489,7 +539,8 @@ window.BENCHMARK_DATA = {
       "8a973810",
       "d554fb35",
       "08688d5f",
-      "d6001d7d"
+      "d6001d7d",
+      "281bf1cc"
     ],
     "datasets": [
       {
@@ -500,7 +551,8 @@ window.BENCHMARK_DATA = {
           490873.63127790176,
           477046.9509684245,
           716742.6134765625,
-          1004090.7448381697
+          1004090.7448381697,
+          693305.6254507211
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -516,7 +568,8 @@ window.BENCHMARK_DATA = {
           291349,
           291350,
           291352,
-          291356
+          291356,
+          291382
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -535,7 +588,8 @@ window.BENCHMARK_DATA = {
           369230.4501604353,
           358178.89114815847,
           523241.9098307292,
-          861299.5257161459
+          861299.5257161459,
+          526275.2681790865
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -551,7 +605,8 @@ window.BENCHMARK_DATA = {
           68498,
           68498,
           68501,
-          68501
+          68501,
+          68474
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -595,6 +650,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 19:41:09 2026 \u002B0100",
         "message": "perf: create the parent directory of an initialized file only when it is missing (#1250)"
+      },
+      {
+        "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
+        "message": "ci: add benchmarks for realistic file system usage (#1247)"
       }
     ],
     "labels": [
@@ -602,7 +663,8 @@ window.BENCHMARK_DATA = {
       "8a973810",
       "d554fb35",
       "08688d5f",
-      "d6001d7d"
+      "d6001d7d",
+      "281bf1cc"
     ],
     "datasets": [
       {
@@ -613,7 +675,8 @@ window.BENCHMARK_DATA = {
           4330.15598042806,
           4356.95914662679,
           4835.509000338041,
-          5329.926654052734
+          5329.926654052734,
+          4244.0099889119465
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -625,6 +688,7 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
+          16344,
           16344,
           16344,
           16344,
@@ -648,7 +712,8 @@ window.BENCHMARK_DATA = {
           3817.576567077637,
           3943.783376057943,
           5171.465235900879,
-          5079.625560215542
+          5079.625560215542,
+          3957.778362819127
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -664,7 +729,491 @@ window.BENCHMARK_DATA = {
           8344,
           8344,
           8344,
+          8344,
           8344
+        ],
+        "borderColor": "#A052B0",
+        "backgroundColor": "#A052B0",
+        "yAxisID": "y1",
+        "borderDash": [
+          5,
+          5
+        ],
+        "pointStyle": "triangle"
+      }
+    ]
+  },
+  "Chunks": {
+    "commits": [
+      {
+        "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
+        "message": "ci: add benchmarks for realistic file system usage (#1247)"
+      }
+    ],
+    "labels": [
+      "281bf1cc"
+    ],
+    "datasets": [
+      {
+        "label": "Testably time",
+        "unit": "ns",
+        "data": [
+          49987.863525390625
+        ],
+        "borderColor": "#63A2AC",
+        "backgroundColor": "#63A2AC",
+        "yAxisID": "y",
+        "borderDash": [],
+        "pointStyle": "circle"
+      },
+      {
+        "label": "Testably memory",
+        "unit": "b",
+        "data": [
+          214988
+        ],
+        "borderColor": "#63A2AC",
+        "backgroundColor": "#63A2AC",
+        "yAxisID": "y1",
+        "borderDash": [
+          5,
+          5
+        ],
+        "pointStyle": "triangle"
+      },
+      {
+        "label": "SystemIOAbstractions time",
+        "unit": "ns",
+        "data": [
+          64492.20703125
+        ],
+        "borderColor": "#A052B0",
+        "backgroundColor": "#A052B0",
+        "yAxisID": "y",
+        "borderDash": [],
+        "pointStyle": "circle"
+      },
+      {
+        "label": "SystemIOAbstractions memory",
+        "unit": "b",
+        "data": [
+          334515
+        ],
+        "borderColor": "#A052B0",
+        "backgroundColor": "#A052B0",
+        "yAxisID": "y1",
+        "borderDash": [
+          5,
+          5
+        ],
+        "pointStyle": "triangle"
+      }
+    ]
+  },
+  "Inspect": {
+    "commits": [
+      {
+        "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
+        "message": "ci: add benchmarks for realistic file system usage (#1247)"
+      }
+    ],
+    "labels": [
+      "281bf1cc"
+    ],
+    "datasets": [
+      {
+        "label": "Testably time",
+        "unit": "ns",
+        "data": [
+          2239.0643524169923
+        ],
+        "borderColor": "#63A2AC",
+        "backgroundColor": "#63A2AC",
+        "yAxisID": "y",
+        "borderDash": [],
+        "pointStyle": "circle"
+      },
+      {
+        "label": "Testably memory",
+        "unit": "b",
+        "data": [
+          2856
+        ],
+        "borderColor": "#63A2AC",
+        "backgroundColor": "#63A2AC",
+        "yAxisID": "y1",
+        "borderDash": [
+          5,
+          5
+        ],
+        "pointStyle": "triangle"
+      },
+      {
+        "label": "SystemIOAbstractions time",
+        "unit": "ns",
+        "data": [
+          980.2374857584635
+        ],
+        "borderColor": "#A052B0",
+        "backgroundColor": "#A052B0",
+        "yAxisID": "y",
+        "borderDash": [],
+        "pointStyle": "circle"
+      },
+      {
+        "label": "SystemIOAbstractions memory",
+        "unit": "b",
+        "data": [
+          2616
+        ],
+        "borderColor": "#A052B0",
+        "backgroundColor": "#A052B0",
+        "yAxisID": "y1",
+        "borderDash": [
+          5,
+          5
+        ],
+        "pointStyle": "triangle"
+      }
+    ]
+  },
+  "RoundTrip (Size=1024)": {
+    "commits": [
+      {
+        "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
+        "message": "ci: add benchmarks for realistic file system usage (#1247)"
+      }
+    ],
+    "labels": [
+      "281bf1cc"
+    ],
+    "datasets": [
+      {
+        "label": "Testably time",
+        "unit": "ns",
+        "data": [
+          15043.368896484375
+        ],
+        "borderColor": "#63A2AC",
+        "backgroundColor": "#63A2AC",
+        "yAxisID": "y",
+        "borderDash": [],
+        "pointStyle": "circle"
+      },
+      {
+        "label": "Testably memory",
+        "unit": "b",
+        "data": [
+          13393
+        ],
+        "borderColor": "#63A2AC",
+        "backgroundColor": "#63A2AC",
+        "yAxisID": "y1",
+        "borderDash": [
+          5,
+          5
+        ],
+        "pointStyle": "triangle"
+      },
+      {
+        "label": "SystemIOAbstractions time",
+        "unit": "ns",
+        "data": [
+          6427.530338541666
+        ],
+        "borderColor": "#A052B0",
+        "backgroundColor": "#A052B0",
+        "yAxisID": "y",
+        "borderDash": [],
+        "pointStyle": "circle"
+      },
+      {
+        "label": "SystemIOAbstractions memory",
+        "unit": "b",
+        "data": [
+          17302
+        ],
+        "borderColor": "#A052B0",
+        "backgroundColor": "#A052B0",
+        "yAxisID": "y1",
+        "borderDash": [
+          5,
+          5
+        ],
+        "pointStyle": "triangle"
+      }
+    ]
+  },
+  "RoundTrip (Size=65536)": {
+    "commits": [
+      {
+        "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
+        "message": "ci: add benchmarks for realistic file system usage (#1247)"
+      }
+    ],
+    "labels": [
+      "281bf1cc"
+    ],
+    "datasets": [
+      {
+        "label": "Testably time",
+        "unit": "ns",
+        "data": [
+          164375.10815429688
+        ],
+        "borderColor": "#63A2AC",
+        "backgroundColor": "#63A2AC",
+        "yAxisID": "y",
+        "borderDash": [],
+        "pointStyle": "circle"
+      },
+      {
+        "label": "Testably memory",
+        "unit": "b",
+        "data": [
+          414774
+        ],
+        "borderColor": "#63A2AC",
+        "backgroundColor": "#63A2AC",
+        "yAxisID": "y1",
+        "borderDash": [
+          5,
+          5
+        ],
+        "pointStyle": "triangle"
+      },
+      {
+        "label": "SystemIOAbstractions time",
+        "unit": "ns",
+        "data": [
+          63162.10939127604
+        ],
+        "borderColor": "#A052B0",
+        "backgroundColor": "#A052B0",
+        "yAxisID": "y",
+        "borderDash": [],
+        "pointStyle": "circle"
+      },
+      {
+        "label": "SystemIOAbstractions memory",
+        "unit": "b",
+        "data": [
+          418292
+        ],
+        "borderColor": "#A052B0",
+        "backgroundColor": "#A052B0",
+        "yAxisID": "y1",
+        "borderDash": [
+          5,
+          5
+        ],
+        "pointStyle": "triangle"
+      }
+    ]
+  },
+  "Initialize (N=10)": {
+    "commits": [
+      {
+        "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
+        "message": "ci: add benchmarks for realistic file system usage (#1247)"
+      }
+    ],
+    "labels": [
+      "281bf1cc"
+    ],
+    "datasets": [
+      {
+        "label": "Testably time",
+        "unit": "ns",
+        "data": [
+          43691.93149977464
+        ],
+        "borderColor": "#63A2AC",
+        "backgroundColor": "#63A2AC",
+        "yAxisID": "y",
+        "borderDash": [],
+        "pointStyle": "circle"
+      },
+      {
+        "label": "Testably memory",
+        "unit": "b",
+        "data": [
+          66753
+        ],
+        "borderColor": "#63A2AC",
+        "backgroundColor": "#63A2AC",
+        "yAxisID": "y1",
+        "borderDash": [
+          5,
+          5
+        ],
+        "pointStyle": "triangle"
+      },
+      {
+        "label": "SystemIOAbstractions time",
+        "unit": "ns",
+        "data": [
+          22490.56621500651
+        ],
+        "borderColor": "#A052B0",
+        "backgroundColor": "#A052B0",
+        "yAxisID": "y",
+        "borderDash": [],
+        "pointStyle": "circle"
+      },
+      {
+        "label": "SystemIOAbstractions memory",
+        "unit": "b",
+        "data": [
+          49760
+        ],
+        "borderColor": "#A052B0",
+        "backgroundColor": "#A052B0",
+        "yAxisID": "y1",
+        "borderDash": [
+          5,
+          5
+        ],
+        "pointStyle": "triangle"
+      }
+    ]
+  },
+  "Initialize (N=100)": {
+    "commits": [
+      {
+        "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
+        "message": "ci: add benchmarks for realistic file system usage (#1247)"
+      }
+    ],
+    "labels": [
+      "281bf1cc"
+    ],
+    "datasets": [
+      {
+        "label": "Testably time",
+        "unit": "ns",
+        "data": [
+          359237.49137369794
+        ],
+        "borderColor": "#63A2AC",
+        "backgroundColor": "#63A2AC",
+        "yAxisID": "y",
+        "borderDash": [],
+        "pointStyle": "circle"
+      },
+      {
+        "label": "Testably memory",
+        "unit": "b",
+        "data": [
+          459535
+        ],
+        "borderColor": "#63A2AC",
+        "backgroundColor": "#63A2AC",
+        "yAxisID": "y1",
+        "borderDash": [
+          5,
+          5
+        ],
+        "pointStyle": "triangle"
+      },
+      {
+        "label": "SystemIOAbstractions time",
+        "unit": "ns",
+        "data": [
+          175199.6931966146
+        ],
+        "borderColor": "#A052B0",
+        "backgroundColor": "#A052B0",
+        "yAxisID": "y",
+        "borderDash": [],
+        "pointStyle": "circle"
+      },
+      {
+        "label": "SystemIOAbstractions memory",
+        "unit": "b",
+        "data": [
+          402209
+        ],
+        "borderColor": "#A052B0",
+        "backgroundColor": "#A052B0",
+        "yAxisID": "y1",
+        "borderDash": [
+          5,
+          5
+        ],
+        "pointStyle": "triangle"
+      }
+    ]
+  },
+  "MoveTree": {
+    "commits": [
+      {
+        "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
+        "message": "ci: add benchmarks for realistic file system usage (#1247)"
+      }
+    ],
+    "labels": [
+      "281bf1cc"
+    ],
+    "datasets": [
+      {
+        "label": "Testably time",
+        "unit": "ns",
+        "data": [
+          1112368.59765625
+        ],
+        "borderColor": "#63A2AC",
+        "backgroundColor": "#63A2AC",
+        "yAxisID": "y",
+        "borderDash": [],
+        "pointStyle": "circle"
+      },
+      {
+        "label": "Testably memory",
+        "unit": "b",
+        "data": [
+          579548
+        ],
+        "borderColor": "#63A2AC",
+        "backgroundColor": "#63A2AC",
+        "yAxisID": "y1",
+        "borderDash": [
+          5,
+          5
+        ],
+        "pointStyle": "triangle"
+      },
+      {
+        "label": "SystemIOAbstractions time",
+        "unit": "ns",
+        "data": [
+          59514.357682291666
+        ],
+        "borderColor": "#A052B0",
+        "backgroundColor": "#A052B0",
+        "yAxisID": "y",
+        "borderDash": [],
+        "pointStyle": "circle"
+      },
+      {
+        "label": "SystemIOAbstractions memory",
+        "unit": "b",
+        "data": [
+          109178
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
