@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Diagnostics.CodeAnalysis;
-using System.Text.RegularExpressions;
 
 namespace Testably.Abstractions.Testing.Helpers;
 
@@ -9,14 +8,6 @@ namespace Testably.Abstractions.Testing.Helpers;
 /// </summary>
 internal static class FilePlatformIndependenceExtensions
 {
-	#pragma warning disable SYSLIB1045
-	#pragma warning disable MA0110
-	private static readonly Regex PathTransformRegex = new("^[a-zA-Z]:(?<path>.*)$",
-		RegexOptions.None,
-		TimeSpan.FromMilliseconds(1000));
-	#pragma warning restore MA0110
-	#pragma warning restore SYSLIB1045
-
 	/// <summary>
 	///     Normalizes the given path so that it works on all platforms.
 	/// </summary>
@@ -35,11 +26,33 @@ internal static class FilePlatformIndependenceExtensions
 					fileSystem.Execute.Path.DirectorySeparatorChar);
 		}
 
-		return PathTransformRegex
-			.Replace(path, "${path}")
+		return RemoveDriveLetter(path)
 			.Replace(fileSystem.Execute.Path.AltDirectorySeparatorChar,
 				fileSystem.Execute.Path.DirectorySeparatorChar);
 	}
+
+	/// <summary>
+	///     Removes a leading drive letter (e.g. <c>C:</c>), with the same semantics as the regex <c>^[a-zA-Z]:(?&lt;path&gt;.*)$</c>.
+	/// </summary>
+	private static string RemoveDriveLetter(string path)
+	{
+		if (path.Length < 2 || path[1] != ':' || !IsAsciiLetter(path[0]))
+		{
+			return path;
+		}
+
+		// `.` does not match a newline, but `$` also matches before a final newline.
+		int newLineIndex = path.IndexOf('\n', 2);
+		if (newLineIndex >= 0 && newLineIndex != path.Length - 1)
+		{
+			return path;
+		}
+
+		return path.Substring(2);
+	}
+
+	private static bool IsAsciiLetter(char c)
+		=> c is >= 'a' and <= 'z' or >= 'A' and <= 'Z';
 
 	/// <summary>
 	///     Normalizes the given path so that it works on all platforms.
