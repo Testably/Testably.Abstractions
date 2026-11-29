@@ -114,6 +114,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
         "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
+      },
+      {
+        "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
+        "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
       }
     ],
     "labels": [
@@ -135,7 +141,8 @@ window.BENCHMARK_DATA = {
       "70cb8b3f",
       "8d5c18b4",
       "3079559a",
-      "122b203f"
+      "122b203f",
+      "31962d6b"
     ],
     "datasets": [
       {
@@ -160,7 +167,8 @@ window.BENCHMARK_DATA = {
           44365.912817382814,
           29079.109436035156,
           40260.059309895834,
-          19645.400597205527
+          19645.400597205527,
+          37193.49668666295
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -190,7 +198,8 @@ window.BENCHMARK_DATA = {
           48145,
           48145,
           47488,
-          47425
+          47425,
+          47489
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -223,7 +232,8 @@ window.BENCHMARK_DATA = {
           110498.37377929688,
           76446.17185756138,
           114734.18225911459,
-          50714.55106608073
+          50714.55106608073,
+          108562.04222005208
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -253,7 +263,8 @@ window.BENCHMARK_DATA = {
           170700,
           170699,
           170699,
-          170698
+          170698,
+          170699
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -381,6 +392,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
         "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
+      },
+      {
+        "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
+        "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
       }
     ],
     "labels": [
@@ -402,7 +419,8 @@ window.BENCHMARK_DATA = {
       "70cb8b3f",
       "8d5c18b4",
       "3079559a",
-      "122b203f"
+      "122b203f",
+      "31962d6b"
     ],
     "datasets": [
       {
@@ -427,7 +445,8 @@ window.BENCHMARK_DATA = {
           3715.5713829627402,
           6328.705202542818,
           3931.3827689034597,
-          3850.0262189592636
+          3850.0262189592636,
+          4027.8762868245444
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -454,6 +473,7 @@ window.BENCHMARK_DATA = {
           5416,
           5272,
           5272,
+          4976,
           4976,
           4976,
           4976,
@@ -490,7 +510,8 @@ window.BENCHMARK_DATA = {
           4259.844130295974,
           6912.524069649832,
           4351.248570033482,
-          4229.158559945913
+          4229.158559945913,
+          4145.700256347656
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -502,6 +523,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4024,
           4024,
           4024,
           4024,
@@ -648,6 +670,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
         "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
+      },
+      {
+        "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
+        "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
       }
     ],
     "labels": [
@@ -669,7 +697,8 @@ window.BENCHMARK_DATA = {
       "70cb8b3f",
       "8d5c18b4",
       "3079559a",
-      "122b203f"
+      "122b203f",
+      "31962d6b"
     ],
     "datasets": [
       {
@@ -694,7 +723,8 @@ window.BENCHMARK_DATA = {
           3678.067927433894,
           5902.424163818359,
           3915.55411202567,
-          3808.3729945591517
+          3808.3729945591517,
+          4218.34368460519
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -721,6 +751,7 @@ window.BENCHMARK_DATA = {
           5096,
           4952,
           4952,
+          4656,
           4656,
           4656,
           4656,
@@ -757,7 +788,8 @@ window.BENCHMARK_DATA = {
           6662.042137732873,
           10297.772453894982,
           6670.365616861979,
-          6494.2589765276225
+          6494.2589765276225,
+          6526.3597462972
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -769,6 +801,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4344,
           4344,
           4344,
           4344,
@@ -915,6 +948,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
         "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
+      },
+      {
+        "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
+        "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
       }
     ],
     "labels": [
@@ -936,7 +975,8 @@ window.BENCHMARK_DATA = {
       "70cb8b3f",
       "8d5c18b4",
       "3079559a",
-      "122b203f"
+      "122b203f",
+      "31962d6b"
     ],
     "datasets": [
       {
@@ -961,7 +1001,8 @@ window.BENCHMARK_DATA = {
           879934.4210379465,
           505538.66180889425,
           713929.7262834822,
-          888916.5775240385
+          888916.5775240385,
+          634275.990234375
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -991,7 +1032,8 @@ window.BENCHMARK_DATA = {
           315581,
           315581,
           315581,
-          315581
+          315581,
+          315577
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1024,7 +1066,8 @@ window.BENCHMARK_DATA = {
           399269.90985576925,
           191162.18763950892,
           291894.67893629806,
-          428196.55572916666
+          428196.55572916666,
+          187606.4418247768
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1054,6 +1097,7 @@ window.BENCHMARK_DATA = {
           72114,
           72145,
           72105,
+          72114,
           72114
         ],
         "borderColor": "#A052B0",
@@ -1182,6 +1226,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
         "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
+      },
+      {
+        "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
+        "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
       }
     ],
     "labels": [
@@ -1203,7 +1253,8 @@ window.BENCHMARK_DATA = {
       "70cb8b3f",
       "8d5c18b4",
       "3079559a",
-      "122b203f"
+      "122b203f",
+      "31962d6b"
     ],
     "datasets": [
       {
@@ -1228,7 +1279,8 @@ window.BENCHMARK_DATA = {
           898288.3713942308,
           509394.8982979911,
           717082.735952524,
-          888275.3220402644
+          888275.3220402644,
+          645510.9989483173
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1258,7 +1310,8 @@ window.BENCHMARK_DATA = {
           279991,
           279981,
           279989,
-          279991
+          279991,
+          279987
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1291,7 +1344,8 @@ window.BENCHMARK_DATA = {
           732352.3901041667,
           364025.6571514423,
           530192.6920572916,
-          738012.4827473959
+          738012.4827473959,
+          388603.2978515625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1321,6 +1375,7 @@ window.BENCHMARK_DATA = {
           68474,
           68496,
           68464,
+          68474,
           68474
         ],
         "borderColor": "#A052B0",
@@ -1449,6 +1504,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
         "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
+      },
+      {
+        "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
+        "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
       }
     ],
     "labels": [
@@ -1470,7 +1531,8 @@ window.BENCHMARK_DATA = {
       "70cb8b3f",
       "8d5c18b4",
       "3079559a",
-      "122b203f"
+      "122b203f",
+      "31962d6b"
     ],
     "datasets": [
       {
@@ -1495,7 +1557,8 @@ window.BENCHMARK_DATA = {
           4876.151696886335,
           3171.143601826259,
           1233.0625038146973,
-          1606.9934069315593
+          1606.9934069315593,
+          1488.1727155049641
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1524,6 +1587,7 @@ window.BENCHMARK_DATA = {
           7312,
           6800,
           6800,
+          6144,
           6144,
           6144
         ],
@@ -1558,7 +1622,8 @@ window.BENCHMARK_DATA = {
           4690.8671226501465,
           5032.942026265462,
           3944.5932174682616,
-          5804.513086591448
+          5804.513086591448,
+          5057.932474772136
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1570,6 +1635,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          8344,
           8344,
           8344,
           8344,
@@ -1686,6 +1752,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
         "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
+      },
+      {
+        "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
+        "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
       }
     ],
     "labels": [
@@ -1702,7 +1774,8 @@ window.BENCHMARK_DATA = {
       "70cb8b3f",
       "8d5c18b4",
       "3079559a",
-      "122b203f"
+      "122b203f",
+      "31962d6b"
     ],
     "datasets": [
       {
@@ -1722,7 +1795,8 @@ window.BENCHMARK_DATA = {
           35721.57610212053,
           50904.27627328726,
           36596.77765764509,
-          29993.291080729166
+          29993.291080729166,
+          32967.83802083333
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1747,7 +1821,8 @@ window.BENCHMARK_DATA = {
           206510,
           206508,
           206510,
-          206510
+          206510,
+          206507
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1775,7 +1850,8 @@ window.BENCHMARK_DATA = {
           71307.83897181919,
           95130.29674479166,
           71991.53932542067,
-          49877.96009114583
+          49877.96009114583,
+          54008.2578125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1800,7 +1876,8 @@ window.BENCHMARK_DATA = {
           334515,
           334515,
           334515,
-          334513
+          334513,
+          334515
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1898,6 +1975,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
         "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
+      },
+      {
+        "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
+        "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
       }
     ],
     "labels": [
@@ -1914,7 +1997,8 @@ window.BENCHMARK_DATA = {
       "70cb8b3f",
       "8d5c18b4",
       "3079559a",
-      "122b203f"
+      "122b203f",
+      "31962d6b"
     ],
     "datasets": [
       {
@@ -1934,7 +2018,8 @@ window.BENCHMARK_DATA = {
           3396.2389842442103,
           2059.662282307943,
           2577.579823811849,
-          2385.9879216512045
+          2385.9879216512045,
+          2251.4211523873464
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1949,6 +2034,7 @@ window.BENCHMARK_DATA = {
           2856,
           2856,
           2856,
+          1800,
           1800,
           1800,
           1800,
@@ -1987,7 +2073,8 @@ window.BENCHMARK_DATA = {
           1800.3996058872767,
           1437.0707041422527,
           1387.7786451067243,
-          1371.6072474888392
+          1371.6072474888392,
+          1356.097392155574
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1999,6 +2086,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          2616,
           2616,
           2616,
           2616,
@@ -2110,6 +2198,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
         "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
+      },
+      {
+        "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
+        "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
       }
     ],
     "labels": [
@@ -2126,7 +2220,8 @@ window.BENCHMARK_DATA = {
       "70cb8b3f",
       "8d5c18b4",
       "3079559a",
-      "122b203f"
+      "122b203f",
+      "31962d6b"
     ],
     "datasets": [
       {
@@ -2146,7 +2241,8 @@ window.BENCHMARK_DATA = {
           8692.974772135416,
           7635.512141927084,
           10023.253759765625,
-          5694.222998046875
+          5694.222998046875,
+          7328.8393961588545
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2168,6 +2264,7 @@ window.BENCHMARK_DATA = {
           12289,
           12001,
           6465,
+          5873,
           5873,
           5873,
           5873,
@@ -2199,7 +2296,8 @@ window.BENCHMARK_DATA = {
           9169.908186848957,
           11518.332779947918,
           6653.677095853365,
-          11000.516292317709
+          11000.516292317709,
+          4334.378275553386
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2224,7 +2322,8 @@ window.BENCHMARK_DATA = {
           16937,
           16937,
           17465,
-          17257
+          17257,
+          17513
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2322,6 +2421,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
         "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
+      },
+      {
+        "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
+        "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
       }
     ],
     "labels": [
@@ -2338,7 +2443,8 @@ window.BENCHMARK_DATA = {
       "70cb8b3f",
       "8d5c18b4",
       "3079559a",
-      "122b203f"
+      "122b203f",
+      "31962d6b"
     ],
     "datasets": [
       {
@@ -2358,7 +2464,8 @@ window.BENCHMARK_DATA = {
           98897.78004807692,
           125755.60393880209,
           101196.07709209736,
-          78873.31378580729
+          78873.31378580729,
+          77816.65520368304
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2383,7 +2490,8 @@ window.BENCHMARK_DATA = {
           263998,
           263999,
           263998,
-          263997
+          263997,
+          263988
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2411,7 +2519,8 @@ window.BENCHMARK_DATA = {
           57130.38336588542,
           73695.96166992188,
           61413.79165039062,
-          56434.30522460937
+          56434.30522460937,
+          40227.2967703683
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2436,6 +2545,7 @@ window.BENCHMARK_DATA = {
           418292,
           418292,
           418292,
+          418291,
           418291
         ],
         "borderColor": "#A052B0",
@@ -2534,6 +2644,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
         "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
+      },
+      {
+        "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
+        "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
       }
     ],
     "labels": [
@@ -2550,7 +2666,8 @@ window.BENCHMARK_DATA = {
       "70cb8b3f",
       "8d5c18b4",
       "3079559a",
-      "122b203f"
+      "122b203f",
+      "31962d6b"
     ],
     "datasets": [
       {
@@ -2570,7 +2687,8 @@ window.BENCHMARK_DATA = {
           34317.15242513021,
           34671.40150334285,
           42882.76402994792,
-          33471.64412144252
+          33471.64412144252,
+          25740.822581699915
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2595,7 +2713,8 @@ window.BENCHMARK_DATA = {
           52369,
           52369,
           51713,
-          51713
+          51713,
+          51712
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2623,7 +2742,8 @@ window.BENCHMARK_DATA = {
           22009.90234273275,
           21973.543763224283,
           28048.346868896486,
-          21479.945914713542
+          21479.945914713542,
+          27614.65373433431
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2635,6 +2755,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          49760,
           49760,
           49760,
           49760,
@@ -2746,6 +2867,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
         "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
+      },
+      {
+        "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
+        "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
       }
     ],
     "labels": [
@@ -2762,7 +2889,8 @@ window.BENCHMARK_DATA = {
       "70cb8b3f",
       "8d5c18b4",
       "3079559a",
-      "122b203f"
+      "122b203f",
+      "31962d6b"
     ],
     "datasets": [
       {
@@ -2782,7 +2910,8 @@ window.BENCHMARK_DATA = {
           280603.2873372396,
           286750.1679338728,
           346740.9656808036,
-          283493.7646158854
+          283493.7646158854,
+          212072.20567908653
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2807,7 +2936,8 @@ window.BENCHMARK_DATA = {
           416686,
           417406,
           416696,
-          415736
+          415736,
+          415393
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2835,7 +2965,8 @@ window.BENCHMARK_DATA = {
           170436.0555013021,
           175631.88497488838,
           215804.7359375,
-          168958.7169189453
+          168958.7169189453,
+          225439.7198404948
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2856,6 +2987,7 @@ window.BENCHMARK_DATA = {
           402209,
           402209,
           402210,
+          402209,
           402209,
           402209,
           402209,
@@ -2958,6 +3090,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
         "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
+      },
+      {
+        "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
+        "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
       }
     ],
     "labels": [
@@ -2974,7 +3112,8 @@ window.BENCHMARK_DATA = {
       "70cb8b3f",
       "8d5c18b4",
       "3079559a",
-      "122b203f"
+      "122b203f",
+      "31962d6b"
     ],
     "datasets": [
       {
@@ -2994,7 +3133,8 @@ window.BENCHMARK_DATA = {
           196323.57513020834,
           253193.5171875,
           261901.076953125,
-          304941.78782552085
+          304941.78782552085,
+          266158.9329427083
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3019,7 +3159,8 @@ window.BENCHMARK_DATA = {
           170102,
           170102,
           170102,
-          139334
+          139334,
+          139332
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3047,7 +3188,8 @@ window.BENCHMARK_DATA = {
           45684.842447916664,
           46832.411946614586,
           53526.6845703125,
-          79144.1765625
+          79144.1765625,
+          61682.696965144234
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3070,6 +3212,7 @@ window.BENCHMARK_DATA = {
           109177,
           109177,
           109176,
+          109177,
           109177,
           109177,
           109177
