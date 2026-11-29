@@ -523,6 +523,21 @@ internal sealed class InMemoryStorage : IStorage
 		Func<IStorageLocation, MockFileSystem, IStorageContainer> containerGenerator,
 		IFileSystemExtensibility? fileSystemExtensibility = null)
 	{
+		// The closure of `GetOrAdd` is allocated when the method is entered, so an existing container is looked up
+		// before.
+		if (_containers.TryGetValue(location, out IStorageContainer? existingContainer))
+		{
+			return existingContainer;
+		}
+
+		return AddContainer(location, containerGenerator, fileSystemExtensibility);
+	}
+
+	private IStorageContainer AddContainer(
+		IStorageLocation location,
+		Func<IStorageLocation, MockFileSystem, IStorageContainer> containerGenerator,
+		IFileSystemExtensibility? fileSystemExtensibility)
+	{
 		ChangeDescription? fileSystemChange = null;
 		IStorageContainer container = _containers.GetOrAdd(location,
 			loc =>

@@ -12,6 +12,17 @@ internal sealed class InMemoryLocation : IStorageLocation
 
 	private readonly string _key;
 
+	/// <summary>
+	///     Marks a location without parent in <see cref="_parent" />.
+	/// </summary>
+	private static readonly object NoParent = new();
+
+	/// <summary>
+	///     The parent is requested several times per created file, so it is resolved only once. A single field keeps
+	///     the cache consistent without a lock.
+	/// </summary>
+	private object? _parent;
+
 	private InMemoryLocation(
 		MockFileSystem fileSystem,
 		IStorageDrive? drive,
@@ -40,8 +51,9 @@ internal sealed class InMemoryLocation : IStorageLocation
 		string? driveName = drive is DriveInfoMock driveInfo ? driveInfo.GetName() : drive?.Name;
 		IsRooted = string.Equals(driveName, fullPath,
 			           StringComparison.OrdinalIgnoreCase) ||
-		           string.Equals(driveName?.Substring(1), fullPath,
-			           StringComparison.OrdinalIgnoreCase);
+		           (driveName?.Length == fullPath.Length + 1 &&
+		            string.Compare(driveName, 1, fullPath, 0, fullPath.Length,
+			            StringComparison.OrdinalIgnoreCase) == 0);
 		FriendlyName = friendlyName;
 		Drive = drive;
 	}
@@ -94,6 +106,12 @@ internal sealed class InMemoryLocation : IStorageLocation
 
 	/// <inheritdoc cref="IStorageLocation.GetParent()" />
 	public IStorageLocation? GetParent()
+	{
+		_parent ??= (object?)ResolveParent() ?? NoParent;
+		return _parent as IStorageLocation;
+	}
+
+	private IStorageLocation? ResolveParent()
 	{
 		string fullPathWithoutTrailingSeparator = FullPath
 			.TrimEnd(_fileSystem.Path.DirectorySeparatorChar);
