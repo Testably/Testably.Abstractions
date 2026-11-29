@@ -150,6 +150,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
         "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
+      },
+      {
+        "sha": "5f68db4be40115beab8a308d14694c28f2c87c14",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
+        "message": "perf: store property statistics as values (#1267)"
       }
     ],
     "labels": [
@@ -177,7 +183,8 @@ window.BENCHMARK_DATA = {
       "6570ec40",
       "f80be137",
       "709ecbd2",
-      "2bcdf922"
+      "2bcdf922",
+      "5f68db4b"
     ],
     "datasets": [
       {
@@ -208,7 +215,8 @@ window.BENCHMARK_DATA = {
           34946.02021484375,
           32549.880769856773,
           21187.82990722656,
-          21767.322910853796
+          21767.322910853796,
+          32687.614510091145
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -244,7 +252,8 @@ window.BENCHMARK_DATA = {
           44000,
           43025,
           43025,
-          42496
+          42496,
+          42497
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -283,7 +292,8 @@ window.BENCHMARK_DATA = {
           115365.59695870536,
           106481.60741373697,
           74198.19776204428,
-          95311.07585797991
+          95311.07585797991,
+          112987.68293108259
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -319,7 +329,8 @@ window.BENCHMARK_DATA = {
           170699,
           170699,
           170699,
-          170699
+          170699,
+          170700
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -483,6 +494,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
         "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
+      },
+      {
+        "sha": "5f68db4be40115beab8a308d14694c28f2c87c14",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
+        "message": "perf: store property statistics as values (#1267)"
       }
     ],
     "labels": [
@@ -510,7 +527,8 @@ window.BENCHMARK_DATA = {
       "6570ec40",
       "f80be137",
       "709ecbd2",
-      "2bcdf922"
+      "2bcdf922",
+      "5f68db4b"
     ],
     "datasets": [
       {
@@ -541,7 +559,8 @@ window.BENCHMARK_DATA = {
           5964.152328491211,
           4496.441680908203,
           3376.952662876674,
-          5118.036198933919
+          5118.036198933919,
+          4823.082503255208
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -575,6 +594,7 @@ window.BENCHMARK_DATA = {
           4976,
           4976,
           4832,
+          4488,
           4488,
           4488,
           4488
@@ -616,7 +636,8 @@ window.BENCHMARK_DATA = {
           5785.510427621694,
           4098.2916015625,
           3107.892830403646,
-          5723.4682050432475
+          5723.4682050432475,
+          3554.3106219951924
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -628,6 +649,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4024,
           4024,
           4024,
           4024,
@@ -816,6 +838,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
         "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
+      },
+      {
+        "sha": "5f68db4be40115beab8a308d14694c28f2c87c14",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
+        "message": "perf: store property statistics as values (#1267)"
       }
     ],
     "labels": [
@@ -843,7 +871,8 @@ window.BENCHMARK_DATA = {
       "6570ec40",
       "f80be137",
       "709ecbd2",
-      "2bcdf922"
+      "2bcdf922",
+      "5f68db4b"
     ],
     "datasets": [
       {
@@ -874,7 +903,8 @@ window.BENCHMARK_DATA = {
           6195.0357032189,
           4207.531780536358,
           3318.75051007952,
-          5057.129856989934
+          5057.129856989934,
+          4002.3312639508927
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -908,6 +938,7 @@ window.BENCHMARK_DATA = {
           4656,
           4656,
           4512,
+          4040,
           4040,
           4040,
           4040
@@ -949,7 +980,8 @@ window.BENCHMARK_DATA = {
           9801.028240497295,
           6711.696313476563,
           4815.63177054269,
-          9344.01366780599
+          9344.01366780599,
+          5738.231039864676
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -961,6 +993,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4344,
           4344,
           4344,
           4344,
@@ -1149,6 +1182,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
         "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
+      },
+      {
+        "sha": "5f68db4be40115beab8a308d14694c28f2c87c14",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
+        "message": "perf: store property statistics as values (#1267)"
       }
     ],
     "labels": [
@@ -1176,7 +1215,8 @@ window.BENCHMARK_DATA = {
       "6570ec40",
       "f80be137",
       "709ecbd2",
-      "2bcdf922"
+      "2bcdf922",
+      "5f68db4b"
     ],
     "datasets": [
       {
@@ -1207,7 +1247,8 @@ window.BENCHMARK_DATA = {
           676099.0417131697,
           866701.5188337053,
           877866.0052734375,
-          496497.2950520833
+          496497.2950520833,
+          873561.7243088942
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1241,6 +1282,7 @@ window.BENCHMARK_DATA = {
           315577,
           315577,
           309889,
+          274697,
           274697,
           274697,
           274697
@@ -1282,7 +1324,8 @@ window.BENCHMARK_DATA = {
           229693.60911458332,
           327720.11944110575,
           320345.6317608173,
-          153582.60638020834
+          153582.60638020834,
+          314974.00615985575
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1318,7 +1361,8 @@ window.BENCHMARK_DATA = {
           72112,
           72114,
           72112,
-          72104
+          72104,
+          72114
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1482,6 +1526,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
         "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
+      },
+      {
+        "sha": "5f68db4be40115beab8a308d14694c28f2c87c14",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
+        "message": "perf: store property statistics as values (#1267)"
       }
     ],
     "labels": [
@@ -1509,7 +1559,8 @@ window.BENCHMARK_DATA = {
       "6570ec40",
       "f80be137",
       "709ecbd2",
-      "2bcdf922"
+      "2bcdf922",
+      "5f68db4b"
     ],
     "datasets": [
       {
@@ -1540,7 +1591,8 @@ window.BENCHMARK_DATA = {
           673750.7804129465,
           823689.1897135417,
           856945.4383138021,
-          480534.578515625
+          480534.578515625,
+          860897.6379743303
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1576,7 +1628,8 @@ window.BENCHMARK_DATA = {
           274298,
           223139,
           223139,
-          223138
+          223138,
+          223139
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1615,7 +1668,8 @@ window.BENCHMARK_DATA = {
           469222.357421875,
           679933.9761117789,
           659880.1121651785,
-          313851.26682692306
+          313851.26682692306,
+          662423.3586774553
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1651,7 +1705,8 @@ window.BENCHMARK_DATA = {
           68474,
           68474,
           68474,
-          68467
+          68467,
+          68474
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1815,6 +1870,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
         "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
+      },
+      {
+        "sha": "5f68db4be40115beab8a308d14694c28f2c87c14",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
+        "message": "perf: store property statistics as values (#1267)"
       }
     ],
     "labels": [
@@ -1842,7 +1903,8 @@ window.BENCHMARK_DATA = {
       "6570ec40",
       "f80be137",
       "709ecbd2",
-      "2bcdf922"
+      "2bcdf922",
+      "5f68db4b"
     ],
     "datasets": [
       {
@@ -1873,7 +1935,8 @@ window.BENCHMARK_DATA = {
           840.0977745056152,
           1497.660494486491,
           1166.6768140157064,
-          1442.6878023783365
+          1442.6878023783365,
+          1413.983209101359
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1906,6 +1969,7 @@ window.BENCHMARK_DATA = {
           6144,
           6144,
           6144,
+          6088,
           6088,
           6088,
           6088,
@@ -1948,7 +2012,8 @@ window.BENCHMARK_DATA = {
           3060.9971256256104,
           5300.32666179112,
           3954.768149784633,
-          5441.258261460524
+          5441.258261460524,
+          5311.877397664388
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1960,6 +2025,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          8344,
           8344,
           8344,
           8344,
@@ -2118,6 +2184,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
         "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
+      },
+      {
+        "sha": "5f68db4be40115beab8a308d14694c28f2c87c14",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
+        "message": "perf: store property statistics as values (#1267)"
       }
     ],
     "labels": [
@@ -2140,7 +2212,8 @@ window.BENCHMARK_DATA = {
       "6570ec40",
       "f80be137",
       "709ecbd2",
-      "2bcdf922"
+      "2bcdf922",
+      "5f68db4b"
     ],
     "datasets": [
       {
@@ -2166,7 +2239,8 @@ window.BENCHMARK_DATA = {
           46352.31201171875,
           44262.86880258413,
           33816.83760579427,
-          55406.753580729164
+          55406.753580729164,
+          45225.253743489586
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2194,6 +2268,7 @@ window.BENCHMARK_DATA = {
           206510,
           206507,
           206507,
+          206395,
           206395,
           206395,
           206395,
@@ -2231,7 +2306,8 @@ window.BENCHMARK_DATA = {
           121667.60579427083,
           89255.35017903645,
           71142.72021484375,
-          98389.69737025669
+          98389.69737025669,
+          114887.35180664062
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2262,6 +2338,7 @@ window.BENCHMARK_DATA = {
           334515,
           334515,
           334514,
+          334515,
           334515
         ],
         "borderColor": "#A052B0",
@@ -2396,6 +2473,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
         "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
+      },
+      {
+        "sha": "5f68db4be40115beab8a308d14694c28f2c87c14",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
+        "message": "perf: store property statistics as values (#1267)"
       }
     ],
     "labels": [
@@ -2418,7 +2501,8 @@ window.BENCHMARK_DATA = {
       "6570ec40",
       "f80be137",
       "709ecbd2",
-      "2bcdf922"
+      "2bcdf922",
+      "5f68db4b"
     ],
     "datasets": [
       {
@@ -2444,7 +2528,8 @@ window.BENCHMARK_DATA = {
           1864.189117940267,
           2065.744534301758,
           2328.238880411784,
-          2440.356969393217
+          2440.356969393217,
+          1259.7991808377778
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2475,7 +2560,8 @@ window.BENCHMARK_DATA = {
           1720,
           1720,
           1648,
-          1648
+          1648,
+          1552
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2509,7 +2595,8 @@ window.BENCHMARK_DATA = {
           1506.275827026367,
           1425.3048945835658,
           1488.0313885028545,
-          1919.1144175211589
+          1919.1144175211589,
+          1434.682856968471
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2521,6 +2608,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          2616,
           2616,
           2616,
           2616,
@@ -2674,6 +2762,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
         "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
+      },
+      {
+        "sha": "5f68db4be40115beab8a308d14694c28f2c87c14",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
+        "message": "perf: store property statistics as values (#1267)"
       }
     ],
     "labels": [
@@ -2696,7 +2790,8 @@ window.BENCHMARK_DATA = {
       "6570ec40",
       "f80be137",
       "709ecbd2",
-      "2bcdf922"
+      "2bcdf922",
+      "5f68db4b"
     ],
     "datasets": [
       {
@@ -2722,7 +2817,8 @@ window.BENCHMARK_DATA = {
           7443.914290364583,
           9364.806982421875,
           9612.169368489584,
-          10892.806111653646
+          10892.806111653646,
+          6299.555794270834
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2753,6 +2849,7 @@ window.BENCHMARK_DATA = {
           4529,
           4529,
           4529,
+          4409,
           4409
         ],
         "borderColor": "#63A2AC",
@@ -2787,7 +2884,8 @@ window.BENCHMARK_DATA = {
           7695.156070963541,
           6464.861226399739,
           5755.9603271484375,
-          8399.095735677083
+          8399.095735677083,
+          8707.46630859375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2818,6 +2916,7 @@ window.BENCHMARK_DATA = {
           16937,
           16937,
           17465,
+          16937,
           16937
         ],
         "borderColor": "#A052B0",
@@ -2952,6 +3051,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
         "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
+      },
+      {
+        "sha": "5f68db4be40115beab8a308d14694c28f2c87c14",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
+        "message": "perf: store property statistics as values (#1267)"
       }
     ],
     "labels": [
@@ -2974,7 +3079,8 @@ window.BENCHMARK_DATA = {
       "6570ec40",
       "f80be137",
       "709ecbd2",
-      "2bcdf922"
+      "2bcdf922",
+      "5f68db4b"
     ],
     "datasets": [
       {
@@ -3000,7 +3106,8 @@ window.BENCHMARK_DATA = {
           96389.49268391928,
           116681.0487467448,
           94733.07599283854,
-          114198.22814941406
+          114198.22814941406,
+          73310.93243815104
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3031,6 +3138,7 @@ window.BENCHMARK_DATA = {
           198197,
           198197,
           198197,
+          198077,
           198077
         ],
         "borderColor": "#63A2AC",
@@ -3065,7 +3173,8 @@ window.BENCHMARK_DATA = {
           58008.13960148738,
           71393.23671875,
           56436.42396647135,
-          75062.06154087612
+          75062.06154087612,
+          64836.68076171875
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3093,6 +3202,7 @@ window.BENCHMARK_DATA = {
           418291,
           418291,
           418291,
+          418292,
           418292,
           418292,
           418292,
@@ -3230,6 +3340,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
         "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
+      },
+      {
+        "sha": "5f68db4be40115beab8a308d14694c28f2c87c14",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
+        "message": "perf: store property statistics as values (#1267)"
       }
     ],
     "labels": [
@@ -3252,7 +3368,8 @@ window.BENCHMARK_DATA = {
       "6570ec40",
       "f80be137",
       "709ecbd2",
-      "2bcdf922"
+      "2bcdf922",
+      "5f68db4b"
     ],
     "datasets": [
       {
@@ -3278,7 +3395,8 @@ window.BENCHMARK_DATA = {
           32955.64161464146,
           35587.812526157926,
           19494.515454973494,
-          18053.528505765476
+          18053.528505765476,
+          28242.637958233172
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3309,6 +3427,7 @@ window.BENCHMARK_DATA = {
           45072,
           45072,
           45072,
+          44192,
           44192
         ],
         "borderColor": "#63A2AC",
@@ -3343,7 +3462,8 @@ window.BENCHMARK_DATA = {
           30889.9495980399,
           33800.77888590495,
           18284.338813194863,
-          17240.70937347412
+          17240.70937347412,
+          34886.195024762834
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3355,6 +3475,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          49760,
           49760,
           49760,
           49760,
@@ -3508,6 +3629,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
         "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
+      },
+      {
+        "sha": "5f68db4be40115beab8a308d14694c28f2c87c14",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
+        "message": "perf: store property statistics as values (#1267)"
       }
     ],
     "labels": [
@@ -3530,7 +3657,8 @@ window.BENCHMARK_DATA = {
       "6570ec40",
       "f80be137",
       "709ecbd2",
-      "2bcdf922"
+      "2bcdf922",
+      "5f68db4b"
     ],
     "datasets": [
       {
@@ -3556,7 +3684,8 @@ window.BENCHMARK_DATA = {
           262278.9300292969,
           281582.0123046875,
           161062.60510253906,
-          148500.36748395648
+          148500.36748395648,
+          226282.6029750279
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3587,7 +3716,8 @@ window.BENCHMARK_DATA = {
           355042,
           355186,
           355185,
-          341353
+          341353,
+          343321
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3621,7 +3751,8 @@ window.BENCHMARK_DATA = {
           243447.0541294643,
           264213.1951032366,
           140902.36341271034,
-          131891.36563546318
+          131891.36563546318,
+          282376.510811942
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3652,7 +3783,8 @@ window.BENCHMARK_DATA = {
           402209,
           402210,
           402209,
-          402209
+          402209,
+          402210
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3786,6 +3918,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
         "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
+      },
+      {
+        "sha": "5f68db4be40115beab8a308d14694c28f2c87c14",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
+        "message": "perf: store property statistics as values (#1267)"
       }
     ],
     "labels": [
@@ -3808,7 +3946,8 @@ window.BENCHMARK_DATA = {
       "6570ec40",
       "f80be137",
       "709ecbd2",
-      "2bcdf922"
+      "2bcdf922",
+      "5f68db4b"
     ],
     "datasets": [
       {
@@ -3834,7 +3973,8 @@ window.BENCHMARK_DATA = {
           119693.724609375,
           133816.90924479166,
           118308.873046875,
-          134148.8046875
+          134148.8046875,
+          148711.9425455729
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3865,6 +4005,7 @@ window.BENCHMARK_DATA = {
           133585,
           133604,
           133585,
+          133612,
           133612
         ],
         "borderColor": "#63A2AC",
@@ -3899,7 +4040,8 @@ window.BENCHMARK_DATA = {
           56593.947916666664,
           48836.384765625,
           46740.65087890625,
-          46699.42565104167
+          46699.42565104167,
+          63406.99713541667
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3930,7 +4072,8 @@ window.BENCHMARK_DATA = {
           109177,
           109177,
           109177,
-          109176
+          109176,
+          109173
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
