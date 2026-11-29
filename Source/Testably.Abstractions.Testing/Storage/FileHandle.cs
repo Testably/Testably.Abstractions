@@ -37,9 +37,19 @@ internal sealed class FileHandle : IStorageAccessHandle
 	public object AccessKey { get; }
 
 	/// <summary>
+	///     Whether the handle is still registered, so that disposing it twice releases it only once.
+	/// </summary>
+	public bool IsRegistered { get; set; }
+
+	/// <summary>
 	///     The next open handle of the same file, so that registering a handle needs no collection per file.
 	/// </summary>
 	public FileHandle? Next { get; set; }
+
+	/// <summary>
+	///     The previous open handle of the same file, so that releasing a handle needs no search.
+	/// </summary>
+	public FileHandle? Previous { get; set; }
 
 	#region IStorageAccessHandle Members
 

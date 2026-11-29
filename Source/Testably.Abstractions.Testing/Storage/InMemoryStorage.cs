@@ -826,8 +826,14 @@ internal sealed class InMemoryStorage : IStorage
 			fileHandle = new FileHandle(_fileSystem, key, _releaseAccess,
 				access, share, deleteAccess)
 			{
+				IsRegistered = true,
 				Next = first,
 			};
+			if (first != null)
+			{
+				first.Previous = fileHandle;
+			}
+
 			_fileHandles[key] = fileHandle;
 			return true;
 		}
@@ -840,33 +846,32 @@ internal sealed class InMemoryStorage : IStorage
 	{
 		lock (_fileHandlesLock)
 		{
-			if (!_fileHandles.TryGetValue(fileHandle.AccessKey, out FileHandle? first))
+			if (!fileHandle.IsRegistered)
 			{
 				return;
 			}
 
-			if (first == fileHandle)
+			fileHandle.IsRegistered = false;
+			if (fileHandle.Next != null)
 			{
-				if (fileHandle.Next == null)
-				{
-					_fileHandles.Remove(fileHandle.AccessKey);
-				}
-				else
-				{
-					_fileHandles[fileHandle.AccessKey] = fileHandle.Next;
-				}
-
-				return;
+				fileHandle.Next.Previous = fileHandle.Previous;
 			}
 
-			for (FileHandle previous = first; previous.Next != null; previous = previous.Next)
+			if (fileHandle.Previous != null)
 			{
-				if (previous.Next == fileHandle)
-				{
-					previous.Next = fileHandle.Next;
-					return;
-				}
+				fileHandle.Previous.Next = fileHandle.Next;
 			}
+			else if (fileHandle.Next != null)
+			{
+				_fileHandles[fileHandle.AccessKey] = fileHandle.Next;
+			}
+			else
+			{
+				_fileHandles.Remove(fileHandle.AccessKey);
+			}
+
+			fileHandle.Next = null;
+			fileHandle.Previous = null;
 		}
 	}
 
