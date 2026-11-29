@@ -18,12 +18,19 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 16:39:25 2026 \u002B0100",
         "message": "perf: avoid boxing in AdjustTimes and per-miss allocations in NullContainer (#1244)"
+      },
+      {
+        "sha": "08688d5f042ddbe7e0885b7c0e8d93d44fe0ad2f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 18:30:09 2026 \u002B0100",
+        "message": "perf: avoid copying the file content when flushing a mock file stream (#1242)"
       }
     ],
     "labels": [
       "18dc6f84",
       "8a973810",
-      "d554fb35"
+      "d554fb35",
+      "08688d5f"
     ],
     "datasets": [
       {
@@ -32,7 +39,8 @@ window.BENCHMARK_DATA = {
         "data": [
           90815.49308894231,
           116557.3568359375,
-          83024.0362141927
+          83024.0362141927,
+          125978.25885881696
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -46,7 +54,8 @@ window.BENCHMARK_DATA = {
         "data": [
           114699,
           114699,
-          113699
+          113699,
+          113611
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -63,7 +72,8 @@ window.BENCHMARK_DATA = {
         "data": [
           73660.97040264423,
           118830.13169642857,
-          70835.3853515625
+          70835.3853515625,
+          117364.02378627232
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -77,7 +87,8 @@ window.BENCHMARK_DATA = {
         "data": [
           170699,
           170700,
-          170699
+          170699,
+          170700
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -109,12 +120,19 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 16:39:25 2026 \u002B0100",
         "message": "perf: avoid boxing in AdjustTimes and per-miss allocations in NullContainer (#1244)"
+      },
+      {
+        "sha": "08688d5f042ddbe7e0885b7c0e8d93d44fe0ad2f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 18:30:09 2026 \u002B0100",
+        "message": "perf: avoid copying the file content when flushing a mock file stream (#1242)"
       }
     ],
     "labels": [
       "18dc6f84",
       "8a973810",
-      "d554fb35"
+      "d554fb35",
+      "08688d5f"
     ],
     "datasets": [
       {
@@ -123,7 +141,8 @@ window.BENCHMARK_DATA = {
         "data": [
           7550.577056884766,
           4362.400796450102,
-          4460.491538492838
+          4460.491538492838,
+          6410.253675333659
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -135,6 +154,7 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
+          6040,
           6040,
           6040,
           6040
@@ -154,7 +174,8 @@ window.BENCHMARK_DATA = {
         "data": [
           5898.923741658528,
           3280.531248855591,
-          3144.2673482259115
+          3144.2673482259115,
+          4643.859964643206
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -166,6 +187,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4024,
           4024,
           4024,
           4024
@@ -200,12 +222,19 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 16:39:25 2026 \u002B0100",
         "message": "perf: avoid boxing in AdjustTimes and per-miss allocations in NullContainer (#1244)"
+      },
+      {
+        "sha": "08688d5f042ddbe7e0885b7c0e8d93d44fe0ad2f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 18:30:09 2026 \u002B0100",
+        "message": "perf: avoid copying the file content when flushing a mock file stream (#1242)"
       }
     ],
     "labels": [
       "18dc6f84",
       "8a973810",
-      "d554fb35"
+      "d554fb35",
+      "08688d5f"
     ],
     "datasets": [
       {
@@ -214,7 +243,8 @@ window.BENCHMARK_DATA = {
         "data": [
           7730.804481506348,
           4498.408233055701,
-          4332.064102172852
+          4332.064102172852,
+          6348.926529475621
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -226,6 +256,7 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
+          5720,
           5720,
           5720,
           5720
@@ -245,7 +276,8 @@ window.BENCHMARK_DATA = {
         "data": [
           8892.343344370523,
           4979.911379300631,
-          4880.9429931640625
+          4880.9429931640625,
+          7203.838280359904
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -257,6 +289,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4344,
           4344,
           4344,
           4344
@@ -291,12 +324,19 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 16:39:25 2026 \u002B0100",
         "message": "perf: avoid boxing in AdjustTimes and per-miss allocations in NullContainer (#1244)"
+      },
+      {
+        "sha": "08688d5f042ddbe7e0885b7c0e8d93d44fe0ad2f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 18:30:09 2026 \u002B0100",
+        "message": "perf: avoid copying the file content when flushing a mock file stream (#1242)"
       }
     ],
     "labels": [
       "18dc6f84",
       "8a973810",
-      "d554fb35"
+      "d554fb35",
+      "08688d5f"
     ],
     "datasets": [
       {
@@ -305,7 +345,8 @@ window.BENCHMARK_DATA = {
         "data": [
           876866.1480887277,
           478755.91636439733,
-          466292.928780692
+          466292.928780692,
+          705252.2022181919
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -319,7 +360,8 @@ window.BENCHMARK_DATA = {
         "data": [
           326949,
           326950,
-          326950
+          326950,
+          326953
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -336,7 +378,8 @@ window.BENCHMARK_DATA = {
         "data": [
           379627.4311686198,
           191123.2173508864,
-          182151.01782226562
+          182151.01782226562,
+          287028.46168870194
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -350,7 +393,8 @@ window.BENCHMARK_DATA = {
         "data": [
           72138,
           72136,
-          72136
+          72136,
+          72138
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -382,12 +426,19 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 16:39:25 2026 \u002B0100",
         "message": "perf: avoid boxing in AdjustTimes and per-miss allocations in NullContainer (#1244)"
+      },
+      {
+        "sha": "08688d5f042ddbe7e0885b7c0e8d93d44fe0ad2f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 18:30:09 2026 \u002B0100",
+        "message": "perf: avoid copying the file content when flushing a mock file stream (#1242)"
       }
     ],
     "labels": [
       "18dc6f84",
       "8a973810",
-      "d554fb35"
+      "d554fb35",
+      "08688d5f"
     ],
     "datasets": [
       {
@@ -396,7 +447,8 @@ window.BENCHMARK_DATA = {
         "data": [
           892115.8911830357,
           490873.63127790176,
-          477046.9509684245
+          477046.9509684245,
+          716742.6134765625
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -410,7 +462,8 @@ window.BENCHMARK_DATA = {
         "data": [
           291349,
           291349,
-          291350
+          291350,
+          291352
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -427,7 +480,8 @@ window.BENCHMARK_DATA = {
         "data": [
           664904.094140625,
           369230.4501604353,
-          358178.89114815847
+          358178.89114815847,
+          523241.9098307292
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -441,7 +495,8 @@ window.BENCHMARK_DATA = {
         "data": [
           68501,
           68498,
-          68498
+          68498,
+          68501
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -473,12 +528,19 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 16:39:25 2026 \u002B0100",
         "message": "perf: avoid boxing in AdjustTimes and per-miss allocations in NullContainer (#1244)"
+      },
+      {
+        "sha": "08688d5f042ddbe7e0885b7c0e8d93d44fe0ad2f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Nov 28 18:30:09 2026 \u002B0100",
+        "message": "perf: avoid copying the file content when flushing a mock file stream (#1242)"
       }
     ],
     "labels": [
       "18dc6f84",
       "8a973810",
-      "d554fb35"
+      "d554fb35",
+      "08688d5f"
     ],
     "datasets": [
       {
@@ -487,7 +549,8 @@ window.BENCHMARK_DATA = {
         "data": [
           3873.015458170573,
           4330.15598042806,
-          4356.95914662679
+          4356.95914662679,
+          4835.509000338041
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -499,6 +562,7 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
+          16344,
           16344,
           16344,
           16344
@@ -518,7 +582,8 @@ window.BENCHMARK_DATA = {
         "data": [
           4368.570028577532,
           3817.576567077637,
-          3943.783376057943
+          3943.783376057943,
+          5171.465235900879
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -530,6 +595,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          8344,
           8344,
           8344,
           8344
