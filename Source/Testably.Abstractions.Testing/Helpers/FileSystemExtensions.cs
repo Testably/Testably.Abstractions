@@ -41,8 +41,13 @@ internal static class FileSystemExtensions
 				$"The location '{location.FullPath}' is not under source '{source.FullPath}'!");
 		}
 
+#if NET6_0_OR_GREATER
+		string destinationPath = string.Concat(destination.FullPath.AsSpan(),
+			location.FullPath.AsSpan(source.FullPath.Length));
+#else
 		string destinationPath =
 			$"{destination.FullPath}{location.FullPath.Substring(source.FullPath.Length)}";
+#endif
 		// Both parts are already normalized full paths, so resolving the combination again would not change it,
 		// unless the destination ends with a separator (e.g. a root) or is on a network share.
 		string destinationFullPath = destination.FullPath;
