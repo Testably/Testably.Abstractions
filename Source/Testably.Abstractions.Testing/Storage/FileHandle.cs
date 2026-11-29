@@ -78,6 +78,13 @@ internal sealed class FileHandle : IStorageAccessHandle
 			return !_fileSystem.Execute.IsWindows || Share.HasFlag(FileShare.Delete);
 		}
 
+		// On Unix, .NET takes an exclusive `flock` for `FileShare.None` and a shared one otherwise, so an exclusive
+		// request conflicts with every open handle.
+		if (!_fileSystem.Execute.IsWindows && !ignoreFileShare && share == FileShare.None)
+		{
+			return false;
+		}
+
 		return CheckAccessWithShare(access, currentShare) &&
 		       CheckAccessWithShare(Access, usedShare);
 	}

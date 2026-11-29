@@ -50,6 +50,56 @@ public class FileAccessTests(FileSystemTestData testData) : FileSystemTestBase(t
 	}
 
 	[Test]
+	[AutoArguments(FileAccess.Read, FileShare.Read, FileAccess.ReadWrite, FileShare.None)]
+	[AutoArguments(FileAccess.Read, FileShare.Read, FileAccess.Read, FileShare.None)]
+	[AutoArguments(FileAccess.Read, FileShare.ReadWrite, FileAccess.ReadWrite, FileShare.None)]
+	[AutoArguments(FileAccess.ReadWrite, FileShare.None, FileAccess.Read, FileShare.Read)]
+	[AutoArguments(FileAccess.ReadWrite, FileShare.None, FileAccess.ReadWrite, FileShare.None)]
+	public async Task FileAccess_ExclusiveAndOtherStream_ShouldThrowIOException(
+		FileAccess access1, FileShare share1,
+		FileAccess access2, FileShare share2,
+		string path, string contents)
+	{
+		FileSystem.File.WriteAllText(path, contents);
+		using FileSystemStream stream1 = FileSystem.FileStream.New(path, FileMode.Open,
+			access1, share1);
+
+		void Act()
+		{
+			using FileSystemStream _ = FileSystem.FileStream.New(path, FileMode.Open,
+				access2, share2);
+		}
+
+		// On Unix, `FileShare.None` takes an exclusive `flock`, which fails with `EWOULDBLOCK`.
+		int expectedHResult = Test.RunsOnWindows ? -2147024864 : Test.RunsOnMac ? 35 : 11;
+		await That(Act).Throws<IOException>()
+			.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(path)}'").And
+			.WithHResult(expectedHResult);
+	}
+
+	[Test]
+	[AutoArguments(FileShare.Inheritable)]
+	[AutoArguments(FileShare.Delete)]
+	public async Task FileAccess_SharedStreamWithoutReadOrWriteShareOnUnix_ShouldNotBeExclusive(
+		FileShare share, string path, string contents)
+	{
+		Skip.If(Test.RunsOnWindows,
+			"On Windows, a stream without read or write share refuses every other stream.");
+
+		FileSystem.File.WriteAllText(path, contents);
+		using FileSystemStream stream1 = FileSystem.FileStream.New(path, FileMode.Open,
+			FileAccess.Read, FileShare.Read);
+
+		void Act()
+		{
+			using FileSystemStream _ = FileSystem.FileStream.New(path, FileMode.Open,
+				FileAccess.ReadWrite, share);
+		}
+
+		await That(Act).DoesNotThrow();
+	}
+
+	[Test]
 	[AutoArguments(FileAccess.Read, FileShare.Read, FileAccess.Read, FileShare.Read)]
 	[AutoArguments(FileAccess.Read, FileShare.ReadWrite, FileAccess.ReadWrite,
 		FileShare.Read)]
