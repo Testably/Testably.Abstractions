@@ -122,17 +122,14 @@ internal static class PathHelper
 
 		if (fileSystem.Execute.IsWindows)
 		{
-			return path.StartsWith(
-				       new string(fileSystem.Execute.Path.DirectorySeparatorChar, 2),
-				       StringComparison.OrdinalIgnoreCase) ||
-			       path.StartsWith(
-				       new string(fileSystem.Execute.Path.AltDirectorySeparatorChar, 2),
-				       StringComparison.OrdinalIgnoreCase);
+			return StartsWithTwice(path, fileSystem.Execute.Path.DirectorySeparatorChar) ||
+			       StartsWithTwice(path, fileSystem.Execute.Path.AltDirectorySeparatorChar);
 		}
 
-		return path.StartsWith(
-			new string(fileSystem.Execute.Path.DirectorySeparatorChar, 2),
-			StringComparison.OrdinalIgnoreCase);
+		return StartsWithTwice(path, fileSystem.Execute.Path.DirectorySeparatorChar);
+
+		static bool StartsWithTwice(string path, char separator)
+			=> path.Length >= 2 && path[0] == separator && path[1] == separator;
 	}
 
 	/// <summary>
