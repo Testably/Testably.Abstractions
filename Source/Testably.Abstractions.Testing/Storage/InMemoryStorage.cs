@@ -42,8 +42,11 @@ internal sealed class InMemoryStorage : IStorage
 	private readonly List<(GlobPattern, bool, FileVersionInfoContainer)>
 		_fileVersions = new();
 
+	/// <summary>
+	///     A mock rarely has more than one drive, so a single lock suffices instead of one per processor.
+	/// </summary>
 	private readonly ConcurrentDictionary<string, IStorageDrive> _drives =
-		new(StringComparer.OrdinalIgnoreCase);
+		new(1, 1, StringComparer.OrdinalIgnoreCase);
 
 	private readonly MockFileSystem _fileSystem;
 
