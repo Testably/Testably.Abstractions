@@ -84,6 +84,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
         "message": "perf: register file handles without a random key and without closures (#1257)"
+      },
+      {
+        "sha": "35ebff5ec0063e4a2e795e8efae83aad4162c678",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 07:02:20 2026 \u002B0100",
+        "message": "perf: decode the content in \u0060ReadAllText\u0060 without a \u0060StreamReader\u0060 when it has no byte order mark (#1261)"
       }
     ],
     "labels": [
@@ -100,7 +106,8 @@ window.BENCHMARK_DATA = {
       "94bde4e6",
       "3d33235c",
       "47bc74cd",
-      "712f009c"
+      "712f009c",
+      "35ebff5e"
     ],
     "datasets": [
       {
@@ -120,7 +127,8 @@ window.BENCHMARK_DATA = {
           98897.51134314903,
           47850.30677083333,
           75419.04176432292,
-          39223.326334635414
+          39223.326334635414,
+          54432.25385742188
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -145,7 +153,8 @@ window.BENCHMARK_DATA = {
           87051,
           86425,
           86490,
-          80266
+          80266,
+          59474
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -173,7 +182,8 @@ window.BENCHMARK_DATA = {
           113990.11901041666,
           80892.72030436198,
           70500.23137555804,
-          75032.71643066406
+          75032.71643066406,
+          105456.7861328125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -198,7 +208,8 @@ window.BENCHMARK_DATA = {
           170700,
           170697,
           170699,
-          170699
+          170699,
+          170700
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -296,6 +307,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
         "message": "perf: register file handles without a random key and without closures (#1257)"
+      },
+      {
+        "sha": "35ebff5ec0063e4a2e795e8efae83aad4162c678",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 07:02:20 2026 \u002B0100",
+        "message": "perf: decode the content in \u0060ReadAllText\u0060 without a \u0060StreamReader\u0060 when it has no byte order mark (#1261)"
       }
     ],
     "labels": [
@@ -312,7 +329,8 @@ window.BENCHMARK_DATA = {
       "94bde4e6",
       "3d33235c",
       "47bc74cd",
-      "712f009c"
+      "712f009c",
+      "35ebff5e"
     ],
     "datasets": [
       {
@@ -332,7 +350,8 @@ window.BENCHMARK_DATA = {
           7390.478306361607,
           6119.926845005581,
           5591.535451253255,
-          4620.128873384916
+          4620.128873384916,
+          6261.4191331129805
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -357,6 +376,7 @@ window.BENCHMARK_DATA = {
           5520,
           5416,
           5416,
+          5272,
           5272
         ],
         "borderColor": "#63A2AC",
@@ -385,7 +405,8 @@ window.BENCHMARK_DATA = {
           6412.695861816406,
           4677.336752755301,
           4710.131998697917,
-          3723.534658578726
+          3723.534658578726,
+          6504.266575404576
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -397,6 +418,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4024,
           4024,
           4024,
           4024,
@@ -508,6 +530,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
         "message": "perf: register file handles without a random key and without closures (#1257)"
+      },
+      {
+        "sha": "35ebff5ec0063e4a2e795e8efae83aad4162c678",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 07:02:20 2026 \u002B0100",
+        "message": "perf: decode the content in \u0060ReadAllText\u0060 without a \u0060StreamReader\u0060 when it has no byte order mark (#1261)"
       }
     ],
     "labels": [
@@ -524,7 +552,8 @@ window.BENCHMARK_DATA = {
       "94bde4e6",
       "3d33235c",
       "47bc74cd",
-      "712f009c"
+      "712f009c",
+      "35ebff5e"
     ],
     "datasets": [
       {
@@ -544,7 +573,8 @@ window.BENCHMARK_DATA = {
           7556.248164585659,
           6260.452425130208,
           5972.920994059245,
-          3733.3077596028647
+          3733.3077596028647,
+          6318.696911621094
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -569,6 +599,7 @@ window.BENCHMARK_DATA = {
           5200,
           5096,
           5096,
+          4952,
           4952
         ],
         "borderColor": "#63A2AC",
@@ -597,7 +628,8 @@ window.BENCHMARK_DATA = {
           9973.449632917132,
           7192.773057204026,
           7370.486301967076,
-          5802.101728166853
+          5802.101728166853,
+          10179.656702677408
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -609,6 +641,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4344,
           4344,
           4344,
           4344,
@@ -720,6 +753,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
         "message": "perf: register file handles without a random key and without closures (#1257)"
+      },
+      {
+        "sha": "35ebff5ec0063e4a2e795e8efae83aad4162c678",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 07:02:20 2026 \u002B0100",
+        "message": "perf: decode the content in \u0060ReadAllText\u0060 without a \u0060StreamReader\u0060 when it has no byte order mark (#1261)"
       }
     ],
     "labels": [
@@ -736,7 +775,8 @@ window.BENCHMARK_DATA = {
       "94bde4e6",
       "3d33235c",
       "47bc74cd",
-      "712f009c"
+      "712f009c",
+      "35ebff5e"
     ],
     "datasets": [
       {
@@ -756,7 +796,8 @@ window.BENCHMARK_DATA = {
           880612.9916015625,
           904833.0289963942,
           910590.4231770834,
-          903652.2493990385
+          903652.2493990385,
+          873246.5987079327
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -781,6 +822,7 @@ window.BENCHMARK_DATA = {
           326420,
           316021,
           316021,
+          315877,
           315877
         ],
         "borderColor": "#63A2AC",
@@ -809,7 +851,8 @@ window.BENCHMARK_DATA = {
           335204.50646033656,
           408303.1580528846,
           422373.8875,
-          404676.4755108173
+          404676.4755108173,
+          400626.43915264425
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -831,6 +874,7 @@ window.BENCHMARK_DATA = {
           72114,
           72114,
           72113,
+          72114,
           72114,
           72114,
           72114,
@@ -932,6 +976,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
         "message": "perf: register file handles without a random key and without closures (#1257)"
+      },
+      {
+        "sha": "35ebff5ec0063e4a2e795e8efae83aad4162c678",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 07:02:20 2026 \u002B0100",
+        "message": "perf: decode the content in \u0060ReadAllText\u0060 without a \u0060StreamReader\u0060 when it has no byte order mark (#1261)"
       }
     ],
     "labels": [
@@ -948,7 +998,8 @@ window.BENCHMARK_DATA = {
       "94bde4e6",
       "3d33235c",
       "47bc74cd",
-      "712f009c"
+      "712f009c",
+      "35ebff5e"
     ],
     "datasets": [
       {
@@ -968,7 +1019,8 @@ window.BENCHMARK_DATA = {
           907511.2972005209,
           924132.925641741,
           923515.6277901785,
-          915637.7671274039
+          915637.7671274039,
+          891006.0291666667
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -993,6 +1045,7 @@ window.BENCHMARK_DATA = {
           290829,
           280431,
           280431,
+          280287,
           280287
         ],
         "borderColor": "#63A2AC",
@@ -1021,7 +1074,8 @@ window.BENCHMARK_DATA = {
           652806.7996651785,
           746918.4945591518,
           758382.1411830357,
-          756968.15859375
+          756968.15859375,
+          757461.1646205357
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1044,6 +1098,7 @@ window.BENCHMARK_DATA = {
           68473,
           68474,
           68473,
+          68474,
           68474,
           68474,
           68474
@@ -1144,6 +1199,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
         "message": "perf: register file handles without a random key and without closures (#1257)"
+      },
+      {
+        "sha": "35ebff5ec0063e4a2e795e8efae83aad4162c678",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 07:02:20 2026 \u002B0100",
+        "message": "perf: decode the content in \u0060ReadAllText\u0060 without a \u0060StreamReader\u0060 when it has no byte order mark (#1261)"
       }
     ],
     "labels": [
@@ -1160,7 +1221,8 @@ window.BENCHMARK_DATA = {
       "94bde4e6",
       "3d33235c",
       "47bc74cd",
-      "712f009c"
+      "712f009c",
+      "35ebff5e"
     ],
     "datasets": [
       {
@@ -1180,7 +1242,8 @@ window.BENCHMARK_DATA = {
           4396.538684300014,
           3385.5241322835286,
           2009.4695381164552,
-          3700.397867475237
+          3700.397867475237,
+          5189.448301587786
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1205,6 +1268,7 @@ window.BENCHMARK_DATA = {
           7184,
           7184,
           7184,
+          7312,
           7312
         ],
         "borderColor": "#63A2AC",
@@ -1233,7 +1297,8 @@ window.BENCHMARK_DATA = {
           5575.043641226633,
           5291.219116755894,
           2770.4625186920166,
-          3581.409721883138
+          3581.409721883138,
+          4697.295085362026
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1245,6 +1310,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          8344,
           8344,
           8344,
           8344,
@@ -1326,6 +1392,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
         "message": "perf: register file handles without a random key and without closures (#1257)"
+      },
+      {
+        "sha": "35ebff5ec0063e4a2e795e8efae83aad4162c678",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 07:02:20 2026 \u002B0100",
+        "message": "perf: decode the content in \u0060ReadAllText\u0060 without a \u0060StreamReader\u0060 when it has no byte order mark (#1261)"
       }
     ],
     "labels": [
@@ -1337,7 +1409,8 @@ window.BENCHMARK_DATA = {
       "94bde4e6",
       "3d33235c",
       "47bc74cd",
-      "712f009c"
+      "712f009c",
+      "35ebff5e"
     ],
     "datasets": [
       {
@@ -1352,7 +1425,8 @@ window.BENCHMARK_DATA = {
           45776.04291992188,
           26005.41336495536,
           47636.60874720982,
-          52304.856608072914
+          52304.856608072914,
+          36800.685546875
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1372,7 +1446,8 @@ window.BENCHMARK_DATA = {
           207724,
           207519,
           207519,
-          207102
+          207102,
+          207100
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1395,7 +1470,8 @@ window.BENCHMARK_DATA = {
           75686.53867885044,
           47839.283970424105,
           123203.29949079241,
-          111823.19934895834
+          111823.19934895834,
+          109023.28606305804
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1414,6 +1490,7 @@ window.BENCHMARK_DATA = {
           334515,
           334515,
           334514,
+          334515,
           334515,
           334515
         ],
@@ -1483,6 +1560,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
         "message": "perf: register file handles without a random key and without closures (#1257)"
+      },
+      {
+        "sha": "35ebff5ec0063e4a2e795e8efae83aad4162c678",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 07:02:20 2026 \u002B0100",
+        "message": "perf: decode the content in \u0060ReadAllText\u0060 without a \u0060StreamReader\u0060 when it has no byte order mark (#1261)"
       }
     ],
     "labels": [
@@ -1494,7 +1577,8 @@ window.BENCHMARK_DATA = {
       "94bde4e6",
       "3d33235c",
       "47bc74cd",
-      "712f009c"
+      "712f009c",
+      "35ebff5e"
     ],
     "datasets": [
       {
@@ -1509,7 +1593,8 @@ window.BENCHMARK_DATA = {
           1778.0447194417318,
           2924.6928067888534,
           2869.5454762776694,
-          2425.479183959961
+          2425.479183959961,
+          3679.6792327880858
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1524,6 +1609,7 @@ window.BENCHMARK_DATA = {
           2856,
           2856,
           2856,
+          1800,
           1800,
           1800,
           1800,
@@ -1552,7 +1638,8 @@ window.BENCHMARK_DATA = {
           995.8516041682317,
           1965.2507792881556,
           1928.5013682047527,
-          1307.732236735026
+          1307.732236735026,
+          1885.4306041172572
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1564,6 +1651,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          2616,
           2616,
           2616,
           2616,
@@ -1640,6 +1728,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
         "message": "perf: register file handles without a random key and without closures (#1257)"
+      },
+      {
+        "sha": "35ebff5ec0063e4a2e795e8efae83aad4162c678",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 07:02:20 2026 \u002B0100",
+        "message": "perf: decode the content in \u0060ReadAllText\u0060 without a \u0060StreamReader\u0060 when it has no byte order mark (#1261)"
       }
     ],
     "labels": [
@@ -1651,7 +1745,8 @@ window.BENCHMARK_DATA = {
       "94bde4e6",
       "3d33235c",
       "47bc74cd",
-      "712f009c"
+      "712f009c",
+      "35ebff5e"
     ],
     "datasets": [
       {
@@ -1666,7 +1761,8 @@ window.BENCHMARK_DATA = {
           10071.533317057292,
           9147.936873372395,
           10514.22021484375,
-          9593.791878255208
+          9593.791878255208,
+          8120.008024088542
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1686,7 +1782,8 @@ window.BENCHMARK_DATA = {
           12289,
           12289,
           12289,
-          12001
+          12001,
+          6465
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1709,7 +1806,8 @@ window.BENCHMARK_DATA = {
           6185.245833333333,
           8749.516780598959,
           4364.158063616072,
-          8599.216552734375
+          8599.216552734375,
+          8854.608154296875
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1729,7 +1827,8 @@ window.BENCHMARK_DATA = {
           16936,
           16937,
           16936,
-          16936
+          16936,
+          16937
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1797,6 +1896,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
         "message": "perf: register file handles without a random key and without closures (#1257)"
+      },
+      {
+        "sha": "35ebff5ec0063e4a2e795e8efae83aad4162c678",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 07:02:20 2026 \u002B0100",
+        "message": "perf: decode the content in \u0060ReadAllText\u0060 without a \u0060StreamReader\u0060 when it has no byte order mark (#1261)"
       }
     ],
     "labels": [
@@ -1808,7 +1913,8 @@ window.BENCHMARK_DATA = {
       "94bde4e6",
       "3d33235c",
       "47bc74cd",
-      "712f009c"
+      "712f009c",
+      "35ebff5e"
     ],
     "datasets": [
       {
@@ -1823,7 +1929,8 @@ window.BENCHMARK_DATA = {
           102638.64903041294,
           124649.66706194196,
           109477.10708821614,
-          107444.09563337054
+          107444.09563337054,
+          106581.78267996652
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1843,7 +1950,8 @@ window.BENCHMARK_DATA = {
           413671,
           413671,
           413670,
-          413254
+          413254,
+          264590
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1866,7 +1974,8 @@ window.BENCHMARK_DATA = {
           56105.03897530692,
           60141.30938313802,
           39658.13432617187,
-          39566.421638997395
+          39566.421638997395,
+          67079.22284807477
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1882,6 +1991,7 @@ window.BENCHMARK_DATA = {
           418292,
           418292,
           418291,
+          418292,
           418292,
           418292,
           418292,
@@ -1954,6 +2064,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
         "message": "perf: register file handles without a random key and without closures (#1257)"
+      },
+      {
+        "sha": "35ebff5ec0063e4a2e795e8efae83aad4162c678",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 07:02:20 2026 \u002B0100",
+        "message": "perf: decode the content in \u0060ReadAllText\u0060 without a \u0060StreamReader\u0060 when it has no byte order mark (#1261)"
       }
     ],
     "labels": [
@@ -1965,7 +2081,8 @@ window.BENCHMARK_DATA = {
       "94bde4e6",
       "3d33235c",
       "47bc74cd",
-      "712f009c"
+      "712f009c",
+      "35ebff5e"
     ],
     "datasets": [
       {
@@ -1980,7 +2097,8 @@ window.BENCHMARK_DATA = {
           37550.32959798177,
           34330.7521080604,
           49819.89513346354,
-          49662.60712541853
+          49662.60712541853,
+          24455.56306893485
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2000,6 +2118,7 @@ window.BENCHMARK_DATA = {
           56393,
           52753,
           52753,
+          52881,
           52881
         ],
         "borderColor": "#63A2AC",
@@ -2023,7 +2142,8 @@ window.BENCHMARK_DATA = {
           22401.01004246303,
           21133.098497663224,
           31028.694204477164,
-          31826.098310198104
+          31826.098310198104,
+          17561.10549316406
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2035,6 +2155,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          49760,
           49760,
           49760,
           49760,
@@ -2111,6 +2232,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
         "message": "perf: register file handles without a random key and without closures (#1257)"
+      },
+      {
+        "sha": "35ebff5ec0063e4a2e795e8efae83aad4162c678",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 07:02:20 2026 \u002B0100",
+        "message": "perf: decode the content in \u0060ReadAllText\u0060 without a \u0060StreamReader\u0060 when it has no byte order mark (#1261)"
       }
     ],
     "labels": [
@@ -2122,7 +2249,8 @@ window.BENCHMARK_DATA = {
       "94bde4e6",
       "3d33235c",
       "47bc74cd",
-      "712f009c"
+      "712f009c",
+      "35ebff5e"
     ],
     "datasets": [
       {
@@ -2137,7 +2265,8 @@ window.BENCHMARK_DATA = {
           317452.46822916664,
           284086.2998395647,
           396864.94203404017,
-          394537.67561848956
+          394537.67561848956,
+          215335.28701171876
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2157,7 +2286,8 @@ window.BENCHMARK_DATA = {
           449222,
           417070,
           417310,
-          415950
+          415950,
+          416190
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2180,7 +2310,8 @@ window.BENCHMARK_DATA = {
           178011.4560546875,
           163167.78153170072,
           244068.99142252604,
-          252447.49169921875
+          252447.49169921875,
+          127410.20148577009
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2200,7 +2331,8 @@ window.BENCHMARK_DATA = {
           402209,
           402209,
           402209,
-          402210
+          402210,
+          402209
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2268,6 +2400,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
         "message": "perf: register file handles without a random key and without closures (#1257)"
+      },
+      {
+        "sha": "35ebff5ec0063e4a2e795e8efae83aad4162c678",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 07:02:20 2026 \u002B0100",
+        "message": "perf: decode the content in \u0060ReadAllText\u0060 without a \u0060StreamReader\u0060 when it has no byte order mark (#1261)"
       }
     ],
     "labels": [
@@ -2279,7 +2417,8 @@ window.BENCHMARK_DATA = {
       "94bde4e6",
       "3d33235c",
       "47bc74cd",
-      "712f009c"
+      "712f009c",
+      "35ebff5e"
     ],
     "datasets": [
       {
@@ -2294,7 +2433,8 @@ window.BENCHMARK_DATA = {
           483161.4356863839,
           589927.8522385817,
           462903.69991629466,
-          350680.27734375
+          350680.27734375,
+          278568.939453125
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2314,7 +2454,8 @@ window.BENCHMARK_DATA = {
           267992,
           267784,
           267781,
-          235813
+          235813,
+          235796
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2337,7 +2478,8 @@ window.BENCHMARK_DATA = {
           43120.376652644234,
           59882.56849888393,
           55910.799729567305,
-          58304.14166666667
+          58304.14166666667,
+          44288.996256510414
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2352,6 +2494,7 @@ window.BENCHMARK_DATA = {
           109178,
           109177,
           109178,
+          109177,
           109177,
           109177,
           109177,
