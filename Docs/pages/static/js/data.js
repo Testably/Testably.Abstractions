@@ -108,6 +108,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:16 2026 \u002B0100",
         "message": "perf: create the weak tables of safe file handles and random access on first use (#1263)"
+      },
+      {
+        "sha": "122b203f3c39cd5f419e4f8e885c6ce55ccb114f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
+        "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
       }
     ],
     "labels": [
@@ -128,7 +134,8 @@ window.BENCHMARK_DATA = {
       "35ebff5e",
       "70cb8b3f",
       "8d5c18b4",
-      "3079559a"
+      "3079559a",
+      "122b203f"
     ],
     "datasets": [
       {
@@ -152,7 +159,8 @@ window.BENCHMARK_DATA = {
           54432.25385742188,
           44365.912817382814,
           29079.109436035156,
-          40260.059309895834
+          40260.059309895834,
+          19645.400597205527
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -181,7 +189,8 @@ window.BENCHMARK_DATA = {
           59474,
           48145,
           48145,
-          47488
+          47488,
+          47425
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -213,7 +222,8 @@ window.BENCHMARK_DATA = {
           105456.7861328125,
           110498.37377929688,
           76446.17185756138,
-          114734.18225911459
+          114734.18225911459,
+          50714.55106608073
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -242,7 +252,8 @@ window.BENCHMARK_DATA = {
           170700,
           170700,
           170699,
-          170699
+          170699,
+          170698
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -364,6 +375,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:16 2026 \u002B0100",
         "message": "perf: create the weak tables of safe file handles and random access on first use (#1263)"
+      },
+      {
+        "sha": "122b203f3c39cd5f419e4f8e885c6ce55ccb114f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
+        "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
       }
     ],
     "labels": [
@@ -384,7 +401,8 @@ window.BENCHMARK_DATA = {
       "35ebff5e",
       "70cb8b3f",
       "8d5c18b4",
-      "3079559a"
+      "3079559a",
+      "122b203f"
     ],
     "datasets": [
       {
@@ -408,7 +426,8 @@ window.BENCHMARK_DATA = {
           6261.4191331129805,
           3715.5713829627402,
           6328.705202542818,
-          3931.3827689034597
+          3931.3827689034597,
+          3850.0262189592636
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -435,6 +454,7 @@ window.BENCHMARK_DATA = {
           5416,
           5272,
           5272,
+          4976,
           4976,
           4976,
           4976
@@ -469,7 +489,8 @@ window.BENCHMARK_DATA = {
           6504.266575404576,
           4259.844130295974,
           6912.524069649832,
-          4351.248570033482
+          4351.248570033482,
+          4229.158559945913
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -481,6 +502,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4024,
           4024,
           4024,
           4024,
@@ -620,6 +642,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:16 2026 \u002B0100",
         "message": "perf: create the weak tables of safe file handles and random access on first use (#1263)"
+      },
+      {
+        "sha": "122b203f3c39cd5f419e4f8e885c6ce55ccb114f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
+        "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
       }
     ],
     "labels": [
@@ -640,7 +668,8 @@ window.BENCHMARK_DATA = {
       "35ebff5e",
       "70cb8b3f",
       "8d5c18b4",
-      "3079559a"
+      "3079559a",
+      "122b203f"
     ],
     "datasets": [
       {
@@ -664,7 +693,8 @@ window.BENCHMARK_DATA = {
           6318.696911621094,
           3678.067927433894,
           5902.424163818359,
-          3915.55411202567
+          3915.55411202567,
+          3808.3729945591517
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -691,6 +721,7 @@ window.BENCHMARK_DATA = {
           5096,
           4952,
           4952,
+          4656,
           4656,
           4656,
           4656
@@ -725,7 +756,8 @@ window.BENCHMARK_DATA = {
           10179.656702677408,
           6662.042137732873,
           10297.772453894982,
-          6670.365616861979
+          6670.365616861979,
+          6494.2589765276225
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -737,6 +769,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4344,
           4344,
           4344,
           4344,
@@ -876,6 +909,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:16 2026 \u002B0100",
         "message": "perf: create the weak tables of safe file handles and random access on first use (#1263)"
+      },
+      {
+        "sha": "122b203f3c39cd5f419e4f8e885c6ce55ccb114f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
+        "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
       }
     ],
     "labels": [
@@ -896,7 +935,8 @@ window.BENCHMARK_DATA = {
       "35ebff5e",
       "70cb8b3f",
       "8d5c18b4",
-      "3079559a"
+      "3079559a",
+      "122b203f"
     ],
     "datasets": [
       {
@@ -920,7 +960,8 @@ window.BENCHMARK_DATA = {
           873246.5987079327,
           879934.4210379465,
           505538.66180889425,
-          713929.7262834822
+          713929.7262834822,
+          888916.5775240385
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -947,6 +988,7 @@ window.BENCHMARK_DATA = {
           316021,
           315877,
           315877,
+          315581,
           315581,
           315581,
           315581
@@ -981,7 +1023,8 @@ window.BENCHMARK_DATA = {
           400626.43915264425,
           399269.90985576925,
           191162.18763950892,
-          291894.67893629806
+          291894.67893629806,
+          428196.55572916666
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1010,7 +1053,8 @@ window.BENCHMARK_DATA = {
           72114,
           72114,
           72145,
-          72105
+          72105,
+          72114
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1132,6 +1176,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:16 2026 \u002B0100",
         "message": "perf: create the weak tables of safe file handles and random access on first use (#1263)"
+      },
+      {
+        "sha": "122b203f3c39cd5f419e4f8e885c6ce55ccb114f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
+        "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
       }
     ],
     "labels": [
@@ -1152,7 +1202,8 @@ window.BENCHMARK_DATA = {
       "35ebff5e",
       "70cb8b3f",
       "8d5c18b4",
-      "3079559a"
+      "3079559a",
+      "122b203f"
     ],
     "datasets": [
       {
@@ -1176,7 +1227,8 @@ window.BENCHMARK_DATA = {
           891006.0291666667,
           898288.3713942308,
           509394.8982979911,
-          717082.735952524
+          717082.735952524,
+          888275.3220402644
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1205,7 +1257,8 @@ window.BENCHMARK_DATA = {
           280287,
           279991,
           279981,
-          279989
+          279989,
+          279991
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1237,7 +1290,8 @@ window.BENCHMARK_DATA = {
           757461.1646205357,
           732352.3901041667,
           364025.6571514423,
-          530192.6920572916
+          530192.6920572916,
+          738012.4827473959
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1266,7 +1320,8 @@ window.BENCHMARK_DATA = {
           68474,
           68474,
           68496,
-          68464
+          68464,
+          68474
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1388,6 +1443,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:16 2026 \u002B0100",
         "message": "perf: create the weak tables of safe file handles and random access on first use (#1263)"
+      },
+      {
+        "sha": "122b203f3c39cd5f419e4f8e885c6ce55ccb114f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
+        "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
       }
     ],
     "labels": [
@@ -1408,7 +1469,8 @@ window.BENCHMARK_DATA = {
       "35ebff5e",
       "70cb8b3f",
       "8d5c18b4",
-      "3079559a"
+      "3079559a",
+      "122b203f"
     ],
     "datasets": [
       {
@@ -1432,7 +1494,8 @@ window.BENCHMARK_DATA = {
           5189.448301587786,
           4876.151696886335,
           3171.143601826259,
-          1233.0625038146973
+          1233.0625038146973,
+          1606.9934069315593
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1461,6 +1524,7 @@ window.BENCHMARK_DATA = {
           7312,
           6800,
           6800,
+          6144,
           6144
         ],
         "borderColor": "#63A2AC",
@@ -1493,7 +1557,8 @@ window.BENCHMARK_DATA = {
           4697.295085362026,
           4690.8671226501465,
           5032.942026265462,
-          3944.5932174682616
+          3944.5932174682616,
+          5804.513086591448
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1505,6 +1570,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          8344,
           8344,
           8344,
           8344,
@@ -1614,6 +1680,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:16 2026 \u002B0100",
         "message": "perf: create the weak tables of safe file handles and random access on first use (#1263)"
+      },
+      {
+        "sha": "122b203f3c39cd5f419e4f8e885c6ce55ccb114f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
+        "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
       }
     ],
     "labels": [
@@ -1629,7 +1701,8 @@ window.BENCHMARK_DATA = {
       "35ebff5e",
       "70cb8b3f",
       "8d5c18b4",
-      "3079559a"
+      "3079559a",
+      "122b203f"
     ],
     "datasets": [
       {
@@ -1648,7 +1721,8 @@ window.BENCHMARK_DATA = {
           36800.685546875,
           35721.57610212053,
           50904.27627328726,
-          36596.77765764509
+          36596.77765764509,
+          29993.291080729166
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1672,6 +1746,7 @@ window.BENCHMARK_DATA = {
           207100,
           206510,
           206508,
+          206510,
           206510
         ],
         "borderColor": "#63A2AC",
@@ -1699,7 +1774,8 @@ window.BENCHMARK_DATA = {
           109023.28606305804,
           71307.83897181919,
           95130.29674479166,
-          71991.53932542067
+          71991.53932542067,
+          49877.96009114583
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1723,7 +1799,8 @@ window.BENCHMARK_DATA = {
           334515,
           334515,
           334515,
-          334515
+          334515,
+          334513
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1815,6 +1892,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:16 2026 \u002B0100",
         "message": "perf: create the weak tables of safe file handles and random access on first use (#1263)"
+      },
+      {
+        "sha": "122b203f3c39cd5f419e4f8e885c6ce55ccb114f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
+        "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
       }
     ],
     "labels": [
@@ -1830,7 +1913,8 @@ window.BENCHMARK_DATA = {
       "35ebff5e",
       "70cb8b3f",
       "8d5c18b4",
-      "3079559a"
+      "3079559a",
+      "122b203f"
     ],
     "datasets": [
       {
@@ -1849,7 +1933,8 @@ window.BENCHMARK_DATA = {
           3679.6792327880858,
           3396.2389842442103,
           2059.662282307943,
-          2577.579823811849
+          2577.579823811849,
+          2385.9879216512045
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1864,6 +1949,7 @@ window.BENCHMARK_DATA = {
           2856,
           2856,
           2856,
+          1800,
           1800,
           1800,
           1800,
@@ -1900,7 +1986,8 @@ window.BENCHMARK_DATA = {
           1885.4306041172572,
           1800.3996058872767,
           1437.0707041422527,
-          1387.7786451067243
+          1387.7786451067243,
+          1371.6072474888392
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1912,6 +1999,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          2616,
           2616,
           2616,
           2616,
@@ -2016,6 +2104,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:16 2026 \u002B0100",
         "message": "perf: create the weak tables of safe file handles and random access on first use (#1263)"
+      },
+      {
+        "sha": "122b203f3c39cd5f419e4f8e885c6ce55ccb114f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
+        "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
       }
     ],
     "labels": [
@@ -2031,7 +2125,8 @@ window.BENCHMARK_DATA = {
       "35ebff5e",
       "70cb8b3f",
       "8d5c18b4",
-      "3079559a"
+      "3079559a",
+      "122b203f"
     ],
     "datasets": [
       {
@@ -2050,7 +2145,8 @@ window.BENCHMARK_DATA = {
           8120.008024088542,
           8692.974772135416,
           7635.512141927084,
-          10023.253759765625
+          10023.253759765625,
+          5694.222998046875
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2072,6 +2168,7 @@ window.BENCHMARK_DATA = {
           12289,
           12001,
           6465,
+          5873,
           5873,
           5873,
           5873
@@ -2101,7 +2198,8 @@ window.BENCHMARK_DATA = {
           8854.608154296875,
           9169.908186848957,
           11518.332779947918,
-          6653.677095853365
+          6653.677095853365,
+          11000.516292317709
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2125,7 +2223,8 @@ window.BENCHMARK_DATA = {
           16937,
           16937,
           16937,
-          17465
+          17465,
+          17257
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2217,6 +2316,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:16 2026 \u002B0100",
         "message": "perf: create the weak tables of safe file handles and random access on first use (#1263)"
+      },
+      {
+        "sha": "122b203f3c39cd5f419e4f8e885c6ce55ccb114f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
+        "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
       }
     ],
     "labels": [
@@ -2232,7 +2337,8 @@ window.BENCHMARK_DATA = {
       "35ebff5e",
       "70cb8b3f",
       "8d5c18b4",
-      "3079559a"
+      "3079559a",
+      "122b203f"
     ],
     "datasets": [
       {
@@ -2251,7 +2357,8 @@ window.BENCHMARK_DATA = {
           106581.78267996652,
           98897.78004807692,
           125755.60393880209,
-          101196.07709209736
+          101196.07709209736,
+          78873.31378580729
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2275,7 +2382,8 @@ window.BENCHMARK_DATA = {
           264590,
           263998,
           263999,
-          263998
+          263998,
+          263997
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2302,7 +2410,8 @@ window.BENCHMARK_DATA = {
           67079.22284807477,
           57130.38336588542,
           73695.96166992188,
-          61413.79165039062
+          61413.79165039062,
+          56434.30522460937
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2326,7 +2435,8 @@ window.BENCHMARK_DATA = {
           418292,
           418292,
           418292,
-          418292
+          418292,
+          418291
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2418,6 +2528,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:16 2026 \u002B0100",
         "message": "perf: create the weak tables of safe file handles and random access on first use (#1263)"
+      },
+      {
+        "sha": "122b203f3c39cd5f419e4f8e885c6ce55ccb114f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
+        "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
       }
     ],
     "labels": [
@@ -2433,7 +2549,8 @@ window.BENCHMARK_DATA = {
       "35ebff5e",
       "70cb8b3f",
       "8d5c18b4",
-      "3079559a"
+      "3079559a",
+      "122b203f"
     ],
     "datasets": [
       {
@@ -2452,7 +2569,8 @@ window.BENCHMARK_DATA = {
           24455.56306893485,
           34317.15242513021,
           34671.40150334285,
-          42882.76402994792
+          42882.76402994792,
+          33471.64412144252
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2476,6 +2594,7 @@ window.BENCHMARK_DATA = {
           52881,
           52369,
           52369,
+          51713,
           51713
         ],
         "borderColor": "#63A2AC",
@@ -2503,7 +2622,8 @@ window.BENCHMARK_DATA = {
           17561.10549316406,
           22009.90234273275,
           21973.543763224283,
-          28048.346868896486
+          28048.346868896486,
+          21479.945914713542
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2515,6 +2635,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          49760,
           49760,
           49760,
           49760,
@@ -2619,6 +2740,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:16 2026 \u002B0100",
         "message": "perf: create the weak tables of safe file handles and random access on first use (#1263)"
+      },
+      {
+        "sha": "122b203f3c39cd5f419e4f8e885c6ce55ccb114f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
+        "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
       }
     ],
     "labels": [
@@ -2634,7 +2761,8 @@ window.BENCHMARK_DATA = {
       "35ebff5e",
       "70cb8b3f",
       "8d5c18b4",
-      "3079559a"
+      "3079559a",
+      "122b203f"
     ],
     "datasets": [
       {
@@ -2653,7 +2781,8 @@ window.BENCHMARK_DATA = {
           215335.28701171876,
           280603.2873372396,
           286750.1679338728,
-          346740.9656808036
+          346740.9656808036,
+          283493.7646158854
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2677,7 +2806,8 @@ window.BENCHMARK_DATA = {
           416190,
           416686,
           417406,
-          416696
+          416696,
+          415736
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2704,7 +2834,8 @@ window.BENCHMARK_DATA = {
           127410.20148577009,
           170436.0555013021,
           175631.88497488838,
-          215804.7359375
+          215804.7359375,
+          168958.7169189453
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2725,6 +2856,7 @@ window.BENCHMARK_DATA = {
           402209,
           402209,
           402210,
+          402209,
           402209,
           402209,
           402209,
@@ -2820,6 +2952,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:16 2026 \u002B0100",
         "message": "perf: create the weak tables of safe file handles and random access on first use (#1263)"
+      },
+      {
+        "sha": "122b203f3c39cd5f419e4f8e885c6ce55ccb114f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
+        "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
       }
     ],
     "labels": [
@@ -2835,7 +2973,8 @@ window.BENCHMARK_DATA = {
       "35ebff5e",
       "70cb8b3f",
       "8d5c18b4",
-      "3079559a"
+      "3079559a",
+      "122b203f"
     ],
     "datasets": [
       {
@@ -2854,7 +2993,8 @@ window.BENCHMARK_DATA = {
           278568.939453125,
           196323.57513020834,
           253193.5171875,
-          261901.076953125
+          261901.076953125,
+          304941.78782552085
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2878,7 +3018,8 @@ window.BENCHMARK_DATA = {
           235796,
           170102,
           170102,
-          170102
+          170102,
+          139334
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2905,7 +3046,8 @@ window.BENCHMARK_DATA = {
           44288.996256510414,
           45684.842447916664,
           46832.411946614586,
-          53526.6845703125
+          53526.6845703125,
+          79144.1765625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2928,6 +3070,7 @@ window.BENCHMARK_DATA = {
           109177,
           109177,
           109176,
+          109177,
           109177,
           109177
         ],
