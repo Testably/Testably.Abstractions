@@ -54,6 +54,51 @@ public class ReadAllTextTests(FileSystemTestData testData) : FileSystemTestBase(
 
 	[Test]
 	[AutoArguments]
+	public async Task ReadAllText_NullEncoding_ShouldThrowArgumentNullException(
+		string path, string contents)
+	{
+		FileSystem.File.WriteAllText(path, contents);
+
+		void Act()
+		{
+			FileSystem.File.ReadAllText(path, null!);
+		}
+
+		await That(Act).Throws<ArgumentNullException>()
+			.WithHResult(-2147467261).And
+			.WithParamName("encoding");
+	}
+
+	[Test]
+	[Arguments("41C3")]
+	[Arguments("41E282")]
+	[Arguments("41FF42")]
+	[Arguments("8041")]
+	[Arguments("41C3A9")]
+	public async Task ReadAllText_WithInvalidOrIncompleteUtf8_ShouldDecodeLikeStreamReader(
+		string hexBytes)
+	{
+		byte[] bytes = new byte[hexBytes.Length / 2];
+		for (int i = 0; i < bytes.Length; i++)
+		{
+			bytes[i] = Convert.ToByte(hexBytes.Substring(2 * i, 2), 16);
+		}
+
+		string expected;
+		using (StreamReader reader = new(new MemoryStream(bytes), Encoding.UTF8))
+		{
+			expected = reader.ReadToEnd();
+		}
+
+		FileSystem.File.WriteAllBytes("foo.txt", bytes);
+
+		string result = FileSystem.File.ReadAllText("foo.txt");
+
+		await That(result).IsEqualTo(expected);
+	}
+
+	[Test]
+	[AutoArguments]
 	public async Task ReadAllText_ShouldAdjustTimes(string path, string contents)
 	{
 		Skip.If(Test.IsNetFramework && FileSystem is RealFileSystem,

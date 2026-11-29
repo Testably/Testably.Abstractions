@@ -1018,6 +1018,7 @@ internal sealed class FileMock : IFile
 			.File.RegisterMethod(nameof(ReadAllText),
 				path, encoding);
 
+		_ = encoding ?? throw new ArgumentNullException(nameof(encoding));
 		IStorageContainer container = GetContainerFromPath(path);
 		using (container.RequestAccess(
 			FileAccess.Read,
@@ -1028,12 +1029,46 @@ internal sealed class FileMock : IFile
 				container.AdjustTimes(TimeAdjustments.LastAccessTime);
 			}
 
-			using (MemoryStream ms = new(container.GetBytes()))
+			byte[] bytes = container.GetBytes();
+			// On .NET Framework, the `StreamReader` drops incomplete trailing bytes instead of decoding them.
+			if (!_fileSystem.Execute.IsNetFramework &&
+			    !CouldStartWithPreamble(bytes, encoding))
+			{
+				return encoding.GetString(bytes);
+			}
+
+			using (MemoryStream ms = new(bytes))
 			using (StreamReader sr = new(ms, encoding))
 			{
 				return sr.ReadToEnd();
 			}
 		}
+	}
+
+	/// <summary>
+	///     A <see cref="StreamReader" /> detects the preamble of the <paramref name="encoding" /> and the byte order
+	///     marks of UTF-8, UTF-16 and UTF-32, which all start with one of these bytes. Without them, decoding the bytes
+	///     directly gives the same result.
+	/// </summary>
+	private static bool CouldStartWithPreamble(byte[] bytes, Encoding encoding)
+	{
+		if (bytes.Length == 0)
+		{
+			return false;
+		}
+
+		byte first = bytes[0];
+		if (first is 0xEF or 0xFE or 0xFF or 0x00)
+		{
+			return true;
+		}
+
+#if FEATURE_SPAN
+		ReadOnlySpan<byte> preamble = encoding.Preamble;
+#else
+		byte[] preamble = encoding.GetPreamble();
+#endif
+		return preamble.Length > 0 && preamble[0] == first;
 	}
 
 #if FEATURE_FILESYSTEM_ASYNC
