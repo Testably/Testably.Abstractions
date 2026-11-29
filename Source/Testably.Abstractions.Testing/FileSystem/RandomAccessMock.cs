@@ -14,8 +14,12 @@ internal sealed class RandomAccessMock : IRandomAccess
 {
 	private readonly MockFileSystem _fileSystem;
 
-	private readonly System.Runtime.CompilerServices.ConditionalWeakTable<IStorageContainer, object>
-		_gates = new();
+	/// <summary>
+	///     Created on first use, as a <see cref="System.Runtime.CompilerServices.ConditionalWeakTable{TKey,TValue}" />
+	///     is costly to collect and most mocks never use random access.
+	/// </summary>
+	private System.Runtime.CompilerServices.ConditionalWeakTable<IStorageContainer, object>?
+		_gates;
 
 	internal RandomAccessMock(MockFileSystem fileSystem)
 	{
@@ -374,7 +378,7 @@ internal sealed class RandomAccessMock : IRandomAccess
 	}
 
 	private object Gate(IStorageContainer container)
-		=> _gates.GetOrCreateValue(container);
+		=> LazyInitializer.EnsureInitialized(ref _gates).GetOrCreateValue(container);
 
 	private void ThrowIfNotSeekable(SafeFileHandle handle)
 	{
