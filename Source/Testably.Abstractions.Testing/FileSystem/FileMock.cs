@@ -1018,6 +1018,7 @@ internal sealed class FileMock : IFile
 			.File.RegisterMethod(nameof(ReadAllText),
 				path, encoding);
 
+		_ = encoding ?? throw new ArgumentNullException(nameof(encoding));
 		IStorageContainer container = GetContainerFromPath(path);
 		using (container.RequestAccess(
 			FileAccess.Read,

@@ -53,6 +53,23 @@ public class ReadAllTextTests(FileSystemTestData testData) : FileSystemTestBase(
 	}
 
 	[Test]
+	[AutoArguments]
+	public async Task ReadAllText_NullEncoding_ShouldThrowArgumentNullException(
+		string path, string contents)
+	{
+		FileSystem.File.WriteAllText(path, contents);
+
+		void Act()
+		{
+			FileSystem.File.ReadAllText(path, null!);
+		}
+
+		await That(Act).Throws<ArgumentNullException>()
+			.WithHResult(-2147467261).And
+			.WithParamName("encoding");
+	}
+
+	[Test]
 	[Arguments("41C3")]
 	[Arguments("41E282")]
 	[Arguments("41FF42")]
