@@ -367,6 +367,8 @@ internal sealed class InMemoryStorage : IStorage
 				}
 			}
 
+			string preparedSearchPattern = EnumerationOptionsHelper.PrepareSearchPattern(
+				_fileSystem.Execute, enumerationOptions, searchPattern);
 			Dictionary<string, bool> accessibleAncestors = new(
 				_fileSystem.Execute.StringComparisonMode == StringComparison.Ordinal
 					? StringComparer.Ordinal
@@ -390,11 +392,11 @@ internal sealed class InMemoryStorage : IStorage
 					}
 
 					string name = _fileSystem.Execute.Path.GetFileName(itemPath);
-					if (EnumerationOptionsHelper.MatchesPattern(
+					if (EnumerationOptionsHelper.MatchesPreparedPattern(
 						    _fileSystem.Execute,
 						    enumerationOptions,
 						    name,
-						    searchPattern) ||
+						    preparedSearchPattern) ||
 					    (_fileSystem.Execute.IsNetFramework &&
 					     SearchPatternMatchesFileExtensionOnNetFramework(
 						     searchPattern,
@@ -1081,10 +1083,7 @@ internal sealed class InMemoryStorage : IStorage
 		EnumerationOptions enumerationOptions,
 		Dictionary<string, bool> accessibleAncestors)
 	{
-		string? parentPath =
-			_fileSystem.Execute.Path.GetDirectoryName(
-				item.Key.FullPath.TrimEnd(_fileSystem.Execute.Path
-					.DirectorySeparatorChar));
+		string? parentPath = GetParentPath(item.Key.FullPath, directoryPath);
 		if (parentPath == null)
 		{
 			return false;
@@ -1138,6 +1137,37 @@ internal sealed class InMemoryStorage : IStorage
 		}
 
 		return AreAncestorsAccessible(parentPath, directoryPath, enumerationOptions, accessibleAncestors);
+	}
+
+	/// <summary>
+	///     Most enumerated items are direct children of the <paramref name="directoryPath" />, which contains their
+	///     <paramref name="itemPath" />, so their parent path does not need to be resolved.
+	/// </summary>
+	private string? GetParentPath(string itemPath, string directoryPath)
+	{
+		char separator = _fileSystem.Execute.Path.DirectorySeparatorChar;
+		// `GetDirectoryName` returns no parent for the share of a UNC path.
+		bool isUncPath = directoryPath.Length >= 2 &&
+		                 directoryPath[0] == separator &&
+		                 directoryPath[1] == separator;
+		int start = directoryPath.Length;
+		if (start > 0 && directoryPath[start - 1] != separator)
+		{
+			start++;
+		}
+
+		int end = itemPath.Length;
+		while (end > start && itemPath[end - 1] == separator)
+		{
+			end--;
+		}
+
+		if (!isUncPath && end > start && itemPath.IndexOf(separator, start, end - start) < 0)
+		{
+			return directoryPath;
+		}
+
+		return _fileSystem.Execute.Path.GetDirectoryName(itemPath.TrimEnd(separator));
 	}
 
 	private bool AreAncestorsAccessible(string parentPath,

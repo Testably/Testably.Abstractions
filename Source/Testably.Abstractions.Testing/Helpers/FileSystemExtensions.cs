@@ -150,9 +150,7 @@ internal static class FileSystemExtensions
 		{
 			string? parentName = currentDirectory;
 			while (parentName != null &&
-			       !fullFilePath.StartsWith(
-				       parentName + fileSystem.Execute.Path.DirectorySeparatorChar,
-				       fileSystem.Execute.StringComparisonMode))
+			       !IsInDirectory(fileSystem, fullFilePath, parentName))
 			{
 				parentName = fileSystem.Execute.Path.GetDirectoryName(parentName);
 				int lastIndex =
@@ -169,14 +167,21 @@ internal static class FileSystemExtensions
 			}
 		}
 
-		if (!fullFilePath.StartsWith(givenPath + fileSystem.Execute.Path.DirectorySeparatorChar,
-			fileSystem.Execute.StringComparisonMode))
+		if (!IsInDirectory(fileSystem, fullFilePath, givenPath))
 		{
 			return fileSystem.Execute.Path.Combine(givenPath, fullFilePath);
 		}
 
 		return fullFilePath;
 	}
+
+	/// <summary>
+	///     Same as <c>path.StartsWith(directory + DirectorySeparatorChar)</c>, without concatenating per enumerated item.
+	/// </summary>
+	private static bool IsInDirectory(MockFileSystem fileSystem, string path, string directory)
+		=> path.Length > directory.Length &&
+		   path[directory.Length] == fileSystem.Execute.Path.DirectorySeparatorChar &&
+		   path.StartsWith(directory, fileSystem.Execute.StringComparisonMode);
 
 	/// <summary>
 	///     Ignores all registrations on the <see cref="MockFileSystem.Statistics" /> until the return value is disposed.
