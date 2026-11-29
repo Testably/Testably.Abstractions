@@ -16,12 +16,16 @@ internal class CallStatistics<TType> : IStatistics<TType>
 	private ConcurrentQueue<MethodStatistic>? _methods;
 
 	/// <inheritdoc cref="_methods" />
-	private ConcurrentQueue<PropertyStatistic>? _properties;
+	/// <summary>
+	///     Properties are accessed far more often than they are inspected, so the accesses are stored as values and the
+	///     <see cref="PropertyStatistic" />s are only created when <see cref="Properties" /> is read.
+	/// </summary>
+	private ConcurrentQueue<PropertyAccessEntry>? _properties;
 
 	private ConcurrentQueue<MethodStatistic> MethodQueue
 		=> LazyInitializer.EnsureInitialized(ref _methods)!;
 
-	private ConcurrentQueue<PropertyStatistic> PropertyQueue
+	private ConcurrentQueue<PropertyAccessEntry> PropertyQueue
 		=> LazyInitializer.EnsureInitialized(ref _properties)!;
 
 	public CallStatistics(IStatisticsGate statisticsGate, string name)
@@ -36,7 +40,26 @@ internal class CallStatistics<TType> : IStatistics<TType>
 	public MethodStatistic[] Methods => _methods?.ToArray() ?? [];
 
 	/// <inheritdoc cref="IStatistics.Properties" />
-	public PropertyStatistic[] Properties => _properties?.ToArray() ?? [];
+	public PropertyStatistic[] Properties
+	{
+		get
+		{
+			if (_properties is null)
+			{
+				return [];
+			}
+
+			PropertyAccessEntry[] entries = _properties.ToArray();
+			PropertyStatistic[] properties = new PropertyStatistic[entries.Length];
+			for (int i = 0; i < entries.Length; i++)
+			{
+				properties[i] = new PropertyStatistic(entries[i].Counter, entries[i].Name,
+					entries[i].Access);
+			}
+
+			return properties;
+		}
+	}
 
 	#endregion
 
@@ -365,7 +388,7 @@ internal class CallStatistics<TType> : IStatistics<TType>
 		if (_statisticsGate.TryGetLock(out IDisposable release))
 		{
 			int counter = _statisticsGate.GetCounter();
-			PropertyQueue.Enqueue(new PropertyStatistic(counter, name, access));
+			PropertyQueue.Enqueue(new PropertyAccessEntry(counter, name, access));
 		}
 
 		return release;
@@ -379,7 +402,14 @@ internal class CallStatistics<TType> : IStatistics<TType>
 		PropertyAccess access)
 	{
 		int counter = _statisticsGate.GetCounter();
-		PropertyQueue.Enqueue(new PropertyStatistic(counter, name, access));
+		PropertyQueue.Enqueue(new PropertyAccessEntry(counter, name, access));
 		return release;
+	}
+
+	private readonly struct PropertyAccessEntry(int counter, string name, PropertyAccess access)
+	{
+		public int Counter { get; } = counter;
+		public string Name { get; } = name;
+		public PropertyAccess Access { get; } = access;
 	}
 }
