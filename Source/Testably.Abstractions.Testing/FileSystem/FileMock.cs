@@ -1829,8 +1829,23 @@ internal sealed class FileMock : IFile
 					container.WriteBytes([]);
 				}
 				encoding ??= Encoding.UTF8;
-				container.AppendBytes(encoding.GetBytes(contents));
+				WriteEncodedBytes(container, encoding.GetBytes(contents));
 			}
+		}
+	}
+
+	/// <summary>
+	///     The encoded bytes are not shared with the caller, so they can be stored without a copy.
+	/// </summary>
+	private static void WriteEncodedBytes(IStorageContainer container, byte[] bytes)
+	{
+		if (container.GetBytes().Length == 0)
+		{
+			container.WriteBytes(bytes);
+		}
+		else
+		{
+			container.AppendBytes(bytes);
 		}
 	}
 
