@@ -218,7 +218,7 @@ internal sealed class InMemoryContainer : IStorageContainer
 				? _location.FriendlyName
 				: _location.FullPath);
 		}
-		AccessRequest request = new(access, deleteAccess);
+		AccessRequest request = AccessRequest.Get(access, deleteAccess);
 #if FEATURE_FILESYSTEM_UNIXFILEMODE
 		if (!deleteAccess && !_fileSystem.UnixFileModeStrategy
 			.IsAccessGranted(_location.FullPath, _data.Extensibility, UnixFileMode, request))
