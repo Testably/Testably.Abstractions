@@ -168,6 +168,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 17:08:37 2026 \u002B0100",
         "message": "perf: check the current directory on Windows moves without concatenating strings (#1273)"
+      },
+      {
+        "sha": "f3c603972c693e75f144dddce6e52ab5390fcade",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 19:49:24 2026 \u002B0100",
+        "message": "perf: share the access requests instead of creating one per access (#1271)"
       }
     ],
     "labels": [
@@ -198,7 +204,8 @@ window.BENCHMARK_DATA = {
       "2bcdf922",
       "5f68db4b",
       "4a34d2ff",
-      "3d3f65dc"
+      "3d3f65dc",
+      "f3c60397"
     ],
     "datasets": [
       {
@@ -232,7 +239,8 @@ window.BENCHMARK_DATA = {
           21767.322910853796,
           32687.614510091145,
           35797.09047154018,
-          20024.17647705078
+          20024.17647705078,
+          27423.0822265625
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -271,7 +279,8 @@ window.BENCHMARK_DATA = {
           42496,
           42497,
           41744,
-          41745
+          41745,
+          40857
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -313,7 +322,8 @@ window.BENCHMARK_DATA = {
           95311.07585797991,
           112987.68293108259,
           118425.38895089286,
-          71919.82463785807
+          71919.82463785807,
+          70939.25405649039
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -352,7 +362,8 @@ window.BENCHMARK_DATA = {
           170699,
           170700,
           170699,
-          170699
+          170699,
+          170698
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -534,6 +545,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 17:08:37 2026 \u002B0100",
         "message": "perf: check the current directory on Windows moves without concatenating strings (#1273)"
+      },
+      {
+        "sha": "f3c603972c693e75f144dddce6e52ab5390fcade",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 19:49:24 2026 \u002B0100",
+        "message": "perf: share the access requests instead of creating one per access (#1271)"
       }
     ],
     "labels": [
@@ -564,7 +581,8 @@ window.BENCHMARK_DATA = {
       "2bcdf922",
       "5f68db4b",
       "4a34d2ff",
-      "3d3f65dc"
+      "3d3f65dc",
+      "f3c60397"
     ],
     "datasets": [
       {
@@ -598,7 +616,8 @@ window.BENCHMARK_DATA = {
           5118.036198933919,
           4823.082503255208,
           5675.743225097656,
-          2967.0702362060547
+          2967.0702362060547,
+          5812.660341702975
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -637,7 +656,8 @@ window.BENCHMARK_DATA = {
           4488,
           4488,
           4488,
-          4488
+          4488,
+          4416
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -679,7 +699,8 @@ window.BENCHMARK_DATA = {
           5723.4682050432475,
           3554.3106219951924,
           5769.6480058942525,
-          2848.768477376302
+          2848.768477376302,
+          6980.557010904948
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -691,6 +712,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4024,
           4024,
           4024,
           4024,
@@ -900,6 +922,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 17:08:37 2026 \u002B0100",
         "message": "perf: check the current directory on Windows moves without concatenating strings (#1273)"
+      },
+      {
+        "sha": "f3c603972c693e75f144dddce6e52ab5390fcade",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 19:49:24 2026 \u002B0100",
+        "message": "perf: share the access requests instead of creating one per access (#1271)"
       }
     ],
     "labels": [
@@ -930,7 +958,8 @@ window.BENCHMARK_DATA = {
       "2bcdf922",
       "5f68db4b",
       "4a34d2ff",
-      "3d3f65dc"
+      "3d3f65dc",
+      "f3c60397"
     ],
     "datasets": [
       {
@@ -964,7 +993,8 @@ window.BENCHMARK_DATA = {
           5057.129856989934,
           4002.3312639508927,
           5291.998862130301,
-          2906.778153483073
+          2906.778153483073,
+          5259.458142961775
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1003,7 +1033,8 @@ window.BENCHMARK_DATA = {
           4040,
           4040,
           4040,
-          4040
+          4040,
+          3968
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1045,7 +1076,8 @@ window.BENCHMARK_DATA = {
           9344.01366780599,
           5738.231039864676,
           9591.07717191256,
-          4374.048213413784
+          4374.048213413784,
+          9662.31982828776
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1057,6 +1089,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4344,
           4344,
           4344,
           4344,
@@ -1266,6 +1299,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 17:08:37 2026 \u002B0100",
         "message": "perf: check the current directory on Windows moves without concatenating strings (#1273)"
+      },
+      {
+        "sha": "f3c603972c693e75f144dddce6e52ab5390fcade",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 19:49:24 2026 \u002B0100",
+        "message": "perf: share the access requests instead of creating one per access (#1271)"
       }
     ],
     "labels": [
@@ -1296,7 +1335,8 @@ window.BENCHMARK_DATA = {
       "2bcdf922",
       "5f68db4b",
       "4a34d2ff",
-      "3d3f65dc"
+      "3d3f65dc",
+      "f3c60397"
     ],
     "datasets": [
       {
@@ -1330,7 +1370,8 @@ window.BENCHMARK_DATA = {
           496497.2950520833,
           873561.7243088942,
           475186.8641183036,
-          855442.9185267857
+          855442.9185267857,
+          636723.1707589285
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1369,7 +1410,8 @@ window.BENCHMARK_DATA = {
           274697,
           274697,
           274697,
-          274697
+          274697,
+          269873
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1411,7 +1453,8 @@ window.BENCHMARK_DATA = {
           153582.60638020834,
           314974.00615985575,
           159111.2880108173,
-          249766.74038461538
+          249766.74038461538,
+          196343.49972098213
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1450,7 +1493,8 @@ window.BENCHMARK_DATA = {
           72104,
           72114,
           72107,
-          72111
+          72111,
+          72114
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1632,6 +1676,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 17:08:37 2026 \u002B0100",
         "message": "perf: check the current directory on Windows moves without concatenating strings (#1273)"
+      },
+      {
+        "sha": "f3c603972c693e75f144dddce6e52ab5390fcade",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 19:49:24 2026 \u002B0100",
+        "message": "perf: share the access requests instead of creating one per access (#1271)"
       }
     ],
     "labels": [
@@ -1662,7 +1712,8 @@ window.BENCHMARK_DATA = {
       "2bcdf922",
       "5f68db4b",
       "4a34d2ff",
-      "3d3f65dc"
+      "3d3f65dc",
+      "f3c60397"
     ],
     "datasets": [
       {
@@ -1696,7 +1747,8 @@ window.BENCHMARK_DATA = {
           480534.578515625,
           860897.6379743303,
           468249.959375,
-          835283.3127604167
+          835283.3127604167,
+          630375.7049479167
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1735,7 +1787,8 @@ window.BENCHMARK_DATA = {
           223138,
           223139,
           223139,
-          223139
+          223139,
+          218315
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1777,7 +1830,8 @@ window.BENCHMARK_DATA = {
           313851.26682692306,
           662423.3586774553,
           335167.4662109375,
-          532278.2465444711
+          532278.2465444711,
+          388080.55018028844
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1816,7 +1870,8 @@ window.BENCHMARK_DATA = {
           68467,
           68474,
           68464,
-          68473
+          68473,
+          68474
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1998,6 +2053,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 17:08:37 2026 \u002B0100",
         "message": "perf: check the current directory on Windows moves without concatenating strings (#1273)"
+      },
+      {
+        "sha": "f3c603972c693e75f144dddce6e52ab5390fcade",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 19:49:24 2026 \u002B0100",
+        "message": "perf: share the access requests instead of creating one per access (#1271)"
       }
     ],
     "labels": [
@@ -2028,7 +2089,8 @@ window.BENCHMARK_DATA = {
       "2bcdf922",
       "5f68db4b",
       "4a34d2ff",
-      "3d3f65dc"
+      "3d3f65dc",
+      "f3c60397"
     ],
     "datasets": [
       {
@@ -2062,7 +2124,8 @@ window.BENCHMARK_DATA = {
           1442.6878023783365,
           1413.983209101359,
           1989.6943702697754,
-          699.3484979629517
+          699.3484979629517,
+          953.5737229755947
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2100,6 +2163,7 @@ window.BENCHMARK_DATA = {
           6088,
           6088,
           6088,
+          5336,
           5336,
           5336
         ],
@@ -2143,7 +2207,8 @@ window.BENCHMARK_DATA = {
           5441.258261460524,
           5311.877397664388,
           4124.148174830845,
-          2686.576725769043
+          2686.576725769043,
+          3558.2972804478236
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2155,6 +2220,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          8344,
           8344,
           8344,
           8344,
@@ -2334,6 +2400,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 17:08:37 2026 \u002B0100",
         "message": "perf: check the current directory on Windows moves without concatenating strings (#1273)"
+      },
+      {
+        "sha": "f3c603972c693e75f144dddce6e52ab5390fcade",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 19:49:24 2026 \u002B0100",
+        "message": "perf: share the access requests instead of creating one per access (#1271)"
       }
     ],
     "labels": [
@@ -2359,7 +2431,8 @@ window.BENCHMARK_DATA = {
       "2bcdf922",
       "5f68db4b",
       "4a34d2ff",
-      "3d3f65dc"
+      "3d3f65dc",
+      "f3c60397"
     ],
     "datasets": [
       {
@@ -2388,7 +2461,8 @@ window.BENCHMARK_DATA = {
           55406.753580729164,
           45225.253743489586,
           48800.05465494792,
-          24410.448880709133
+          24410.448880709133,
+          47920.37145182292
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2422,7 +2496,8 @@ window.BENCHMARK_DATA = {
           206395,
           206395,
           206395,
-          206395
+          206395,
+          206347
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2459,7 +2534,8 @@ window.BENCHMARK_DATA = {
           98389.69737025669,
           114887.35180664062,
           82287.25022786458,
-          50715.55377604167
+          50715.55377604167,
+          92705.8574594351
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2493,7 +2569,8 @@ window.BENCHMARK_DATA = {
           334515,
           334515,
           334515,
-          334514
+          334514,
+          334515
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2645,6 +2722,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 17:08:37 2026 \u002B0100",
         "message": "perf: check the current directory on Windows moves without concatenating strings (#1273)"
+      },
+      {
+        "sha": "f3c603972c693e75f144dddce6e52ab5390fcade",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 19:49:24 2026 \u002B0100",
+        "message": "perf: share the access requests instead of creating one per access (#1271)"
       }
     ],
     "labels": [
@@ -2670,7 +2753,8 @@ window.BENCHMARK_DATA = {
       "2bcdf922",
       "5f68db4b",
       "4a34d2ff",
-      "3d3f65dc"
+      "3d3f65dc",
+      "f3c60397"
     ],
     "datasets": [
       {
@@ -2699,7 +2783,8 @@ window.BENCHMARK_DATA = {
           2440.356969393217,
           1259.7991808377778,
           1149.2732489449638,
-          1266.1950416564941
+          1266.1950416564941,
+          1462.3367396036783
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2731,6 +2816,7 @@ window.BENCHMARK_DATA = {
           1720,
           1648,
           1648,
+          1552,
           1552,
           1552,
           1552
@@ -2770,7 +2856,8 @@ window.BENCHMARK_DATA = {
           1919.1144175211589,
           1434.682856968471,
           1118.1563354492187,
-          1350.145952664889
+          1350.145952664889,
+          1364.8760452270508
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2782,6 +2869,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          2616,
           2616,
           2616,
           2616,
@@ -2956,6 +3044,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 17:08:37 2026 \u002B0100",
         "message": "perf: check the current directory on Windows moves without concatenating strings (#1273)"
+      },
+      {
+        "sha": "f3c603972c693e75f144dddce6e52ab5390fcade",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 19:49:24 2026 \u002B0100",
+        "message": "perf: share the access requests instead of creating one per access (#1271)"
       }
     ],
     "labels": [
@@ -2981,7 +3075,8 @@ window.BENCHMARK_DATA = {
       "2bcdf922",
       "5f68db4b",
       "4a34d2ff",
-      "3d3f65dc"
+      "3d3f65dc",
+      "f3c60397"
     ],
     "datasets": [
       {
@@ -3010,7 +3105,8 @@ window.BENCHMARK_DATA = {
           10892.806111653646,
           6299.555794270834,
           8595.726318359375,
-          6053.193570963542
+          6053.193570963542,
+          8712.13662109375
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3044,7 +3140,8 @@ window.BENCHMARK_DATA = {
           4409,
           4409,
           4409,
-          4409
+          4409,
+          4361
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3081,7 +3178,8 @@ window.BENCHMARK_DATA = {
           8399.095735677083,
           8707.46630859375,
           8203.873486328124,
-          9528.0861328125
+          9528.0861328125,
+          7925.982470703125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3112,6 +3210,7 @@ window.BENCHMARK_DATA = {
           16937,
           16937,
           17465,
+          16937,
           16937,
           16937,
           16937,
@@ -3267,6 +3366,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 17:08:37 2026 \u002B0100",
         "message": "perf: check the current directory on Windows moves without concatenating strings (#1273)"
+      },
+      {
+        "sha": "f3c603972c693e75f144dddce6e52ab5390fcade",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 19:49:24 2026 \u002B0100",
+        "message": "perf: share the access requests instead of creating one per access (#1271)"
       }
     ],
     "labels": [
@@ -3292,7 +3397,8 @@ window.BENCHMARK_DATA = {
       "2bcdf922",
       "5f68db4b",
       "4a34d2ff",
-      "3d3f65dc"
+      "3d3f65dc",
+      "f3c60397"
     ],
     "datasets": [
       {
@@ -3321,7 +3427,8 @@ window.BENCHMARK_DATA = {
           114198.22814941406,
           73310.93243815104,
           116784.64875139509,
-          92122.83274739583
+          92122.83274739583,
+          91295.12018694196
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3355,7 +3462,8 @@ window.BENCHMARK_DATA = {
           198077,
           198077,
           198077,
-          198077
+          198077,
+          198029
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3392,7 +3500,8 @@ window.BENCHMARK_DATA = {
           75062.06154087612,
           64836.68076171875,
           79618.73487955729,
-          61352.91368001302
+          61352.91368001302,
+          60192.68673502604
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3420,6 +3529,7 @@ window.BENCHMARK_DATA = {
           418291,
           418291,
           418291,
+          418292,
           418292,
           418292,
           418292,
@@ -3578,6 +3688,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 17:08:37 2026 \u002B0100",
         "message": "perf: check the current directory on Windows moves without concatenating strings (#1273)"
+      },
+      {
+        "sha": "f3c603972c693e75f144dddce6e52ab5390fcade",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 19:49:24 2026 \u002B0100",
+        "message": "perf: share the access requests instead of creating one per access (#1271)"
       }
     ],
     "labels": [
@@ -3603,7 +3719,8 @@ window.BENCHMARK_DATA = {
       "2bcdf922",
       "5f68db4b",
       "4a34d2ff",
-      "3d3f65dc"
+      "3d3f65dc",
+      "f3c60397"
     ],
     "datasets": [
       {
@@ -3632,7 +3749,8 @@ window.BENCHMARK_DATA = {
           18053.528505765476,
           28242.637958233172,
           18139.050935872398,
-          17999.862866210937
+          17999.862866210937,
+          23954.27492675781
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3665,6 +3783,7 @@ window.BENCHMARK_DATA = {
           45072,
           44192,
           44192,
+          43440,
           43440,
           43440
         ],
@@ -3703,7 +3822,8 @@ window.BENCHMARK_DATA = {
           17240.70937347412,
           34886.195024762834,
           17605.56149902344,
-          17164.718880208333
+          17164.718880208333,
+          23552.970897129602
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3715,6 +3835,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          49760,
           49760,
           49760,
           49760,
@@ -3889,6 +4010,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 17:08:37 2026 \u002B0100",
         "message": "perf: check the current directory on Windows moves without concatenating strings (#1273)"
+      },
+      {
+        "sha": "f3c603972c693e75f144dddce6e52ab5390fcade",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 19:49:24 2026 \u002B0100",
+        "message": "perf: share the access requests instead of creating one per access (#1271)"
       }
     ],
     "labels": [
@@ -3914,7 +4041,8 @@ window.BENCHMARK_DATA = {
       "2bcdf922",
       "5f68db4b",
       "4a34d2ff",
-      "3d3f65dc"
+      "3d3f65dc",
+      "f3c60397"
     ],
     "datasets": [
       {
@@ -3943,7 +4071,8 @@ window.BENCHMARK_DATA = {
           148500.36748395648,
           226282.6029750279,
           152090.44861653645,
-          150873.67228190103
+          150873.67228190103,
+          199429.86206054688
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3977,7 +4106,8 @@ window.BENCHMARK_DATA = {
           341353,
           343321,
           350369,
-          341609
+          341609,
+          341417
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4014,7 +4144,8 @@ window.BENCHMARK_DATA = {
           131891.36563546318,
           282376.510811942,
           129298.23301188152,
-          133427.1380521334
+          133427.1380521334,
+          187972.9228341239
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4047,6 +4178,7 @@ window.BENCHMARK_DATA = {
           402209,
           402209,
           402210,
+          402209,
           402209,
           402209
         ],
@@ -4200,6 +4332,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 17:08:37 2026 \u002B0100",
         "message": "perf: check the current directory on Windows moves without concatenating strings (#1273)"
+      },
+      {
+        "sha": "f3c603972c693e75f144dddce6e52ab5390fcade",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 19:49:24 2026 \u002B0100",
+        "message": "perf: share the access requests instead of creating one per access (#1271)"
       }
     ],
     "labels": [
@@ -4225,7 +4363,8 @@ window.BENCHMARK_DATA = {
       "2bcdf922",
       "5f68db4b",
       "4a34d2ff",
-      "3d3f65dc"
+      "3d3f65dc",
+      "f3c60397"
     ],
     "datasets": [
       {
@@ -4254,7 +4393,8 @@ window.BENCHMARK_DATA = {
           134148.8046875,
           148711.9425455729,
           123835.90401785714,
-          131089.58815104168
+          131089.58815104168,
+          260284.1730143229
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4288,7 +4428,8 @@ window.BENCHMARK_DATA = {
           133612,
           133612,
           133612,
-          133593
+          133593,
+          128284
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4325,7 +4466,8 @@ window.BENCHMARK_DATA = {
           46699.42565104167,
           63406.99713541667,
           40748.2802734375,
-          53871.469140625
+          53871.469140625,
+          61923.82406850962
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4358,6 +4500,7 @@ window.BENCHMARK_DATA = {
           109177,
           109176,
           109173,
+          109177,
           109177,
           109177
         ],
