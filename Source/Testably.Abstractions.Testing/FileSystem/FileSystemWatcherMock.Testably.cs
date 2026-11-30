@@ -1,0 +1,870 @@
+using System;
+using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Threading;
+using System.Threading.Channels;
+using System.Threading.Tasks;
+using Testably.Abstractions.Testing.Helpers;
+using Testably.Abstractions.Testing.Statistics;
+
+namespace Testably.Abstractions.Testing.FileSystem;
+
+internal partial class FileSystemWatcherMock
+{
+	/// <summary>
+	///     Simulated bytes per message to calculate the size of the channel relative to the
+	///     <see cref="InternalBufferSize" />.
+	/// </summary>
+	private const int BytesPerMessage = 128;
+
+#if NET9_0_OR_GREATER
+	private readonly Lock _cancellationLock = new();
+#else
+	private readonly object _cancellationLock = new();
+#endif
+	private CancellationTokenSource? _cancellationTokenSource;
+	private IDisposable? _changeHandler;
+	private readonly MockFileSystem _fileSystem;
+
+	/// <summary>
+	///     The current location of the watched directory, as the read loop sees it.
+	/// </summary>
+	private string _fullPath = string.Empty;
+
+	/// <summary>
+	///     The current location of the watched directory, as the change callback sees it. It moves ahead of
+	///     <see cref="_fullPath" /> when the watched directory is moved, until the read loop reaches that move.
+	/// </summary>
+	private string _watchedLocation = string.Empty;
+
+	/// <inheritdoc />
+	public IFileSystem FileSystem => _fileSystem;
+
+	internal static FileSystemWatcherMock New(MockFileSystem fileSystem)
+		=> new(fileSystem);
+
+	internal static FileSystemWatcherMock New(MockFileSystem fileSystem, string path)
+		=> new(fileSystem, path);
+
+	internal static FileSystemWatcherMock New(MockFileSystem fileSystem, string path, string filter)
+		=> new(fileSystem, path, filter);
+
+	private void FinalizeDispose()
+	{
+		// There is no unmanaged handle to release: the change registration keeps the watcher reachable while it is
+		// running, so the finalizer only runs when the watcher is already stopped.
+	}
+
+	private void RestartForInternalBufferSize()
+		=> Restart();
+
+	private void StartRaisingEvents()
+	{
+		if (IsSuspended())
+		{
+			_enabled = true;
+
+			return;
+		}
+
+		if (_changeHandler != null)
+		{
+			return;
+		}
+
+		if (_directory.Length == 0)
+		{
+			FailToStartWithoutPath();
+
+			return;
+		}
+
+		if (!_fileSystem.Directory.Exists(_directory))
+		{
+			FailToStartOnMissingDirectory();
+
+			return;
+		}
+
+		_fullPath = GetNormalizedFullPath(_directory);
+		_watchedLocation = _fullPath;
+
+		CancellationTokenSource cancellationTokenSource = new();
+		_cancellationTokenSource = cancellationTokenSource;
+
+		int channelCapacity = InternalBufferSize / BytesPerMessage;
+		Channel<ChangeDescription> channel = Channel.CreateBounded<ChangeDescription>(channelCapacity);
+		ChannelWriter<ChangeDescription> writer = channel.Writer;
+		ChannelReader<ChangeDescription> reader = channel.Reader;
+		CancellationToken token = cancellationTokenSource.Token;
+
+		bool lastChangeWasDeletionInside = false;
+		bool removedAfterDeletionInside = false;
+		_changeHandler = _fileSystem.Notify.OnEvent(
+			c =>
+			{
+				string location = _watchedLocation;
+				if (IsWatchedDirectoryRemoval(c, location))
+				{
+					removedAfterDeletionInside = lastChangeWasDeletionInside;
+					if (c.ChangeType == WatcherChangeTypes.Renamed && FollowsMovedDirectory())
+					{
+						_watchedLocation = GetNormalizedFullPath(c.Path);
+					}
+				}
+				else if (TryGetLocationAfterParentMove(c, location, out string? movedLocation))
+				{
+					if (_fileSystem.Execute.IsLinux)
+					{
+						_watchedLocation = movedLocation;
+					}
+					else if (!ReportsParentMoveAsRemoval())
+					{
+						return;
+					}
+				}
+				else if (IsInWatchedPath(c, location))
+				{
+					lastChangeWasDeletionInside = c.ChangeType == WatcherChangeTypes.Deleted;
+				}
+				else
+				{
+					return;
+				}
+
+				if (!writer.TryWrite(c) && !token.IsCancellationRequested)
+				{
+					NotifyInternalBufferOverflowEvent();
+				}
+			}, c => IsWatchedDirectoryRemoval(c, _watchedLocation)
+			        || TryGetLocationAfterParentMove(c, _watchedLocation, out _)
+			        || (NotifyFilter & c.NotifyFilters) != 0
+		);
+
+		_enabled = true;
+
+		_ = Task.Run(
+			async () =>
+			{
+				try
+				{
+					while (await reader.WaitToReadAsync(token).ConfigureAwait(false))
+					{
+						while (!token.IsCancellationRequested && reader.TryRead(out ChangeDescription? c))
+						{
+							if (IsWatchedDirectoryRemoval(c, _fullPath))
+							{
+								if (OnWatchedDirectoryRemoved(c, removedAfterDeletionInside))
+								{
+									StopWatchingRemovedDirectory(cancellationTokenSource);
+								}
+							}
+							else if (TryGetLocationAfterParentMove(c, _fullPath, out string? movedLocation))
+							{
+								if (_fileSystem.Execute.IsLinux)
+								{
+									_fullPath = movedLocation;
+								}
+								else if (ReportsParentMoveAsRemoval())
+								{
+									OnError(new ErrorEventArgs(CreateWatchedDirectoryDeletedOrMovedException(
+										_fullPath + _fileSystem.Execute.Path.DirectorySeparatorChar)));
+									StopWatchingRemovedDirectory(cancellationTokenSource);
+								}
+							}
+							else
+							{
+								NotifyChange(c);
+							}
+						}
+					}
+				}
+				catch (OperationCanceledException) when (token.IsCancellationRequested)
+				{
+					// Stopped while waiting for events
+				}
+				catch (Exception exception)
+				{
+					OnHandlerException(exception);
+				}
+				finally
+				{
+					cancellationTokenSource.Cancel();
+					channel.Writer.TryComplete();
+
+					while (reader.TryRead(out _))
+					{
+						// Drain and ignore any remaining items so that Reader.Completion can complete deterministically
+					}
+
+					_ = channel.Reader.Completion.ContinueWith(
+						_ =>
+						{
+							lock (_cancellationLock)
+							{
+								cancellationTokenSource.Dispose();
+							}
+						}, CancellationToken.None
+					);
+				}
+			}, token
+		);
+	}
+
+	private void StopRaisingEvents()
+	{
+		_enabled = false;
+
+		if (IsSuspended())
+		{
+			return;
+		}
+
+		lock (_cancellationLock)
+		{
+			if (_cancellationTokenSource?.IsCancellationRequested == false)
+			{
+				_cancellationTokenSource.Cancel();
+			}
+		}
+
+		_changeHandler?.Dispose();
+		_changeHandler = null;
+	}
+
+	/// <summary>
+	///     Windows and Linux keep watching a moved directory, because the handle or inode moves with it. macOS watches
+	///     the path, and since .NET 11 the watcher reports the move as an error and stops.
+	/// </summary>
+	private bool FollowsMovedDirectory()
+	{
+#if FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
+		return _fileSystem.Execute.IsWindows;
+#else
+		return !_fileSystem.Execute.IsMac;
+#endif
+	}
+
+	/// <summary>
+	///     Since .NET 11, FSEvents on macOS reports a rename of a parent directory like a removal of the watched
+	///     directory. Linux follows such a move on every version, because the watched directory gets no event.
+	/// </summary>
+	private bool ReportsParentMoveAsRemoval()
+	{
+#if FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
+		return _fileSystem.Execute.IsMac;
+#else
+		return false;
+#endif
+	}
+
+	/// <summary>
+	///     Checks whether the change renames a parent directory of the watched <paramref name="location" />.
+	/// </summary>
+	private bool TryGetLocationAfterParentMove(ChangeDescription changeDescription, string location,
+		[NotNullWhen(true)] out string? movedLocation)
+	{
+		movedLocation = null;
+		if (changeDescription.ChangeType != WatcherChangeTypes.Renamed || changeDescription.OldPath == null)
+		{
+			return false;
+		}
+
+		string oldParent = GetNormalizedFullPath(changeDescription.OldPath);
+		if (location.Length <= oldParent.Length + 1
+		    || location[oldParent.Length] != _fileSystem.Execute.Path.DirectorySeparatorChar
+		    || !location.StartsWith(oldParent, _fileSystem.Execute.StringComparisonMode))
+		{
+			return false;
+		}
+
+		movedLocation = GetNormalizedFullPath(changeDescription.Path) + location[oldParent.Length..];
+		return true;
+	}
+
+	private bool IsWatchedDirectory(string? path, string location)
+		=> path != null
+		   && string.Equals(GetNormalizedFullPath(path), location, _fileSystem.Execute.StringComparisonMode);
+
+	private bool IsWatchedDirectoryRemoval(ChangeDescription changeDescription, string location)
+		=> changeDescription.ChangeType switch
+		{
+			WatcherChangeTypes.Deleted => IsWatchedDirectory(changeDescription.Path, location),
+			WatcherChangeTypes.Renamed => IsWatchedDirectory(changeDescription.OldPath, location),
+			_ => false,
+		};
+
+	/// <summary>
+	///     Reacts like the real watcher when the watched directory itself is deleted or renamed.
+	/// </summary>
+	/// <returns><see langword="true" />, when the watcher stops watching.</returns>
+	private bool OnWatchedDirectoryRemoved(ChangeDescription item, bool afterDeletionInside)
+	{
+		bool isRename = item.ChangeType == WatcherChangeTypes.Renamed;
+
+		if (isRename && FollowsMovedDirectory())
+		{
+			_fullPath = GetNormalizedFullPath(item.Path);
+			return false;
+		}
+
+		if (_fileSystem.Execute.IsMac)
+		{
+#if FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
+			OnError(new ErrorEventArgs(CreateWatchedDirectoryDeletedOrMovedException(
+				_fullPath + _fileSystem.Execute.Path.DirectorySeparatorChar)));
+			return true;
+#else
+			// FSEvents watches the path, so the watcher sees the directory again when it is recreated.
+			return false;
+#endif
+		}
+
+		if (_fileSystem.Execute.IsLinux)
+		{
+#if FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
+			OnError(new ErrorEventArgs(CreateWatchedDirectoryDeletedOrMovedException(_fullPath)));
+#endif
+			return true;
+		}
+
+		// Windows only keeps the flag when changes inside the directory completed the pending read, so that
+		// starting the next read fails instead of the pending one; the .NET Framework always clears it.
+		if (!afterDeletionInside || _fileSystem.Execute.IsNetFramework)
+		{
+			_enabled = false;
+		}
+
+		OnError(new ErrorEventArgs(ExceptionFactory.AccessDeniedWin32(_fileSystem.Execute)));
+		return true;
+	}
+
+	/// <summary>
+	///     An exception from an event handler ends the read loop. Linux raises it as the <see cref="Error" /> event and
+	///     stops watching; on Windows and macOS the real watcher crashes the process, which the mock does not replicate,
+	///     so it only stops watching.
+	/// </summary>
+	private void OnHandlerException(Exception exception)
+	{
+		if (!_fileSystem.Execute.IsLinux)
+		{
+			return;
+		}
+
+		try
+		{
+			OnError(new ErrorEventArgs(exception));
+		}
+		catch (Exception)
+		{
+			// An exception from the Error handler would only fault the read loop task.
+		}
+	}
+
+	private void StopWatchingRemovedDirectory(CancellationTokenSource cancellationTokenSource)
+	{
+		Interlocked.Exchange(ref _changeHandler, null)?.Dispose();
+
+		lock (_cancellationLock)
+		{
+			if (!cancellationTokenSource.IsCancellationRequested)
+			{
+				cancellationTokenSource.Cancel();
+			}
+		}
+	}
+
+	private static void CheckRenamePremise(RenamedContext context)
+	{
+		Debug.Assert(
+			context is not { ComesFromOutside: true, GoesToInside: true },
+			"The premise { ComesFromOutside: true, GoesToInside: true } should have been handled."
+		);
+
+		Debug.Assert(
+			context is not { ComesFromInside: true, GoesToInside: true },
+			"The premise { ComesFromInside: true, GoesToInside: true } should have been handled."
+		);
+
+		Debug.Assert(!context.GoesToOutside, "The premise { GoesToOutside: true } should have been handled.");
+	}
+
+	/// <summary>
+	///     The real watcher never watches anything without a path: on Linux it raises the <see cref="Error" /> event,
+	///     on the other platforms it throws.
+	/// </summary>
+	private void FailToStartWithoutPath()
+	{
+#if !FEATURE_FILESYSTEMWATCHER_LINUX_THROWS_WITHOUT_PATH
+		if (_fileSystem.Execute.IsLinux)
+		{
+			_enabled = true;
+			OnError(new ErrorEventArgs(ExceptionFactory.DirectoryNotFound()));
+
+			return;
+		}
+
+#endif
+		if (_fileSystem.Execute.IsWindows && !_fileSystem.Execute.IsNetFramework)
+		{
+			throw ExceptionFactory.ErrorReadingTheDirectory(_directory);
+		}
+
+		if (_fileSystem.Execute.IsNetFramework)
+		{
+			// .NET Framework sets the enabled flag before it fails to start.
+			_enabled = true;
+		}
+
+		throw ExceptionFactory.PathCannotBeEmpty(_fileSystem.Execute);
+	}
+
+	/// <summary>
+	///     The real watcher cannot watch a directory that was deleted after the path was set: on Linux it raises the
+	///     <see cref="Error" /> event, on the other platforms it throws.
+	/// </summary>
+	private void FailToStartOnMissingDirectory()
+	{
+		if (_fileSystem.Execute.IsLinux)
+		{
+			_enabled = true;
+			OnError(new ErrorEventArgs(CreateMissingDirectoryExceptionOnLinux()));
+
+			return;
+		}
+
+		if (_fileSystem.Execute.IsMac)
+		{
+			// macOS resets the flag when it fails to start, also when EndInit starts the watcher.
+			_enabled = false;
+			throw ExceptionFactory.DirectoryNotFound();
+		}
+
+		if (_fileSystem.Execute.IsNetFramework)
+		{
+			// .NET Framework sets the enabled flag before it fails to start.
+			_enabled = true;
+		}
+
+		throw ExceptionFactory.ErrorReadingTheDirectory(_directory);
+	}
+
+	/// <summary>
+	///     Linux reports the failed <c>inotify_add_watch</c> like any missing path: a
+	///     <see cref="FileNotFoundException" /> when the parent directory exists, otherwise a
+	///     <see cref="DirectoryNotFoundException" />.
+	/// </summary>
+	private IOException CreateMissingDirectoryExceptionOnLinux()
+	{
+		char separator = _fileSystem.Execute.Path.DirectorySeparatorChar;
+#if FEATURE_FILESYSTEMWATCHER_LINUX_THROWS_WITHOUT_PATH
+		// Since .NET 11 the inotify watcher reports the full path instead of the path as it was set.
+		string path = TrimEndingSeparator(_fileSystem.Execute.Path.GetFullPath(_directory));
+#else
+		string path = _directory;
+#endif
+
+		string? parent = _fileSystem.Execute.Path.GetDirectoryName(TrimEndingSeparator(path));
+		if (!string.IsNullOrEmpty(parent) && _fileSystem.Directory.Exists(parent))
+		{
+			return ExceptionFactory.FileNotFound(path);
+		}
+
+		return ExceptionFactory.DirectoryNotFound(path);
+
+		string TrimEndingSeparator(string value)
+		{
+			return value.Length > 1 ? value.TrimEnd(separator) : value;
+		}
+	}
+
+	private void FireCreated(ChangeDescription item)
+		=> NotifyFileSystemEventArgs(WatcherChangeTypes.Created, GetRelativeName(item.Path));
+
+	private void FireDeleted(ChangeDescription item)
+		=> NotifyFileSystemEventArgs(WatcherChangeTypes.Deleted, GetRelativeName(item.OldPath!));
+
+	private void FireRenamed(ChangeDescription item)
+	{
+		if (item.OldPath == null)
+		{
+			return;
+		}
+
+		NotifyRenameEventArgs(
+			WatcherChangeTypes.Renamed, GetRelativeName(item.Path).AsSpan(),
+			GetRelativeName(item.OldPath).AsSpan()
+		);
+	}
+
+	private string GetNormalizedFullPath(string path)
+	{
+		string normalized = _fileSystem.Execute.Path.GetFullPath(path);
+
+		return normalized.TrimEnd(_fileSystem.Execute.Path.DirectorySeparatorChar);
+	}
+
+	private string? GetNormalizedParent(string? path)
+	{
+		if (path == null)
+		{
+			return null;
+		}
+
+		string normalized = GetNormalizedFullPath(path);
+
+		return _fileSystem.Execute.Path.GetDirectoryName(normalized)
+			?.TrimEnd(_fileSystem.Execute.Path.DirectorySeparatorChar);
+	}
+
+	private string GetRelativeName(string path)
+		=> path[_fullPath.Length..].TrimStart(_fileSystem.Execute.Path.DirectorySeparatorChar);
+
+	/// <summary>
+	///     Counts the number of directory separators inside the relative path to the watched directory.
+	/// </summary>
+	/// <remarks>Returns -1 if the path is outside the watched directory.</remarks>
+	private int GetSubDirectoryCount(string path)
+	{
+		string normalizedPath = GetNormalizedFullPath(path);
+
+		if (!normalizedPath.StartsWith(_fullPath, _fileSystem.Execute.StringComparisonMode))
+		{
+			return -1;
+		}
+
+		return normalizedPath[_fullPath.Length..]
+			.TrimStart(_fileSystem.Execute.Path.DirectorySeparatorChar)
+			.Count(c => c == _fileSystem.Execute.Path.DirectorySeparatorChar);
+	}
+
+	private bool IsInWatchedPath(ChangeDescription changeDescription, string location)
+		=> MatchesWatcherPath(changeDescription.Path, IncludeSubdirectories, location)
+		   || (changeDescription.ChangeType == WatcherChangeTypes.Renamed
+		       && MatchesWatcherPath(changeDescription.OldPath, IncludeSubdirectories, location));
+
+	private bool IsItemNameChange(ChangeDescription changeDescription)
+	{
+		string normalizedPath = GetNormalizedFullPath(changeDescription.Path);
+		string normalizedOldPath = GetNormalizedFullPath(changeDescription.OldPath!);
+
+		string name = _fileSystem.Execute.Path.GetFileName(normalizedPath);
+		string oldName = _fileSystem.Execute.Path.GetFileName(normalizedOldPath);
+
+		if (name.Equals(oldName, _fileSystem.Execute.StringComparisonMode))
+		{
+			return false;
+		}
+
+		if (name.Length == 0 || oldName.Length == 0)
+		{
+			return false;
+		}
+
+		string? parent = _fileSystem.Execute.Path.GetDirectoryName(normalizedPath);
+		string? oldParent = _fileSystem.Execute.Path.GetDirectoryName(normalizedOldPath);
+
+		return string.Equals(parent, oldParent, _fileSystem.Execute.StringComparisonMode);
+	}
+
+	private bool MatchesWatcherPath(string? path, bool includeSubdirectories)
+		=> MatchesWatcherPath(path, includeSubdirectories, _fullPath);
+
+	private bool MatchesWatcherPath(string? path, bool includeSubdirectories, string location)
+	{
+		if (path == null)
+		{
+			return false;
+		}
+
+		string fullPath = _fileSystem.Execute.Path.GetFullPath(path);
+
+		if (includeSubdirectories)
+		{
+			return fullPath.StartsWith(location, _fileSystem.Execute.StringComparisonMode);
+		}
+
+		return string.Equals(GetNormalizedParent(path), location, _fileSystem.Execute.StringComparisonMode);
+	}
+
+	private void NotifyChange(ChangeDescription item)
+	{
+		if (item.ChangeType.HasFlag(WatcherChangeTypes.Created))
+		{
+			NotifyFileSystemEventArgs(WatcherChangeTypes.Created, GetRelativeName(item.Path));
+		}
+
+		if (item.ChangeType.HasFlag(WatcherChangeTypes.Deleted))
+		{
+			NotifyFileSystemEventArgs(WatcherChangeTypes.Deleted, GetRelativeName(item.Path));
+		}
+
+		if (item.ChangeType.HasFlag(WatcherChangeTypes.Changed))
+		{
+			NotifyFileSystemEventArgs(WatcherChangeTypes.Changed, GetRelativeName(item.Path));
+		}
+
+		if (item.ChangeType.HasFlag(WatcherChangeTypes.Renamed))
+		{
+			TriggerRenameNotification(item);
+		}
+
+		if (MatchPattern(item.Path) || (item.OldPath != null && MatchPattern(item.OldPath)))
+		{
+			_fileSystem.ChangeHandler.NotifyWatcherTriggeredChange(item, this);
+		}
+	}
+
+	private IDisposable RegisterMethod(string name)
+		=> _fileSystem.StatisticsRegistration.FileSystemWatcher.RegisterPathMethod(_directory, name);
+
+	private IDisposable RegisterMethod<T1>(string name, T1 parameter1)
+		=> _fileSystem.StatisticsRegistration.FileSystemWatcher.RegisterPathMethod(_directory, name, parameter1);
+
+	private IDisposable RegisterMethod<T1, T2>(string name, T1 parameter1, T2 parameter2)
+		=> _fileSystem.StatisticsRegistration.FileSystemWatcher.RegisterPathMethod(
+			_directory, name, parameter1, parameter2
+		);
+
+	private IDisposable RegisterProperty(string name, PropertyAccess access)
+		=> _fileSystem.StatisticsRegistration.FileSystemWatcher.RegisterPathProperty(_directory, name, access);
+
+	private void SetFileSystemEventArgsFullPath(FileSystemEventArgs args)
+	{
+		if (_fileSystem.SimulationMode == SimulationMode.Native)
+		{
+			return;
+		}
+
+		string fullPath = _fileSystem.Execute.Path.Combine(_directory, args.Name ?? string.Empty);
+
+		// FileSystemEventArgs combines the path with the separator of the host in
+		// https://github.com/dotnet/runtime/blob/v8.0.4/src/libraries/System.IO.FileSystem.Watcher/src/System/IO/FileSystemEventArgs.cs
+		// HACK: To simulate the separator of another OS, the private field must be overwritten using reflection!
+		#pragma warning disable S3011 // The private field is the only way to simulate the path separator of another OS.
+#if NETFRAMEWORK
+		typeof(FileSystemEventArgs)
+			.GetField("fullPath", BindingFlags.Instance | BindingFlags.NonPublic)?
+			.SetValue(args, fullPath);
+#else
+		typeof(FileSystemEventArgs)
+			.GetField("_fullPath", BindingFlags.Instance | BindingFlags.NonPublic)?
+			.SetValue(args, fullPath);
+#endif
+		#pragma warning restore S3011
+	}
+
+	private void SetRenamedEventArgsFullPath(RenamedEventArgs args)
+	{
+		if (_fileSystem.SimulationMode == SimulationMode.Native)
+		{
+			return;
+		}
+
+		string oldFullPath = _fileSystem.Execute.Path.Combine(_directory, args.OldName ?? string.Empty);
+
+		// See SetFileSystemEventArgsFullPath
+		#pragma warning disable S3011 // The private field is the only way to simulate the path separator of another OS.
+#if NETFRAMEWORK
+		typeof(RenamedEventArgs)
+			.GetField("oldFullPath", BindingFlags.Instance | BindingFlags.NonPublic)?
+			.SetValue(args, oldFullPath);
+#else
+		typeof(RenamedEventArgs)
+			.GetField("_oldFullPath", BindingFlags.Instance | BindingFlags.NonPublic)?
+			.SetValue(args, oldFullPath);
+#endif
+		#pragma warning restore S3011
+	}
+
+	/// <summary>
+	///     Raises the appropriate <see cref="Created" />, <see cref="Deleted" />, or <see cref="Renamed" /> events
+	///     for a rename operation in the file system. Determines whether an item was moved into, out of,
+	///     or within the watched directory, and raises the correct event(s) based on the platform
+	///     (Windows, Linux, macOS) and the current watcher settings (such as <see cref="IncludeSubdirectories" />).
+	/// </summary>
+	private void TriggerRenameNotification(ChangeDescription item)
+	{
+		bool comesFromOutside = !MatchesWatcherPath(item.OldPath, true);
+		bool goesToInside = MatchesWatcherPath(item.Path, false);
+
+		if (comesFromOutside && goesToInside)
+		{
+			FireCreated(item);
+
+			return;
+		}
+
+		bool comesFromInside = MatchesWatcherPath(item.OldPath, false);
+		bool goesToOutside = !MatchesWatcherPath(item.Path, true);
+
+		if (goesToOutside && (comesFromInside || IncludeSubdirectories))
+		{
+			FireDeleted(item);
+
+			return;
+		}
+
+		if (comesFromInside && goesToInside)
+		{
+			FireRenamed(item);
+
+			return;
+		}
+
+		RenamedContext context = new(
+			comesFromOutside, comesFromInside, goesToInside, goesToOutside, GetSubDirectoryCount(item.OldPath!)
+		);
+
+		if (_fileSystem.Execute.IsWindows)
+		{
+			TriggerWindowsRenameNotification(item, context);
+		}
+		else if (_fileSystem.Execute.IsLinux)
+		{
+			TriggerLinuxRenameNotification(item, context);
+		}
+		else if (_fileSystem.Execute.IsMac)
+		{
+			TriggerMacRenameNotification(item, context);
+		}
+		else
+		{
+			FireRenamed(item);
+		}
+	}
+
+	#pragma warning disable S3776 // Cognitive Complexity of methods should not be too high
+	private void TriggerWindowsRenameNotification(ChangeDescription item, RenamedContext context)
+	{
+		CheckRenamePremise(context);
+
+		if (context.ComesFromOutside)
+		{
+			if (IncludeSubdirectories)
+			{
+				FireCreated(item);
+			}
+		}
+		else if (context.ComesFromInside)
+		{
+			FireDeleted(item);
+
+			if (IncludeSubdirectories)
+			{
+				FireCreated(item);
+			}
+		}
+		else if (context.ComesFromNested || context.ComesFromDeepNested)
+		{
+			if (context.GoesToInside)
+			{
+				if (IncludeSubdirectories)
+				{
+					FireDeleted(item);
+				}
+
+				FireCreated(item);
+			}
+			else if (IsItemNameChange(item) && IncludeSubdirectories)
+			{
+				FireRenamed(item);
+			}
+			else if (IncludeSubdirectories)
+			{
+				FireDeleted(item);
+				FireCreated(item);
+			}
+		}
+	}
+
+	private void TriggerMacRenameNotification(ChangeDescription item, RenamedContext context)
+	{
+		CheckRenamePremise(context);
+
+		if (context.ComesFromInside && item.OldPath != null)
+		{
+			FireRenamed(item);
+
+			return;
+		}
+
+		TriggerLinuxRenameNotification(item, context);
+	}
+
+	private void TriggerLinuxRenameNotification(ChangeDescription item, RenamedContext context)
+	{
+		CheckRenamePremise(context);
+
+		bool hasOldPath = item.OldPath != null;
+
+		if (context.ComesFromOutside)
+		{
+			if (IncludeSubdirectories)
+			{
+				FireCreated(item);
+			}
+		}
+		else if (context.ComesFromInside)
+		{
+			if (IncludeSubdirectories && hasOldPath)
+			{
+				FireRenamed(item);
+			}
+			else
+			{
+				FireDeleted(item);
+			}
+		}
+		else if (context.GoesToInside)
+		{
+			if (IncludeSubdirectories && hasOldPath)
+			{
+				FireRenamed(item);
+			}
+			else
+			{
+				FireCreated(item);
+			}
+		}
+		else if (IncludeSubdirectories && hasOldPath)
+		{
+			FireRenamed(item);
+		}
+	}
+	#pragma warning restore S3776 // Cognitive Complexity of methods should not be too high
+
+	[StructLayout(LayoutKind.Auto)]
+	private readonly struct RenamedContext(
+		bool comesFromOutside,
+		bool comesFromInside,
+		bool goesToInside,
+		bool goesToOutside,
+		int oldSubDirectoryCount
+	)
+	{
+		private const int NestedLevelCount = 1;
+
+		public bool ComesFromOutside { get; } = comesFromOutside;
+
+		public bool ComesFromInside { get; } = comesFromInside;
+
+		public bool GoesToInside { get; } = goesToInside;
+
+		public bool GoesToOutside { get; } = goesToOutside;
+
+		/// <remarks>
+		///     If this is <see langword="true" /> then <see cref="ComesFromDeepNested" /> is <see langword="false" />
+		/// </remarks>
+		public bool ComesFromNested { get; } = oldSubDirectoryCount == NestedLevelCount;
+
+		/// <remarks>
+		///     If this is <see langword="true" /> then <see cref="ComesFromNested" /> is <see langword="false" />
+		/// </remarks>
+		public bool ComesFromDeepNested { get; } = oldSubDirectoryCount > NestedLevelCount;
+	}
+}

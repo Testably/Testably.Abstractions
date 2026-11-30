@@ -126,4 +126,96 @@ public class FilterTests(FileSystemTestData testData) : FileSystemTestBase(testD
 		}
 	}
 #endif
+
+	[Test]
+	public async Task Filter_Default_ShouldDependOnFramework()
+	{
+		using IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(BasePath);
+
+		await That(fileSystemWatcher.Filter).IsEqualTo(Test.IsNetFramework ? "*.*" : "*");
+	}
+
+	[Test]
+	[Arguments("")]
+	[Arguments("*.*")]
+	public async Task Filter_SetToEmptyOrAllFiles_ShouldBeNormalizedDependingOnFramework(string filter)
+	{
+		using IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(BasePath);
+
+		fileSystemWatcher.Filter = filter;
+
+		await That(fileSystemWatcher.Filter).IsEqualTo(Test.IsNetFramework ? "*.*" : "*");
+	}
+
+	[Test]
+	public async Task Filter_AllFiles_ShouldMatchFileWithoutExtension()
+	{
+		FileSystem.Initialize();
+		using ManualResetEventSlim ms = new();
+		using IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(BasePath);
+		fileSystemWatcher.Created += (_, _) =>
+		{
+			// ReSharper disable once AccessToDisposedClosure
+			try
+			{
+				ms.Set();
+			}
+			catch (ObjectDisposedException)
+			{
+				// Ignore any ObjectDisposedException
+			}
+		};
+		fileSystemWatcher.Filter = "*.*";
+		fileSystemWatcher.EnableRaisingEvents = true;
+
+		FileSystem.File.WriteAllText("foo", "bar");
+
+		await That(ms.Wait(ExpectSuccess, CancellationToken)).IsTrue();
+	}
+
+	[Test]
+	public async Task Filter_WithDosDot_ShouldOnlyMatchADotOnNetFramework()
+	{
+		FileSystem.Initialize();
+		using ManualResetEventSlim ms = new();
+		using IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(BasePath);
+		fileSystemWatcher.Created += (_, _) =>
+		{
+			// ReSharper disable once AccessToDisposedClosure
+			try
+			{
+				ms.Set();
+			}
+			catch (ObjectDisposedException)
+			{
+				// Ignore any ObjectDisposedException
+			}
+		};
+		fileSystemWatcher.Filter = "foo\"txt";
+		fileSystemWatcher.EnableRaisingEvents = true;
+
+		FileSystem.File.WriteAllText("foo.txt", "bar");
+
+		if (Test.IsNetFramework)
+		{
+			await That(ms.Wait(ExpectSuccess, CancellationToken)).IsTrue()
+				.Because("the .NET Framework matches with the Win32 rules, where '\"' matches a dot");
+		}
+		else
+		{
+			await That(ms.Wait(ExpectTimeout, CancellationToken)).IsFalse()
+				.Because("since .NET Core '\"' is a literal character in the filter");
+		}
+	}
+
+	[Test]
+	public async Task New_WithNullFilter_ShouldThrowArgumentNullException()
+	{
+		void Act()
+		{
+			_ = FileSystem.FileSystemWatcher.New(BasePath, null!);
+		}
+
+		await That(Act).Throws<ArgumentNullException>().WithParamName("filter");
+	}
 }

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel;
 using System.IO;
 using System.Threading.Tasks;
 
@@ -15,6 +16,9 @@ internal static class ExceptionFactory
 			HResult = -2147024891,
 #endif
 		};
+
+	internal static Win32Exception AccessDeniedWin32(Execute execute)
+		=> new(5, execute.IsNetFramework ? "Access is denied" : "Access is denied.");
 
 	internal static ArgumentException AppendAccessOnlyInWriteOnlyMode(
 		string paramName = "access")
@@ -158,6 +162,12 @@ internal static class ExceptionFactory
 			HResult = -2147024809,
 #endif
 		};
+
+	#pragma warning disable MA0015 // Specify the parameter name
+	internal static ArgumentException InvalidEnumArgument(
+		string argumentName, int value, string enumName)
+		=> new($"The value of argument '{argumentName}' ({value}) is invalid for Enum type '{enumName}'.");
+	#pragma warning restore MA0015 // Specify the parameter name
 
 	internal static IOException InvalidArgument(string path)
 		=> new($"Invalid argument : '{path}'");
@@ -362,6 +372,26 @@ internal static class ExceptionFactory
 #endif
 		};
 
+	internal static void ThrowIfGreaterThan<T>(T value, T other, string paramName)
+		where T : IComparable<T>
+	{
+		if (value.CompareTo(other) > 0)
+		{
+			throw new ArgumentOutOfRangeException(paramName, value,
+				$"{paramName} ('{value}') must be less than or equal to '{other}'.");
+		}
+	}
+
+	internal static void ThrowIfGreaterThanOrEqual<T>(T value, T other, string paramName)
+		where T : IComparable<T>
+	{
+		if (value.CompareTo(other) >= 0)
+		{
+			throw new ArgumentOutOfRangeException(paramName, value,
+				$"{paramName} ('{value}') must be less than '{other}'.");
+		}
+	}
+
 	internal static TimeoutException TimeoutExpired(int timeoutMilliseconds)
 		=> new(
 			$"The timeout of {timeoutMilliseconds}ms expired in the awaitable callback.");
@@ -398,6 +428,12 @@ internal static class ExceptionFactory
 
 	internal static TimeZoneNotFoundException TimeZoneNotFound(string id)
 		=> new($"The time zone ID '{id}' was not found on the local computer.");
+
+	internal static InternalBufferOverflowException TooManyChangesAtOnce(string path)
+		=> new($"Too many changes at once in directory:{path}.");
+
+	internal static DirectoryNotFoundException WatchedDirectoryDeletedOrMoved(string path)
+		=> new($"The directory being watched '{path}' was deleted or moved.");
 
 	internal static UnauthorizedAccessException AccessDenied(string path)
 		=> new($"Access to the path '{path}' is denied.")
