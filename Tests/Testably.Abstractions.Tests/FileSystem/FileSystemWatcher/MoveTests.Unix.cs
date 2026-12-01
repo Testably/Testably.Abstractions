@@ -301,7 +301,7 @@ public partial class MoveTests
 	[Arguments(false)]
 	[Arguments(true, "nested")]
 	[Arguments(false, "nested")]
-	public async Task Unix_MoveDeepNestedTo_ShouldInvokeRenamedOrCreated(
+	public async Task Unix_MoveNestedFromTwoLevelsTo_ShouldInvokeRenamedOrCreated(
 		bool includeSubdirectories,
 		string? path = null
 	)

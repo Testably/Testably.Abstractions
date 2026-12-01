@@ -91,6 +91,58 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 	}
 
 	[Test]
+	[Arguments(false)]
+	[Arguments(true)]
+	public async Task DeleteWatchedDirectory_ThenRecreate_ShouldNotReportTheWatchedDirectory(
+		bool includeSubdirectories)
+	{
+		FileSystem.Initialize().WithSubdirectory("watched");
+		string watched = FileSystem.Path.GetFullPath("watched");
+		using IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(watched);
+		fileSystemWatcher.IncludeSubdirectories = includeSubdirectories;
+		fileSystemWatcher.NotifyFilter = AllNotifyFilters;
+		using EventRecorder recorder = new(fileSystemWatcher);
+		fileSystemWatcher.EnableRaisingEvents = true;
+		FileSystem.Directory.Delete(watched);
+		_ = recorder.Error.Wait(ExpectTimeout, CancellationToken);
+
+		FileSystem.Directory.CreateDirectory(watched);
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(watched, "a.txt"), "foo");
+		_ = recorder.Created.Wait(ExpectTimeout, CancellationToken);
+
+		await That(recorder.Changes.Where(c => c.EndsWith(" "))).IsEmpty()
+			.Because("no platform reports the watched directory itself");
+	}
+
+	[Test]
+	[Arguments(false)]
+	[Arguments(true)]
+	public async Task ChangeWatchedDirectory_ShouldNotBeReported(bool includeSubdirectories)
+	{
+		FileSystem.Initialize().WithSubdirectory("watched");
+		string watched = FileSystem.Path.GetFullPath("watched");
+		using IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(watched);
+		fileSystemWatcher.IncludeSubdirectories = includeSubdirectories;
+		fileSystemWatcher.NotifyFilter = AllNotifyFilters;
+		using EventRecorder recorder = new(fileSystemWatcher);
+		fileSystemWatcher.EnableRaisingEvents = true;
+
+		if (!Test.IsNetFramework)
+		{
+			// The watcher on .NET Framework denies setting the timestamps of its directory.
+			FileSystem.Directory.SetLastWriteTime(watched, new DateTime(2000, 1, 1));
+			FileSystem.Directory.SetCreationTime(watched, new DateTime(2000, 1, 1));
+		}
+
+		FileSystem.File.SetAttributes(watched, FileAttributes.Directory | FileAttributes.Hidden);
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(watched, "a.txt"), "foo");
+
+		await That(recorder.Created.Wait(ExpectSuccess, CancellationToken)).IsTrue();
+		await That(recorder.Changes.Where(c => c.EndsWith(" "))).IsEmpty()
+			.Because("no platform reports the watched directory itself");
+	}
+
+	[Test]
 	[AutoArguments]
 	public async Task DeleteWatchedDirectory_ThenRecreate_ShouldOnlyBeSeenAgainOnMac(string path,
 		string fileName)
@@ -364,6 +416,10 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 			await That(recorder.Created.Wait(ExpectTimeout, CancellationToken)).IsFalse();
 		}
 	}
+
+	private const NotifyFilters AllNotifyFilters = NotifyFilters.Attributes | NotifyFilters.CreationTime
+		| NotifyFilters.DirectoryName | NotifyFilters.FileName | NotifyFilters.LastAccess
+		| NotifyFilters.LastWrite | NotifyFilters.Security | NotifyFilters.Size;
 
 	private bool FollowsMovedDirectory()
 	{

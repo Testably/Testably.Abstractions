@@ -132,7 +132,8 @@ internal partial class FileSystemWatcherMock
 						return;
 					}
 				}
-				else if (IsInWatchedPath(c, location))
+				// No platform reports a change of the watched directory itself, not even its recreation.
+				else if (!IsWatchedDirectory(c.Path, location) && IsInWatchedPath(c, location))
 				{
 					lastChangeWasDeletionInside = c.ChangeType == WatcherChangeTypes.Deleted;
 				}
@@ -805,7 +806,7 @@ internal partial class FileSystemWatcherMock
 				FireCreated(item);
 			}
 		}
-		else if (context.ComesFromNested || context.ComesFromDeepNested)
+		else if (context.ComesFromNested)
 		{
 			if (context.GoesToInside)
 			{
@@ -893,8 +894,6 @@ internal partial class FileSystemWatcherMock
 		int oldSubDirectoryCount
 	)
 	{
-		private const int NestedLevelCount = 1;
-
 		public bool ComesFromOutside { get; } = comesFromOutside;
 
 		public bool ComesFromInside { get; } = comesFromInside;
@@ -903,14 +902,6 @@ internal partial class FileSystemWatcherMock
 
 		public bool GoesToOutside { get; } = goesToOutside;
 
-		/// <remarks>
-		///     If this is <see langword="true" /> then <see cref="ComesFromDeepNested" /> is <see langword="false" />
-		/// </remarks>
-		public bool ComesFromNested { get; } = oldSubDirectoryCount == NestedLevelCount;
-
-		/// <remarks>
-		///     If this is <see langword="true" /> then <see cref="ComesFromNested" /> is <see langword="false" />
-		/// </remarks>
-		public bool ComesFromDeepNested { get; } = oldSubDirectoryCount > NestedLevelCount;
+		public bool ComesFromNested { get; } = oldSubDirectoryCount > 0;
 	}
 }
