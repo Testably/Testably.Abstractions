@@ -84,6 +84,23 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 	}
 
 	[Test]
+	public async Task EnableRaisingEvents_AfterDispose_ShouldThrowObjectDisposedException()
+	{
+		FileSystem.Initialize();
+		IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(BasePath);
+		fileSystemWatcher.Dispose();
+
+		void Act()
+		{
+			fileSystemWatcher.EnableRaisingEvents = true;
+		}
+
+		await That(Act).Throws<ObjectDisposedException>()
+			.Whose(x => x.ObjectName,
+				it => it.IsEqualTo(Test.IsNetFramework ? "FileSystemWatcherMock" : "System.IO.FileSystemWatcherMock"));
+	}
+
+	[Test]
 	public async Task EnableRaisingEvents_WhenDisabledWhileEventsAreQueued_ShouldDropQueuedEvents()
 	{
 		const string blockingName = "first";

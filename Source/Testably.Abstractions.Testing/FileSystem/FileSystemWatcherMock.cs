@@ -835,8 +835,9 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 		//Cannot allocate the directoryHandle and the readBuffer if the object has been disposed; finalization has been suppressed.
 		if (_disposed)
 		{
-			throw ExceptionFactory.ObjectDisposed();
+			throw ExceptionFactory.ObjectDisposed(this);
 		}
+
 		StartRaisingEvents();
 	}
 

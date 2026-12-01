@@ -148,11 +148,6 @@ internal static class ExceptionFactory
 	internal static ArgumentException HandleIsInvalid(string? paramName = "handle")
 		=> new("Invalid handle.", paramName);
 
-	internal static InternalBufferOverflowException InternalBufferOverflowException(
-		int internalBufferSize, int messages)
-		=> new(
-			$"The internal buffer is greater than the {internalBufferSize} allowed bytes (~ {messages} messages).");
-
 	internal static ArgumentException InvalidAccessCombination(
 		FileMode mode, FileAccess access)
 		=> new($"Combining FileMode: {mode} with FileAccess: {access} is invalid.",
@@ -233,6 +228,16 @@ internal static class ExceptionFactory
 
 	internal static ObjectDisposedException ObjectDisposed()
 		=> new(null, "Cannot access a disposed object.");
+
+	internal static ObjectDisposedException ObjectDisposed(object instance)
+	{
+		Type type = instance.GetType();
+#if NETFRAMEWORK
+		return new ObjectDisposedException(type.Name);
+#else
+		return new ObjectDisposedException(type.FullName);
+#endif
+	}
 
 	internal static PlatformNotSupportedException OperationNotSupportedOnThisPlatform()
 		=> new("Operation is not supported on this platform.")
