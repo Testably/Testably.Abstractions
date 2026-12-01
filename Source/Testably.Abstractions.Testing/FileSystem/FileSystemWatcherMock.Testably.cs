@@ -104,9 +104,14 @@ internal partial class FileSystemWatcherMock
 
 		bool lastChangeWasDeletionInside = false;
 		bool removedAfterDeletionInside = false;
-		_changeHandler = _fileSystem.Notify.OnEvent(
+		IDisposable changeHandler = _fileSystem.Notify.OnEvent(
 			c =>
 			{
+				if (IsMovedWithAncestor(c))
+				{
+					return;
+				}
+
 				string location = _watchedLocation;
 				if (IsWatchedDirectoryRemoval(c, location))
 				{
@@ -144,6 +149,7 @@ internal partial class FileSystemWatcherMock
 			        || TryGetLocationAfterParentMove(c, _watchedLocation, out _)
 			        || (NotifyFilter & c.NotifyFilters) != 0
 		);
+		_changeHandler = changeHandler;
 
 		_enabled = true;
 
@@ -158,9 +164,24 @@ internal partial class FileSystemWatcherMock
 						{
 							if (IsWatchedDirectoryRemoval(c, _fullPath))
 							{
-								if (OnWatchedDirectoryRemoved(c, removedAfterDeletionInside))
+								if (!StopsOnWatchedDirectoryRemoval(
+										c, removedAfterDeletionInside, out Exception? error
+									))
 								{
-									StopWatchingRemovedDirectory(cancellationTokenSource);
+									continue;
+								}
+
+								StopSession(changeHandler, cancellationTokenSource);
+								if (error != null)
+								{
+									OnError(new ErrorEventArgs(error));
+								}
+
+								if (_fileSystem.Execute.IsNetFramework)
+								{
+									// .NET Framework disables the watcher only after the Error event, so this also
+									// stops a session that the Error handler started.
+									StopRaisingEvents();
 								}
 							}
 							else if (TryGetLocationAfterParentMove(c, _fullPath, out string? movedLocation))
@@ -171,9 +192,9 @@ internal partial class FileSystemWatcherMock
 								}
 								else if (ReportsParentMoveAsRemoval())
 								{
+									StopSession(changeHandler, cancellationTokenSource);
 									OnError(new ErrorEventArgs(CreateWatchedDirectoryDeletedOrMovedException(
 										_fullPath + _fileSystem.Execute.Path.DirectorySeparatorChar)));
-									StopWatchingRemovedDirectory(cancellationTokenSource);
 								}
 							}
 							else
@@ -189,6 +210,7 @@ internal partial class FileSystemWatcherMock
 				}
 				catch (Exception exception)
 				{
+					StopSession(changeHandler, cancellationTokenSource);
 					OnHandlerException(exception);
 				}
 				finally
@@ -286,6 +308,20 @@ internal partial class FileSystemWatcherMock
 		return true;
 	}
 
+	/// <summary>
+	///     The storage moves a directory by first moving each child into the not yet existing destination, but the
+	///     operating system only reports the rename of the directory itself.
+	/// </summary>
+	private bool IsMovedWithAncestor(ChangeDescription changeDescription)
+		=> changeDescription.ChangeType == WatcherChangeTypes.Renamed
+		   && _fileSystem.Execute.Path.GetDirectoryName(changeDescription.Path) is { Length: > 0 } parent
+		   && !_fileSystem.Directory.Exists(parent);
+
+	private bool IsSameOrBelow(string normalizedPath, string location)
+		=> normalizedPath.StartsWith(location, _fileSystem.Execute.StringComparisonMode)
+		   && (normalizedPath.Length == location.Length
+		       || normalizedPath[location.Length] == _fileSystem.Execute.Path.DirectorySeparatorChar);
+
 	private bool IsWatchedDirectory(string? path, string location)
 		=> path != null
 		   && string.Equals(GetNormalizedFullPath(path), location, _fileSystem.Execute.StringComparisonMode);
@@ -302,8 +338,14 @@ internal partial class FileSystemWatcherMock
 	///     Reacts like the real watcher when the watched directory itself is deleted or renamed.
 	/// </summary>
 	/// <returns><see langword="true" />, when the watcher stops watching.</returns>
-	private bool OnWatchedDirectoryRemoved(ChangeDescription item, bool afterDeletionInside)
+	/// <remarks>
+	///     The <paramref name="error" /> must be raised only after the session stopped, so that a restart from the
+	///     <see cref="Error" /> handler survives, like in the real watcher.
+	/// </remarks>
+	private bool StopsOnWatchedDirectoryRemoval(ChangeDescription item, bool afterDeletionInside,
+		out Exception? error)
 	{
+		error = null;
 		bool isRename = item.ChangeType == WatcherChangeTypes.Renamed;
 
 		if (isRename && FollowsMovedDirectory())
@@ -315,8 +357,8 @@ internal partial class FileSystemWatcherMock
 		if (_fileSystem.Execute.IsMac)
 		{
 #if FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
-			OnError(new ErrorEventArgs(CreateWatchedDirectoryDeletedOrMovedException(
-				_fullPath + _fileSystem.Execute.Path.DirectorySeparatorChar)));
+			error = CreateWatchedDirectoryDeletedOrMovedException(
+				_fullPath + _fileSystem.Execute.Path.DirectorySeparatorChar);
 			return true;
 #else
 			// FSEvents watches the path, so the watcher sees the directory again when it is recreated.
@@ -327,19 +369,20 @@ internal partial class FileSystemWatcherMock
 		if (_fileSystem.Execute.IsLinux)
 		{
 #if FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
-			OnError(new ErrorEventArgs(CreateWatchedDirectoryDeletedOrMovedException(_fullPath)));
+			error = CreateWatchedDirectoryDeletedOrMovedException(_fullPath);
 #endif
 			return true;
 		}
 
 		// Windows only keeps the flag when changes inside the directory completed the pending read, so that
-		// starting the next read fails instead of the pending one; the .NET Framework always clears it.
-		if (!afterDeletionInside || _fileSystem.Execute.IsNetFramework)
+		// starting the next read fails instead of the pending one; the .NET Framework always clears it, but only
+		// after the Error event.
+		if (!afterDeletionInside && !_fileSystem.Execute.IsNetFramework)
 		{
 			_enabled = false;
 		}
 
-		OnError(new ErrorEventArgs(ExceptionFactory.AccessDeniedWin32(_fileSystem.Execute)));
+		error = ExceptionFactory.AccessDeniedWin32(_fileSystem.Execute);
 		return true;
 	}
 
@@ -365,9 +408,14 @@ internal partial class FileSystemWatcherMock
 		}
 	}
 
-	private void StopWatchingRemovedDirectory(CancellationTokenSource cancellationTokenSource)
+	/// <summary>
+	///     Stops only the session that owns <paramref name="changeHandler" />: the user may already have started a new
+	///     one, e.g. from the <see cref="Error" /> handler.
+	/// </summary>
+	private void StopSession(IDisposable changeHandler, CancellationTokenSource cancellationTokenSource)
 	{
-		Interlocked.Exchange(ref _changeHandler, null)?.Dispose();
+		Interlocked.CompareExchange(ref _changeHandler, null, changeHandler);
+		changeHandler.Dispose();
 
 		lock (_cancellationLock)
 		{
@@ -532,7 +580,7 @@ internal partial class FileSystemWatcherMock
 	{
 		string normalizedPath = GetNormalizedFullPath(path);
 
-		if (!normalizedPath.StartsWith(_fullPath, _fileSystem.Execute.StringComparisonMode))
+		if (!IsSameOrBelow(normalizedPath, _fullPath))
 		{
 			return -1;
 		}
@@ -581,11 +629,9 @@ internal partial class FileSystemWatcherMock
 			return false;
 		}
 
-		string fullPath = _fileSystem.Execute.Path.GetFullPath(path);
-
 		if (includeSubdirectories)
 		{
-			return fullPath.StartsWith(location, _fileSystem.Execute.StringComparisonMode);
+			return IsSameOrBelow(GetNormalizedFullPath(path), location);
 		}
 
 		return string.Equals(GetNormalizedParent(path), location, _fileSystem.Execute.StringComparisonMode);

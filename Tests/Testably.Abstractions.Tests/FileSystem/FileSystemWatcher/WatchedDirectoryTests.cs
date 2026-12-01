@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
+using System.Linq;
 using System.Threading;
 
 namespace Testably.Abstractions.Tests.FileSystem.FileSystemWatcher;
@@ -43,6 +44,50 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 		// On .NET, Windows races between the failing pending read (disabled) and the failing next read (enabled).
 		await ThatTheWatchedDirectoryRemovalIsReported(fileSystemWatcher, recorder, fullPath,
 			Test.IsNetFramework ? true : null);
+	}
+
+	[Test]
+	public async Task DeleteWatchedDirectory_RestartFromErrorHandler_ShouldWatchAgain()
+	{
+#if !FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
+		Skip.IfNot(Test.RunsOnWindows, "Before .NET 11 Linux and macOS do not report the removed directory");
+#endif
+
+		FileSystem.Initialize().WithSubdirectory("watched").WithSubdirectory("other");
+		string watched = FileSystem.Path.GetFullPath("watched");
+		string other = FileSystem.Path.GetFullPath("other");
+		using IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(watched);
+		using EventRecorder recorder = new(fileSystemWatcher);
+		using ManualResetEventSlim restarted = new();
+		int errorCount = 0;
+		fileSystemWatcher.Error += (_, _) =>
+		{
+			if (Interlocked.Increment(ref errorCount) == 1)
+			{
+				fileSystemWatcher.EnableRaisingEvents = false;
+				fileSystemWatcher.Path = other;
+				fileSystemWatcher.EnableRaisingEvents = true;
+				EventRecorder.SetIgnoringDisposed(restarted);
+			}
+		};
+		fileSystemWatcher.EnableRaisingEvents = true;
+
+		FileSystem.Directory.Delete(watched);
+		await That(restarted.Wait(ExpectSuccess, CancellationToken)).IsTrue();
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(other, "a.txt"), "foo");
+
+		if (Test.IsNetFramework)
+		{
+			await That(recorder.Created.Wait(ExpectTimeout, CancellationToken)).IsFalse()
+				.Because(".NET Framework disables the watcher after the Error event");
+			await That(fileSystemWatcher.EnableRaisingEvents).IsFalse();
+			return;
+		}
+
+		await That(recorder.Created.Wait(ExpectSuccess, CancellationToken)).IsTrue()
+			.Because("the watcher keeps the session started in the Error handler");
+		await That(recorder.LastCreatedFullPath).IsEqualTo(FileSystem.Path.Combine(other, "a.txt"));
+		await That(fileSystemWatcher.EnableRaisingEvents).IsTrue();
 	}
 
 	[Test]
@@ -105,6 +150,53 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 		}
 
 		await That(fileSystemWatcher.Path).IsEqualTo(watched);
+	}
+
+	[Test]
+	[Arguments(false)]
+	[Arguments(true)]
+	public async Task MoveWatchedDirectory_WithContent_ShouldNotReportTheContent(bool includeSubdirectories)
+	{
+		FileSystem.Initialize().WithSubdirectory("watched").Initialized(s => s
+			.WithFile("a.txt")
+			.WithSubdirectory("sub").Initialized(t => t.WithFile("b.txt")));
+		string watched = FileSystem.Path.GetFullPath("watched");
+		using IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(watched);
+		fileSystemWatcher.IncludeSubdirectories = includeSubdirectories;
+		using EventRecorder recorder = new(fileSystemWatcher);
+		fileSystemWatcher.EnableRaisingEvents = true;
+
+		_ = MoveRepeatedly(watched, 1);
+
+		await That(recorder.Deleted.Wait(ExpectTimeout, CancellationToken)).IsFalse()
+			.Because("the content keeps its place relative to the moved directory");
+		// FSEvents on macOS may still report the creation of the content shortly before the watcher started.
+		await That(recorder.Changes.Where(c => !c.StartsWith("Created ") && !c.StartsWith("Changed "))).IsEmpty()
+			.Because("the content keeps its place relative to the moved directory");
+	}
+
+	[Test]
+	public async Task MoveSubdirectoryWithContent_ShouldOnlyReportTheSubdirectory()
+	{
+		FileSystem.Initialize().WithSubdirectory("watched").Initialized(s => s
+			.WithSubdirectory("sub").Initialized(t => t.WithFile("a.txt")));
+		string watched = FileSystem.Path.GetFullPath("watched");
+		using IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(watched);
+		fileSystemWatcher.IncludeSubdirectories = true;
+		using EventRecorder recorder = new(fileSystemWatcher);
+		fileSystemWatcher.EnableRaisingEvents = true;
+
+		FileSystem.Directory.Move(FileSystem.Path.Combine(watched, "sub"),
+			FileSystem.Path.Combine(watched, "moved"));
+
+		await That(recorder.Renamed.Wait(ExpectSuccess, CancellationToken)).IsTrue();
+		_ = recorder.Deleted.Wait(ExpectTimeout, CancellationToken);
+		await That(recorder.Changes).Contains("Renamed sub -> moved");
+		// FSEvents on macOS may still report the creation of the content under its old location shortly before the
+		// watcher started, but nothing for the content under its new location.
+		string movedContent = "moved" + FileSystem.Path.DirectorySeparatorChar;
+		await That(recorder.Changes.Where(c => c.Contains(movedContent))).IsEmpty()
+			.Because("the content keeps its place relative to the moved directory");
 	}
 
 	[Test]
@@ -221,11 +313,6 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 	{
 		Skip.If(Test.RunsOnWindows,
 			"Windows denies renaming a parent of a watched directory, which the mock does not simulate");
-#if FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
-		Skip.If(Test.RunsOnLinux && FileSystem is MockFileSystem,
-			"The mock reports a Renamed event for each moved child before the parent, so on .NET 11 the watcher " +
-			"takes the parent rename for a move of the watched directory itself and stops");
-#endif
 
 		FileSystem.Initialize();
 		string watched = FileSystem.Path.GetFullPath(FileSystem.Path.Combine("grandparent", "parent", "watched"));
@@ -359,7 +446,11 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 				SetIgnoringDisposed(Deleted);
 			};
 			fileSystemWatcher.Changed += (_, e) => Add($"Changed {e.Name}");
-			fileSystemWatcher.Renamed += (_, e) => Add($"Renamed {e.OldName} -> {e.Name}");
+			fileSystemWatcher.Renamed += (_, e) =>
+			{
+				Add($"Renamed {e.OldName} -> {e.Name}");
+				SetIgnoringDisposed(Renamed);
+			};
 			fileSystemWatcher.Error += (_, e) =>
 			{
 				Exception = e.GetException();
@@ -383,12 +474,14 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 		public ManualResetEventSlim Error { get; } = new();
 		public Exception? Exception { get; private set; }
 		public string? LastCreatedFullPath { get; private set; }
+		public ManualResetEventSlim Renamed { get; } = new();
 
 		public void Dispose()
 		{
 			Created.Dispose();
 			Deleted.Dispose();
 			Error.Dispose();
+			Renamed.Dispose();
 		}
 
 		private void Add(string change)
@@ -399,7 +492,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 			}
 		}
 
-		private static void SetIgnoringDisposed(ManualResetEventSlim ms)
+		public static void SetIgnoringDisposed(ManualResetEventSlim ms)
 		{
 			try
 			{

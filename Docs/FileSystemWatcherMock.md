@@ -79,6 +79,8 @@ When the watched directory itself is deleted, the watcher reacts per platform. T
 | Mac before .NET 11       | nothing                                                                                    | `true`                                                           | watched again       |
 | Mac since .NET 11        | `Error` with a `DirectoryNotFoundException`, the path ends with a separator               | `true`                                                           | not watched         |
 
+The watcher stops before it raises the `Error` event, so a restart from the `Error` handler (e.g. setting `EnableRaisingEvents` to `false`, changing `Path` and setting `EnableRaisingEvents` back to `true`) keeps watching. Only .NET Framework raises the `Error` event while `EnableRaisingEvents` is still `true` and disables the watcher afterwards, which also stops a watcher restarted in the handler.
+
 Known gap: when the watched directory is deleted recursively, Mac does not report the deletion of its content at all, because FSEvents delivers the whole batch together with the deletion of the watched directory. The mock reports the content before it learns about the deletion of the watched directory, so it raises a `Deleted` event for each entry of the content. Suppressing them would require batching the events like FSEvents.
 
 ## Exceptions in event handlers
@@ -93,8 +95,7 @@ When the watched directory itself is moved, Windows and Linux before .NET 11 kee
 
 When a parent of the watched directory is renamed, Linux follows the move on every version without raising an event, Mac before .NET 11 keeps watching the path and Mac since .NET 11 raises the `Error` event and stops watching.
 
-Known gaps:
+The content of a moved directory keeps its place relative to that directory, so like the real watcher the mock reports only the rename of the directory itself and nothing for its content.
 
-- Windows denies renaming a parent of a watched directory, because the directory handle of the watcher locks it. The mock allows the rename, because the rest of the mock file system does not know about watchers.
-- The mock reports a `Renamed` event for each child of a moved directory before the event for the directory itself. On .NET 11, Linux stops watching when the watched directory itself is moved, so when a parent of the watched directory is renamed, the watcher takes the event for the watched directory as a direct move and stops, while the real watcher follows the move.
+Known gap: Windows denies renaming a parent of a watched directory, because the directory handle of the watcher locks it. The mock allows the rename, because the rest of the mock file system does not know about watchers.
 

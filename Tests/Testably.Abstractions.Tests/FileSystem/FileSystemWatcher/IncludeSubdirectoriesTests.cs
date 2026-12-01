@@ -84,6 +84,44 @@ public class IncludeSubdirectoriesTests(FileSystemTestData testData) : FileSyste
 
 	[Test]
 	[AutoArguments]
+	public async Task IncludeSubdirectories_SetToTrue_ShouldIgnoreSiblingStartingWithTheSameName(
+		string baseDirectory,
+		string fileName
+	)
+	{
+		string sibling = baseDirectory + "2";
+		FileSystem.Initialize().WithSubdirectory(baseDirectory).WithSubdirectory(sibling);
+
+		using ManualResetEventSlim ms = new();
+		FileSystemEventArgs? result = null;
+
+		using IFileSystemWatcher fileSystemWatcher
+			= FileSystem.FileSystemWatcher.New(baseDirectory);
+
+		fileSystemWatcher.Created += (_, eventArgs) =>
+		{
+			// ReSharper disable once AccessToDisposedClosure
+			try
+			{
+				result = eventArgs;
+				ms.Set();
+			}
+			catch (ObjectDisposedException)
+			{
+				// Ignore any ObjectDisposedException
+			}
+		};
+
+		fileSystemWatcher.IncludeSubdirectories = true;
+		fileSystemWatcher.EnableRaisingEvents = true;
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(sibling, fileName), "foo");
+		await That(ms.Wait(ExpectTimeout, CancellationToken)).IsFalse();
+
+		await That(result).IsNull();
+	}
+
+	[Test]
+	[AutoArguments]
 	public async Task IncludeSubdirectories_SetToTrue_ShouldTriggerNotificationOnSubdirectories(
 		string baseDirectory,
 		string subdirectoryName
