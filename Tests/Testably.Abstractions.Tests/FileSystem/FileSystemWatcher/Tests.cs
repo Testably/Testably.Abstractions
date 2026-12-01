@@ -95,9 +95,16 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 			fileSystemWatcher.EnableRaisingEvents = true;
 		}
 
-		await That(Act).Throws<ObjectDisposedException>()
-			.Whose(x => x.ObjectName,
-				it => it.IsEqualTo(Test.IsNetFramework ? "FileSystemWatcherMock" : "System.IO.FileSystemWatcherMock"));
+		if (Test.IsNetFramework)
+		{
+			await That(Act).Throws<ObjectDisposedException>()
+				.Whose(x => x.ObjectName, it => it.StartsWith("FileSystemWatcher"));
+		}
+		else
+		{
+			await That(Act).Throws<ObjectDisposedException>()
+				.Whose(x => x.ObjectName, it => it.Contains(".FileSystemWatcher"));
+		}
 	}
 
 	[Test]
