@@ -544,11 +544,13 @@ internal sealed class FileSystemWatcherMock : Component, IFileSystemWatcher
 			return false;
 		}
 
-		string fullPath = _fileSystem.Execute.Path.GetFullPath(path);
-
 		if (includeSubdirectories)
 		{
-			return fullPath.StartsWith(FullPath, _fileSystem.Execute.StringComparisonMode);
+			string fullPath = GetNormalizedFullPath(path);
+
+			return fullPath.Equals(FullPath, _fileSystem.Execute.StringComparisonMode) ||
+			       fullPath.StartsWith(FullPath + _fileSystem.Execute.Path.DirectorySeparatorChar,
+				       _fileSystem.Execute.StringComparisonMode);
 		}
 
 		return string.Equals(

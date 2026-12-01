@@ -241,14 +241,18 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 	}
 
 	[Test]
-	public async Task InternalBufferSize_ShouldNotBeFilledByChangesOutsideTheWatchedPath()
+	[Arguments(false, "unrelated")]
+	[Arguments(true, "unrelated")]
+	[Arguments(true, "watched-other")]
+	public async Task InternalBufferSize_ShouldNotBeFilledByChangesOutsideTheWatchedPath(
+		bool includeSubdirectories, string unrelatedFolder)
 	{
 		const int unrelatedChanges = 1000;
 		const string firstFolder = "first";
 		const string lastFolder = "last";
 		FileSystem.Initialize();
 		string watched = FileSystem.Path.Combine(BasePath, "watched");
-		string unrelated = FileSystem.Path.Combine(BasePath, "unrelated");
+		string unrelated = FileSystem.Path.Combine(BasePath, unrelatedFolder);
 		FileSystem.Directory.CreateDirectory(watched);
 		FileSystem.Directory.CreateDirectory(unrelated);
 		using ManualResetEventSlim blocked = new();
@@ -258,7 +262,7 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 		using IFileSystemWatcher fileSystemWatcher =
 			FileSystem.FileSystemWatcher.New(watched);
 		fileSystemWatcher.InternalBufferSize = 4096;
-		fileSystemWatcher.IncludeSubdirectories = false;
+		fileSystemWatcher.IncludeSubdirectories = includeSubdirectories;
 
 		fileSystemWatcher.Created += (_, args) =>
 		{
