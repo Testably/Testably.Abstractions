@@ -484,6 +484,51 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 	}
 
 	[Test]
+	public async Task Path_WhenChangedWhileAMoveIsDelivered_ShouldDropTheRemainingEventsOfTheMove()
+	{
+		Skip.IfNot(Test.RunsOnWindows, "Only Windows reports a move into a subdirectory as Deleted and Created.");
+
+		FileSystem.Initialize();
+		string watched = FileSystem.Path.Combine(BasePath, "a");
+		// Longer than the moved path, so that the remaining event would fail against the new path.
+		string other = FileSystem.Path.Combine(BasePath, "other-directory-with-a-longer-path");
+		string source = FileSystem.Path.Combine(watched, "x");
+		string destination = FileSystem.Path.Combine(watched, "sub", "x");
+		FileSystem.Directory.CreateDirectory(FileSystem.Path.Combine(watched, "sub"));
+		FileSystem.Directory.CreateDirectory(other);
+		FileSystem.File.WriteAllText(source, "");
+		using ManualResetEventSlim deleted = new();
+		using ManualResetEventSlim release = new();
+		using ManualResetEventSlim created = new();
+		using IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(watched);
+		fileSystemWatcher.IncludeSubdirectories = true;
+		fileSystemWatcher.Deleted += (_, _) =>
+		{
+			// ReSharper disable AccessToDisposedClosure
+			deleted.Set();
+			release.Wait(ExpectSuccess, CancellationToken);
+			// ReSharper restore AccessToDisposedClosure
+		};
+		// ReSharper disable once AccessToDisposedClosure
+		fileSystemWatcher.Created += (_, _) => created.Set();
+		fileSystemWatcher.EnableRaisingEvents = true;
+
+		try
+		{
+			FileSystem.File.Move(source, destination);
+			await That(deleted.Wait(ExpectSuccess, CancellationToken)).IsTrue();
+
+			fileSystemWatcher.Path = other;
+		}
+		finally
+		{
+			release.Set();
+		}
+
+		await That(created.Wait(ExpectTimeout, CancellationToken)).IsFalse();
+	}
+
+	[Test]
 	public async Task Path_WhenSetToSameValueAfterDirectoryWasDeleted_ShouldNotThrow()
 	{
 		FileSystem.Initialize();

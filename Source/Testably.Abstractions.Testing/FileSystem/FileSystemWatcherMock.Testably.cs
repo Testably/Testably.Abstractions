@@ -30,17 +30,6 @@ internal partial class FileSystemWatcherMock
 	private IDisposable? _changeHandler;
 	private readonly MockFileSystem _fileSystem;
 
-	/// <summary>
-	///     The current location of the watched directory, as the read loop sees it.
-	/// </summary>
-	private string _fullPath = string.Empty;
-
-	/// <summary>
-	///     The current location of the watched directory, as the change callback sees it. It moves ahead of
-	///     <see cref="_fullPath" /> when the watched directory is moved, until the read loop reaches that move.
-	/// </summary>
-	private string _watchedLocation = string.Empty;
-
 	/// <inheritdoc />
 	public IFileSystem FileSystem => _fileSystem;
 
@@ -90,9 +79,6 @@ internal partial class FileSystemWatcherMock
 			return;
 		}
 
-		_fullPath = GetNormalizedFullPath(_directory);
-		_watchedLocation = _fullPath;
-
 		CancellationTokenSource cancellationTokenSource = new();
 		_cancellationTokenSource = cancellationTokenSource;
 
@@ -101,6 +87,7 @@ internal partial class FileSystemWatcherMock
 		ChannelWriter<ChangeDescription> writer = channel.Writer;
 		ChannelReader<ChangeDescription> reader = channel.Reader;
 		CancellationToken token = cancellationTokenSource.Token;
+		Session session = new(GetNormalizedFullPath(_directory), token);
 
 		bool lastChangeWasDeletionInside = false;
 		bool removedAfterDeletionInside = false;
@@ -112,20 +99,20 @@ internal partial class FileSystemWatcherMock
 					return;
 				}
 
-				string location = _watchedLocation;
+				string location = session.WatchedLocation;
 				if (IsWatchedDirectoryRemoval(c, location))
 				{
 					removedAfterDeletionInside = lastChangeWasDeletionInside;
 					if (c.ChangeType == WatcherChangeTypes.Renamed && FollowsMovedDirectory())
 					{
-						_watchedLocation = GetNormalizedFullPath(c.Path);
+						session.WatchedLocation = GetNormalizedFullPath(c.Path);
 					}
 				}
 				else if (TryGetLocationAfterParentMove(c, location, out string? movedLocation))
 				{
 					if (_fileSystem.Execute.IsLinux)
 					{
-						_watchedLocation = movedLocation;
+						session.WatchedLocation = movedLocation;
 					}
 					else if (!ReportsParentMoveAsRemoval())
 					{
@@ -146,8 +133,8 @@ internal partial class FileSystemWatcherMock
 				{
 					NotifyInternalBufferOverflowEvent();
 				}
-			}, c => IsWatchedDirectoryRemoval(c, _watchedLocation)
-			        || TryGetLocationAfterParentMove(c, _watchedLocation, out _)
+			}, c => IsWatchedDirectoryRemoval(c, session.WatchedLocation)
+			        || TryGetLocationAfterParentMove(c, session.WatchedLocation, out _)
 			        || (NotifyFilter & c.NotifyFilters) != 0
 		);
 		_changeHandler = changeHandler;
@@ -163,10 +150,10 @@ internal partial class FileSystemWatcherMock
 					{
 						while (!token.IsCancellationRequested && reader.TryRead(out ChangeDescription? c))
 						{
-							if (IsWatchedDirectoryRemoval(c, _fullPath))
+							if (IsWatchedDirectoryRemoval(c, session.FullPath))
 							{
 								if (!StopsOnWatchedDirectoryRemoval(
-										c, removedAfterDeletionInside, out Exception? error
+										session, c, removedAfterDeletionInside, out Exception? error
 									))
 								{
 									continue;
@@ -185,22 +172,22 @@ internal partial class FileSystemWatcherMock
 									StopRaisingEvents();
 								}
 							}
-							else if (TryGetLocationAfterParentMove(c, _fullPath, out string? movedLocation))
+							else if (TryGetLocationAfterParentMove(c, session.FullPath, out string? movedLocation))
 							{
 								if (_fileSystem.Execute.IsLinux)
 								{
-									_fullPath = movedLocation;
+									session.FullPath = movedLocation;
 								}
 								else if (ReportsParentMoveAsRemoval())
 								{
 									StopSession(changeHandler, cancellationTokenSource);
 									OnError(new ErrorEventArgs(CreateWatchedDirectoryDeletedOrMovedException(
-										_fullPath + _fileSystem.Execute.Path.DirectorySeparatorChar)));
+										session.FullPath + _fileSystem.Execute.Path.DirectorySeparatorChar)));
 								}
 							}
 							else
 							{
-								NotifyChange(c);
+								NotifyChange(session, c);
 							}
 						}
 					}
@@ -343,7 +330,7 @@ internal partial class FileSystemWatcherMock
 	///     The <paramref name="error" /> must be raised only after the session stopped, so that a restart from the
 	///     <see cref="Error" /> handler survives, like in the real watcher.
 	/// </remarks>
-	private bool StopsOnWatchedDirectoryRemoval(ChangeDescription item, bool afterDeletionInside,
+	private bool StopsOnWatchedDirectoryRemoval(Session session, ChangeDescription item, bool afterDeletionInside,
 		out Exception? error)
 	{
 		error = null;
@@ -351,7 +338,7 @@ internal partial class FileSystemWatcherMock
 
 		if (isRename && FollowsMovedDirectory())
 		{
-			_fullPath = GetNormalizedFullPath(item.Path);
+			session.FullPath = GetNormalizedFullPath(item.Path);
 			return false;
 		}
 
@@ -359,7 +346,7 @@ internal partial class FileSystemWatcherMock
 		{
 #if FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
 			error = CreateWatchedDirectoryDeletedOrMovedException(
-				_fullPath + _fileSystem.Execute.Path.DirectorySeparatorChar);
+				session.FullPath + _fileSystem.Execute.Path.DirectorySeparatorChar);
 			return true;
 #else
 			// FSEvents watches the path, so the watcher sees the directory again when it is recreated.
@@ -370,7 +357,7 @@ internal partial class FileSystemWatcherMock
 		if (_fileSystem.Execute.IsLinux)
 		{
 #if FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
-			error = CreateWatchedDirectoryDeletedOrMovedException(_fullPath);
+			error = CreateWatchedDirectoryDeletedOrMovedException(session.FullPath);
 #endif
 			return true;
 		}
@@ -531,22 +518,32 @@ internal partial class FileSystemWatcherMock
 		}
 	}
 
-	private void FireCreated(ChangeDescription item)
-		=> NotifyFileSystemEventArgs(WatcherChangeTypes.Created, GetRelativeName(item.Path));
-
-	private void FireDeleted(ChangeDescription item)
-		=> NotifyFileSystemEventArgs(WatcherChangeTypes.Deleted, GetRelativeName(item.OldPath!));
-
-	private void FireRenamed(ChangeDescription item)
+	private void FireCreated(Session session, ChangeDescription item)
 	{
-		if (item.OldPath == null)
+		if (!session.IsStopped)
+		{
+			NotifyFileSystemEventArgs(WatcherChangeTypes.Created, GetRelativeName(session, item.Path));
+		}
+	}
+
+	private void FireDeleted(Session session, ChangeDescription item)
+	{
+		if (!session.IsStopped)
+		{
+			NotifyFileSystemEventArgs(WatcherChangeTypes.Deleted, GetRelativeName(session, item.OldPath!));
+		}
+	}
+
+	private void FireRenamed(Session session, ChangeDescription item)
+	{
+		if (item.OldPath == null || session.IsStopped)
 		{
 			return;
 		}
 
 		NotifyRenameEventArgs(
-			WatcherChangeTypes.Renamed, GetRelativeName(item.Path).AsSpan(),
-			GetRelativeName(item.OldPath).AsSpan()
+			WatcherChangeTypes.Renamed, GetRelativeName(session, item.Path).AsSpan(),
+			GetRelativeName(session, item.OldPath).AsSpan()
 		);
 	}
 
@@ -570,23 +567,23 @@ internal partial class FileSystemWatcherMock
 			?.TrimEnd(_fileSystem.Execute.Path.DirectorySeparatorChar);
 	}
 
-	private string GetRelativeName(string path)
-		=> path[_fullPath.Length..].TrimStart(_fileSystem.Execute.Path.DirectorySeparatorChar);
+	private string GetRelativeName(Session session, string path)
+		=> path[session.FullPath.Length..].TrimStart(_fileSystem.Execute.Path.DirectorySeparatorChar);
 
 	/// <summary>
 	///     Counts the number of directory separators inside the relative path to the watched directory.
 	/// </summary>
 	/// <remarks>Returns -1 if the path is outside the watched directory.</remarks>
-	private int GetSubDirectoryCount(string path)
+	private int GetSubDirectoryCount(Session session, string path)
 	{
 		string normalizedPath = GetNormalizedFullPath(path);
 
-		if (!IsSameOrBelow(normalizedPath, _fullPath))
+		if (!IsSameOrBelow(normalizedPath, session.FullPath))
 		{
 			return -1;
 		}
 
-		return normalizedPath[_fullPath.Length..]
+		return normalizedPath[session.FullPath.Length..]
 			.TrimStart(_fileSystem.Execute.Path.DirectorySeparatorChar)
 			.Count(c => c == _fileSystem.Execute.Path.DirectorySeparatorChar);
 	}
@@ -620,9 +617,6 @@ internal partial class FileSystemWatcherMock
 		return string.Equals(parent, oldParent, _fileSystem.Execute.StringComparisonMode);
 	}
 
-	private bool MatchesWatcherPath(string? path, bool includeSubdirectories)
-		=> MatchesWatcherPath(path, includeSubdirectories, _fullPath);
-
 	private bool MatchesWatcherPath(string? path, bool includeSubdirectories, string location)
 	{
 		if (path == null)
@@ -638,26 +632,26 @@ internal partial class FileSystemWatcherMock
 		return string.Equals(GetNormalizedParent(path), location, _fileSystem.Execute.StringComparisonMode);
 	}
 
-	private void NotifyChange(ChangeDescription item)
+	private void NotifyChange(Session session, ChangeDescription item)
 	{
 		if (item.ChangeType.HasFlag(WatcherChangeTypes.Created))
 		{
-			NotifyFileSystemEventArgs(WatcherChangeTypes.Created, GetRelativeName(item.Path));
+			NotifyFileSystemEventArgs(WatcherChangeTypes.Created, GetRelativeName(session, item.Path));
 		}
 
 		if (item.ChangeType.HasFlag(WatcherChangeTypes.Deleted))
 		{
-			NotifyFileSystemEventArgs(WatcherChangeTypes.Deleted, GetRelativeName(item.Path));
+			NotifyFileSystemEventArgs(WatcherChangeTypes.Deleted, GetRelativeName(session, item.Path));
 		}
 
 		if (item.ChangeType.HasFlag(WatcherChangeTypes.Changed))
 		{
-			NotifyFileSystemEventArgs(WatcherChangeTypes.Changed, GetRelativeName(item.Path));
+			NotifyFileSystemEventArgs(WatcherChangeTypes.Changed, GetRelativeName(session, item.Path));
 		}
 
 		if (item.ChangeType.HasFlag(WatcherChangeTypes.Renamed))
 		{
-			TriggerRenameNotification(item);
+			TriggerRenameNotification(session, item);
 		}
 
 		if (MatchPattern(item.Path) || (item.OldPath != null && MatchPattern(item.OldPath)))
@@ -734,59 +728,59 @@ internal partial class FileSystemWatcherMock
 	///     or within the watched directory, and raises the correct event(s) based on the platform
 	///     (Windows, Linux, macOS) and the current watcher settings (such as <see cref="IncludeSubdirectories" />).
 	/// </summary>
-	private void TriggerRenameNotification(ChangeDescription item)
+	private void TriggerRenameNotification(Session session, ChangeDescription item)
 	{
-		bool comesFromOutside = !MatchesWatcherPath(item.OldPath, true);
-		bool goesToInside = MatchesWatcherPath(item.Path, false);
+		bool comesFromOutside = !MatchesWatcherPath(item.OldPath, true, session.FullPath);
+		bool goesToInside = MatchesWatcherPath(item.Path, false, session.FullPath);
 
 		if (comesFromOutside && goesToInside)
 		{
-			FireCreated(item);
+			FireCreated(session, item);
 
 			return;
 		}
 
-		bool comesFromInside = MatchesWatcherPath(item.OldPath, false);
-		bool goesToOutside = !MatchesWatcherPath(item.Path, true);
+		bool comesFromInside = MatchesWatcherPath(item.OldPath, false, session.FullPath);
+		bool goesToOutside = !MatchesWatcherPath(item.Path, true, session.FullPath);
 
 		if (goesToOutside && (comesFromInside || IncludeSubdirectories))
 		{
-			FireDeleted(item);
+			FireDeleted(session, item);
 
 			return;
 		}
 
 		if (comesFromInside && goesToInside)
 		{
-			FireRenamed(item);
+			FireRenamed(session, item);
 
 			return;
 		}
 
 		RenamedContext context = new(
-			comesFromOutside, comesFromInside, goesToInside, goesToOutside, GetSubDirectoryCount(item.OldPath!)
+			comesFromOutside, comesFromInside, goesToInside, goesToOutside, GetSubDirectoryCount(session, item.OldPath!)
 		);
 
 		if (_fileSystem.Execute.IsWindows)
 		{
-			TriggerWindowsRenameNotification(item, context);
+			TriggerWindowsRenameNotification(session, item, context);
 		}
 		else if (_fileSystem.Execute.IsLinux)
 		{
-			TriggerLinuxRenameNotification(item, context);
+			TriggerLinuxRenameNotification(session, item, context);
 		}
 		else if (_fileSystem.Execute.IsMac)
 		{
-			TriggerMacRenameNotification(item, context);
+			TriggerMacRenameNotification(session, item, context);
 		}
 		else
 		{
-			FireRenamed(item);
+			FireRenamed(session, item);
 		}
 	}
 
 	#pragma warning disable S3776 // Cognitive Complexity of methods should not be too high
-	private void TriggerWindowsRenameNotification(ChangeDescription item, RenamedContext context)
+	private void TriggerWindowsRenameNotification(Session session, ChangeDescription item, RenamedContext context)
 	{
 		CheckRenamePremise(context);
 
@@ -794,16 +788,16 @@ internal partial class FileSystemWatcherMock
 		{
 			if (IncludeSubdirectories)
 			{
-				FireCreated(item);
+				FireCreated(session, item);
 			}
 		}
 		else if (context.ComesFromInside)
 		{
-			FireDeleted(item);
+			FireDeleted(session, item);
 
 			if (IncludeSubdirectories)
 			{
-				FireCreated(item);
+				FireCreated(session, item);
 			}
 		}
 		else if (context.ComesFromNested)
@@ -812,38 +806,38 @@ internal partial class FileSystemWatcherMock
 			{
 				if (IncludeSubdirectories)
 				{
-					FireDeleted(item);
+					FireDeleted(session, item);
 				}
 
-				FireCreated(item);
+				FireCreated(session, item);
 			}
 			else if (IsItemNameChange(item) && IncludeSubdirectories)
 			{
-				FireRenamed(item);
+				FireRenamed(session, item);
 			}
 			else if (IncludeSubdirectories)
 			{
-				FireDeleted(item);
-				FireCreated(item);
+				FireDeleted(session, item);
+				FireCreated(session, item);
 			}
 		}
 	}
 
-	private void TriggerMacRenameNotification(ChangeDescription item, RenamedContext context)
+	private void TriggerMacRenameNotification(Session session, ChangeDescription item, RenamedContext context)
 	{
 		CheckRenamePremise(context);
 
 		if (context.ComesFromInside && item.OldPath != null)
 		{
-			FireRenamed(item);
+			FireRenamed(session, item);
 
 			return;
 		}
 
-		TriggerLinuxRenameNotification(item, context);
+		TriggerLinuxRenameNotification(session, item, context);
 	}
 
-	private void TriggerLinuxRenameNotification(ChangeDescription item, RenamedContext context)
+	private void TriggerLinuxRenameNotification(Session session, ChangeDescription item, RenamedContext context)
 	{
 		CheckRenamePremise(context);
 
@@ -853,34 +847,34 @@ internal partial class FileSystemWatcherMock
 		{
 			if (IncludeSubdirectories)
 			{
-				FireCreated(item);
+				FireCreated(session, item);
 			}
 		}
 		else if (context.ComesFromInside)
 		{
 			if (IncludeSubdirectories && hasOldPath)
 			{
-				FireRenamed(item);
+				FireRenamed(session, item);
 			}
 			else
 			{
-				FireDeleted(item);
+				FireDeleted(session, item);
 			}
 		}
 		else if (context.GoesToInside)
 		{
 			if (IncludeSubdirectories && hasOldPath)
 			{
-				FireRenamed(item);
+				FireRenamed(session, item);
 			}
 			else
 			{
-				FireCreated(item);
+				FireCreated(session, item);
 			}
 		}
 		else if (IncludeSubdirectories && hasOldPath)
 		{
-			FireRenamed(item);
+			FireRenamed(session, item);
 		}
 	}
 	#pragma warning restore S3776 // Cognitive Complexity of methods should not be too high
@@ -903,5 +897,29 @@ internal partial class FileSystemWatcherMock
 		public bool GoesToOutside { get; } = goesToOutside;
 
 		public bool ComesFromNested { get; } = oldSubDirectoryCount > 0;
+	}
+
+	/// <summary>
+	///     The state of one watching session, so that a read loop that is still delivering a change after a restart
+	///     neither sees the paths of the next session nor raises further events.
+	/// </summary>
+	private sealed class Session(string fullPath, CancellationToken token)
+	{
+		/// <summary>
+		///     Windows drops the remaining events of a change, e.g. the <c>Created</c> after the <c>Deleted</c> of a
+		///     move into a subdirectory, once the watcher was restarted or stopped during its delivery.
+		/// </summary>
+		public bool IsStopped => token.IsCancellationRequested;
+
+		/// <summary>
+		///     The current location of the watched directory, as the read loop sees it.
+		/// </summary>
+		public string FullPath { get; set; } = fullPath;
+
+		/// <summary>
+		///     The current location of the watched directory, as the change callback sees it. It moves ahead of
+		///     <see cref="FullPath" /> when the watched directory is moved, until the read loop reaches that move.
+		/// </summary>
+		public string WatchedLocation { get; set; } = fullPath;
 	}
 }
