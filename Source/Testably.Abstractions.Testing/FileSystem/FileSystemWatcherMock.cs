@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -45,9 +45,7 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 	                                                   | NotifyFilters.Security
 	                                                   | NotifyFilters.Size);
 
-	/// <devdoc>
-	///     Gets or sets a value indicating whether the component is enabled.
-	/// </devdoc>
+	/// <inheritdoc cref="IFileSystemWatcher.EnableRaisingEvents" />
 	public bool EnableRaisingEvents
 	{
 		get
@@ -83,9 +81,7 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 		}
 	}
 
-	/// <devdoc>
-	///     Gets or sets the filter string, used to determine what files are monitored in a directory.
-	/// </devdoc>
+	/// <inheritdoc cref="IFileSystemWatcher.Filter" />
 	public string Filter
 	{
 		get
@@ -103,6 +99,9 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 		}
 	}
 
+#if FEATURE_FILESYSTEMWATCHER_ADVANCED
+	/// <inheritdoc cref="IFileSystemWatcher.Filters" />
+#endif
 	public Collection<string> Filters
 	{
 		get
@@ -113,9 +112,7 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 		}
 	}
 
-	/// <devdoc>
-	///     Gets or sets a value indicating whether subdirectories within the specified path should be monitored.
-	/// </devdoc>
+	/// <inheritdoc cref="IFileSystemWatcher.IncludeSubdirectories" />
 	public bool IncludeSubdirectories
 	{
 		get
@@ -139,9 +136,7 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 		}
 	}
 
-	/// <devdoc>
-	///     Gets or sets the size of the internal buffer.
-	/// </devdoc>
+	/// <inheritdoc cref="IFileSystemWatcher.InternalBufferSize" />
 	public int InternalBufferSize
 	{
 		get
@@ -172,9 +167,7 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 		}
 	}
 
-	/// <devdoc>
-	///     Gets or sets the type of changes to watch for.
-	/// </devdoc>
+	/// <inheritdoc cref="IFileSystemWatcher.NotifyFilter" />
 	public NotifyFilters NotifyFilter
 	{
 		get
@@ -205,9 +198,7 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 		}
 	} = DEFAULT_NOTIFY_FILTERS;
 
-	/// <devdoc>
-	///     Gets or sets the path of the directory to watch.
-	/// </devdoc>
+	/// <inheritdoc cref="IFileSystemWatcher.Path" />
 	[Editor(
 		"System.Diagnostics.Design.FSWPathEditor, System.Design, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
 		"System.Drawing.Design.UITypeEditor, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a"
@@ -248,7 +239,7 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 		}
 	}
 
-	/// <inheritdoc/>
+	/// <inheritdoc cref="Component.Site" />
 	public override ISite? Site
 	{
 		get
@@ -272,6 +263,7 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 		}
 	}
 
+	/// <inheritdoc cref="IFileSystemWatcher.SynchronizingObject" />
 	public ISynchronizeInvoke? SynchronizingObject
 	{
 		get
@@ -344,46 +336,35 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 		Filter = filter ?? throw new ArgumentNullException(nameof(filter));
 	}
 
-	/// <devdoc>
-	///     Occurs when a file or directory in the specified <see cref='System.IO.FileSystemWatcher.Path' /> is changed.
-	/// </devdoc>
+	/// <inheritdoc cref="IFileSystemWatcher.Changed" />
 	public event FileSystemEventHandler? Changed
 	{
 		add => _onChangedHandler += value;
 		remove => _onChangedHandler -= value;
 	}
 
-	/// <devdoc>
-	///     Occurs when a file or directory in the specified <see cref='System.IO.FileSystemWatcher.Path' /> is created.
-	/// </devdoc>
+	/// <inheritdoc cref="IFileSystemWatcher.Created" />
 	public event FileSystemEventHandler? Created
 	{
 		add => _onCreatedHandler += value;
 		remove => _onCreatedHandler -= value;
 	}
 
-	/// <devdoc>
-	///     Occurs when a file or directory in the specified <see cref='System.IO.FileSystemWatcher.Path' /> is deleted.
-	/// </devdoc>
+	/// <inheritdoc cref="IFileSystemWatcher.Deleted" />
 	public event FileSystemEventHandler? Deleted
 	{
 		add => _onDeletedHandler += value;
 		remove => _onDeletedHandler -= value;
 	}
 
-	/// <devdoc>
-	///     Occurs when the internal buffer overflows.
-	/// </devdoc>
+	/// <inheritdoc cref="IFileSystemWatcher.Error" />
 	public event ErrorEventHandler? Error
 	{
 		add => _onErrorHandler += value;
 		remove => _onErrorHandler -= value;
 	}
 
-	/// <devdoc>
-	///     Occurs when a file or directory in the specified <see cref='System.IO.FileSystemWatcher.Path' />
-	///     is renamed.
-	/// </devdoc>
+	/// <inheritdoc cref="IFileSystemWatcher.Renamed" />
 	public event RenamedEventHandler? Renamed
 	{
 		add => _onRenamedHandler += value;
@@ -392,7 +373,7 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 
 #region ISupportInitialize Members
 
-	/// <inheritdoc cref="IFileSystemWatcher"/>
+	/// <inheritdoc cref="IFileSystemWatcher.BeginInit()" />
 	public void BeginInit()
 	{
 		using IDisposable registration = RegisterMethod(nameof(BeginInit));
@@ -403,7 +384,7 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 		_initializing = true;
 	}
 
-	/// <inheritdoc cref="IFileSystemWatcher"/>
+	/// <inheritdoc cref="IFileSystemWatcher.EndInit()" />
 	public void EndInit()
 	{
 		using IDisposable registration = RegisterMethod(nameof(EndInit));
@@ -419,6 +400,7 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 
 #endregion
 
+	/// <inheritdoc cref="IFileSystemWatcher.WaitForChanged(WatcherChangeTypes)" />
 	public IWaitForChangedResult WaitForChanged(WatcherChangeTypes changeType)
 	{
 		using IDisposable registration = RegisterMethod(nameof(WaitForChanged), changeType);
@@ -426,6 +408,7 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 		return WaitForChanged(changeType, Timeout.Infinite);
 	}
 
+	/// <inheritdoc cref="IFileSystemWatcher.WaitForChanged(WatcherChangeTypes, int)" />
 	public IWaitForChangedResult WaitForChanged(WatcherChangeTypes changeType, int timeout)
 	{
 		using IDisposable registration = RegisterMethod(nameof(WaitForChanged), changeType, timeout);
@@ -539,6 +522,7 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 	}
 
 #if FEATURE_FILESYSTEM_NET_7_OR_GREATER
+	/// <inheritdoc cref="IFileSystemWatcher.WaitForChanged(WatcherChangeTypes, TimeSpan)" />
 	public IWaitForChangedResult WaitForChanged(WatcherChangeTypes changeType, TimeSpan timeout)
 	{
 		using IDisposable registration = RegisterMethod(nameof(WaitForChanged), changeType, timeout);
@@ -576,6 +560,7 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 	)
 		=> ExceptionFactory.WatchedDirectoryDeletedOrMoved(directoryPath);
 
+	/// <inheritdoc cref="Component.Dispose(bool)" />
 	protected override void Dispose(bool disposing)
 	{
 		try

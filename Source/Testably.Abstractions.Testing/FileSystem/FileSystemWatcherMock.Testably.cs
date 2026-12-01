@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
@@ -30,7 +30,7 @@ internal partial class FileSystemWatcherMock
 	private IDisposable? _changeHandler;
 	private readonly MockFileSystem _fileSystem;
 
-	/// <inheritdoc />
+	/// <inheritdoc cref="IFileSystemEntity.FileSystem" />
 	public IFileSystem FileSystem => _fileSystem;
 
 	internal static FileSystemWatcherMock New(MockFileSystem fileSystem)
