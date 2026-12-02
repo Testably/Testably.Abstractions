@@ -435,4 +435,109 @@ public class IncludeSubdirectoriesTests(FileSystemTestData testData) : FileSyste
 		                                                  )
 		);
 	}
+
+	[Test]
+	[Arguments(true)]
+	[Arguments(false)]
+	public async Task IncludeSubdirectories_SetToTrue_CreateInDeepDirectoryStructure_ShouldTriggerCreated(
+		bool isDirectory)
+	{
+		string deepDirectory = FileSystem.Path.Combine("dir", "dir", "dir", "dir", "dir", "dir", "dir");
+		FileSystem.Directory.CreateDirectory(deepDirectory);
+		string path = FileSystem.Path.Combine(deepDirectory, "leaf");
+		using ManualResetEventSlim ms = new();
+		FileSystemEventArgs? result = null;
+		using IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(BasePath);
+		fileSystemWatcher.IncludeSubdirectories = true;
+		fileSystemWatcher.NotifyFilter = isDirectory
+			? NotifyFilters.DirectoryName
+			: NotifyFilters.FileName;
+		fileSystemWatcher.Created += (_, eventArgs) =>
+		{
+			// ReSharper disable once AccessToDisposedClosure
+			try
+			{
+				result = eventArgs;
+				ms.Set();
+			}
+			catch (ObjectDisposedException)
+			{
+				// Ignore any ObjectDisposedException
+			}
+		};
+		fileSystemWatcher.EnableRaisingEvents = true;
+
+		if (isDirectory)
+		{
+			FileSystem.Directory.CreateDirectory(path);
+		}
+		else
+		{
+			FileSystem.File.WriteAllText(path, null);
+		}
+
+		await That(ms.Wait(ExpectSuccess, CancellationToken)).IsTrue();
+
+		await That(result).IsNotNull();
+		await That(result!.ChangeType).IsEqualTo(WatcherChangeTypes.Created);
+		await That(result.FullPath).IsEqualTo(FileSystem.Path.GetFullPath(path));
+		await That(result.Name).IsEqualTo(path);
+	}
+
+	[Test]
+	[Arguments(true)]
+	[Arguments(false)]
+	public async Task IncludeSubdirectories_SetToTrue_DeleteInDeepDirectoryStructure_ShouldTriggerDeleted(
+		bool isDirectory)
+	{
+		string deepDirectory = FileSystem.Path.Combine("dir", "dir", "dir", "dir", "dir", "dir", "dir");
+		FileSystem.Directory.CreateDirectory(deepDirectory);
+		string path = FileSystem.Path.Combine(deepDirectory, "leaf");
+		if (isDirectory)
+		{
+			FileSystem.Directory.CreateDirectory(path);
+		}
+		else
+		{
+			FileSystem.File.WriteAllText(path, null);
+		}
+
+		using ManualResetEventSlim ms = new();
+		FileSystemEventArgs? result = null;
+		using IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(BasePath);
+		fileSystemWatcher.IncludeSubdirectories = true;
+		fileSystemWatcher.NotifyFilter = isDirectory
+			? NotifyFilters.DirectoryName
+			: NotifyFilters.FileName;
+		fileSystemWatcher.Deleted += (_, eventArgs) =>
+		{
+			// ReSharper disable once AccessToDisposedClosure
+			try
+			{
+				result = eventArgs;
+				ms.Set();
+			}
+			catch (ObjectDisposedException)
+			{
+				// Ignore any ObjectDisposedException
+			}
+		};
+		fileSystemWatcher.EnableRaisingEvents = true;
+
+		if (isDirectory)
+		{
+			FileSystem.Directory.Delete(path);
+		}
+		else
+		{
+			FileSystem.File.Delete(path);
+		}
+
+		await That(ms.Wait(ExpectSuccess, CancellationToken)).IsTrue();
+
+		await That(result).IsNotNull();
+		await That(result!.ChangeType).IsEqualTo(WatcherChangeTypes.Deleted);
+		await That(result.FullPath).IsEqualTo(FileSystem.Path.GetFullPath(path));
+		await That(result.Name).IsEqualTo(path);
+	}
 }

@@ -218,4 +218,144 @@ public class FilterTests(FileSystemTestData testData) : FileSystemTestBase(testD
 
 		await That(Act).Throws<ArgumentNullException>().WithParamName("filter");
 	}
+
+#if FEATURE_FILESYSTEMWATCHER_ADVANCED
+	[Test]
+	[Arguments(WatcherChangeTypes.Created, false)]
+	[Arguments(WatcherChangeTypes.Created, true)]
+	[Arguments(WatcherChangeTypes.Deleted, false)]
+	[Arguments(WatcherChangeTypes.Deleted, true)]
+	public async Task Filters_ShouldOnlyTriggerForEntriesMatchingAnyFilter(
+		WatcherChangeTypes changeType, bool isDirectory)
+	{
+		string[] matching = ["first", "second"];
+		string[] all = ["other", .. matching];
+		if (changeType == WatcherChangeTypes.Deleted)
+		{
+			foreach (string name in all)
+			{
+				CreateEntry(name, isDirectory);
+			}
+		}
+
+		using ManualResetEventSlim ms = new();
+		List<string> results = [];
+		using IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(BasePath);
+		foreach (string filter in matching)
+		{
+			fileSystemWatcher.Filters.Add(filter);
+		}
+
+		FileSystemEventHandler handler = (_, eventArgs) =>
+		{
+			lock (results)
+			{
+				results.Add(eventArgs.Name!);
+				if (results.Count >= matching.Length)
+				{
+					// ReSharper disable once AccessToDisposedClosure
+					try
+					{
+						ms.Set();
+					}
+					catch (ObjectDisposedException)
+					{
+						// Ignore any ObjectDisposedException
+					}
+				}
+			}
+		};
+		if (changeType == WatcherChangeTypes.Created)
+		{
+			fileSystemWatcher.Created += handler;
+		}
+		else
+		{
+			fileSystemWatcher.Deleted += handler;
+		}
+
+		fileSystemWatcher.EnableRaisingEvents = true;
+		foreach (string name in all)
+		{
+			if (changeType == WatcherChangeTypes.Created)
+			{
+				CreateEntry(name, isDirectory);
+			}
+			else if (isDirectory)
+			{
+				FileSystem.Directory.Delete(name);
+			}
+			else
+			{
+				FileSystem.File.Delete(name);
+			}
+		}
+
+		await That(ms.Wait(ExpectSuccess, CancellationToken)).IsTrue();
+
+		string[] snapshot;
+		lock (results)
+		{
+			snapshot = results.ToArray();
+		}
+
+		await That(snapshot).IsEqualTo(matching).InAnyOrder();
+	}
+
+	[Test]
+	public async Task Filters_AddedToTheFilterOfTheConstructor_ShouldMatchBothFilters()
+	{
+		using ManualResetEventSlim ms = new();
+		List<string> results = [];
+		using IFileSystemWatcher fileSystemWatcher =
+			FileSystem.FileSystemWatcher.New(BasePath, "first");
+		fileSystemWatcher.Filters.Add("second");
+		fileSystemWatcher.Created += (_, eventArgs) =>
+		{
+			lock (results)
+			{
+				results.Add(eventArgs.Name!);
+				if (results.Count >= 2)
+				{
+					// ReSharper disable once AccessToDisposedClosure
+					try
+					{
+						ms.Set();
+					}
+					catch (ObjectDisposedException)
+					{
+						// Ignore any ObjectDisposedException
+					}
+				}
+			}
+		};
+		fileSystemWatcher.EnableRaisingEvents = true;
+
+		FileSystem.Directory.CreateDirectory("other");
+		FileSystem.Directory.CreateDirectory("first");
+		FileSystem.Directory.CreateDirectory("second");
+
+		await That(ms.Wait(ExpectSuccess, CancellationToken)).IsTrue();
+
+		string[] snapshot;
+		lock (results)
+		{
+			snapshot = results.ToArray();
+		}
+
+		await That(snapshot).IsEqualTo(["first", "second"]).InAnyOrder();
+	}
+#endif
+
+	private void CreateEntry(string name, bool isDirectory)
+	{
+		if (isDirectory)
+		{
+			FileSystem.Directory.CreateDirectory(name);
+		}
+		else
+		{
+			FileSystem.File.WriteAllText(name, null);
+		}
+	}
 }

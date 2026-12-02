@@ -109,6 +109,35 @@ public class ExceptionTests(FileSystemTestData testData) : FileSystemTestBase(te
 				$"\n{callback}\n has whitespace parameter for '{paramName}' (ignored: {ignoreParamCheck})");
 	}
 
+	[Test]
+	[AutoArguments]
+	public async Task New_WithNotExistingDirectory_ShouldThrowArgumentException(string path)
+	{
+		void Act()
+		{
+			_ = FileSystem.FileSystemWatcher.New(path);
+		}
+
+		await That(Act).Throws<ArgumentException>()
+			.WithHResult(-2147024809).And
+			.WithMessage().Containing(path);
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task New_WithNotExistingDirectoryAndFilter_ShouldThrowArgumentException(
+		string path)
+	{
+		void Act()
+		{
+			_ = FileSystem.FileSystemWatcher.New(path, "*");
+		}
+
+		await That(Act).Throws<ArgumentException>()
+			.WithHResult(-2147024809).And
+			.WithMessage().Containing(path);
+	}
+
 	#region Helpers
 
 	private static IEnumerable<(Expression<Action<IFileSystemWatcherFactory>>, string, bool)>
