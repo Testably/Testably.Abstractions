@@ -1,4 +1,5 @@
-﻿using System.Diagnostics;
+﻿using System.ComponentModel;
+using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using System.Threading;
@@ -204,6 +205,67 @@ public sealed class FileSystemWatcherMockTests : IDisposable
 		await That(block2.Wait(30000, TestContext.Current!.Execution.CancellationToken)).IsTrue();
 		await That(result).IsNotNull();
 		await That(result!.GetException()).IsExactly<InternalBufferOverflowException>();
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task Error_WithSynchronizingObject_ShouldBeRaisedThroughTheSynchronizingObject(
+		string path)
+	{
+		CancellationToken cancellationToken = TestContext.Current!.Execution.CancellationToken;
+		const int internalBufferSize = 4096;
+		int maxMessages = internalBufferSize / 128;
+		FileSystem.Directory.CreateDirectory(path);
+		RecordingSynchronizeInvoke invoker = new();
+		using IFileSystemWatcher fileSystemWatcher =
+			FileSystem.FileSystemWatcher.New(BasePath);
+		using ManualResetEventSlim block1 = new();
+		using ManualResetEventSlim block2 = new();
+		int invocationsOfErrorHandler = 0;
+		fileSystemWatcher.SynchronizingObject = invoker;
+		fileSystemWatcher.Error += (_, _) =>
+		{
+			// ReSharper disable once AccessToDisposedClosure
+			try
+			{
+				invocationsOfErrorHandler = invoker.BeginInvokeCount;
+				block1.Set();
+				// ReSharper disable once AccessToDisposedClosure
+				block2.Set();
+			}
+			catch (ObjectDisposedException)
+			{
+				// Ignore any ObjectDisposedException
+			}
+		};
+		fileSystemWatcher.Deleted += (_, _) =>
+		{
+			// ReSharper disable once AccessToDisposedClosure
+			try
+			{
+				block1.Wait(30000, cancellationToken);
+			}
+			catch (ObjectDisposedException)
+			{
+				// Ignore any ObjectDisposedException
+			}
+		};
+		fileSystemWatcher.EnableRaisingEvents = true;
+		fileSystemWatcher.InternalBufferSize = internalBufferSize;
+		FileSystem.Directory.Delete(path);
+		for (int i = 0; i <= maxMessages; i++)
+		{
+			if (block1.IsSet)
+			{
+				break;
+			}
+
+			FileSystem.Directory.CreateDirectory($"{i}_{path}");
+		}
+
+		await That(block2.Wait(30000, cancellationToken)).IsTrue();
+		await That(invocationsOfErrorHandler).IsGreaterThan(0)
+			.Because("the error must be raised through the synchronizing object");
 	}
 
 #if FEATURE_FILESYSTEMWATCHER_ADVANCED
@@ -469,4 +531,55 @@ public sealed class FileSystemWatcherMockTests : IDisposable
 		}
 	}
 #endif
+
+	private sealed class RecordingSynchronizeInvoke : ISynchronizeInvoke
+	{
+		private int _beginInvokeCount;
+
+		public int BeginInvokeCount => Volatile.Read(ref _beginInvokeCount);
+
+		#region ISynchronizeInvoke Members
+
+		/// <inheritdoc cref="ISynchronizeInvoke.InvokeRequired" />
+		public bool InvokeRequired => true;
+
+		/// <inheritdoc cref="ISynchronizeInvoke.BeginInvoke(Delegate, object[])" />
+		public IAsyncResult BeginInvoke(Delegate method, object?[]? args)
+		{
+			Interlocked.Increment(ref _beginInvokeCount);
+			object? result = method.DynamicInvoke(args);
+			return new CompletedAsyncResult(result);
+		}
+
+		/// <inheritdoc cref="ISynchronizeInvoke.EndInvoke(IAsyncResult)" />
+		public object? EndInvoke(IAsyncResult result)
+			=> ((CompletedAsyncResult)result).Result;
+
+		/// <inheritdoc cref="ISynchronizeInvoke.Invoke(Delegate, object[])" />
+		public object? Invoke(Delegate method, object?[]? args)
+			=> method.DynamicInvoke(args);
+
+		#endregion
+
+		private sealed class CompletedAsyncResult(object? result) : IAsyncResult
+		{
+			public object? Result { get; } = result;
+
+			#region IAsyncResult Members
+
+			/// <inheritdoc cref="IAsyncResult.AsyncState" />
+			public object? AsyncState => null;
+
+			/// <inheritdoc cref="IAsyncResult.AsyncWaitHandle" />
+			public WaitHandle AsyncWaitHandle { get; } = new ManualResetEvent(true);
+
+			/// <inheritdoc cref="IAsyncResult.CompletedSynchronously" />
+			public bool CompletedSynchronously => true;
+
+			/// <inheritdoc cref="IAsyncResult.IsCompleted" />
+			public bool IsCompleted => true;
+
+			#endregion
+		}
+	}
 }
