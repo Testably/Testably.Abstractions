@@ -393,4 +393,42 @@ public class EnableRaisingEventsTests(FileSystemTestData testData) : FileSystemT
 		await That(ms.Wait(ExpectTimeout, CancellationToken)).IsFalse()
 			.Because("the watcher could not watch the directory when it was started");
 	}
+
+	[Test]
+	public async Task EnableRaisingEvents_ToggledManyTimes_ShouldRaiseTheEventOnlyOnce()
+	{
+		SkipIfLongRunningTestsShouldBeSkipped();
+
+		const string fileName = "file";
+		int numberOfEvents = 0;
+		using ManualResetEventSlim ms = new();
+		using IFileSystemWatcher fileSystemWatcher =
+			FileSystem.FileSystemWatcher.New(BasePath, fileName);
+		fileSystemWatcher.Created += (_, _) =>
+		{
+			Interlocked.Increment(ref numberOfEvents);
+			try
+			{
+				ms.Set();
+			}
+			catch (ObjectDisposedException)
+			{
+				// Ignore any ObjectDisposedException
+			}
+		};
+
+		for (int i = 0; i < 100; i++)
+		{
+			fileSystemWatcher.EnableRaisingEvents = true;
+			fileSystemWatcher.EnableRaisingEvents = false;
+		}
+
+		fileSystemWatcher.EnableRaisingEvents = true;
+
+		FileSystem.File.WriteAllText(fileName, null);
+
+		await That(ms.Wait(ExpectSuccess, CancellationToken)).IsTrue();
+		await Task.Delay(EnsureTimeout, CancellationToken);
+		await That(numberOfEvents).IsEqualTo(1);
+	}
 }
