@@ -577,6 +577,19 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 	}
 
 	[Test]
+	public async Task Site_WithDesignMode_ShouldEnableRaisingEvents()
+	{
+		ISite site = new MockSite();
+		FileSystem.Initialize();
+		using IFileSystemWatcher fileSystemWatcher =
+			FileSystem.FileSystemWatcher.New(BasePath);
+
+		fileSystemWatcher.Site = site;
+
+		await That(fileSystemWatcher.EnableRaisingEvents).IsTrue();
+	}
+
+	[Test]
 	public async Task SynchronizingObject_ShouldBeInitializedWithNull()
 	{
 		FileSystem.Initialize();
