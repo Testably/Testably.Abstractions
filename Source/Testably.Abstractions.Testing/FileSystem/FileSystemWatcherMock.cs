@@ -229,7 +229,7 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 				throw ExceptionFactory.DirectoryNameIsInvalid(value, nameof(Path));
 			}
 
-			if (!_fileSystem.Directory.Exists(value))
+			if (!IsWatchableDirectory(value))
 			{
 				throw ExceptionFactory.DirectoryNameDoesNotExist(value, nameof(Path));
 			}
@@ -544,7 +544,7 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 			throw ExceptionFactory.DirectoryNameIsInvalid(path, nameof(path));
 		}
 
-		if (!_fileSystem.Directory.Exists(path))
+		if (!IsWatchableDirectory(path))
 		{
 			throw ExceptionFactory.DirectoryNameDoesNotExist(path, nameof(path));
 		}

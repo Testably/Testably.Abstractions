@@ -10,6 +10,7 @@ using System.Threading.Channels;
 using System.Threading.Tasks;
 using Testably.Abstractions.Testing.Helpers;
 using Testably.Abstractions.Testing.Statistics;
+using Testably.Abstractions.Testing.Storage;
 
 namespace Testably.Abstractions.Testing.FileSystem;
 
@@ -72,7 +73,8 @@ internal partial class FileSystemWatcherMock
 			return;
 		}
 
-		if (!_fileSystem.Directory.Exists(_directory))
+		if (!_fileSystem.Directory.Exists(_directory)
+		    || !TryResolveLinks(_directory, out IStorageLocation? watchedTarget))
 		{
 			FailToStartOnMissingDirectory();
 
@@ -87,13 +89,19 @@ internal partial class FileSystemWatcherMock
 		ChannelWriter<ChangeDescription> writer = channel.Writer;
 		ChannelReader<ChangeDescription> reader = channel.Reader;
 		CancellationToken token = cancellationTokenSource.Token;
-		Session session = new(GetNormalizedFullPath(_directory), token);
+		string fullPath = GetNormalizedFullPath(_directory);
+		string targetPath = GetNormalizedFullPath(watchedTarget.FullPath);
+		string? linkTarget = string.Equals(fullPath, targetPath, _fileSystem.Execute.StringComparisonMode)
+			? null
+			: targetPath;
+		Session session = new(fullPath, token);
 
 		bool lastChangeWasDeletionInside = false;
 		bool removedAfterDeletionInside = false;
 		IDisposable changeHandler = _fileSystem.Notify.OnEvent(
-			c =>
+			change =>
 			{
+				ChangeDescription c = MapFromLinkTarget(change, linkTarget, fullPath);
 				if (IsMovedWithAncestor(c))
 				{
 					return;
@@ -133,9 +141,10 @@ internal partial class FileSystemWatcherMock
 				{
 					NotifyInternalBufferOverflowEvent();
 				}
-			}, c => IsWatchedDirectoryRemoval(c, session.WatchedLocation)
-			        || TryGetLocationAfterParentMove(c, session.WatchedLocation, out _)
-			        || (NotifyFilter & c.NotifyFilters) != 0
+			}, change => (NotifyFilter & change.NotifyFilters) != 0
+			             || IsWatchedDirectoryRemoval(
+				             MapFromLinkTarget(change, linkTarget, fullPath), session.WatchedLocation)
+			             || TryGetLocationAfterParentMove(change, session.WatchedLocation, out _)
 		);
 		_changeHandler = changeHandler;
 
@@ -567,6 +576,82 @@ internal partial class FileSystemWatcherMock
 		string normalized = _fileSystem.Execute.Path.GetFullPath(path);
 
 		return normalized.TrimEnd(_fileSystem.Execute.Path.DirectorySeparatorChar);
+	}
+
+	/// <summary>
+	///     Linux and macOS follow symbolic links when they check that the watched directory exists, so they reject a
+	///     link that does not end in a directory. Windows only fails when it opens the directory to start watching.
+	/// </summary>
+	private bool IsWatchableDirectory(string path)
+		=> _fileSystem.Directory.Exists(path)
+		   && (_fileSystem.Execute.IsWindows || TryResolveLinks(path, out _));
+
+	/// <summary>
+	///     Follows the symbolic links of <paramref name="path" /> to the final target.
+	/// </summary>
+	/// <returns>
+	///     <see langword="false" />, when the final target is no existing directory, e.g. because a link points to a
+	///     file, to a missing entry or to itself.
+	/// </returns>
+	private bool TryResolveLinks(string path, [NotNullWhen(true)] out IStorageLocation? target)
+	{
+		// The number of links Linux follows before it reports a loop (MAXSYMLINKS).
+		const int maxLinksToFollow = 40;
+		IStorageLocation location = _fileSystem.Storage.GetLocation(path);
+		IStorageContainer container = _fileSystem.Storage.GetContainer(location);
+		for (int i = 0; container.LinkTarget != null; i++)
+		{
+			if (i == maxLinksToFollow)
+			{
+				target = null;
+				return false;
+			}
+
+			string linkDirectory = location.GetParent()?.FullPath ?? string.Empty;
+			location = _fileSystem.Storage.GetLocation(
+				_fileSystem.Execute.Path.Combine(linkDirectory, container.LinkTarget));
+			container = _fileSystem.Storage.GetContainer(location);
+		}
+
+		target = location;
+		return container.Type == FileSystemTypes.Directory;
+	}
+
+	/// <summary>
+	///     The real watcher watches the target of a symbolic link, but reports the paths below the watched link.
+	/// </summary>
+	private ChangeDescription MapFromLinkTarget(ChangeDescription change, string? linkTarget, string link)
+	{
+		if (linkTarget == null)
+		{
+			return change;
+		}
+
+		string? path = MapPath(change.Path);
+		string? oldPath = MapPath(change.OldPath);
+		if (path == null && oldPath == null)
+		{
+			return change;
+		}
+
+		return new ChangeDescription(
+			change.ChangeType, change.FileSystemType, change.NotifyFilters,
+			_fileSystem.Storage.GetLocation(path ?? change.Path),
+			_fileSystem.Storage.GetLocation(oldPath ?? change.OldPath)
+		);
+
+		string? MapPath(string? changedPath)
+		{
+			if (changedPath == null)
+			{
+				return null;
+			}
+
+			string normalized = GetNormalizedFullPath(changedPath);
+			return IsSameOrBelow(normalized, linkTarget)
+				? link + normalized[linkTarget.Length..]
+				: null;
+		}
 	}
 
 	private string? GetNormalizedParent(string? path)
