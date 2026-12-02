@@ -399,4 +399,33 @@ public partial class MoveTests
 				.Whose(x => x.OldFullPath, it => it.IsEqualTo(source));
 		}
 	}
+
+	[Test]
+	[Arguments(false)]
+	[Arguments(true)]
+	public async Task Unix_MoveToDifferentWatchedDirectory_ShouldNotInvokeAnyEvent(
+		bool isDirectory)
+	{
+		Skip.If(Test.RunsOnWindows);
+		SkipIfLongRunningTestsShouldBeSkipped();
+
+		const string source = "source";
+		const string adjacent = "adjacent";
+		FileSystem.Directory.CreateDirectory(source);
+		FileSystem.Directory.CreateDirectory(adjacent);
+		string sourcePath = FileSystem.Path.Combine(source, "entry");
+		string targetPath = FileSystem.Path.Combine(adjacent, "entry");
+		CreateEntry(sourcePath, isDirectory);
+		using IFileSystemWatcher fileSystemWatcher =
+			FileSystem.FileSystemWatcher.New(BasePath, "*");
+		using FileSystemWatcherRecorder recorder = new(fileSystemWatcher);
+		fileSystemWatcher.EnableRaisingEvents = true;
+
+		MoveEntry(sourcePath, targetPath, isDirectory);
+
+		bool result = await recorder.WaitUntil(events => events.Length > 0, EnsureTimeout,
+			CancellationToken);
+		await That(result).IsFalse()
+			.Because("the move happens below a directory that is not included");
+	}
 }
