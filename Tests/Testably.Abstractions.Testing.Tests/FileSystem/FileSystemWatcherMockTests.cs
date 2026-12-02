@@ -96,6 +96,7 @@ public sealed class FileSystemWatcherMockTests : IDisposable
 	public async Task Error_DefaultTo64Messages_ShouldBeTriggeredWhenBufferOverflows(
 		string path)
 	{
+		CancellationToken cancellationToken = TestContext.Current!.Execution.CancellationToken;
 		FileSystem.Directory.CreateDirectory(path);
 		using IFileSystemWatcher fileSystemWatcher =
 			FileSystem.FileSystemWatcher.New(BasePath);
@@ -122,7 +123,7 @@ public sealed class FileSystemWatcherMockTests : IDisposable
 			// ReSharper disable once AccessToDisposedClosure
 			try
 			{
-				block1.Wait(10000, TestContext.Current!.Execution.CancellationToken);
+				block1.Wait(10000, cancellationToken);
 			}
 			catch (ObjectDisposedException)
 			{
@@ -152,6 +153,7 @@ public sealed class FileSystemWatcherMockTests : IDisposable
 	public async Task Error_ShouldBeTriggeredWhenBufferOverflows(
 		int internalBufferSize, string path)
 	{
+		CancellationToken cancellationToken = TestContext.Current!.Execution.CancellationToken;
 		int maxMessages = internalBufferSize / 128;
 		FileSystem.Directory.CreateDirectory(path);
 		using IFileSystemWatcher fileSystemWatcher =
@@ -179,7 +181,7 @@ public sealed class FileSystemWatcherMockTests : IDisposable
 			// ReSharper disable once AccessToDisposedClosure
 			try
 			{
-				block1.Wait(30000, TestContext.Current!.Execution.CancellationToken);
+				block1.Wait(30000, cancellationToken);
 			}
 			catch (ObjectDisposedException)
 			{
@@ -231,6 +233,7 @@ public sealed class FileSystemWatcherMockTests : IDisposable
 	[AutoArguments]
 	public async Task InternalBufferSize_ShouldResetQueue(string path1, string path2)
 	{
+		CancellationToken cancellationToken = TestContext.Current!.Execution.CancellationToken;
 		Skip.If(true, "Brittle test fails on build system (disabled in #284)");
 
 		using IFileSystemWatcher fileSystemWatcher =
@@ -258,7 +261,7 @@ public sealed class FileSystemWatcherMockTests : IDisposable
 			// ReSharper disable once AccessToDisposedClosure
 			try
 			{
-				block1.Wait(100, TestContext.Current!.Execution.CancellationToken);
+				block1.Wait(100, cancellationToken);
 			}
 			catch (ObjectDisposedException)
 			{

@@ -141,7 +141,7 @@ internal partial class FileSystemWatcherMock
 
 		_enabled = true;
 
-		_ = Task.Run(
+		_ = RunDelivery(
 			async () =>
 			{
 				try
@@ -223,6 +223,21 @@ internal partial class FileSystemWatcherMock
 				}
 			}, token
 		);
+	}
+
+	private static Task RunDelivery(Func<Task> delivery, CancellationToken token)
+	{
+#if NETFRAMEWORK
+		// The .NET Framework watcher does not flow the ExecutionContext of the caller to the handlers.
+		if (!ExecutionContext.IsFlowSuppressed())
+		{
+			using (ExecutionContext.SuppressFlow())
+			{
+				return Task.Run(delivery, token);
+			}
+		}
+#endif
+		return Task.Run(delivery, token);
 	}
 
 	private void StopRaisingEvents()
