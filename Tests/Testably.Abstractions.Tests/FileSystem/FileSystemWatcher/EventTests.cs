@@ -293,4 +293,34 @@ public class EventTests(FileSystemTestData testData) : FileSystemTestBase(testDa
 		await That(callCount).IsEqualTo(previousCallCount);
 		cts.Cancel();
 	}
+
+	[Test]
+	public async Task Created_WithMismatchedCasing_ShouldReportTheFullPath()
+	{
+		Skip.If(Test.RunsOnLinux, "the casing matters on Linux");
+
+		string fullPath = FileSystem.Path.Combine(BasePath.ToUpperInvariant(), "Foo.txt");
+		using ManualResetEventSlim ms = new();
+		string? reportedPath = null;
+		using IFileSystemWatcher fileSystemWatcher =
+			FileSystem.FileSystemWatcher.New(BasePath);
+		fileSystemWatcher.Created += (_, eventArgs) =>
+		{
+			reportedPath = eventArgs.FullPath;
+			try
+			{
+				ms.Set();
+			}
+			catch (ObjectDisposedException)
+			{
+				// Ignore any ObjectDisposedException
+			}
+		};
+		fileSystemWatcher.EnableRaisingEvents = true;
+
+		FileSystem.File.WriteAllText(fullPath, null);
+
+		await That(ms.Wait(ExpectSuccess, CancellationToken)).IsTrue();
+		await That(reportedPath).IsEqualTo(fullPath).IgnoringCase();
+	}
 }
