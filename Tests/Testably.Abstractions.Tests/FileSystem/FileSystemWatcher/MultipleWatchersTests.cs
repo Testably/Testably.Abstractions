@@ -119,8 +119,9 @@ public class MultipleWatchersTests(FileSystemTestData testData) : FileSystemTest
 		await That(probes.WaitForAll(ExpectSuccess, CancellationToken)).IsTrue();
 
 		FileSystem.File.Delete(fileName);
-		probes.ResetAll();
 		probes.DisableAll();
+		await Task.Delay(EnsureTimeout, CancellationToken);
+		probes.ResetAll();
 		FileSystem.File.WriteAllText(fileName, null);
 		await Task.Delay(EnsureTimeout, CancellationToken);
 
