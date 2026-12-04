@@ -2,6 +2,7 @@
 using System.ComponentModel;
 using System.IO;
 using System.Threading.Tasks;
+using Testably.Abstractions.Testing.FileSystem;
 
 namespace Testably.Abstractions.Testing.Helpers;
 
@@ -231,7 +232,11 @@ internal static class ExceptionFactory
 
 	internal static ObjectDisposedException ObjectDisposed(object instance)
 	{
-		Type type = instance.GetType();
+		Type type = instance switch
+		{
+			FileSystemWatcherMock => typeof(FileSystemWatcher),
+			_ => instance.GetType(),
+		};
 #if NETFRAMEWORK
 		return new ObjectDisposedException(type.Name);
 #else

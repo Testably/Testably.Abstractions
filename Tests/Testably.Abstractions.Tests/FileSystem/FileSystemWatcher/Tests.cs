@@ -89,22 +89,17 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 		FileSystem.Initialize();
 		IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(BasePath);
 		fileSystemWatcher.Dispose();
+		string? expectedObjectName = Test.IsNetFramework
+			? nameof(System.IO.FileSystemWatcher)
+			: typeof(System.IO.FileSystemWatcher).FullName;
 
 		void Act()
 		{
 			fileSystemWatcher.EnableRaisingEvents = true;
 		}
 
-		if (Test.IsNetFramework)
-		{
-			await That(Act).Throws<ObjectDisposedException>()
-				.Whose(x => x.ObjectName, it => it.StartsWith("FileSystemWatcher"));
-		}
-		else
-		{
-			await That(Act).Throws<ObjectDisposedException>()
-				.Whose(x => x.ObjectName, it => it.Contains(".FileSystemWatcher"));
-		}
+		await That(Act).Throws<ObjectDisposedException>()
+			.Whose(x => x.ObjectName, it => it.IsEqualTo(expectedObjectName));
 	}
 
 	[Test]
