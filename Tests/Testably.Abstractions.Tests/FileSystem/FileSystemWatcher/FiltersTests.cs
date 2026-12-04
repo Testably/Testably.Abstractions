@@ -1,3 +1,9 @@
+// Licensed to the .NET Foundation under one or more agreements.
+// The .NET Foundation licenses this file to you under the MIT license.
+//
+// Modified by Testably: adapted from the System.IO.FileSystemWatcher tests in dotnet/runtime
+// (src/libraries/System.IO.FileSystem.Watcher/tests) to run against the Testably file systems.
+
 #if FEATURE_FILESYSTEMWATCHER_ADVANCED
 namespace Testably.Abstractions.Tests.FileSystem.FileSystemWatcher;
 
