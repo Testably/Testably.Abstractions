@@ -1,3 +1,10 @@
+// Licensed to the .NET Foundation under one or more agreements.
+// The .NET Foundation licenses this file to you under the MIT license.
+//
+// Modified by Testably: some tests in this file are adapted from the System.IO.FileSystemWatcher
+// tests in dotnet/runtime (src/libraries/System.IO.FileSystem.Watcher/tests) to run against the
+// Testably file systems.
+
 using System.IO;
 using System.Threading;
 
@@ -940,5 +947,105 @@ public class NotifyFiltersTests(FileSystemTestData testData) : FileSystemTestBas
 		await That(result!.FullPath).IsEqualTo(FileSystem.Path.GetFullPath(fileName));
 		await That(result.ChangeType).IsEqualTo(WatcherChangeTypes.Changed);
 		await That(result.Name).IsEqualTo(FileSystem.Path.GetFileName(fileName));
+	}
+
+	[Test]
+	[Arguments(WatcherChangeTypes.Created)]
+	[Arguments(WatcherChangeTypes.Deleted)]
+	public async Task NotifyFilter_ChangedWhileEnabled_ShouldKeepRaisingEvents(
+		WatcherChangeTypes changeType)
+	{
+		const string fileName = "file";
+		if (changeType == WatcherChangeTypes.Deleted)
+		{
+			FileSystem.File.WriteAllText(fileName, null);
+		}
+
+		using ManualResetEventSlim ms = new();
+		using IFileSystemWatcher fileSystemWatcher =
+			FileSystem.FileSystemWatcher.New(BasePath, fileName);
+		fileSystemWatcher.Subscribe(changeType, () =>
+		{
+			try
+			{
+				ms.Set();
+			}
+			catch (ObjectDisposedException)
+			{
+				// Ignore any ObjectDisposedException
+			}
+		});
+		fileSystemWatcher.EnableRaisingEvents = true;
+
+		fileSystemWatcher.NotifyFilter = NotifyFilters.FileName;
+		if (changeType == WatcherChangeTypes.Created)
+		{
+			FileSystem.File.WriteAllText(fileName, null);
+		}
+		else
+		{
+			FileSystem.File.Delete(fileName);
+		}
+
+		await That(ms.Wait(ExpectSuccess, CancellationToken)).IsTrue();
+	}
+
+	[Test]
+	[Arguments(false)]
+	[Arguments(true)]
+	public async Task NotifyFilter_NameOfOtherKind_ShouldNotTriggerAnyEvent(bool isDirectory)
+	{
+		SkipIfLongRunningTestsShouldBeSkipped();
+
+		const string existing = "existing";
+		const string source = "source";
+		CreateEntry(existing, isDirectory);
+		CreateEntry(source, isDirectory);
+		using IFileSystemWatcher sut = FileSystem.FileSystemWatcher.New(BasePath, "*");
+		sut.NotifyFilter = isDirectory ? NotifyFilters.FileName : NotifyFilters.DirectoryName;
+		using FileSystemWatcherRecorder recorder = new(sut);
+		sut.EnableRaisingEvents = true;
+
+		CreateEntry("other", isDirectory);
+		SetLastWriteTime(existing, isDirectory);
+		if (isDirectory)
+		{
+			FileSystem.Directory.Delete("other");
+			FileSystem.Directory.Move(source, "destination");
+		}
+		else
+		{
+			FileSystem.File.Delete("other");
+			FileSystem.File.Move(source, "destination");
+		}
+
+		bool result = await recorder.WaitUntil(events => events.Length > 0, EnsureTimeout,
+			CancellationToken);
+		await That(result).IsFalse().Because("only the other kind of entry was changed");
+	}
+
+	private void CreateEntry(string name, bool isDirectory)
+	{
+		if (isDirectory)
+		{
+			FileSystem.Directory.CreateDirectory(name);
+		}
+		else
+		{
+			FileSystem.File.WriteAllText(name, null);
+		}
+	}
+
+	private void SetLastWriteTime(string name, bool isDirectory)
+	{
+		DateTime time = DateTime.UtcNow.AddSeconds(10);
+		if (isDirectory)
+		{
+			FileSystem.Directory.SetLastWriteTimeUtc(name, time);
+		}
+		else
+		{
+			FileSystem.File.SetLastWriteTimeUtc(name, time);
+		}
 	}
 }

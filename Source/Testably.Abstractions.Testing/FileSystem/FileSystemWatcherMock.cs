@@ -1,14 +1,19 @@
-﻿using System;
+﻿// Licensed to the .NET Foundation under one or more agreements.
+// The .NET Foundation licenses this file to you under the MIT license.
+//
+// Modified by Testably: adapted from System.IO.FileSystemWatcher in dotnet/runtime
+// (src/libraries/System.IO.FileSystem.Watcher/src/System/IO/FileSystemWatcher.cs)
+// to watch the MockFileSystem instead of the real file system.
+
+using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Diagnostics;
-using System.Diagnostics.CodeAnalysis;
 using System.IO;
-using System.Linq;
-using System.Reflection;
-using System.Runtime.InteropServices;
+using System.IO.Enumeration;
 using System.Threading;
-using System.Threading.Channels;
 using System.Threading.Tasks;
 using Testably.Abstractions.Testing.Helpers;
 using Testably.Abstractions.Testing.Statistics;
@@ -22,166 +27,119 @@ namespace Testably.Abstractions.Testing.FileSystem;
 ///     For more information about the implementation, see
 ///     <see href="https://github.com/Testably/Testably.Abstractions/blob/main/Docs/FileSystemWatcherMock.md">_/Docs/FileSystemWatcherMock.md</see>
 /// </remarks>
-internal sealed class FileSystemWatcherMock : Component, IFileSystemWatcher
+/// <devdoc>
+///     Listens to the system directory change notifications and
+///     raises events when a directory or file within a directory changes.
+/// </devdoc>
+internal sealed partial class FileSystemWatcherMock : Component, ISupportInitialize, IFileSystemWatcher
 {
-	/// <summary>
-	///     Simulated bytes pre message to calculate the size of the blocking collection relative to the
-	///     <see cref="InternalBufferSize" />.
-	/// </summary>
-	private const int BytesPerMessage = 128;
+	// The watch filter for the API call.
+	private const NotifyFilters DEFAULT_NOTIFY_FILTERS
+		= NotifyFilters.LastWrite | NotifyFilters.FileName | NotifyFilters.DirectoryName;
 
-	/// <summary>
-	///     Caches the full path of <see cref="Path" />
-	/// </summary>
-	private string FullPath
-	{
-		get;
-		set
-		{
-			if (string.IsNullOrEmpty(value))
-			{
-				field = value;
-
-				return;
-			}
-
-			string fullPath = GetNormalizedFullPath(value);
-
-			field = fullPath;
-		}
-	} = string.Empty;
-
-#if NET9_0_OR_GREATER
-	private readonly System.Threading.Lock _cancellationLock = new();
+#if NETFRAMEWORK
+	private const string DEFAULT_FILTER = "*.*";
 #else
-	private readonly object _cancellationLock = new();
+	private const string DEFAULT_FILTER = "*";
 #endif
-	private CancellationTokenSource? _cancellationTokenSource;
-	private IDisposable? _changeHandler;
-	private readonly MockFileSystem _fileSystem;
-	private readonly Collection<string> _filters = [];
-	private bool _isInitializing;
-	private volatile NotifyFilters _notifyFilter = NotifyFilters.FileName |
-	                                               NotifyFilters.DirectoryName |
-	                                               NotifyFilters.LastWrite;
 
-	private string _path = string.Empty;
-
-	private FileSystemWatcherMock(MockFileSystem fileSystem)
-	{
-		_fileSystem = fileSystem;
-	}
-
-	private event EventHandler<ChangeDescriptionEventArgs>? InternalEvent;
-
-	#region IFileSystemWatcher Members
+	private const int NOTIFY_FILTERS_VALID_MASK = (int)(NotifyFilters.Attributes
+	                                                   | NotifyFilters.CreationTime
+	                                                   | NotifyFilters.DirectoryName
+	                                                   | NotifyFilters.FileName
+	                                                   | NotifyFilters.LastAccess
+	                                                   | NotifyFilters.LastWrite
+	                                                   | NotifyFilters.Security
+	                                                   | NotifyFilters.Size);
 
 	/// <inheritdoc cref="IFileSystemWatcher.EnableRaisingEvents" />
 	public bool EnableRaisingEvents
 	{
 		get
 		{
-			using IDisposable registration = _fileSystem.StatisticsRegistration
-				.FileSystemWatcher.RegisterPathProperty(_path,
-					nameof(EnableRaisingEvents), PropertyAccess.Get);
+			using IDisposable registration = RegisterProperty(nameof(EnableRaisingEvents), PropertyAccess.Get);
 
-			return field;
+			return _enabled;
 		}
 		set
 		{
-			using IDisposable registration = _fileSystem.StatisticsRegistration
-				.FileSystemWatcher.RegisterPathProperty(_path,
-					nameof(EnableRaisingEvents), PropertyAccess.Set);
+			using IDisposable registration = RegisterProperty(nameof(EnableRaisingEvents), PropertyAccess.Set);
 
-			if (field == value)
+			if (_enabled == value)
 			{
 				return;
 			}
 
-			field = value;
-			if (field)
+			if (IsSuspended())
 			{
-				try
-				{
-					Start();
-				}
-				catch (Exception) when (!_fileSystem.Execute.IsNetFramework)
-				{
-					field = false;
-					throw;
-				}
+				_enabled = value; // Alert the Component to start watching for events when EndInit is called.
 			}
 			else
 			{
-				Stop();
+				if (value)
+				{
+					StartRaisingEventsIfNotDisposed(); // will set _enabled to true once successfully started
+				}
+				else
+				{
+					StopRaisingEvents(); // will set _enabled to false
+				}
 			}
 		}
 	}
-
-	/// <inheritdoc cref="IFileSystemEntity.FileSystem" />
-	public IFileSystem FileSystem
-		=> _fileSystem;
 
 	/// <inheritdoc cref="IFileSystemWatcher.Filter" />
 	public string Filter
 	{
 		get
 		{
-			using IDisposable registration = _fileSystem.StatisticsRegistration
-				.FileSystemWatcher.RegisterPathProperty(_path,
-					nameof(Filter), PropertyAccess.Get);
+			using IDisposable registration = RegisterProperty(nameof(Filter), PropertyAccess.Get);
 
-			if (_filters.Count == 0)
-			{
-				return _fileSystem.Execute.IsNetFramework ? "*.*" : "*";
-			}
-
-			return _filters[0];
+			return Filters.Count == 0 ? DEFAULT_FILTER : Filters[0];
 		}
 		set
 		{
-			using IDisposable registration = _fileSystem.StatisticsRegistration
-				.FileSystemWatcher.RegisterPathProperty(_path,
-					nameof(Filter), PropertyAccess.Set);
+			using IDisposable registration = RegisterProperty(nameof(Filter), PropertyAccess.Set);
 
-			_filters.Clear();
-			_filters.Add(value);
+			Filters.Clear();
+			Filters.Add(value);
 		}
 	}
 
 #if FEATURE_FILESYSTEMWATCHER_ADVANCED
 	/// <inheritdoc cref="IFileSystemWatcher.Filters" />
+#endif
 	public Collection<string> Filters
 	{
 		get
 		{
-			using IDisposable registration = _fileSystem.StatisticsRegistration
-				.FileSystemWatcher.RegisterPathProperty(_path,
-					nameof(Filters), PropertyAccess.Get);
+			using IDisposable registration = RegisterProperty(nameof(Filters), PropertyAccess.Get);
 
 			return _filters;
 		}
 	}
-#endif
 
 	/// <inheritdoc cref="IFileSystemWatcher.IncludeSubdirectories" />
 	public bool IncludeSubdirectories
 	{
 		get
 		{
-			using IDisposable registration = _fileSystem.StatisticsRegistration
-				.FileSystemWatcher.RegisterPathProperty(_path,
-					nameof(IncludeSubdirectories), PropertyAccess.Get);
+			using IDisposable registration = RegisterProperty(nameof(IncludeSubdirectories), PropertyAccess.Get);
 
-			return field;
+			return _includeSubdirectories;
 		}
 		set
 		{
-			using IDisposable registration = _fileSystem.StatisticsRegistration
-				.FileSystemWatcher.RegisterPathProperty(_path,
-					nameof(IncludeSubdirectories), PropertyAccess.Set);
+			using IDisposable registration = RegisterProperty(nameof(IncludeSubdirectories), PropertyAccess.Set);
 
-			field = value;
+			if (_includeSubdirectories == value)
+			{
+				return;
+			}
+
+			_includeSubdirectories = value;
+
+			Restart();
 		}
 	}
 
@@ -190,63 +148,85 @@ internal sealed class FileSystemWatcherMock : Component, IFileSystemWatcher
 	{
 		get
 		{
-			using IDisposable registration = _fileSystem.StatisticsRegistration
-				.FileSystemWatcher.RegisterPathProperty(_path,
-					nameof(InternalBufferSize), PropertyAccess.Get);
+			using IDisposable registration = RegisterProperty(nameof(InternalBufferSize), PropertyAccess.Get);
 
-			return field;
+			return (int)_internalBufferSize;
 		}
 		set
 		{
-			using IDisposable registration = _fileSystem.StatisticsRegistration
-				.FileSystemWatcher.RegisterPathProperty(_path,
-					nameof(InternalBufferSize), PropertyAccess.Set);
+			using IDisposable registration = RegisterProperty(nameof(InternalBufferSize), PropertyAccess.Set);
 
-			field = Math.Max(value, 4096);
-			Restart();
+			if (_internalBufferSize == value)
+			{
+				return;
+			}
+
+			if (value < 4096)
+			{
+				_internalBufferSize = 4096;
+			}
+			else
+			{
+				_internalBufferSize = (uint)value;
+			}
+
+			RestartForInternalBufferSize();
 		}
-	} = 8192;
+	}
 
 	/// <inheritdoc cref="IFileSystemWatcher.NotifyFilter" />
 	public NotifyFilters NotifyFilter
 	{
 		get
 		{
-			using IDisposable registration = _fileSystem.StatisticsRegistration
-				.FileSystemWatcher.RegisterPathProperty(_path,
-					nameof(NotifyFilter), PropertyAccess.Get);
+			using IDisposable registration = RegisterProperty(nameof(NotifyFilter), PropertyAccess.Get);
 
-			return _notifyFilter;
+			return _notifyFilters;
 		}
 		set
 		{
-			using IDisposable registration = _fileSystem.StatisticsRegistration
-				.FileSystemWatcher.RegisterPathProperty(_path,
-					nameof(NotifyFilter), PropertyAccess.Set);
+			using IDisposable registration = RegisterProperty(nameof(NotifyFilter), PropertyAccess.Set);
 
-			_notifyFilter = value;
+			if (((int)value & ~NOTIFY_FILTERS_VALID_MASK) != 0)
+			{
+				throw ExceptionFactory.InvalidEnumArgument(
+					nameof(value), (int)value, nameof(NotifyFilters)
+				);
+			}
+
+			if (_notifyFilters == value)
+			{
+				return;
+			}
+
+			_notifyFilters = value;
+
+			Restart();
 		}
 	}
 
 	/// <inheritdoc cref="IFileSystemWatcher.Path" />
+	[Editor(
+		"System.Diagnostics.Design.FSWPathEditor, System.Design, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+		"System.Drawing.Design.UITypeEditor, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a"
+	)]
 	public string Path
 	{
 		get
 		{
-			using IDisposable registration = _fileSystem.StatisticsRegistration
-				.FileSystemWatcher.RegisterPathProperty(_path,
-					nameof(Path), PropertyAccess.Get);
+			using IDisposable registration = RegisterProperty(nameof(Path), PropertyAccess.Get);
 
-			return _path;
+			return _directory;
 		}
 		set
 		{
 			using IDisposable registration = _fileSystem.StatisticsRegistration
-				.FileSystemWatcher.RegisterPathProperty(value,
-					nameof(Path), PropertyAccess.Set);
+				.FileSystemWatcher.RegisterPathProperty(value, nameof(Path), PropertyAccess.Set);
 
+			// ReSharper disable once ConstantNullCoalescingCondition
 			value ??= string.Empty;
-			if (string.Equals(value, _path, _fileSystem.Execute.StringComparisonMode))
+
+			if (string.Equals(_directory, value, _fileSystem.Execute.StringComparisonMode))
 			{
 				return;
 			}
@@ -256,13 +236,12 @@ internal sealed class FileSystemWatcherMock : Component, IFileSystemWatcher
 				throw ExceptionFactory.DirectoryNameIsInvalid(value, nameof(Path));
 			}
 
-			if (!_fileSystem.Directory.Exists(value))
+			if (!IsWatchableDirectory(value))
 			{
 				throw ExceptionFactory.DirectoryNameDoesNotExist(value, nameof(Path));
 			}
 
-			_path = value;
-			FullPath = _path;
+			_directory = value;
 			Restart();
 		}
 	}
@@ -272,19 +251,22 @@ internal sealed class FileSystemWatcherMock : Component, IFileSystemWatcher
 	{
 		get
 		{
-			using IDisposable registration = _fileSystem.StatisticsRegistration
-				.FileSystemWatcher.RegisterPathProperty(_path,
-					nameof(Site), PropertyAccess.Get);
+			using IDisposable registration = RegisterProperty(nameof(Site), PropertyAccess.Get);
 
 			return base.Site;
 		}
 		set
 		{
-			using IDisposable registration = _fileSystem.StatisticsRegistration
-				.FileSystemWatcher.RegisterPathProperty(_path,
-					nameof(Site), PropertyAccess.Set);
+			using IDisposable registration = RegisterProperty(nameof(Site), PropertyAccess.Set);
 
 			base.Site = value;
+
+			// set EnableRaisingEvents to true at design time so the user
+			// doesn't have to manually.
+			if (Site is { DesignMode: true })
+			{
+				EnableRaisingEvents = true;
+			}
 		}
 	}
 
@@ -293,621 +275,701 @@ internal sealed class FileSystemWatcherMock : Component, IFileSystemWatcher
 	{
 		get
 		{
-			using IDisposable registration = _fileSystem.StatisticsRegistration
-				.FileSystemWatcher.RegisterPathProperty(_path,
-					nameof(SynchronizingObject), PropertyAccess.Get);
+			using IDisposable registration = RegisterProperty(nameof(SynchronizingObject), PropertyAccess.Get);
 
-			return field;
+			return _synchronizingObject;
 		}
 		set
 		{
-			using IDisposable registration = _fileSystem.StatisticsRegistration
-				.FileSystemWatcher.RegisterPathProperty(_path,
-					nameof(SynchronizingObject), PropertyAccess.Set);
+			using IDisposable registration = RegisterProperty(nameof(SynchronizingObject), PropertyAccess.Set);
 
-			field = value;
+			_synchronizingObject = value;
 		}
 	}
+
+	// Directory being monitored
+	private string _directory;
+
+	// Used for synchronization
+	private bool _disposed;
+
+	// Flag to note whether we are attached to the thread pool and responding to changes
+	private bool _enabled;
+
+	// Filters collection
+	private readonly NormalizedFilterCollection _filters;
+
+	// Flag to watch subtree of this directory
+	private bool _includeSubdirectories;
+
+	// Are we in init?
+	private bool _initializing;
+
+	// Buffer size
+	private uint _internalBufferSize = 8192;
+
+	// The watcher reads these instead of the public properties, so that delivering events registers no property
+	// access in the statistics.
+	private NotifyFilters _notifyFilters = DEFAULT_NOTIFY_FILTERS;
+	private ISynchronizeInvoke? _synchronizingObject;
+
+	// Event handlers
+	private FileSystemEventHandler? _onChangedHandler;
+	private FileSystemEventHandler? _onCreatedHandler;
+	private FileSystemEventHandler? _onDeletedHandler;
+	private ErrorEventHandler? _onErrorHandler;
+	private RenamedEventHandler? _onRenamedHandler;
+
+	/// <devdoc>
+	///     Initializes a new instance of the <see cref='System.IO.FileSystemWatcher' /> class.
+	/// </devdoc>
+	public FileSystemWatcherMock(MockFileSystem fileSystem)
+	{
+		_fileSystem = fileSystem;
+		_filters = new NormalizedFilterCollection(fileSystem);
+		_directory = string.Empty;
+	}
+
+	/// <devdoc>
+	///     Initializes a new instance of the <see cref='System.IO.FileSystemWatcher' /> class,
+	///     given the specified directory to monitor.
+	/// </devdoc>
+	public FileSystemWatcherMock(MockFileSystem fileSystem, string path) : this(fileSystem)
+	{
+		CheckPathValidity(path);
+		_directory = path;
+	}
+
+	/// <devdoc>
+	///     Initializes a new instance of the <see cref='System.IO.FileSystemWatcher' /> class,
+	///     given the specified directory and type of files to monitor.
+	/// </devdoc>
+	public FileSystemWatcherMock(MockFileSystem fileSystem, string path, string filter) : this(fileSystem, path)
+	{
+		Filter = filter ?? throw new ArgumentNullException(nameof(filter));
+	}
+
+	/// <inheritdoc cref="IFileSystemWatcher.Changed" />
+	public event FileSystemEventHandler? Changed
+	{
+		add => _onChangedHandler += value;
+		remove => _onChangedHandler -= value;
+	}
+
+	/// <inheritdoc cref="IFileSystemWatcher.Created" />
+	public event FileSystemEventHandler? Created
+	{
+		add => _onCreatedHandler += value;
+		remove => _onCreatedHandler -= value;
+	}
+
+	/// <inheritdoc cref="IFileSystemWatcher.Deleted" />
+	public event FileSystemEventHandler? Deleted
+	{
+		add => _onDeletedHandler += value;
+		remove => _onDeletedHandler -= value;
+	}
+
+	/// <inheritdoc cref="IFileSystemWatcher.Error" />
+	public event ErrorEventHandler? Error
+	{
+		add => _onErrorHandler += value;
+		remove => _onErrorHandler -= value;
+	}
+
+	/// <inheritdoc cref="IFileSystemWatcher.Renamed" />
+	public event RenamedEventHandler? Renamed
+	{
+		add => _onRenamedHandler += value;
+		remove => _onRenamedHandler -= value;
+	}
+
+#region ISupportInitialize Members
 
 	/// <inheritdoc cref="IFileSystemWatcher.BeginInit()" />
 	public void BeginInit()
 	{
-		using IDisposable registration = _fileSystem.StatisticsRegistration
-			.FileSystemWatcher.RegisterPathMethod(_path, nameof(BeginInit));
+		using IDisposable registration = RegisterMethod(nameof(BeginInit));
 
-		_isInitializing = true;
-		Stop();
+		bool oldEnabled = _enabled;
+		StopRaisingEvents();
+		_enabled = oldEnabled;
+		_initializing = true;
 	}
-
-	/// <inheritdoc cref="IFileSystemWatcher.Changed" />
-	public event FileSystemEventHandler? Changed;
-
-	/// <inheritdoc cref="IFileSystemWatcher.Created" />
-	public event FileSystemEventHandler? Created;
-
-	/// <inheritdoc cref="IFileSystemWatcher.Deleted" />
-	public event FileSystemEventHandler? Deleted;
 
 	/// <inheritdoc cref="IFileSystemWatcher.EndInit()" />
 	public void EndInit()
 	{
-		using IDisposable registration = _fileSystem.StatisticsRegistration
-			.FileSystemWatcher.RegisterPathMethod(_path, nameof(EndInit));
+		using IDisposable registration = RegisterMethod(nameof(EndInit));
 
-		_isInitializing = false;
-		if (!string.IsNullOrEmpty(_path))
+		_initializing = false;
+
+		// Start listening to events if _enabled was set to true at some point.
+		if (_directory.Length != 0 && _enabled)
 		{
-			Restart();
+			StartRaisingEvents();
 		}
 	}
 
-	/// <inheritdoc cref="IFileSystemWatcher.Error" />
-	[ExcludeFromCodeCoverage]
-	public event ErrorEventHandler? Error;
-
-	/// <inheritdoc cref="IFileSystemWatcher.Renamed" />
-	public event RenamedEventHandler? Renamed;
+#endregion
 
 	/// <inheritdoc cref="IFileSystemWatcher.WaitForChanged(WatcherChangeTypes)" />
-	public IWaitForChangedResult WaitForChanged(
-		WatcherChangeTypes changeType)
+	public IWaitForChangedResult WaitForChanged(WatcherChangeTypes changeType)
 	{
-		using IDisposable registration = _fileSystem.StatisticsRegistration
-			.FileSystemWatcher.RegisterPathMethod(_path, nameof(WaitForChanged),
-				changeType);
+		using IDisposable registration = RegisterMethod(nameof(WaitForChanged), changeType);
 
 		return WaitForChanged(changeType, Timeout.Infinite);
 	}
 
 	/// <inheritdoc cref="IFileSystemWatcher.WaitForChanged(WatcherChangeTypes, int)" />
-	public IWaitForChangedResult WaitForChanged(
-		WatcherChangeTypes changeType, int timeout)
+	public IWaitForChangedResult WaitForChanged(WatcherChangeTypes changeType, int timeout)
 	{
-		using IDisposable registration = _fileSystem.StatisticsRegistration
-			.FileSystemWatcher.RegisterPathMethod(_path, nameof(WaitForChanged),
-				changeType, timeout);
+		using IDisposable registration = RegisterMethod(nameof(WaitForChanged), changeType, timeout);
 
-		return WaitForChangedInternal(changeType, TimeSpan.FromMilliseconds(timeout));
-	}
+		// The full framework implementation doesn't do any argument validation, so
+		// none is done here, either.
 
-#if FEATURE_FILESYSTEM_NET_7_OR_GREATER
-	/// <inheritdoc cref="IFileSystemWatcher.WaitForChanged(WatcherChangeTypes, TimeSpan)" />
-	public IWaitForChangedResult WaitForChanged(
-		WatcherChangeTypes changeType, TimeSpan timeout)
-	{
-		using IDisposable registration = _fileSystem.StatisticsRegistration
-			.FileSystemWatcher.RegisterPathMethod(_path, nameof(WaitForChanged),
-				changeType, timeout);
+		TaskCompletionSource<IWaitForChangedResult>? tcs = new();
+		FileSystemEventHandler? fseh = null;
+		RenamedEventHandler? reh = null;
 
-		return WaitForChangedInternal(changeType, timeout);
-	}
-#endif
-
-	#endregion
-
-	internal static FileSystemWatcherMock New(MockFileSystem fileSystem)
-		=> new(fileSystem);
-
-	private static void CheckRenamePremise(RenamedContext context)
-	{
-		Debug.Assert(
-			context is not { ComesFromOutside: true, GoesToInside: true },
-			"The premise { ComesFromOutside: true, GoesToInside: true } should have been handled."
-		);
-
-		Debug.Assert(
-			context is not { ComesFromInside: true, GoesToInside: true },
-			"The premise { ComesFromInside: true, GoesToInside: true } should have been handled."
-		);
-
-		Debug.Assert(
-			!context.GoesToOutside, "The premise { GoesToOutside: true } should have been handled."
-		);
-	}
-
-	/// <inheritdoc cref="Component.Dispose(bool)" />
-	protected override void Dispose(bool disposing)
-	{
-		if (disposing)
+		// Register the event handlers based on what events are desired.  The full framework
+		// doesn't register for the Error event, so this doesn't either.
+		if ((changeType
+		     & (WatcherChangeTypes.Created
+		        | WatcherChangeTypes.Deleted
+		        | WatcherChangeTypes.Changed))
+		    != 0)
 		{
-			Stop();
-		}
-
-		base.Dispose(disposing);
-	}
-
-	/// <summary>
-	///     The real watcher never watches anything without a path: on Linux it raises the <see cref="Error" /> event,
-	///     on the other platforms it throws.
-	/// </summary>
-	private void FailToStartWithoutPath()
-	{
-#if !FEATURE_FILESYSTEMWATCHER_LINUX_THROWS_WITHOUT_PATH
-		if (_fileSystem.Execute.IsLinux)
-		{
-			Error?.Invoke(this, new ErrorEventArgs(ExceptionFactory.DirectoryNotFound()));
-			return;
-		}
-
-#endif
-		if (_fileSystem.Execute.IsWindows && !_fileSystem.Execute.IsNetFramework)
-		{
-			throw ExceptionFactory.ErrorReadingTheDirectory(_path);
-		}
-
-		throw ExceptionFactory.PathCannotBeEmpty(_fileSystem.Execute);
-	}
-
-	private string GetNormalizedFullPath(string path)
-	{
-		string normalized = _fileSystem.Execute.Path.GetFullPath(path);
-
-		return normalized.TrimEnd(_fileSystem.Execute.Path.DirectorySeparatorChar);
-	}
-
-	private string? GetNormalizedParent(string? path)
-	{
-		if (path == null)
-		{
-			return null;
-		}
-
-		string normalized = GetNormalizedFullPath(path);
-
-		return _fileSystem.Execute.Path.GetDirectoryName(normalized)
-			?.TrimEnd(_fileSystem.Execute.Path.DirectorySeparatorChar);
-	}
-
-	/// <summary>
-	///     Counts the number of directory separators inside the relative path to <see cref="FullPath" />
-	/// </summary>
-	/// <param name="path"></param>
-	/// <returns>The number of directory separators inside the relative path to <see cref="FullPath" /></returns>
-	/// <remarks>Returns -1 if the path is outside the <see cref="FullPath" /></remarks>
-	private int GetSubDirectoryCount(string path)
-	{
-		string normalizedPath = GetNormalizedFullPath(path);
-
-		if (!normalizedPath.StartsWith(FullPath, _fileSystem.Execute.StringComparisonMode))
-		{
-			return -1;
-		}
-
-		return normalizedPath.Substring(FullPath.Length)
-			.TrimStart(_fileSystem.Execute.Path.DirectorySeparatorChar)
-			.Count(c => c == _fileSystem.Execute.Path.DirectorySeparatorChar);
-	}
-
-	private bool IsItemNameChange(ChangeDescription changeDescription)
-	{
-		string normalizedPath = GetNormalizedFullPath(changeDescription.Path);
-		string normalizedOldPath = GetNormalizedFullPath(changeDescription.OldPath!);
-
-		string name = _fileSystem.Execute.Path.GetFileName(normalizedPath);
-		string oldName = _fileSystem.Execute.Path.GetFileName(normalizedOldPath);
-
-		if (name.Equals(oldName, _fileSystem.Execute.StringComparisonMode))
-		{
-			return false;
-		}
-
-		if (name.Length == 0 || oldName.Length == 0)
-		{
-			return false;
-		}
-
-		string? parent = _fileSystem.Execute.Path.GetDirectoryName(normalizedPath);
-		string? oldParent = _fileSystem.Execute.Path.GetDirectoryName(normalizedOldPath);
-
-		return string.Equals(parent, oldParent, _fileSystem.Execute.StringComparisonMode);
-	}
-
-	private bool MatchesFilter(ChangeDescription changeDescription)
-	{
-		if (!MatchesWatcherPath(changeDescription.Path) &&
-		    (changeDescription.ChangeType != WatcherChangeTypes.Renamed ||
-		     !MatchesWatcherPath(changeDescription.OldPath)))
-		{
-			return false;
-		}
-
-		if ((NotifyFilter & changeDescription.NotifyFilters) == 0)
-		{
-			return false;
-		}
-
-		if (_filters.Count == 0)
-		{
-			return true;
-		}
-
-		return _filters.Any(filter =>
-			EnumerationOptionsHelper.MatchesPattern(
-				_fileSystem.Execute,
-				EnumerationOptionsHelper.Compatible,
-				_fileSystem.Execute.Path.GetFileName(changeDescription.Path),
-				filter));
-	}
-
-	private bool MatchesWatcherPath(string? path)
-	{
-		return MatchesWatcherPath(path, IncludeSubdirectories);
-	}
-
-	private bool MatchesWatcherPath(string? path, bool includeSubdirectories)
-	{
-		if (path == null)
-		{
-			return false;
-		}
-
-		string fullPath = _fileSystem.Execute.Path.GetFullPath(path);
-
-		if (includeSubdirectories)
-		{
-			return fullPath.StartsWith(FullPath, _fileSystem.Execute.StringComparisonMode);
-		}
-
-		return string.Equals(
-			GetNormalizedParent(path), FullPath, _fileSystem.Execute.StringComparisonMode
-		);
-	}
-
-	private void NotifyChange(ChangeDescription item)
-	{
-		InternalEvent?.Invoke(this, new ChangeDescriptionEventArgs(item));
-		if (MatchesFilter(item))
-		{
-			if (item.ChangeType.HasFlag(WatcherChangeTypes.Created))
+			fseh = (_, e) =>
 			{
-				Created?.Invoke(this, ToFileSystemEventArgs(
-					item.ChangeType, item.Path));
-			}
-
-			if (item.ChangeType.HasFlag(WatcherChangeTypes.Deleted))
-			{
-				Deleted?.Invoke(this, ToFileSystemEventArgs(
-					item.ChangeType, item.Path));
-			}
-
-			if (item.ChangeType.HasFlag(WatcherChangeTypes.Changed))
-			{
-				Changed?.Invoke(this, ToFileSystemEventArgs(
-					item.ChangeType, item.Path));
-			}
-
-			if (item.ChangeType.HasFlag(WatcherChangeTypes.Renamed))
-			{
-				TriggerRenameNotification(item);
-			}
-
-			_fileSystem.ChangeHandler.NotifyWatcherTriggeredChange(item, this);
-		}
-	}
-
-	private void Restart()
-	{
-		if (_isInitializing)
-		{
-			return;
-		}
-
-		if (EnableRaisingEvents)
-		{
-			Stop();
-			Start();
-		}
-	}
-
-	private void SetFileSystemEventArgsFullPath(FileSystemEventArgs args, string name)
-	{
-		if (_fileSystem.SimulationMode == SimulationMode.Native)
-		{
-			return;
-		}
-
-		string fullPath = _fileSystem.Execute.Path.Combine(Path, name);
-
-		// FileSystemEventArgs implicitly combines the path in https://github.com/dotnet/runtime/blob/v8.0.4/src/libraries/System.IO.FileSystem.Watcher/src/System/IO/FileSystemEventArgs.cs
-		// HACK: The combination uses the system separator, so to simulate the behavior, we must override it using reflection!
-		#pragma warning disable S3011 // The private field is the only way to simulate the path separator of another OS.
-#if NETFRAMEWORK
-			typeof(FileSystemEventArgs)
-				.GetField("fullPath", BindingFlags.Instance | BindingFlags.NonPublic)?
-				.SetValue(args, fullPath);
-#else
-		typeof(FileSystemEventArgs)
-			.GetField("_fullPath", BindingFlags.Instance | BindingFlags.NonPublic)?
-			.SetValue(args, fullPath);
-#endif
-		#pragma warning restore S3011
-	}
-
-	private void SetRenamedEventArgsFullPath(RenamedEventArgs args, string oldName)
-	{
-		if (_fileSystem.SimulationMode == SimulationMode.Native)
-		{
-			return;
-		}
-
-		string fullPath = _fileSystem.Execute.Path.Combine(Path, oldName);
-
-		// FileSystemEventArgs implicitly combines the path in https://github.com/dotnet/runtime/blob/v8.0.4/src/libraries/System.IO.FileSystem.Watcher/src/System/IO/FileSystemEventArgs.cs
-		// HACK: The combination uses the system separator, so to simulate the behavior, we must override it using reflection!
-		#pragma warning disable S3011 // The private field is the only way to simulate the path separator of another OS.
-#if NETFRAMEWORK
-			typeof(RenamedEventArgs)
-				.GetField("oldFullPath", BindingFlags.Instance | BindingFlags.NonPublic)?
-				.SetValue(args, fullPath);
-#else
-		typeof(RenamedEventArgs)
-			.GetField("_oldFullPath", BindingFlags.Instance | BindingFlags.NonPublic)?
-			.SetValue(args, fullPath);
-#endif
-		#pragma warning restore S3011
-	}
-
-	private void Start()
-	{
-		if (_isInitializing)
-		{
-			return;
-		}
-
-		Stop();
-		if (string.IsNullOrEmpty(_path))
-		{
-			FailToStartWithoutPath();
-			return;
-		}
-
-		CancellationTokenSource cancellationTokenSource = new();
-		_cancellationTokenSource = cancellationTokenSource;
-
-		int channelCapacity = InternalBufferSize / BytesPerMessage;
-		Channel<ChangeDescription> channel =
-			Channel.CreateBounded<ChangeDescription>(channelCapacity);
-		ChannelWriter<ChangeDescription> writer = channel.Writer;
-		ChannelReader<ChangeDescription> reader = channel.Reader;
-		CancellationToken token = cancellationTokenSource.Token;
-		_changeHandler = _fileSystem.Notify.OnEvent(c =>
-		{
-			if (!writer.TryWrite(c) &&
-			    !token.IsCancellationRequested)
-			{
-				Error?.Invoke(this, new ErrorEventArgs(
-					ExceptionFactory.InternalBufferOverflowException(
-						InternalBufferSize, channelCapacity)));
-			}
-		}, c => (_notifyFilter & c.NotifyFilters) != 0);
-		_ = Task.Run(async () =>
-			{
-				try
+				if ((e.ChangeType & changeType) != 0)
 				{
-					while (await reader.WaitToReadAsync(token).ConfigureAwait(false))
-					{
-						while (reader.TryRead(out ChangeDescription? c))
-						{
-							NotifyChange(c);
-						}
-					}
+					tcs.TrySetResult(
+						new WaitForChangedResultMock(
+							e.ChangeType, e.Name, oldName: null, timedOut: false
+						)
+					);
 				}
-				catch (OperationCanceledException) when (token.IsCancellationRequested)
+			};
+
+			if (changeType.HasFlag(WatcherChangeTypes.Created))
+			{
+				Created += fseh;
+			}
+
+			if (changeType.HasFlag(WatcherChangeTypes.Deleted))
+			{
+				Deleted += fseh;
+			}
+
+			if (changeType.HasFlag(WatcherChangeTypes.Changed))
+			{
+				Changed += fseh;
+			}
+		}
+
+		if (changeType.HasFlag(WatcherChangeTypes.Renamed))
+		{
+			reh = (_, e) =>
+			{
+				if ((e.ChangeType & changeType) != 0)
 				{
-					while (reader.TryRead(out ChangeDescription? c))
-					{
-						NotifyChange(c);
-					}
+					tcs.TrySetResult(
+						new WaitForChangedResultMock(e.ChangeType, e.Name, e.OldName, timedOut: false)
+					);
 				}
-				catch (Exception)
-				{
-					// Ignore any other exception
-				}
-				finally
-				{
-					cancellationTokenSource.Cancel();
-					channel.Writer.TryComplete();
+			};
 
-					while (reader.TryRead(out _))
-					{
-						// Drain and ignore any remaining items so that Reader.Completion can complete deterministically
-					}
-
-					_ = channel.Reader.Completion.ContinueWith(_ =>
-					{
-						lock (_cancellationLock)
-						{
-							cancellationTokenSource.Dispose();
-						}
-					}, CancellationToken.None);
-				}
-			},
-			token);
-	}
-
-	private void Stop()
-	{
-		lock (_cancellationLock)
-		{
-			if (_cancellationTokenSource?.IsCancellationRequested == false)
-			{
-				_cancellationTokenSource.Cancel();
-			}
+			Renamed += reh;
 		}
 
-		_changeHandler?.Dispose();
-	}
-
-	private FileSystemEventArgs ToFileSystemEventArgs(
-		WatcherChangeTypes changeType,
-		string changePath)
-	{
-		string name = TransformPathAndName(changePath);
-
-		FileSystemEventArgs eventArgs = new(changeType, Path, name);
-
-		SetFileSystemEventArgsFullPath(eventArgs, name);
-
-		return eventArgs;
-	}
-
-	private string TransformPathAndName(string changeDescriptionPath)
-	{
-		return changeDescriptionPath.Substring(FullPath.Length)
-			.TrimStart(_fileSystem.Execute.Path.DirectorySeparatorChar);
-	}
-
-	/// <summary>
-	///     Triggers the appropriate <see cref="Created" />, <see cref="Deleted" />, or <see cref="Renamed" /> events
-	///     for a rename operation in the file system. Determines whether an item was moved into, out of,
-	///     or within the watched directory, and raises the correct event(s) based on the platform
-	///     (Windows, Linux, macOS) and the current watcher settings (such as <see cref="IncludeSubdirectories" />).
-	/// </summary>
-	/// <param name="item">The <see cref="ChangeDescription" /> representing the rename operation.</param>
-	private void TriggerRenameNotification(ChangeDescription item)
-	{
-		bool comesFromOutside = !MatchesWatcherPath(item.OldPath, true);
-		bool goesToInside = MatchesWatcherPath(item.Path, false);
-
-		if (comesFromOutside && goesToInside)
-		{
-			Created?.Invoke(this, ToFileSystemEventArgs(WatcherChangeTypes.Created, item.Path));
-
-			return;
-		}
-
-		bool comesFromInside = MatchesWatcherPath(item.OldPath, false);
-		bool goesToOutside = !MatchesWatcherPath(item.Path, true);
-
-		if (goesToOutside && (comesFromInside || IncludeSubdirectories))
-		{
-			Deleted?.Invoke(this, ToFileSystemEventArgs(WatcherChangeTypes.Deleted, item.OldPath!));
-
-			return;
-		}
-
-		if (comesFromInside && goesToInside)
-		{
-			if (TryMakeRenamedEventArgs(item, out RenamedEventArgs? eventArgs))
-			{
-				Renamed?.Invoke(this, eventArgs);
-			}
-
-			return;
-		}
-
-		RenamedContext context = new(
-			comesFromOutside, comesFromInside, goesToInside, goesToOutside,
-			GetSubDirectoryCount(item.OldPath!)
-		);
-
-		if (_fileSystem.Execute.IsWindows)
-		{
-			TriggerWindowsRenameNotification(item, context);
-		}
-		else if (_fileSystem.Execute.IsLinux)
-		{
-			TriggerLinuxRenameNotification(item, context);
-		}
-		else if (_fileSystem.Execute.IsMac)
-		{
-			TriggerMacRenameNotification(item, context);
-		}
-		else
-		{
-			if (TryMakeRenamedEventArgs(item, out RenamedEventArgs? eventArgs))
-			{
-				Renamed?.Invoke(this, eventArgs);
-			}
-		}
-	}
-
-	private bool TryMakeRenamedEventArgs(
-		ChangeDescription changeDescription,
-		[NotNullWhen(true)] out RenamedEventArgs? eventArgs
-	)
-	{
-		if (changeDescription.OldPath == null)
-		{
-			eventArgs = null;
-
-			return false;
-		}
-
-		string name = TransformPathAndName(changeDescription.Path);
-
-		string oldName = TransformPathAndName(changeDescription.OldPath);
-
-		eventArgs = new RenamedEventArgs(changeDescription.ChangeType, Path, name, oldName);
-
-		SetFileSystemEventArgsFullPath(eventArgs, name);
-		SetRenamedEventArgsFullPath(eventArgs, oldName);
-
-		return true;
-	}
-
-	private IWaitForChangedResult WaitForChangedInternal(
-		WatcherChangeTypes changeType, TimeSpan timeout)
-	{
-		TaskCompletionSource<IWaitForChangedResult>
-			tcs = new();
-
-		void EventHandler(object? _, ChangeDescriptionEventArgs c)
-		{
-			if ((c.ChangeDescription.ChangeType & changeType) != 0)
-			{
-				tcs.TrySetResult(new WaitForChangedResultMock(
-					c.ChangeDescription.ChangeType,
-					c.ChangeDescription.Name,
-					oldName: c.ChangeDescription.OldName,
-					timedOut: false));
-			}
-		}
-
-		InternalEvent += EventHandler;
 		try
 		{
+			// Enable the FSW if it wasn't already.
 			bool wasEnabled = EnableRaisingEvents;
+
 			if (!wasEnabled)
 			{
 				EnableRaisingEvents = true;
 			}
 
-			#pragma warning disable MA0040
+			// Block until an appropriate event arrives or until we timeout.
+			Debug.Assert(EnableRaisingEvents, "Expected EnableRaisingEvents to be true");
 			tcs.Task.Wait(timeout);
-			#pragma warning restore MA0040
+
+			// Reset the enabled state to what it was.
 			EnableRaisingEvents = wasEnabled;
 		}
 		finally
 		{
-			InternalEvent -= EventHandler;
+			// Unregister the event handlers.
+			if (reh != null)
+			{
+				Renamed -= reh;
+			}
+
+			if (fseh != null)
+			{
+				if (changeType.HasFlag(WatcherChangeTypes.Changed))
+				{
+					Changed -= fseh;
+				}
+
+				if (changeType.HasFlag(WatcherChangeTypes.Deleted))
+				{
+					Deleted -= fseh;
+				}
+
+				if (changeType.HasFlag(WatcherChangeTypes.Created))
+				{
+					Created -= fseh;
+				}
+			}
 		}
 
+		// Return the results.
+		return tcs.Task.Status == TaskStatus.RanToCompletion
+			? tcs.Task.Result
+			: WaitForChangedResultMock.TimedOutResult;
+	}
+
+#if FEATURE_FILESYSTEM_NET_7_OR_GREATER
+	/// <inheritdoc cref="IFileSystemWatcher.WaitForChanged(WatcherChangeTypes, TimeSpan)" />
+	public IWaitForChangedResult WaitForChanged(WatcherChangeTypes changeType, TimeSpan timeout)
+	{
+		using IDisposable registration = RegisterMethod(nameof(WaitForChanged), changeType, timeout);
+
+		return WaitForChanged(changeType, ToTimeoutMilliseconds(timeout));
+	}
+#endif
+
+	private void CheckPathValidity(string path)
+	{
+		if (path == null)
+		{
+			throw new ArgumentNullException(nameof(path));
+		}
+
+		// Early check for directory parameter so that an exception can be thrown as early as possible.
+		if (path.Length == 0)
+		{
+			throw ExceptionFactory.DirectoryNameIsInvalid(path, nameof(path));
+		}
+
+		if (!IsWatchableDirectory(path))
+		{
+			throw ExceptionFactory.DirectoryNameDoesNotExist(path, nameof(path));
+		}
+	}
+
+	private static InternalBufferOverflowException CreateBufferOverflowException(
+		string directoryPath
+	)
+		=> ExceptionFactory.TooManyChangesAtOnce(directoryPath);
+
+	private static DirectoryNotFoundException CreateWatchedDirectoryDeletedOrMovedException(
+		string directoryPath
+	)
+		=> ExceptionFactory.WatchedDirectoryDeletedOrMoved(directoryPath);
+
+	/// <inheritdoc cref="Component.Dispose(bool)" />
+	protected override void Dispose(bool disposing)
+	{
+		try
+		{
+			if (disposing)
+			{
+				//Stop raising events cleans up managed and
+				//unmanaged resources.
+				StopRaisingEvents();
+
+				// Clean up managed resources
+				_onChangedHandler = null;
+				_onCreatedHandler = null;
+				_onDeletedHandler = null;
+				_onRenamedHandler = null;
+				_onErrorHandler = null;
+			}
+			else
+			{
+				FinalizeDispose();
+			}
+		}
+		finally
+		{
+			_disposed = true;
+			base.Dispose(disposing);
+		}
+	}
+
+	private FileSystemEventHandler? GetHandler(WatcherChangeTypes changeType)
+	{
+		switch (changeType)
+		{
+			case WatcherChangeTypes.Created:
+				return _onCreatedHandler;
+
+			case WatcherChangeTypes.Deleted:
+				return _onDeletedHandler;
+
+			case WatcherChangeTypes.Changed:
+				return _onChangedHandler;
+		}
+
+		Debug.Fail("Unknown FileSystemEvent change type!  Value: " + changeType);
+
+		return null;
+	}
+
+	private void InvokeOn(FileSystemEventArgs e, FileSystemEventHandler? handler)
+	{
+		if (handler == null)
+		{
+			return;
+		}
+
+		ISynchronizeInvoke? syncObj = _synchronizingObject;
+
+		if (syncObj is { InvokeRequired: true })
+		{
+			syncObj.BeginInvoke(
+				handler, [
+					this, e,
+				]
+			);
+		}
+		else
+		{
+			handler(this, e);
+		}
+	}
+
+	private bool IsSuspended()
+		=> _initializing || DesignMode;
+
+	/// <summary>
+	///     Sees if the name given matches the name filter we have.
+	/// </summary>
+	private bool MatchPattern(ReadOnlySpan<char> relativePath)
+	{
+		string name = _fileSystem.Execute.Path.GetFileName(relativePath.ToString());
+
+		if (string.IsNullOrEmpty(name))
+		{
+			return false;
+		}
+
+		string[] filters = _filters.GetFilters();
+
+		if (filters.Length == 0)
+		{
+			return true;
+		}
+
+		foreach (string filter in filters)
+		{
+			if (MatchesFilter(filter, name))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	private bool MatchesFilter(string filter, string name)
+	{
 #if NETFRAMEWORK
-		return tcs.Task.IsCompleted
-			? tcs.Task.Result
-			: WaitForChangedResultMock.TimedOutResult;
+		// .NET Framework matches with the Win32 rules, always ignores the case and lets "*" and "*.*" match every name.
+		return string.Equals(filter, "*", StringComparison.Ordinal)
+		       || string.Equals(filter, "*.*", StringComparison.Ordinal)
+		       || FileSystemName.MatchesWin32Expression(filter, name, ignoreCase: true);
 #else
-		return tcs.Task.IsCompletedSuccessfully
-			? tcs.Task.Result
-			: WaitForChangedResultMock.TimedOutResult;
+		return FileSystemName.MatchesSimpleExpression(
+			filter, name,
+			ignoreCase: _fileSystem.Execute.StringComparisonMode == StringComparison.OrdinalIgnoreCase
+		);
 #endif
 	}
 
-	private struct WaitForChangedResultMock : IWaitForChangedResult
+	/// <summary>
+	///     Raises the event to each handler in the list.
+	/// </summary>
+	private void NotifyFileSystemEventArgs(WatcherChangeTypes changeType, string name)
 	{
-		public WaitForChangedResultMock(
-			WatcherChangeTypes changeType,
-			string? name,
-			string? oldName,
-			bool timedOut)
+		FileSystemEventHandler? handler = GetHandler(changeType);
+
+		if (handler != null && MatchPattern(string.IsNullOrEmpty(name) ? _directory : name))
 		{
-			ChangeType = changeType;
-			Name = name;
-			OldName = oldName;
-			TimedOut = timedOut;
+			FileSystemEventArgs args = new(changeType, _directory, name);
+			SetFileSystemEventArgsFullPath(args);
+			InvokeOn(args, handler);
+		}
+	}
+
+	/// <summary>
+	///     Raises the event to each handler in the list.
+	/// </summary>
+	private void NotifyInternalBufferOverflowEvent()
+	{
+		if (_onErrorHandler != null)
+		{
+			OnError(new ErrorEventArgs(CreateBufferOverflowException(_directory)));
+		}
+	}
+
+	/// <summary>
+	///     Raises the event to each handler in the list.
+	/// </summary>
+	private void NotifyRenameEventArgs(
+		WatcherChangeTypes action,
+		ReadOnlySpan<char> name,
+		ReadOnlySpan<char> oldName
+	)
+	{
+		// filter if there's no handler or neither new name or old name match a specified pattern
+		if (_onRenamedHandler != null && (MatchPattern(name) || MatchPattern(oldName)))
+		{
+			RenamedEventArgs args = new(
+				action, _directory, name.IsEmpty ? null : name.ToString(),
+				oldName.IsEmpty ? null : oldName.ToString()
+			);
+			SetFileSystemEventArgsFullPath(args);
+			SetRenamedEventArgsFullPath(args);
+			OnRenamed(args);
+		}
+	}
+
+	/// <devdoc>
+	///     Raises the <see cref='System.IO.FileSystemWatcher.Changed' /> event.
+	/// </devdoc>
+	private void OnChanged(FileSystemEventArgs e)
+		=> InvokeOn(e, _onChangedHandler);
+
+	/// <devdoc>
+	///     Raises the <see cref='System.IO.FileSystemWatcher.Created' /> event.
+	/// </devdoc>
+	private void OnCreated(FileSystemEventArgs e)
+		=> InvokeOn(e, _onCreatedHandler);
+
+	/// <devdoc>
+	///     Raises the <see cref='System.IO.FileSystemWatcher.Deleted' /> event.
+	/// </devdoc>
+	private void OnDeleted(FileSystemEventArgs e)
+		=> InvokeOn(e, _onDeletedHandler);
+
+	/// <devdoc>
+	///     Raises the <see cref='System.IO.FileSystemWatcher.Error' /> event.
+	/// </devdoc>
+	private void OnError(ErrorEventArgs e)
+	{
+		ErrorEventHandler? handler = _onErrorHandler;
+
+		if (handler == null)
+		{
+			return;
 		}
 
+		ISynchronizeInvoke? syncObj = _synchronizingObject;
+
+		if (syncObj is { InvokeRequired: true })
+		{
+			syncObj.BeginInvoke(
+				handler, [
+					this, e,
+				]
+			);
+		}
+		else
+		{
+			handler(this, e);
+		}
+	}
+
+	/// <devdoc>
+	///     Raises the <see cref='System.IO.FileSystemWatcher.Renamed' /> event.
+	/// </devdoc>
+	private void OnRenamed(RenamedEventArgs e)
+	{
+		RenamedEventHandler? handler = _onRenamedHandler;
+
+		if (handler == null)
+		{
+			return;
+		}
+
+		ISynchronizeInvoke? syncObj = _synchronizingObject;
+
+		if (syncObj is { InvokeRequired: true })
+		{
+			syncObj.BeginInvoke(
+				handler, [
+					this, e,
+				]
+			);
+		}
+		else
+		{
+			handler(this, e);
+		}
+	}
+
+	/// <devdoc>
+	///     Stops and starts this object.
+	/// </devdoc>
+	/// <internalonly />
+	private void Restart()
+	{
+		if (!IsSuspended() && _enabled)
+		{
+			StopRaisingEvents();
+			StartRaisingEventsIfNotDisposed();
+		}
+	}
+
+	private void StartRaisingEventsIfNotDisposed()
+	{
+		//Cannot allocate the directoryHandle and the readBuffer if the object has been disposed; finalization has been suppressed.
+		if (_disposed)
+		{
+			throw ExceptionFactory.ObjectDisposed(this);
+		}
+
+		StartRaisingEvents();
+	}
+
+#if FEATURE_FILESYSTEM_NET_7_OR_GREATER
+	private static int ToTimeoutMilliseconds(TimeSpan timeout)
+	{
+		long totalMilliseconds = (long)timeout.TotalMilliseconds;
+		if (totalMilliseconds < -1)
+		{
+			throw ExceptionFactory.TimerArgumentOutOfRange(nameof(timeout), totalMilliseconds);
+		}
+
+		ExceptionFactory.ThrowIfGreaterThan(totalMilliseconds, int.MaxValue, nameof(timeout));
+
+		return (int)totalMilliseconds;
+	}
+#endif
+
+	private sealed class NormalizedFilterCollection : Collection<string>
+	{
+		private readonly MockFileSystem _fileSystem;
+
+		internal NormalizedFilterCollection(MockFileSystem fileSystem) : base(new ImmutableStringList())
+		{
+			_fileSystem = fileSystem;
+		}
+
+		internal string[] GetFilters() => ((ImmutableStringList)Items).Items;
+
+		protected override void InsertItem(int index, string item)
+			=> base.InsertItem(index, Normalize(item));
+
+		protected override void SetItem(int index, string item)
+			=> base.SetItem(index, Normalize(item));
+
+		private string Normalize(string item)
+		{
+#if NETFRAMEWORK
+			return string.IsNullOrEmpty(item) ? DEFAULT_FILTER : item;
+#else
+			return string.IsNullOrEmpty(item)
+			       || string.Equals(item, "*.*", _fileSystem.Execute.StringComparisonMode)
+				? DEFAULT_FILTER
+				: item;
+#endif
+		}
+
+		/// <summary>
+		///     List that maintains its underlying data in an immutable array, such that the list
+		///     will never modify an array returned from its Items property. This is to allow
+		///     the array to be enumerated safely while another thread might be concurrently mutating
+		///     the collection.
+		/// </summary>
+		private sealed class ImmutableStringList : IList<string>
+		{
+			public string[] Items = [];
+
+#region IList<string> Members
+
+			public int Count => Items.Length;
+
+			public bool IsReadOnly => false;
+
+			public string this[int index]
+			{
+				get
+				{
+					string[] items = Items;
+
+					ExceptionFactory.ThrowIfGreaterThanOrEqual(
+						(uint)index, (uint)items.Length, nameof(index)
+					);
+
+					return items[index];
+				}
+				set
+				{
+					string[] clone = (string[])Items.Clone();
+					clone[index] = value;
+					Items = clone;
+				}
+			}
+
+			public void Add(string item)
+				// Collection<T> doesn't use this method.
+				=> throw new NotSupportedException();
+
+			public void Clear() => Items = [];
+
+			public bool Contains(string item) => Array.IndexOf(Items, item) >= 0;
+
+			public void CopyTo(string[] array, int arrayIndex) => Items.CopyTo(array, arrayIndex);
+
+			public IEnumerator<string> GetEnumerator()
+				=> ((IEnumerable<string>)Items).GetEnumerator();
+
+			public int IndexOf(string item) => Array.IndexOf(Items, item);
+
+			public void Insert(int index, string item)
+			{
+				string[] items = Items;
+				string[] newItems = new string[items.Length + 1];
+				items.AsSpan(0, index).CopyTo(newItems);
+				items.AsSpan(index).CopyTo(newItems.AsSpan(index + 1));
+				newItems[index] = item;
+				Items = newItems;
+			}
+
+			public bool Remove(string item)
+				// Collection<T> doesn't use this method.
+				=> throw new NotSupportedException();
+
+			public void RemoveAt(int index)
+			{
+				string[] items = Items;
+				string[] newItems = new string[items.Length - 1];
+				items.AsSpan(0, index).CopyTo(newItems);
+				items.AsSpan(index + 1).CopyTo(newItems.AsSpan(index));
+				Items = newItems;
+			}
+
+			IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+
+#endregion
+		}
+	}
+
+	private readonly struct WaitForChangedResultMock(
+		WatcherChangeTypes changeType,
+		string? name,
+		string? oldName,
+		bool timedOut
+	) : IWaitForChangedResult
+	{
 		/// <summary>
 		///     The instance representing a timed out <see cref="WaitForChangedResult" />.
 		/// </summary>
@@ -915,173 +977,15 @@ internal sealed class FileSystemWatcherMock : Component, IFileSystemWatcher
 			new(changeType: 0, name: null, oldName: null, timedOut: true);
 
 		/// <inheritdoc cref="IWaitForChangedResult.ChangeType" />
-		public WatcherChangeTypes ChangeType { get; }
+		public WatcherChangeTypes ChangeType { get; } = changeType;
 
 		/// <inheritdoc cref="IWaitForChangedResult.Name" />
-		public string? Name { get; }
+		public string? Name { get; } = name;
 
 		/// <inheritdoc cref="IWaitForChangedResult.OldName" />
-		public string? OldName { get; }
+		public string? OldName { get; } = oldName;
 
 		/// <inheritdoc cref="IWaitForChangedResult.TimedOut" />
-		public bool TimedOut { get; }
+		public bool TimedOut { get; } = timedOut;
 	}
-
-	[StructLayout(LayoutKind.Auto)]
-	private readonly struct RenamedContext(
-		bool comesFromOutside,
-		bool comesFromInside,
-		bool goesToInside,
-		bool goesToOutside,
-		int oldSubDirectoryCount
-	)
-	{
-		private const int NestedLevelCount = 1;
-
-		public bool ComesFromOutside { get; } = comesFromOutside;
-
-		public bool ComesFromInside { get; } = comesFromInside;
-
-		public bool GoesToInside { get; } = goesToInside;
-
-		public bool GoesToOutside { get; } = goesToOutside;
-
-		/// <remarks>
-		///     If this is <see langword="true" /> then <see cref="ComesFromDeepNested" /> is <see langword="false" />
-		/// </remarks>
-		public bool ComesFromNested { get; } = oldSubDirectoryCount == NestedLevelCount;
-
-		/// <remarks>
-		///     If this is <see langword="true" /> then <see cref="ComesFromNested" /> is <see langword="false" />
-		/// </remarks>
-		public bool ComesFromDeepNested { get; } = oldSubDirectoryCount > NestedLevelCount;
-	}
-
-	internal sealed class ChangeDescriptionEventArgs(ChangeDescription changeDescription)
-		: EventArgs
-	{
-		public ChangeDescription ChangeDescription { get; } = changeDescription;
-	}
-
-	#pragma warning disable S3776 // Cognitive Complexity of methods should not be too high
-	private void TriggerWindowsRenameNotification(ChangeDescription item, RenamedContext context)
-	{
-		CheckRenamePremise(context);
-
-		if (context.ComesFromOutside)
-		{
-			if (IncludeSubdirectories)
-			{
-				FireCreated();
-			}
-		}
-		else if (context.ComesFromInside)
-		{
-			FireDeleted();
-
-			if (IncludeSubdirectories)
-			{
-				FireCreated();
-			}
-		}
-		else if (context.ComesFromNested || context.ComesFromDeepNested)
-		{
-			if (context.GoesToInside)
-			{
-				if (IncludeSubdirectories)
-				{
-					FireDeleted();
-				}
-
-				FireCreated();
-			}
-			else if (IsItemNameChange(item) && IncludeSubdirectories)
-			{
-				FireRenamed();
-			}
-			else if (IncludeSubdirectories)
-			{
-				FireDeleted();
-				FireCreated();
-			}
-		}
-
-		return;
-
-		void FireCreated()
-		{
-			Created?.Invoke(this, ToFileSystemEventArgs(WatcherChangeTypes.Created, item.Path));
-		}
-
-		void FireDeleted()
-		{
-			Deleted?.Invoke(this, ToFileSystemEventArgs(WatcherChangeTypes.Deleted, item.OldPath!));
-		}
-
-		void FireRenamed()
-		{
-			if (TryMakeRenamedEventArgs(item, out RenamedEventArgs? eventArgs))
-			{
-				Renamed?.Invoke(this, eventArgs);
-			}
-		}
-	}
-
-	private void TriggerMacRenameNotification(ChangeDescription item, RenamedContext context)
-	{
-		CheckRenamePremise(context);
-
-		if (context.ComesFromInside &&
-		    TryMakeRenamedEventArgs(item, out RenamedEventArgs? eventArgs))
-		{
-			Renamed?.Invoke(this, eventArgs);
-			return;
-		}
-
-		TriggerLinuxRenameNotification(item, context);
-	}
-
-	private void TriggerLinuxRenameNotification(ChangeDescription item, RenamedContext context)
-	{
-		CheckRenamePremise(context);
-
-		bool hasRenameArgs = TryMakeRenamedEventArgs(item, out RenamedEventArgs? eventArgs);
-
-		if (context.ComesFromOutside)
-		{
-			if (IncludeSubdirectories)
-			{
-				Created?.Invoke(this, ToFileSystemEventArgs(WatcherChangeTypes.Created, item.Path));
-			}
-		}
-		else if (context.ComesFromInside)
-		{
-			if (IncludeSubdirectories && hasRenameArgs)
-			{
-				Renamed?.Invoke(this, eventArgs!);
-			}
-			else
-			{
-				Deleted?.Invoke(
-					this, ToFileSystemEventArgs(WatcherChangeTypes.Deleted, item.OldPath!)
-				);
-			}
-		}
-		else if (context.GoesToInside)
-		{
-			if (IncludeSubdirectories && hasRenameArgs)
-			{
-				Renamed?.Invoke(this, eventArgs!);
-			}
-			else
-			{
-				Created?.Invoke(this, ToFileSystemEventArgs(WatcherChangeTypes.Created, item.Path));
-			}
-		}
-		else if (IncludeSubdirectories && hasRenameArgs)
-		{
-			Renamed?.Invoke(this, eventArgs!);
-		}
-	}
-	#pragma warning restore S3776 // Cognitive Complexity of methods should not be too high
 }

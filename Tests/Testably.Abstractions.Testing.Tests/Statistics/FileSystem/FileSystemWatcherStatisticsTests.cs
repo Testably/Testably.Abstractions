@@ -10,6 +10,41 @@ namespace Testably.Abstractions.Testing.Tests.Statistics.FileSystem;
 public class FileSystemWatcherStatisticsTests
 {
 	[Test]
+	public async Task DeliveredCreatedEvent_ShouldNotRegisterPropertyAccess()
+	{
+		MockFileSystem sut = new();
+		sut.Initialize().WithSubdirectory("foo");
+		using IFileSystemWatcher fileSystemWatcher = sut.FileSystemWatcher.New("foo");
+		using ManualResetEventSlim ms = new();
+		fileSystemWatcher.Created += (_, _) => ms.Set();
+		fileSystemWatcher.EnableRaisingEvents = true;
+
+		sut.Directory.CreateDirectory(sut.Path.Combine("foo", "bar"));
+
+		await That(ms.Wait(10000)).IsTrue();
+		await That(sut.Statistics.FileSystemWatcher["foo"])
+			.OnlyContainsPropertySetAccess(nameof(IFileSystemWatcher.EnableRaisingEvents));
+	}
+
+	[Test]
+	public async Task DeliveredRenamedEvent_ShouldNotRegisterPropertyAccess()
+	{
+		MockFileSystem sut = new();
+		sut.Initialize().WithSubdirectory("foo");
+		sut.File.WriteAllText(sut.Path.Combine("foo", "bar.txt"), "");
+		using IFileSystemWatcher fileSystemWatcher = sut.FileSystemWatcher.New("foo");
+		using ManualResetEventSlim ms = new();
+		fileSystemWatcher.Renamed += (_, _) => ms.Set();
+		fileSystemWatcher.EnableRaisingEvents = true;
+
+		sut.File.Move(sut.Path.Combine("foo", "bar.txt"), sut.Path.Combine("foo", "baz.txt"));
+
+		await That(ms.Wait(10000)).IsTrue();
+		await That(sut.Statistics.FileSystemWatcher["foo"])
+			.OnlyContainsPropertySetAccess(nameof(IFileSystemWatcher.EnableRaisingEvents));
+	}
+
+	[Test]
 	public async Task Method_BeginInit_ShouldRegisterCall()
 	{
 		MockFileSystem sut = new();

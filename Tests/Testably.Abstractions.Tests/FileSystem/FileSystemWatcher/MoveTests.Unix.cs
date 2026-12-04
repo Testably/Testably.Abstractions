@@ -1,5 +1,13 @@
-﻿using System.Collections.Concurrent;
+﻿// Licensed to the .NET Foundation under one or more agreements.
+// The .NET Foundation licenses this file to you under the MIT license.
+//
+// Modified by Testably: some tests in this file are adapted from the System.IO.FileSystemWatcher
+// tests in dotnet/runtime (src/libraries/System.IO.FileSystem.Watcher/tests) to run against the
+// Testably file systems.
+
+using System.Collections.Concurrent;
 using System.IO;
+using System.Linq;
 using System.Threading;
 
 namespace Testably.Abstractions.Tests.FileSystem.FileSystemWatcher;
@@ -301,7 +309,7 @@ public partial class MoveTests
 	[Arguments(false)]
 	[Arguments(true, "nested")]
 	[Arguments(false, "nested")]
-	public async Task Unix_MoveDeepNestedTo_ShouldInvokeRenamedOrCreated(
+	public async Task Unix_MoveNestedFromTwoLevelsTo_ShouldInvokeRenamedOrCreated(
 		bool includeSubdirectories,
 		string? path = null
 	)
@@ -398,5 +406,61 @@ public partial class MoveTests
 				.And
 				.Whose(x => x.OldFullPath, it => it.IsEqualTo(source));
 		}
+	}
+
+	[Test]
+	[Arguments(false)]
+	[Arguments(true)]
+	public async Task Linux_MoveToDifferentWatchedDirectory_ShouldNotInvokeAnyEvent(
+		bool isDirectory)
+	{
+		Skip.IfNot(Test.RunsOnLinux);
+		SkipIfLongRunningTestsShouldBeSkipped();
+
+		(WatcherChangeTypes ChangeType, string? Name)[] events =
+			await MoveToDifferentWatchedDirectory(isDirectory);
+
+		await That(events).IsEmpty()
+			.Because("the move happens below a directory that is not included");
+	}
+
+	[Test]
+	[Arguments(false)]
+	[Arguments(true)]
+	public async Task Mac_MoveToDifferentWatchedDirectory_ShouldNotInvokeEventsForTheMove(
+		bool isDirectory)
+	{
+		Skip.IfNot(Test.RunsOnMac,
+			"Unlike the Linux variant, this ignores the Created events of the setup directories, because FSEvents can deliver them after the watcher started");
+		SkipIfLongRunningTestsShouldBeSkipped();
+
+		(WatcherChangeTypes ChangeType, string? Name)[] events =
+			await MoveToDifferentWatchedDirectory(isDirectory);
+
+		await That(events.Where(e => e is not { ChangeType: WatcherChangeTypes.Created, Name: MoveSourceDirectory or MoveAdjacentDirectory }))
+			.IsEmpty()
+			.Because("the move happens below a directory that is not included");
+	}
+
+	private const string MoveAdjacentDirectory = "adjacent";
+	private const string MoveSourceDirectory = "source";
+
+	private async Task<(WatcherChangeTypes ChangeType, string? Name)[]>
+		MoveToDifferentWatchedDirectory(bool isDirectory)
+	{
+		FileSystem.Directory.CreateDirectory(MoveSourceDirectory);
+		FileSystem.Directory.CreateDirectory(MoveAdjacentDirectory);
+		string sourcePath = FileSystem.Path.Combine(MoveSourceDirectory, "entry");
+		string targetPath = FileSystem.Path.Combine(MoveAdjacentDirectory, "entry");
+		CreateEntry(sourcePath, isDirectory);
+		using IFileSystemWatcher fileSystemWatcher =
+			FileSystem.FileSystemWatcher.New(BasePath, "*");
+		using FileSystemWatcherRecorder recorder = new(fileSystemWatcher);
+		fileSystemWatcher.EnableRaisingEvents = true;
+
+		MoveEntry(sourcePath, targetPath, isDirectory);
+
+		await Task.Delay(EnsureTimeout, CancellationToken);
+		return recorder.Events;
 	}
 }

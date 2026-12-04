@@ -1,3 +1,10 @@
+// Licensed to the .NET Foundation under one or more agreements.
+// The .NET Foundation licenses this file to you under the MIT license.
+//
+// Modified by Testably: some tests in this file are adapted from the System.IO.FileSystemWatcher
+// tests in dotnet/runtime (src/libraries/System.IO.FileSystem.Watcher/tests) to run against the
+// Testably file systems.
+
 using System.Globalization;
 using System.IO;
 using System.Threading;
@@ -292,5 +299,35 @@ public class EventTests(FileSystemTestData testData) : FileSystemTestBase(testDa
 		FileSystem.File.Move(path, "other-path");
 		await That(callCount).IsEqualTo(previousCallCount);
 		cts.Cancel();
+	}
+
+	[Test]
+	public async Task Created_WithMismatchedCasing_ShouldReportTheFullPath()
+	{
+		Skip.If(Test.RunsOnLinux, "the casing matters on Linux");
+
+		string fullPath = FileSystem.Path.Combine(BasePath.ToUpperInvariant(), "Foo.txt");
+		using ManualResetEventSlim ms = new();
+		string? reportedPath = null;
+		using IFileSystemWatcher fileSystemWatcher =
+			FileSystem.FileSystemWatcher.New(BasePath);
+		fileSystemWatcher.Created += (_, eventArgs) =>
+		{
+			reportedPath = eventArgs.FullPath;
+			try
+			{
+				ms.Set();
+			}
+			catch (ObjectDisposedException)
+			{
+				// Ignore any ObjectDisposedException
+			}
+		};
+		fileSystemWatcher.EnableRaisingEvents = true;
+
+		FileSystem.File.WriteAllText(fullPath, null);
+
+		await That(ms.Wait(ExpectSuccess, CancellationToken)).IsTrue();
+		await That(reportedPath).IsEqualTo(fullPath).IgnoringCase();
 	}
 }

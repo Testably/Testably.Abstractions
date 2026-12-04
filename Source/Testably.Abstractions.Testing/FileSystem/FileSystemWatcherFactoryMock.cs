@@ -37,10 +37,7 @@ internal sealed class FileSystemWatcherFactoryMock
 			.FileSystemWatcher.RegisterMethod(nameof(New),
 				path);
 
-		FileSystemWatcherMock fileSystemWatcherMock =
-			FileSystemWatcherMock.New(_fileSystem);
-		fileSystemWatcherMock.Path = path.EnsureValidArgument(_fileSystem);
-		return fileSystemWatcherMock;
+		return FileSystemWatcherMock.New(_fileSystem, path.EnsureValidArgument(_fileSystem));
 	}
 
 	/// <inheritdoc cref="IFileSystemWatcherFactory.New(string, string)" />
@@ -50,11 +47,7 @@ internal sealed class FileSystemWatcherFactoryMock
 			.FileSystemWatcher.RegisterMethod(nameof(New),
 				path, filter);
 
-		FileSystemWatcherMock fileSystemWatcherMock =
-			FileSystemWatcherMock.New(_fileSystem);
-		fileSystemWatcherMock.Path = path.EnsureValidArgument(_fileSystem);
-		fileSystemWatcherMock.Filter = filter;
-		return fileSystemWatcherMock;
+		return FileSystemWatcherMock.New(_fileSystem, path.EnsureValidArgument(_fileSystem), filter);
 	}
 
 	/// <inheritdoc cref="IFileSystemWatcherFactory.Wrap(FileSystemWatcher)" />

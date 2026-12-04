@@ -270,7 +270,7 @@ public partial class MoveTests
 	[Arguments(false)]
 	[Arguments(true, "nested")]
 	[Arguments(false, "nested")]
-	public async Task Windows_MoveDeepNestedTo_ShouldInvokeDeletedCreatedAndChanged(
+	public async Task Windows_MoveNestedFromTwoLevelsTo_ShouldInvokeDeletedCreatedAndChanged(
 		bool includeSubdirectories,
 		string? path = null
 	)
