@@ -126,18 +126,18 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 		{
 			using IDisposable registration = RegisterProperty(nameof(IncludeSubdirectories), PropertyAccess.Get);
 
-			return field;
+			return _includeSubdirectories;
 		}
 		set
 		{
 			using IDisposable registration = RegisterProperty(nameof(IncludeSubdirectories), PropertyAccess.Set);
 
-			if (field == value)
+			if (_includeSubdirectories == value)
 			{
 				return;
 			}
 
-			field = value;
+			_includeSubdirectories = value;
 
 			Restart();
 		}
@@ -181,7 +181,7 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 		{
 			using IDisposable registration = RegisterProperty(nameof(NotifyFilter), PropertyAccess.Get);
 
-			return field;
+			return _notifyFilters;
 		}
 		set
 		{
@@ -194,16 +194,16 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 				);
 			}
 
-			if (field == value)
+			if (_notifyFilters == value)
 			{
 				return;
 			}
 
-			field = value;
+			_notifyFilters = value;
 
 			Restart();
 		}
-	} = DEFAULT_NOTIFY_FILTERS;
+	}
 
 	/// <inheritdoc cref="IFileSystemWatcher.Path" />
 	[Editor(
@@ -277,13 +277,13 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 		{
 			using IDisposable registration = RegisterProperty(nameof(SynchronizingObject), PropertyAccess.Get);
 
-			return field;
+			return _synchronizingObject;
 		}
 		set
 		{
 			using IDisposable registration = RegisterProperty(nameof(SynchronizingObject), PropertyAccess.Set);
 
-			field = value;
+			_synchronizingObject = value;
 		}
 	}
 
@@ -300,12 +300,18 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 	private readonly NormalizedFilterCollection _filters;
 
 	// Flag to watch subtree of this directory
+	private bool _includeSubdirectories;
 
 	// Are we in init?
 	private bool _initializing;
 
 	// Buffer size
 	private uint _internalBufferSize = 8192;
+
+	// The watcher reads these instead of the public properties, so that delivering events registers no property
+	// access in the statistics.
+	private NotifyFilters _notifyFilters = DEFAULT_NOTIFY_FILTERS;
+	private ISynchronizeInvoke? _synchronizingObject;
 
 	// Event handlers
 	private FileSystemEventHandler? _onChangedHandler;
@@ -623,7 +629,7 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 			return;
 		}
 
-		ISynchronizeInvoke? syncObj = SynchronizingObject;
+		ISynchronizeInvoke? syncObj = _synchronizingObject;
 
 		if (syncObj is { InvokeRequired: true })
 		{
@@ -765,7 +771,7 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 			return;
 		}
 
-		ISynchronizeInvoke? syncObj = SynchronizingObject;
+		ISynchronizeInvoke? syncObj = _synchronizingObject;
 
 		if (syncObj is { InvokeRequired: true })
 		{
@@ -793,7 +799,7 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 			return;
 		}
 
-		ISynchronizeInvoke? syncObj = SynchronizingObject;
+		ISynchronizeInvoke? syncObj = _synchronizingObject;
 
 		if (syncObj is { InvokeRequired: true })
 		{

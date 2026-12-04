@@ -84,7 +84,7 @@ internal partial class FileSystemWatcherMock
 		CancellationTokenSource cancellationTokenSource = new();
 		_cancellationTokenSource = cancellationTokenSource;
 
-		int channelCapacity = InternalBufferSize / BytesPerMessage;
+		int channelCapacity = (int)_internalBufferSize / BytesPerMessage;
 		Channel<ChangeDescription> channel = Channel.CreateBounded<ChangeDescription>(channelCapacity);
 		ChannelWriter<ChangeDescription> writer = channel.Writer;
 		ChannelReader<ChangeDescription> reader = channel.Reader;
@@ -147,7 +147,7 @@ internal partial class FileSystemWatcherMock
 				{
 					NotifyInternalBufferOverflowEvent();
 				}
-			}, change => (NotifyFilter & change.NotifyFilters) != 0
+			}, change => (_notifyFilters & change.NotifyFilters) != 0
 			             || IsWatchedDirectoryRemoval(
 				             MapFromLinkTarget(change, linkTarget, fullPath), session.WatchedLocation)
 			             || TryGetLocationAfterParentMove(change, session.WatchedLocation, out _)
@@ -695,9 +695,9 @@ internal partial class FileSystemWatcherMock
 	}
 
 	private bool IsInWatchedPath(ChangeDescription changeDescription, string location)
-		=> MatchesWatcherPath(changeDescription.Path, IncludeSubdirectories, location)
+		=> MatchesWatcherPath(changeDescription.Path, _includeSubdirectories, location)
 		   || (changeDescription.ChangeType == WatcherChangeTypes.Renamed
-		       && MatchesWatcherPath(changeDescription.OldPath, IncludeSubdirectories, location));
+		       && MatchesWatcherPath(changeDescription.OldPath, _includeSubdirectories, location));
 
 	private bool IsItemNameChange(ChangeDescription changeDescription)
 	{
@@ -849,7 +849,7 @@ internal partial class FileSystemWatcherMock
 		bool comesFromInside = MatchesWatcherPath(item.OldPath, false, session.FullPath);
 		bool goesToOutside = !MatchesWatcherPath(item.Path, true, session.FullPath);
 
-		if (goesToOutside && (comesFromInside || IncludeSubdirectories))
+		if (goesToOutside && (comesFromInside || _includeSubdirectories))
 		{
 			FireDeleted(session, item);
 
@@ -892,7 +892,7 @@ internal partial class FileSystemWatcherMock
 
 		if (context.ComesFromOutside)
 		{
-			if (IncludeSubdirectories)
+			if (_includeSubdirectories)
 			{
 				FireCreated(session, item);
 			}
@@ -901,7 +901,7 @@ internal partial class FileSystemWatcherMock
 		{
 			FireDeleted(session, item);
 
-			if (IncludeSubdirectories)
+			if (_includeSubdirectories)
 			{
 				FireCreated(session, item);
 			}
@@ -910,18 +910,18 @@ internal partial class FileSystemWatcherMock
 		{
 			if (context.GoesToInside)
 			{
-				if (IncludeSubdirectories)
+				if (_includeSubdirectories)
 				{
 					FireDeleted(session, item);
 				}
 
 				FireCreated(session, item);
 			}
-			else if (IsItemNameChange(item) && IncludeSubdirectories)
+			else if (IsItemNameChange(item) && _includeSubdirectories)
 			{
 				FireRenamed(session, item);
 			}
-			else if (IncludeSubdirectories)
+			else if (_includeSubdirectories)
 			{
 				FireDeleted(session, item);
 				FireCreated(session, item);
@@ -951,14 +951,14 @@ internal partial class FileSystemWatcherMock
 
 		if (context.ComesFromOutside)
 		{
-			if (IncludeSubdirectories)
+			if (_includeSubdirectories)
 			{
 				FireCreated(session, item);
 			}
 		}
 		else if (context.ComesFromInside)
 		{
-			if (IncludeSubdirectories && hasOldPath)
+			if (_includeSubdirectories && hasOldPath)
 			{
 				FireRenamed(session, item);
 			}
@@ -969,7 +969,7 @@ internal partial class FileSystemWatcherMock
 		}
 		else if (context.GoesToInside)
 		{
-			if (IncludeSubdirectories && hasOldPath)
+			if (_includeSubdirectories && hasOldPath)
 			{
 				FireRenamed(session, item);
 			}
@@ -978,7 +978,7 @@ internal partial class FileSystemWatcherMock
 				FireCreated(session, item);
 			}
 		}
-		else if (IncludeSubdirectories && hasOldPath)
+		else if (_includeSubdirectories && hasOldPath)
 		{
 			FireRenamed(session, item);
 		}
