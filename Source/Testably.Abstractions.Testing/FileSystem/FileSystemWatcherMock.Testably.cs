@@ -22,6 +22,23 @@ internal partial class FileSystemWatcherMock
 	/// </summary>
 	private const int BytesPerMessage = 128;
 
+	/// <summary>
+	///     The default limit of the inotify queue (<c>/proc/sys/fs/inotify/max_queued_events</c>, see inotify(7)),
+	///     which overflows on Linux before .NET 11 instead of a buffer of <see cref="InternalBufferSize" />.
+	/// </summary>
+	private const int InotifyMaxQueuedEvents = 16384;
+
+	/// <summary>
+	///     How long the Linux watcher before .NET 11 waits for another change before it reports a move out of the
+	///     watched directory, see <see cref="HoldsMoveOutBack" />.
+	/// </summary>
+	/// <remarks>
+	///     The runtime polls inotify for 2 ms, because "community research showed that a few milliseconds was enough
+	///     to allow the vast majority of MOVED_TO events that were going to show up to actually arrive":
+	///     https://github.com/dotnet/runtime/blob/v10.0.0/src/libraries/System.IO.FileSystem.Watcher/src/System/IO/FileSystemWatcher.Linux.cs#L700-L733
+	/// </remarks>
+	private static readonly TimeSpan MoveOutPollTimeout = TimeSpan.FromMilliseconds(2);
+
 #if NET9_0_OR_GREATER
 	private readonly Lock _cancellationLock = new();
 #else
@@ -84,10 +101,9 @@ internal partial class FileSystemWatcherMock
 		CancellationTokenSource cancellationTokenSource = new();
 		_cancellationTokenSource = cancellationTokenSource;
 
-		int channelCapacity = (int)_internalBufferSize / BytesPerMessage;
-		Channel<ChangeDescription> channel = Channel.CreateBounded<ChangeDescription>(channelCapacity);
-		ChannelWriter<ChangeDescription> writer = channel.Writer;
-		ChannelReader<ChangeDescription> reader = channel.Reader;
+		Channel<QueuedChange> channel = CreateBuffer();
+		ChannelWriter<QueuedChange> writer = channel.Writer;
+		ChannelReader<QueuedChange> reader = channel.Reader;
 		CancellationToken token = cancellationTokenSource.Token;
 		string fullPath = GetNormalizedFullPath(_directory);
 		string targetPath = GetNormalizedFullPath(watchedTarget.FullPath);
@@ -96,8 +112,6 @@ internal partial class FileSystemWatcherMock
 			: targetPath;
 		Session session = new(fullPath, token);
 
-		bool lastChangeWasDeletionInside = false;
-		bool removedAfterDeletionInside = false;
 		IDisposable changeHandler = _fileSystem.Notify.OnEvent(
 			change =>
 			{
@@ -114,13 +128,17 @@ internal partial class FileSystemWatcherMock
 				}
 
 				string location = session.WatchedLocation;
+				bool isRemoval;
 				if (IsWatchedDirectoryRemoval(c, location))
 				{
-					removedAfterDeletionInside = lastChangeWasDeletionInside;
 					if (c.ChangeType == WatcherChangeTypes.Renamed && FollowsMovedDirectory())
 					{
+						// The platform raises no event for the move, so it must not take a place in the buffer.
 						session.WatchedLocation = GetNormalizedFullPath(c.Path);
+						return;
 					}
+
+					isRemoval = true;
 				}
 				else if (TryGetLocationAfterParentMove(c, location, out string? movedLocation))
 				{
@@ -128,25 +146,25 @@ internal partial class FileSystemWatcherMock
 					{
 						session.WatchedLocation = movedLocation;
 					}
-					else if (!ReportsParentMoveAsRemoval())
+
+					if (!ReportsParentMoveAsRemoval())
 					{
 						return;
 					}
+
+					isRemoval = true;
 				}
 				// No platform reports a change of the watched directory itself, not even its recreation.
 				else if (!IsWatchedDirectory(c.Path, location) && IsInWatchedPath(c, location))
 				{
-					lastChangeWasDeletionInside = c.ChangeType == WatcherChangeTypes.Deleted;
+					isRemoval = false;
 				}
 				else
 				{
 					return;
 				}
 
-				if (!writer.TryWrite(c) && !token.IsCancellationRequested)
-				{
-					NotifyInternalBufferOverflowEvent();
-				}
+				Enqueue(session, writer, c, location, isRemoval);
 			}, change => (_notifyFilters & change.NotifyFilters) != 0
 			             || IsWatchedDirectoryRemoval(
 				             MapFromLinkTarget(change, linkTarget, fullPath), session.WatchedLocation)
@@ -163,46 +181,29 @@ internal partial class FileSystemWatcherMock
 				{
 					while (await reader.WaitToReadAsync(token).ConfigureAwait(false))
 					{
-						while (!token.IsCancellationRequested && reader.TryRead(out ChangeDescription? c))
+						while (!token.IsCancellationRequested)
 						{
-							if (IsWatchedDirectoryRemoval(c, session.FullPath))
+							NextDelivery next = TakeNext(session, reader, out QueuedChange? queued);
+							if (next == NextDelivery.None)
 							{
-								if (!StopsOnWatchedDirectoryRemoval(
-										session, c, removedAfterDeletionInside, out Exception? error
-									))
-								{
-									continue;
-								}
+								break;
+							}
 
-								StopSession(changeHandler, cancellationTokenSource);
-								if (error != null)
+							if (next == NextDelivery.AwaitAfterMoveOut)
+							{
+								if (!await WaitForChangeAfterMoveOut(reader, token).ConfigureAwait(false)
+								    && ReleaseHeldMoveOut(session) is { } moveOut)
 								{
-									OnError(new ErrorEventArgs(error));
-								}
-
-								if (_fileSystem.Execute.IsNetFramework)
-								{
-									// .NET Framework disables the watcher only after the Error event, so this also
-									// stops a session that the Error handler started.
-									StopRaisingEvents();
+									Deliver(session, moveOut, changeHandler, cancellationTokenSource);
 								}
 							}
-							else if (TryGetLocationAfterParentMove(c, session.FullPath, out string? movedLocation))
+							else if (next == NextDelivery.Overflow)
 							{
-								if (_fileSystem.Execute.IsLinux)
-								{
-									session.FullPath = movedLocation;
-								}
-								else if (ReportsParentMoveAsRemoval())
-								{
-									StopSession(changeHandler, cancellationTokenSource);
-									OnError(new ErrorEventArgs(CreateWatchedDirectoryDeletedOrMovedException(
-										session.FullPath + _fileSystem.Execute.Path.DirectorySeparatorChar)));
-								}
+								DeliverOverflow(changeHandler, cancellationTokenSource);
 							}
 							else
 							{
-								NotifyChange(session, c);
+								Deliver(session, queued!, changeHandler, cancellationTokenSource);
 							}
 						}
 					}
@@ -238,6 +239,344 @@ internal partial class FileSystemWatcherMock
 				}
 			}, token
 		);
+	}
+
+	/// <summary>
+	///     Delivers a queued change of the <paramref name="session" />, or stops the session when the change removes
+	///     the watched directory.
+	/// </summary>
+	private void Deliver(Session session, QueuedChange queued, IDisposable changeHandler,
+		CancellationTokenSource cancellationTokenSource)
+	{
+		ChangeDescription c = queued.Change;
+		session.FullPath = queued.Location;
+		if (IsWatchedDirectoryRemoval(c, session.FullPath))
+		{
+			if (!StopsOnWatchedDirectoryRemoval(session, c, queued.FailsPendingRead, out Exception? error))
+			{
+				return;
+			}
+
+			StopSession(changeHandler, cancellationTokenSource);
+			if (error != null)
+			{
+				OnError(new ErrorEventArgs(error));
+			}
+
+			if (_fileSystem.Execute.IsNetFramework && queued.FailsPendingRead)
+			{
+				// .NET Framework disables the watcher only after the Error event, so this also
+				// stops a session that the Error handler started.
+				StopRaisingEvents();
+			}
+		}
+		else if (TryGetLocationAfterParentMove(c, session.FullPath, out _))
+		{
+			// Only queued where the platform reports the parent move as a removal.
+			StopSession(changeHandler, cancellationTokenSource);
+			OnError(new ErrorEventArgs(CreateWatchedDirectoryDeletedOrMovedException(
+				session.FullPath + _fileSystem.Execute.Path.DirectorySeparatorChar)));
+		}
+		else
+		{
+			NotifyChange(session, c);
+		}
+	}
+
+	/// <summary>
+	///     Writes the <paramref name="changeDescription" /> into the buffer, unless the platform loses it.
+	/// </summary>
+	private void Enqueue(Session session, ChannelWriter<QueuedChange> writer, ChangeDescription changeDescription,
+		string location, bool isRemoval)
+	{
+		lock (session.SyncRoot)
+		{
+			if (session.PendingRemoval != null)
+			{
+				return;
+			}
+
+			QueuedChange change = new(changeDescription, location, session.IsReadPending);
+			if (isRemoval && (ReadsInBatches() || ReportsRemovalBeforeQueuedChanges()))
+			{
+				session.PendingRemoval = change;
+				// Wakes up a delivery that waits for changes; a full buffer means that the delivery is busy anyway.
+				writer.TryWrite(change);
+				return;
+			}
+
+			if (session.Overflowed)
+			{
+				return;
+			}
+
+			if (!writer.TryWrite(change))
+			{
+				session.Overflowed = true;
+				return;
+			}
+
+			if (session.IsReadPending)
+			{
+				session.ReadChanges++;
+			}
+		}
+	}
+
+	/// <summary>
+	///     Takes what the delivery reports next: a queued change, a removal of the watched directory or an overflow.
+	/// </summary>
+	private NextDelivery TakeNext(Session session, ChannelReader<QueuedChange> reader, out QueuedChange? queued)
+	{
+		lock (session.SyncRoot)
+		{
+			if (ReadsInBatches())
+			{
+				return TakeNextFromRead(session, reader, out queued);
+			}
+
+			queued = null;
+			if (session.PendingRemoval != null)
+			{
+				queued = session.PendingRemoval;
+				session.PendingRemoval = null;
+				return NextDelivery.Change;
+			}
+
+			if (session.HeldMoveOut is { } heldMoveOut)
+			{
+				return TakeAfterHeldMoveOut(session, heldMoveOut, reader, out queued);
+			}
+
+			if (session.Overflowed && reader.Count == 0)
+			{
+				return NextDelivery.Overflow;
+			}
+
+			if (!reader.TryRead(out queued))
+			{
+				return NextDelivery.None;
+			}
+
+			if (HoldsMoveOutBack(queued))
+			{
+				QueuedChange moveOut = queued;
+				session.HeldMoveOut = moveOut;
+				return TakeAfterHeldMoveOut(session, moveOut, reader, out queued);
+			}
+
+			return NextDelivery.Change;
+		}
+	}
+
+	/// <summary>
+	///     The next change decides about the held back move out: the removal of the watched directory is a change of
+	///     the watched directory itself, which the watcher ignores before it reports the held back move, so the move is
+	///     lost; every other change reports the move first. An overflow is reported before the move as well, and the
+	///     watcher stops afterwards, so the move is lost, too.
+	/// </summary>
+	private NextDelivery TakeAfterHeldMoveOut(Session session, QueuedChange heldMoveOut,
+		ChannelReader<QueuedChange> reader, out QueuedChange? queued)
+	{
+		if (reader.TryPeek(out QueuedChange? next))
+		{
+			session.HeldMoveOut = null;
+			if (IsWatchedDirectoryRemoval(next.Change, next.Location))
+			{
+				reader.TryRead(out queued);
+				return NextDelivery.Change;
+			}
+
+			queued = heldMoveOut;
+			return NextDelivery.Change;
+		}
+
+		queued = null;
+		if (session.Overflowed)
+		{
+			session.HeldMoveOut = null;
+			return NextDelivery.Overflow;
+		}
+
+		return NextDelivery.AwaitAfterMoveOut;
+	}
+
+	/// <summary>
+	///     Waits up to <see cref="MoveOutPollTimeout" /> for another change after a move out of the watched directory.
+	/// </summary>
+	/// <returns><see langword="true" />, when another change arrived in time.</returns>
+	private static async Task<bool> WaitForChangeAfterMoveOut(ChannelReader<QueuedChange> reader,
+		CancellationToken token)
+	{
+		using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
+		timeout.CancelAfter(MoveOutPollTimeout);
+		try
+		{
+			return await reader.WaitToReadAsync(timeout.Token).ConfigureAwait(false);
+		}
+		catch (OperationCanceledException) when (!token.IsCancellationRequested)
+		{
+			return false;
+		}
+	}
+
+	private static QueuedChange? ReleaseHeldMoveOut(Session session)
+	{
+		lock (session.SyncRoot)
+		{
+			QueuedChange? heldMoveOut = session.HeldMoveOut;
+			session.HeldMoveOut = null;
+			return heldMoveOut;
+		}
+	}
+
+	/// <summary>
+	///     Windows reports the changes of a read once the handlers of the previous read returned. Changes that happen
+	///     while the delivery waits are reported in the current read, which models a watcher that keeps up; the others
+	///     wait in the buffer for the next read. When the watched directory is removed, the pending read fails, or,
+	///     without a pending read, starting the next read fails, so the buffered changes are lost. An overflow loses
+	///     them as well.
+	/// </summary>
+	private static NextDelivery TakeNextFromRead(Session session, ChannelReader<QueuedChange> reader,
+		out QueuedChange? queued)
+	{
+		if (session.ReadChanges > 0 && reader.TryRead(out queued))
+		{
+			session.ReadChanges--;
+			session.IsReadPending = false;
+			return NextDelivery.Change;
+		}
+
+		queued = null;
+		if (session.PendingRemoval != null)
+		{
+			DiscardBuffer(reader);
+			queued = session.PendingRemoval;
+			session.PendingRemoval = null;
+			return NextDelivery.Change;
+		}
+
+		if (session.Overflowed)
+		{
+			DiscardBuffer(reader);
+			session.Overflowed = false;
+			session.IsReadPending = false;
+			return NextDelivery.Overflow;
+		}
+
+		if (reader.TryRead(out queued))
+		{
+			session.ReadChanges = reader.Count;
+			session.IsReadPending = false;
+			return NextDelivery.Change;
+		}
+
+		session.IsReadPending = true;
+		return NextDelivery.None;
+	}
+
+	/// <summary>
+	///     Before .NET 11, the Linux watcher holds a move out of the watched directory back when another change
+	///     follows within <see cref="MoveOutPollTimeout" />, because that change could complete it as a rename, and
+	///     reports it only before the next change.
+	/// </summary>
+	private bool HoldsMoveOutBack(QueuedChange queued)
+	{
+#if FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
+		return false;
+#else
+		return _fileSystem.Execute.IsLinux
+		       && queued.Change.ChangeType == WatcherChangeTypes.Renamed
+		       && MatchesWatcherPath(queued.Change.OldPath, _includeSubdirectories, queued.Location)
+		       && !MatchesWatcherPath(queued.Change.Path, true, queued.Location);
+#endif
+	}
+
+	/// <summary>
+	///     Raises the overflow, and stops or restarts like the platform.
+	/// </summary>
+	private void DeliverOverflow(IDisposable changeHandler, CancellationTokenSource cancellationTokenSource)
+	{
+		bool restarts = false;
+		if (StopsDeliveryAfterOverflow())
+		{
+			restarts = _includeSubdirectories;
+			if (!restarts)
+			{
+				StopSession(changeHandler, cancellationTokenSource);
+			}
+		}
+
+		NotifyInternalBufferOverflowEvent();
+		if (restarts)
+		{
+			// The Linux watcher restarts to pick up subdirectories it may have missed.
+			Restart();
+		}
+	}
+
+	private static void DiscardBuffer(ChannelReader<QueuedChange> reader)
+	{
+		while (reader.TryRead(out _))
+		{
+			// Discard every buffered change
+		}
+	}
+
+	/// <summary>
+	///     Windows reads the changes in batches with <c>ReadDirectoryChangesW</c> and starts the next read only after
+	///     the handlers of the current one returned.
+	/// </summary>
+	private bool ReadsInBatches()
+		=> _fileSystem.Execute.IsWindows;
+
+	/// <summary>
+	///     Before .NET 11, the Linux watcher delivers the queued changes, reports the overflow and then delivers
+	///     nothing more, but keeps <see cref="EnableRaisingEvents" /> set. Only with
+	///     <see cref="IncludeSubdirectories" /> it restarts after the overflow.
+	/// </summary>
+	private bool StopsDeliveryAfterOverflow()
+	{
+#if FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
+		return false;
+#else
+		return _fileSystem.Execute.IsLinux;
+#endif
+	}
+
+	/// <summary>
+	///     Creates the buffer between the changes and the delivery, which overflows like the platform while the
+	///     handlers are busy: on Windows the buffer of <see cref="InternalBufferSize" />, on Linux before .NET 11 the
+	///     inotify queue. Since .NET 11, the Linux watcher reads inotify on its own thread into an unbounded queue, and
+	///     macOS raises the handlers in the FSEvents callback, while fseventsd keeps the pending events, so busy
+	///     handlers do not cause an overflow there.
+	/// </summary>
+	private Channel<QueuedChange> CreateBuffer()
+	{
+		if (ReadsInBatches())
+		{
+			return Channel.CreateBounded<QueuedChange>((int)_internalBufferSize / BytesPerMessage);
+		}
+
+		if (StopsDeliveryAfterOverflow())
+		{
+			return Channel.CreateBounded<QueuedChange>(InotifyMaxQueuedEvents);
+		}
+
+		return Channel.CreateUnbounded<QueuedChange>();
+	}
+
+	/// <summary>
+	///     Since .NET 11, the macOS watcher reports the removal of the watched directory before the changes that are
+	///     still pending, which are lost.
+	/// </summary>
+	private bool ReportsRemovalBeforeQueuedChanges()
+	{
+#if FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
+		return _fileSystem.Execute.IsMac;
+#else
+		return false;
+#endif
 	}
 
 	private static Task RunDelivery(Func<Task> delivery, CancellationToken token)
@@ -360,18 +699,10 @@ internal partial class FileSystemWatcherMock
 	///     The <paramref name="error" /> must be raised only after the session stopped, so that a restart from the
 	///     <see cref="Error" /> handler survives, like in the real watcher.
 	/// </remarks>
-	private bool StopsOnWatchedDirectoryRemoval(Session session, ChangeDescription item, bool afterDeletionInside,
+	private bool StopsOnWatchedDirectoryRemoval(Session session, ChangeDescription item, bool failsPendingRead,
 		out Exception? error)
 	{
 		error = null;
-		bool isRename = item.ChangeType == WatcherChangeTypes.Renamed;
-
-		if (isRename && FollowsMovedDirectory())
-		{
-			session.FullPath = GetNormalizedFullPath(item.Path);
-			return false;
-		}
-
 		if (_fileSystem.Execute.IsMac)
 		{
 #if FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
@@ -392,10 +723,9 @@ internal partial class FileSystemWatcherMock
 			return true;
 		}
 
-		// Windows only keeps the flag when changes inside the directory completed the pending read, so that
-		// starting the next read fails instead of the pending one; the .NET Framework always clears it, but only
-		// after the Error event.
-		if (!afterDeletionInside && !_fileSystem.Execute.IsNetFramework)
+		// Windows clears the flag when the removal fails the pending read, but keeps it when starting the next read
+		// fails; the .NET Framework clears it only after the Error event.
+		if (failsPendingRead && !_fileSystem.Execute.IsNetFramework)
 		{
 			_enabled = false;
 		}
@@ -985,6 +1315,26 @@ internal partial class FileSystemWatcherMock
 	}
 	#pragma warning restore S3776 // Cognitive Complexity of methods should not be too high
 
+	private sealed class QueuedChange(ChangeDescription change, string location, bool failsPendingRead)
+	{
+		public ChangeDescription Change { get; } = change;
+
+		public string Location { get; } = location;
+
+		/// <summary>
+		///     A read was pending when the change happened, so on Windows a removal of the watched directory fails it.
+		/// </summary>
+		public bool FailsPendingRead { get; } = failsPendingRead;
+	}
+
+	private enum NextDelivery
+	{
+		None,
+		Change,
+		Overflow,
+		AwaitAfterMoveOut,
+	}
+
 	[StructLayout(LayoutKind.Auto)]
 	private readonly struct RenamedContext(
 		bool comesFromOutside,
@@ -1018,14 +1368,50 @@ internal partial class FileSystemWatcherMock
 		public bool IsStopped => token.IsCancellationRequested;
 
 		/// <summary>
-		///     The current location of the watched directory, as the read loop sees it.
+		///     The location of the watched directory when the change that the read loop delivers was recorded.
 		/// </summary>
 		public string FullPath { get; set; } = fullPath;
 
 		/// <summary>
-		///     The current location of the watched directory, as the change callback sees it. It moves ahead of
-		///     <see cref="FullPath" /> when the watched directory is moved, until the read loop reaches that move.
+		///     The current location of the watched directory, as the change callback sees it. Each queued change carries
+		///     the location it was recorded under, because the moves that change it are not queued.
 		/// </summary>
 		public string WatchedLocation { get; set; } = fullPath;
+
+		/// <summary>
+		///     Guards the state below and the buffer, so that concurrent changes see the state in the order of the
+		///     buffer.
+		/// </summary>
+#if NET9_0_OR_GREATER
+		public Lock SyncRoot { get; } = new();
+#else
+		public object SyncRoot { get; } = new();
+#endif
+
+		/// <summary>
+		///     The delivery waits for changes, so the next change completes the pending read.
+		/// </summary>
+		public bool IsReadPending { get; set; } = true;
+
+		/// <summary>
+		///     The number of queued changes that belong to a completed read and are delivered in any case.
+		/// </summary>
+		public int ReadChanges { get; set; }
+
+		/// <summary>
+		///     The buffer overflowed and the overflow was not delivered yet. Until then, the platform loses every
+		///     further change.
+		/// </summary>
+		public bool Overflowed { get; set; }
+
+		/// <summary>
+		///     A removal of the watched directory that is delivered outside the order of the buffer.
+		/// </summary>
+		public QueuedChange? PendingRemoval { get; set; }
+
+		/// <summary>
+		///     A move out of the watched directory that waits for the next change, see <see cref="HoldsMoveOutBack" />.
+		/// </summary>
+		public QueuedChange? HeldMoveOut { get; set; }
 	}
 }

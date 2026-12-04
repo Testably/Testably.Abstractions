@@ -322,7 +322,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 		string watched = FileSystem.Path.GetFullPath("watched");
 		using ManualResetEventSlim isBlocked = new();
 		using ManualResetEventSlim release = new();
-		using CountdownEvent created = new(2);
+		using CountdownEvent created = new(3);
 		List<string> fullPaths = [];
 		using IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(watched);
 		fileSystemWatcher.Created += (_, e) =>
@@ -346,6 +346,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 		fileSystemWatcher.EnableRaisingEvents = true;
 		FileSystem.File.WriteAllText(FileSystem.Path.Combine(watched, "before.txt"), "foo");
 		await That(isBlocked.Wait(ExpectSuccess, CancellationToken)).IsTrue();
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(watched, "queued.txt"), "foo");
 
 		string current = MoveRepeatedly(watched, 1);
 		FileSystem.File.WriteAllText(FileSystem.Path.Combine(current, "after.txt"), "foo");
@@ -354,8 +355,10 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 		await That(created.Wait(ExpectSuccess, CancellationToken)).IsTrue();
 		await That(fullPaths).IsEqualTo([
 			FileSystem.Path.Combine(watched, "before.txt"),
+			FileSystem.Path.Combine(watched, "queued.txt"),
 			FileSystem.Path.Combine(watched, "after.txt"),
-		]).Because("the watcher reports every change relative to its unchanged path, also after the move");
+		]).Because("the watcher reports every change relative to its unchanged path, also the ones queued before "
+		           + "the move and the ones after it");
 	}
 
 	[Test]
