@@ -10,6 +10,13 @@ public class SymbolicLinkEventsTests(FileSystemTestData testData) : FileSystemTe
 {
 	[Test]
 	[AutoArguments]
+	public async Task DeleteDirectorySymbolicLink_ShouldKeepWatchingTheTarget(
+		string target, string link, string fileName)
+		=> await ThatRemovingTheLinkKeepsWatchingTheTarget(target, link, fileName,
+			() => FileSystem.Directory.Delete(link));
+
+	[Test]
+	[AutoArguments]
 	public async Task EnableRaisingEvents_DirectorySymbolicLinkToFile_ShouldFailLikeThePlatform(
 		string target, string link)
 	{
@@ -125,6 +132,35 @@ public class SymbolicLinkEventsTests(FileSystemTestData testData) : FileSystemTe
 			events => events.Contains((WatcherChangeTypes.Created, nestedName)),
 			includeSubdirectories ? ExpectSuccess : EnsureTimeout, CancellationToken);
 		await That(result).IsEqualTo(includeSubdirectories);
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task MoveDirectorySymbolicLink_ShouldKeepWatchingTheTarget(
+		string target, string link, string destination, string fileName)
+		=> await ThatRemovingTheLinkKeepsWatchingTheTarget(target, link, fileName,
+			() => FileSystem.Directory.Move(link, destination));
+
+	private async Task ThatRemovingTheLinkKeepsWatchingTheTarget(
+		string target, string link, string fileName, Action removeLink)
+	{
+		FileSystem.Directory.CreateDirectory(target);
+		FileSystem.Directory.CreateSymbolicLink(link, target);
+		Exception? error = null;
+		using IFileSystemWatcher sut = FileSystem.FileSystemWatcher.New(link);
+		using FileSystemWatcherRecorder recorder = new(sut);
+		sut.Error += (_, e) => error = e.GetException();
+		sut.EnableRaisingEvents = true;
+
+		removeLink();
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(target, fileName), "foo");
+
+		bool created = await recorder.WaitUntil(
+			events => events.Contains((WatcherChangeTypes.Created, fileName)),
+			ExpectSuccess, CancellationToken);
+		await That(created).IsTrue().Because("the watcher holds the target, not the link");
+		await That(error).IsNull().Because("only the link was removed, not the watched directory");
+		await That(sut.EnableRaisingEvents).IsTrue();
 	}
 
 	private async Task ThatTheWatcherOfTheLinkFails(string link)

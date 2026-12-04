@@ -101,6 +101,12 @@ internal partial class FileSystemWatcherMock
 		IDisposable changeHandler = _fileSystem.Notify.OnEvent(
 			change =>
 			{
+				if (linkTarget != null && IsWatchedDirectoryRemoval(change, fullPath))
+				{
+					// The real watcher holds the target of the link, so removing the link itself does not affect it.
+					return;
+				}
+
 				ChangeDescription c = MapFromLinkTarget(change, linkTarget, fullPath);
 				if (IsMovedWithAncestor(c))
 				{
