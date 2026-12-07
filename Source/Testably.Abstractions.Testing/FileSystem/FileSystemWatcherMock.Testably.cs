@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
@@ -128,6 +129,8 @@ internal partial class FileSystemWatcherMock
 				}
 
 				string location = session.WatchedLocation;
+				c = MapFromMovedOutDirectories(session, c, location, out MovedOutDirectory? reportedBy);
+				MovedOutDirectory? movedOut = null;
 				bool isRemoval;
 				if (IsWatchedDirectoryRemoval(c, location))
 				{
@@ -158,13 +161,14 @@ internal partial class FileSystemWatcherMock
 				else if (!IsWatchedDirectory(c.Path, location) && IsInWatchedPath(c, location))
 				{
 					isRemoval = false;
+					movedOut = KeepWatchOnMovedOutDirectory(session, c, location);
 				}
 				else
 				{
 					return;
 				}
 
-				Enqueue(session, writer, c, location, isRemoval);
+				Enqueue(session, writer, c, location, isRemoval, reportedBy, movedOut);
 			}, change => (_notifyFilters & change.NotifyFilters) != 0
 			             || IsWatchedDirectoryRemoval(
 				             MapFromLinkTarget(change, linkTarget, fullPath), session.WatchedLocation)
@@ -248,6 +252,12 @@ internal partial class FileSystemWatcherMock
 	private void Deliver(Session session, QueuedChange queued, IDisposable changeHandler,
 		CancellationTokenSource cancellationTokenSource)
 	{
+		if (queued.ReportedBy?.IsRemoved == true)
+		{
+			// The runtime ignores the pending events of a watch it removed.
+			return;
+		}
+
 		ChangeDescription c = queued.Change;
 		session.FullPath = queued.Location;
 		if (IsWatchedDirectoryRemoval(c, session.FullPath))
@@ -287,7 +297,7 @@ internal partial class FileSystemWatcherMock
 	///     Writes the <paramref name="changeDescription" /> into the buffer, unless the platform loses it.
 	/// </summary>
 	private void Enqueue(Session session, ChannelWriter<QueuedChange> writer, ChangeDescription changeDescription,
-		string location, bool isRemoval)
+		string location, bool isRemoval, MovedOutDirectory? reportedBy, MovedOutDirectory? movedOut)
 	{
 		lock (session.SyncRoot)
 		{
@@ -296,7 +306,7 @@ internal partial class FileSystemWatcherMock
 				return;
 			}
 
-			QueuedChange change = new(changeDescription, location, session.IsReadPending);
+			QueuedChange change = new(changeDescription, location, session.IsReadPending, reportedBy, movedOut);
 			if (isRemoval && (ReadsInBatches() || ReportsRemovalBeforeQueuedChanges()))
 			{
 				session.PendingRemoval = change;
@@ -388,6 +398,7 @@ internal partial class FileSystemWatcherMock
 			}
 
 			queued = heldMoveOut;
+			RemoveWatchOfReportedMoveOut(session, heldMoveOut);
 			return NextDelivery.Change;
 		}
 
@@ -490,6 +501,167 @@ internal partial class FileSystemWatcherMock
 		       && MatchesWatcherPath(queued.Change.OldPath, _includeSubdirectories, queued.Location)
 		       && !MatchesWatcherPath(queued.Change.Path, true, queued.Location);
 #endif
+	}
+
+	/// <summary>
+	///     Before .NET 11, the Linux watcher adds an inotify watch for each subdirectory, which moves with the
+	///     directory. A directory moved out of the watched directory therefore stays watched, and its changes are
+	///     reported under its old path, unless the runtime removes the watch (see
+	///     <see cref="RemoveWatchOfReportedMoveOut" />).
+	/// </summary>
+	private bool KeepsWatchOnMovedOutDirectories()
+	{
+#if FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
+		return false;
+#else
+		return _fileSystem.Execute.IsLinux && _includeSubdirectories;
+#endif
+	}
+
+	/// <summary>
+	///     Keeps watching a directory that the <paramref name="change" /> moves out of the watched directory, see
+	///     <see cref="KeepsWatchOnMovedOutDirectories" />.
+	/// </summary>
+	private MovedOutDirectory? KeepWatchOnMovedOutDirectory(Session session, ChangeDescription change,
+		string location)
+	{
+		if (!KeepsWatchOnMovedOutDirectories()
+		    || change.ChangeType != WatcherChangeTypes.Renamed
+		    || change.FileSystemType != FileSystemTypes.Directory
+		    || change.OldPath == null)
+		{
+			return null;
+		}
+
+		string oldPath = GetNormalizedFullPath(change.OldPath);
+		string path = GetNormalizedFullPath(change.Path);
+		if (!IsSameOrBelow(oldPath, location) || IsSameOrBelow(path, location))
+		{
+			return null;
+		}
+
+		string relativePath = oldPath[location.Length..]
+			.TrimStart(_fileSystem.Execute.Path.DirectorySeparatorChar);
+
+		MovedOutDirectory movedOut = new(
+			path, relativePath,
+			relativePath.IndexOf(
+				_fileSystem.Execute.Path.DirectorySeparatorChar,
+				_fileSystem.Execute.StringComparisonMode
+			)
+			< 0
+		);
+
+		lock (session.SyncRoot)
+		{
+			session.MovedOutDirectories.Add(movedOut);
+		}
+
+		return movedOut;
+	}
+
+	/// <summary>
+	///     When another change reports the held back move out, the runtime removes the watch of the moved directory.
+	///     It looks the watch up by comparing the path relative to the watched directory with the names of the
+	///     subdirectories of the parent, so it only finds a direct subdirectory of the watched directory. When the
+	///     move out is reported without a following change, the watch is not removed at all.
+	/// </summary>
+	/// <remarks>
+	///     https://github.com/dotnet/runtime/blob/v10.0.0/src/libraries/System.IO.FileSystem.Watcher/src/System/IO/FileSystemWatcher.Linux.cs#L624-L652
+	/// </remarks>
+	private static void RemoveWatchOfReportedMoveOut(Session session, QueuedChange heldMoveOut)
+	{
+		if (heldMoveOut.MovedOut is not { IsDirectChild: true } movedOut)
+		{
+			return;
+		}
+
+		movedOut.IsRemoved = true;
+		session.MovedOutDirectories.Remove(movedOut);
+	}
+
+	/// <summary>
+	///     Maps a change below a moved-out directory that is still watched to its old path below the watched
+	///     <paramref name="location" />, and follows moves and the deletion of the moved-out directories.
+	/// </summary>
+	private ChangeDescription MapFromMovedOutDirectories(Session session, ChangeDescription change, string location,
+		out MovedOutDirectory? reportedBy)
+	{
+		reportedBy = null;
+		if (!KeepsWatchOnMovedOutDirectories())
+		{
+			return change;
+		}
+
+		lock (session.SyncRoot)
+		{
+			if (session.MovedOutDirectories.Count == 0)
+			{
+				return change;
+			}
+
+			FollowMovedOutDirectories(session, change, location);
+			string? path = MapPath(change.Path, out MovedOutDirectory? pathWatch);
+			string? oldPath = MapPath(change.OldPath, out MovedOutDirectory? oldPathWatch);
+			if (path == null && oldPath == null)
+			{
+				return change;
+			}
+
+			reportedBy = pathWatch ?? oldPathWatch;
+			return new ChangeDescription(
+				change.ChangeType, change.FileSystemType, change.NotifyFilters,
+				_fileSystem.Storage.GetLocation(path ?? change.Path),
+				_fileSystem.Storage.GetLocation(oldPath ?? change.OldPath)
+			);
+		}
+
+		string? MapPath(string? changedPath, out MovedOutDirectory? watch)
+		{
+			watch = null;
+			if (changedPath == null)
+			{
+				return null;
+			}
+
+			string normalized = GetNormalizedFullPath(changedPath);
+			foreach (MovedOutDirectory movedOut in session.MovedOutDirectories.Where(movedOut => normalized.Length > movedOut.Location.Length
+				&& IsSameOrBelow(normalized, movedOut.Location)))
+			{
+				watch = movedOut;
+				return location + _fileSystem.Execute.Path.DirectorySeparatorChar + movedOut.RelativePath
+				       + normalized[movedOut.Location.Length..];
+			}
+
+			return null;
+		}
+	}
+
+	/// <summary>
+	///     The inotify watch of a moved-out directory follows further moves and ends when the directory is deleted or
+	///     moved back into the watched <paramref name="location" />, where the runtime reuses it for the new path.
+	/// </summary>
+	private void FollowMovedOutDirectories(Session session, ChangeDescription change, string location)
+	{
+		if (change.ChangeType == WatcherChangeTypes.Deleted)
+		{
+			string path = GetNormalizedFullPath(change.Path);
+			session.MovedOutDirectories.RemoveAll(movedOut
+				=> string.Equals(movedOut.Location, path, _fileSystem.Execute.StringComparisonMode));
+		}
+		else if (change is { ChangeType: WatcherChangeTypes.Renamed, OldPath: not null })
+		{
+			string oldPath = GetNormalizedFullPath(change.OldPath);
+			string path = GetNormalizedFullPath(change.Path);
+			foreach (MovedOutDirectory movedOut in session.MovedOutDirectories.ToList().Where(movedOut => IsSameOrBelow(movedOut.Location, oldPath)))
+			{
+				movedOut.Location = path + movedOut.Location[oldPath.Length..];
+				if (IsSameOrBelow(movedOut.Location, location))
+				{
+					session.MovedOutDirectories.Remove(movedOut);
+				}
+			}
+		}
 	}
 
 	/// <summary>
@@ -1315,7 +1487,12 @@ internal partial class FileSystemWatcherMock
 	}
 	#pragma warning restore S3776 // Cognitive Complexity of methods should not be too high
 
-	private sealed class QueuedChange(ChangeDescription change, string location, bool failsPendingRead)
+	private sealed class QueuedChange(
+		ChangeDescription change,
+		string location,
+		bool failsPendingRead,
+		MovedOutDirectory? reportedBy,
+		MovedOutDirectory? movedOut)
 	{
 		public ChangeDescription Change { get; } = change;
 
@@ -1325,6 +1502,43 @@ internal partial class FileSystemWatcherMock
 		///     A read was pending when the change happened, so on Windows a removal of the watched directory fails it.
 		/// </summary>
 		public bool FailsPendingRead { get; } = failsPendingRead;
+
+		/// <summary>
+		///     The moved-out directory whose watch reports the change, see <see cref="MapFromMovedOutDirectories" />.
+		/// </summary>
+		public MovedOutDirectory? ReportedBy { get; } = reportedBy;
+
+		/// <summary>
+		///     The directory that the change moves out of the watched directory and that stays watched, see
+		///     <see cref="KeepWatchOnMovedOutDirectory" />.
+		/// </summary>
+		public MovedOutDirectory? MovedOut { get; } = movedOut;
+	}
+
+	/// <summary>
+	///     A subdirectory that was moved out of the watched directory, but whose inotify watch moved with it.
+	/// </summary>
+	private sealed class MovedOutDirectory(string location, string relativePath, bool isDirectChild)
+	{
+		/// <summary>
+		///     The current location of the directory.
+		/// </summary>
+		public string Location { get; set; } = location;
+
+		/// <summary>
+		///     The path relative to the watched directory under which the changes are reported.
+		/// </summary>
+		public string RelativePath { get; } = relativePath;
+
+		/// <summary>
+		///     The directory was moved out of the watched directory itself, not out of a subdirectory.
+		/// </summary>
+		public bool IsDirectChild { get; } = isDirectChild;
+
+		/// <summary>
+		///     The runtime removed the watch, so it ignores its pending events.
+		/// </summary>
+		public bool IsRemoved { get; set; }
 	}
 
 	private enum NextDelivery
@@ -1413,5 +1627,10 @@ internal partial class FileSystemWatcherMock
 		///     A move out of the watched directory that waits for the next change, see <see cref="HoldsMoveOutBack" />.
 		/// </summary>
 		public QueuedChange? HeldMoveOut { get; set; }
+
+		/// <summary>
+		///     The moved-out directories that are still watched, see <see cref="KeepWatchOnMovedOutDirectory" />.
+		/// </summary>
+		public List<MovedOutDirectory> MovedOutDirectories { get; } = [];
 	}
 }
