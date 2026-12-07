@@ -52,6 +52,11 @@
 		<DefineConstants Condition="'$(IS_NET11_OR_HIGHER)' == '1'">$(DefineConstants);FEATURE_TIMER_DISPOSE_SIGNALS_ONLY_EVENTS_ON_UNIX</DefineConstants>
 		<DefineConstants Condition="'$(IS_NET11_OR_HIGHER)' == '1'">$(DefineConstants);FEATURE_FILESYSTEMWATCHER_LINUX_THROWS_WITHOUT_PATH</DefineConstants>
 		<DefineConstants Condition="'$(IS_NET11_OR_HIGHER)' == '1'">$(DefineConstants);FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY</DefineConstants>
+		<DefineConstants Condition="'$(IS_NET11_OR_HIGHER)' == '1'">$(DefineConstants);FEATURE_FILESYSTEMWATCHER_LINUX_HOLDS_NO_MOVE_OUT_BACK</DefineConstants>
+		<DefineConstants Condition="'$(IS_NET11_OR_HIGHER)' == '1'">$(DefineConstants);FEATURE_FILESYSTEMWATCHER_LINUX_READS_ON_DEDICATED_THREAD</DefineConstants>
+		<DefineConstants Condition="'$(IS_NET11_OR_HIGHER)' == '1'">$(DefineConstants);FEATURE_FILESYSTEMWATCHER_MAC_REPORTS_REMOVAL_BEFORE_QUEUED_CHANGES</DefineConstants>
+		<DefineConstants Condition="'$(IS_NET11_OR_HIGHER)' == '1'">$(DefineConstants);FEATURE_FILESYSTEMWATCHER_MAC_REPORTS_PARENT_MOVE</DefineConstants>
+		<DefineConstants Condition="'$(IS_NET11_OR_HIGHER)' == '1'">$(DefineConstants);FEATURE_FILESYSTEMWATCHER_REPORTS_MOVED_DIRECTORY</DefineConstants>
 		<DefineConstants Condition="'$(IS_NET11_OR_HIGHER)' == '1'">$(DefineConstants);FEATURE_FILESYSTEMWATCHER_LINUX_IGNORES_ERROR_HANDLER_EXCEPTION</DefineConstants>
 		<DefineConstants Condition="'$(IS_NET11_OR_HIGHER)' == '1'">$(DefineConstants);FEATURE_RANDOM_GENERIC</DefineConstants>
 		<DefineConstants Condition="'$(IS_NET11_OR_HIGHER)' == '1'">$(DefineConstants);FEATURE_COMPRESSION_ENCRYPTION</DefineConstants>

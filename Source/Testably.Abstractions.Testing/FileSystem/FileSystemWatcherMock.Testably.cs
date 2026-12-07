@@ -495,7 +495,7 @@ internal partial class FileSystemWatcherMock
 	/// </summary>
 	private bool HoldsMoveOutBack(QueuedChange queued)
 	{
-#if FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
+#if FEATURE_FILESYSTEMWATCHER_LINUX_HOLDS_NO_MOVE_OUT_BACK
 		return false;
 #else
 		return _fileSystem.Execute.IsLinux
@@ -711,7 +711,7 @@ internal partial class FileSystemWatcherMock
 	/// </summary>
 	private bool StopsDeliveryAfterOverflow()
 	{
-#if FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
+#if FEATURE_FILESYSTEMWATCHER_LINUX_READS_ON_DEDICATED_THREAD
 		return false;
 #else
 		return _fileSystem.Execute.IsLinux;
@@ -746,7 +746,7 @@ internal partial class FileSystemWatcherMock
 	/// </summary>
 	private bool ReportsRemovalBeforeQueuedChanges()
 	{
-#if FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
+#if FEATURE_FILESYSTEMWATCHER_MAC_REPORTS_REMOVAL_BEFORE_QUEUED_CHANGES
 		return _fileSystem.Execute.IsMac;
 #else
 		return false;
@@ -795,7 +795,7 @@ internal partial class FileSystemWatcherMock
 	/// </summary>
 	private bool FollowsMovedDirectory()
 	{
-#if FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
+#if FEATURE_FILESYSTEMWATCHER_REPORTS_MOVED_DIRECTORY
 		return _fileSystem.Execute.IsWindows;
 #else
 		return !_fileSystem.Execute.IsMac;
@@ -808,7 +808,7 @@ internal partial class FileSystemWatcherMock
 	/// </summary>
 	private bool ReportsParentMoveAsRemoval()
 	{
-#if FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
+#if FEATURE_FILESYSTEMWATCHER_MAC_REPORTS_PARENT_MOVE
 		return _fileSystem.Execute.IsMac;
 #else
 		return false;
