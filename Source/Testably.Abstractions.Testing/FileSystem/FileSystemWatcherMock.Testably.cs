@@ -5,6 +5,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Channels;
@@ -908,14 +909,18 @@ internal partial class FileSystemWatcherMock
 	}
 
 	/// <summary>
-	///     An exception from an event handler ends the read loop. Linux raises it as the <see cref="Error" /> event and
-	///     stops watching; on Windows and macOS the real watcher crashes the process, which the mock does not replicate,
-	///     so it only stops watching.
+	///     Handles an exception from an event handler like the platform: Linux raises it as the <see cref="Error" />
+	///     event, Windows and macOS crash the process.
 	/// </summary>
+	/// <remarks>
+	///     If the <see cref="Error" /> handler throws as well, Linux before .NET 11 crashes the process, because the
+	///     runtime raises the event from the <c>catch</c> block of its read loop. Since .NET 11 it ignores that exception.
+	/// </remarks>
 	private void OnHandlerException(Exception exception)
 	{
 		if (!_fileSystem.Execute.IsLinux)
 		{
+			CrashProcess(exception);
 			return;
 		}
 
@@ -923,10 +928,33 @@ internal partial class FileSystemWatcherMock
 		{
 			OnError(new ErrorEventArgs(exception));
 		}
+#if FEATURE_FILESYSTEMWATCHER_LINUX_IGNORES_ERROR_HANDLER_EXCEPTION
 		catch (Exception)
 		{
-			// An exception from the Error handler would only fault the read loop task.
+			// Ignored like by the platform
 		}
+#else
+		catch (Exception errorHandlerException)
+		{
+			CrashProcess(errorHandlerException);
+		}
+#endif
+	}
+
+	/// <summary>
+	///     Crashes the process with the <paramref name="exception" />, keeping its original stack trace.
+	/// </summary>
+	/// <remarks>
+	///     Rethrowing in the delivery task would only fault the task, so the exception is rethrown on a new thread.
+	///     It is not queued to the thread pool, because a busy pool could delay the crash.
+	/// </remarks>
+	private static void CrashProcess(Exception exception)
+	{
+		Thread crash = new(() => ExceptionDispatchInfo.Capture(exception).Throw())
+		{
+			IsBackground = true,
+		};
+		crash.Start();
 	}
 
 	/// <summary>

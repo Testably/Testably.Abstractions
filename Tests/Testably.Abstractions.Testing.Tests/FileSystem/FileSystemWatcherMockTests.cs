@@ -56,9 +56,10 @@ public sealed class FileSystemWatcherMockTests : IDisposable
 	public async Task EnableRaisingEvents_ReenabledAfterEventHandlerThrew_ShouldDeliverEventsAgain(
 		string path)
 	{
+		MockFileSystem fileSystem = CreateFileSystem(SimulationMode.Linux);
 		using IFileSystemWatcher fileSystemWatcher =
-			FileSystem.FileSystemWatcher.New(BasePath);
-		await RaiseEventInThrowingHandler(fileSystemWatcher);
+			fileSystem.FileSystemWatcher.New(fileSystem.Directory.GetCurrentDirectory());
+		await RaiseEventInThrowingHandler(fileSystem, fileSystemWatcher);
 		using ManualResetEventSlim created = new();
 		fileSystemWatcher.Created += (_, _) =>
 		{
@@ -75,37 +76,10 @@ public sealed class FileSystemWatcherMockTests : IDisposable
 
 		fileSystemWatcher.EnableRaisingEvents = false;
 		fileSystemWatcher.EnableRaisingEvents = true;
-		FileSystem.Directory.CreateDirectory(path);
+		fileSystem.Directory.CreateDirectory(path);
 
 		await That(created.Wait(10000, TestContext.Current!.Execution.CancellationToken)).IsTrue()
 			.Because("disabling and enabling the watcher should restart the delivery that ended when the handler threw");
-	}
-
-	[Test]
-	[AutoArguments]
-	public async Task Error_AfterEventHandlerThrew_ShouldNotBeTriggered(string path)
-	{
-		using IFileSystemWatcher fileSystemWatcher =
-			FileSystem.FileSystemWatcher.New(BasePath);
-		await RaiseEventInThrowingHandler(fileSystemWatcher);
-		using ManualResetEventSlim error = new();
-		fileSystemWatcher.Error += (_, _) =>
-		{
-			// ReSharper disable once AccessToDisposedClosure
-			try
-			{
-				error.Set();
-			}
-			catch (ObjectDisposedException)
-			{
-				// Ignore any ObjectDisposedException
-			}
-		};
-
-		FileSystem.Directory.CreateDirectory(path);
-
-		await That(error.Wait(200, TestContext.Current!.Execution.CancellationToken)).IsFalse()
-			.Because("the delivery ended because the handler threw, not because the buffer overflowed");
 	}
 
 	[Test]
@@ -388,9 +362,10 @@ public sealed class FileSystemWatcherMockTests : IDisposable
 	public async Task MemberThatStopsTheWatcher_AfterEventHandlerThrew_ShouldNotThrow(
 		string member)
 	{
+		MockFileSystem fileSystem = CreateFileSystem(SimulationMode.Linux);
 		using IFileSystemWatcher fileSystemWatcher =
-			FileSystem.FileSystemWatcher.New(BasePath);
-		await RaiseEventInThrowingHandler(fileSystemWatcher);
+			fileSystem.FileSystemWatcher.New(fileSystem.Directory.GetCurrentDirectory());
+		await RaiseEventInThrowingHandler(fileSystem, fileSystemWatcher);
 
 		void Act()
 		{
@@ -890,7 +865,11 @@ public sealed class FileSystemWatcherMockTests : IDisposable
 		return scenario;
 	}
 
-	private async Task RaiseEventInThrowingHandler(IFileSystemWatcher fileSystemWatcher)
+	/// <remarks>
+	///     Only on Linux, because on Windows and macOS a throwing handler crashes the process.
+	/// </remarks>
+	private static async Task RaiseEventInThrowingHandler(MockFileSystem fileSystem,
+		IFileSystemWatcher fileSystemWatcher)
 	{
 		using ManualResetEventSlim invoked = new();
 		void ThrowingHandler(object sender, FileSystemEventArgs e)
@@ -905,7 +884,7 @@ public sealed class FileSystemWatcherMockTests : IDisposable
 			.GetType()
 			.GetField("_cancellationTokenSource", BindingFlags.Instance | BindingFlags.NonPublic)!
 			.GetValue(fileSystemWatcher)!;
-		FileSystem.Directory.CreateDirectory("throwing-handler");
+		fileSystem.Directory.CreateDirectory("throwing-handler");
 		await That(invoked.Wait(10000, TestContext.Current!.Execution.CancellationToken)).IsTrue();
 		fileSystemWatcher.Created -= ThrowingHandler;
 
