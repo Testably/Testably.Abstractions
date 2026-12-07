@@ -58,6 +58,7 @@
 		<DefineConstants Condition="'$(IS_NET11_OR_HIGHER)' == '1'">$(DefineConstants);FEATURE_FILESYSTEMWATCHER_MAC_REPORTS_PARENT_MOVE</DefineConstants>
 		<DefineConstants Condition="'$(IS_NET11_OR_HIGHER)' == '1'">$(DefineConstants);FEATURE_FILESYSTEMWATCHER_REPORTS_MOVED_DIRECTORY</DefineConstants>
 		<DefineConstants Condition="'$(IS_NET11_OR_HIGHER)' == '1'">$(DefineConstants);FEATURE_FILESYSTEMWATCHER_LINUX_IGNORES_ERROR_HANDLER_EXCEPTION</DefineConstants>
+		<DefineConstants Condition="'$(IS_NET11_OR_HIGHER)' == '1'">$(DefineConstants);FEATURE_FILESYSTEMWATCHER_LINUX_ENDS_WATCH_OF_MOVED_OUT_DIRECTORY</DefineConstants>
 		<DefineConstants Condition="'$(IS_NET11_OR_HIGHER)' == '1'">$(DefineConstants);FEATURE_RANDOM_GENERIC</DefineConstants>
 		<DefineConstants Condition="'$(IS_NET11_OR_HIGHER)' == '1'">$(DefineConstants);FEATURE_COMPRESSION_ENCRYPTION</DefineConstants>
 		<DefineConstants Condition="'$(IS_NET11_OR_HIGHER)' == '1'">$(DefineConstants);FEATURE_COMPRESSION_ENTRY_ACCESS</DefineConstants>	</PropertyGroup>

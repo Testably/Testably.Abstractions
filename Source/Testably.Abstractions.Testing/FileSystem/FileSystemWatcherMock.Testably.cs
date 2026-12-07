@@ -163,6 +163,9 @@ internal partial class FileSystemWatcherMock
 				else if (!IsWatchedDirectory(c.Path, location) && IsInWatchedPath(c, location))
 				{
 					isRemoval = false;
+#if FEATURE_FILESYSTEMWATCHER_LINUX_ENDS_WATCH_OF_MOVED_OUT_DIRECTORY
+					EndWatchOfMovedOutDirectories(session);
+#endif
 					movedOut = KeepWatchOnMovedOutDirectory(session, c, location);
 				}
 				else
@@ -260,6 +263,7 @@ internal partial class FileSystemWatcherMock
 			return;
 		}
 
+		RemoveWatchOfReportedMoveOut(session, queued);
 		ChangeDescription c = queued.Change;
 		session.FullPath = queued.Location;
 		if (IsWatchedDirectoryRemoval(c, session.FullPath))
@@ -400,7 +404,11 @@ internal partial class FileSystemWatcherMock
 			}
 
 			queued = heldMoveOut;
-			RemoveWatchOfReportedMoveOut(session, heldMoveOut);
+			if (heldMoveOut.MovedOut is { IsDirectChild: true } movedOut)
+			{
+				next.RemovesWatchOf = movedOut;
+			}
+
 			return NextDelivery.Change;
 		}
 
@@ -506,19 +514,12 @@ internal partial class FileSystemWatcherMock
 	}
 
 	/// <summary>
-	///     Before .NET 11, the Linux watcher adds an inotify watch for each subdirectory, which moves with the
-	///     directory. A directory moved out of the watched directory therefore stays watched, and its changes are
-	///     reported under its old path, unless the runtime removes the watch (see
-	///     <see cref="RemoveWatchOfReportedMoveOut" />).
+	///     The Linux watcher adds an inotify watch for each subdirectory, which moves with the directory. A directory
+	///     moved out of the watched directory therefore stays watched, and its changes are reported under its old
+	///     path, until the runtime removes the watch (see <see cref="RemoveWatchOfReportedMoveOut" />).
 	/// </summary>
 	private bool KeepsWatchOnMovedOutDirectories()
-	{
-#if FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
-		return false;
-#else
-		return _fileSystem.Execute.IsLinux && _includeSubdirectories;
-#endif
-	}
+		=> _fileSystem.Execute.IsLinux && _includeSubdirectories;
 
 	/// <summary>
 	///     Keeps watching a directory that the <paramref name="change" /> moves out of the watched directory, see
@@ -563,24 +564,54 @@ internal partial class FileSystemWatcherMock
 	}
 
 	/// <summary>
-	///     When another change reports the held back move out, the runtime removes the watch of the moved directory.
-	///     It looks the watch up by comparing the path relative to the watched directory with the names of the
-	///     subdirectories of the parent, so it only finds a direct subdirectory of the watched directory. When the
-	///     move out is reported without a following change, the watch is not removed at all.
+	///     Removes the watch of a moved-out directory once the <paramref name="queued" /> change is delivered.
 	/// </summary>
 	/// <remarks>
+	///     Before .NET 11, the runtime removes the watch only when the next change reports the held back move out, and
+	///     still reports that change, also when it is a change inside the moved-out directory. It looks the watch up by
+	///     comparing the path relative to the watched directory with the names of the subdirectories of the parent, so
+	///     it only finds a direct subdirectory of the watched directory. When the move out is reported without a
+	///     following change, the watch is not removed at all:
 	///     https://github.com/dotnet/runtime/blob/v10.0.0/src/libraries/System.IO.FileSystem.Watcher/src/System/IO/FileSystemWatcher.Linux.cs#L624-L652
+	///     <para />
+	///     Since .NET 11, the watch of every moved-out directory ends when the move is reported, see also
+	///     <c>EndWatchOfMovedOutDirectories</c>.
 	/// </remarks>
-	private static void RemoveWatchOfReportedMoveOut(Session session, QueuedChange heldMoveOut)
+	private static void RemoveWatchOfReportedMoveOut(Session session, QueuedChange queued)
 	{
-		if (heldMoveOut.MovedOut is not { IsDirectChild: true } movedOut)
+#if FEATURE_FILESYSTEMWATCHER_LINUX_ENDS_WATCH_OF_MOVED_OUT_DIRECTORY
+		if (queued.MovedOut is { } movedOut)
 		{
-			return;
+			lock (session.SyncRoot)
+			{
+				session.MovedOutDirectories.Remove(movedOut);
+			}
 		}
-
-		movedOut.IsRemoved = true;
-		session.MovedOutDirectories.Remove(movedOut);
+#else
+		if (queued.RemovesWatchOf is { } movedOut)
+		{
+			lock (session.SyncRoot)
+			{
+				movedOut.IsRemoved = true;
+				session.MovedOutDirectories.Remove(movedOut);
+			}
+		}
+#endif
 	}
+
+#if FEATURE_FILESYSTEMWATCHER_LINUX_ENDS_WATCH_OF_MOVED_OUT_DIRECTORY
+	/// <summary>
+	///     Since .NET 11, the next change reports the move out and ends the watch of the moved-out directory, so only
+	///     that one change inside the moved-out directory is reported.
+	/// </summary>
+	private static void EndWatchOfMovedOutDirectories(Session session)
+	{
+		lock (session.SyncRoot)
+		{
+			session.MovedOutDirectories.Clear();
+		}
+	}
+#endif
 
 	/// <summary>
 	///     Maps a change below a moved-out directory that is still watched to its old path below the watched
@@ -1542,6 +1573,12 @@ internal partial class FileSystemWatcherMock
 		///     <see cref="KeepWatchOnMovedOutDirectory" />.
 		/// </summary>
 		public MovedOutDirectory? MovedOut { get; } = movedOut;
+
+		/// <summary>
+		///     The change reports a held back move out, so the runtime removes the watch of that moved-out directory
+		///     after it, see <see cref="RemoveWatchOfReportedMoveOut" />.
+		/// </summary>
+		public MovedOutDirectory? RemovesWatchOf { get; set; }
 	}
 
 	/// <summary>

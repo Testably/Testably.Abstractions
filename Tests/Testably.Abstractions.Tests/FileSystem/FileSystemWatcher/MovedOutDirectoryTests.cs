@@ -11,7 +11,7 @@ public class MovedOutDirectoryTests(FileSystemTestData testData) : FileSystemTes
 	private const string Watched = "watched";
 
 	private bool KeepsWatchOnMovedOutDirectory
-#if FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
+#if FEATURE_FILESYSTEMWATCHER_LINUX_ENDS_WATCH_OF_MOVED_OUT_DIRECTORY
 		=> false;
 #else
 		=> Test.RunsOnLinux;
@@ -45,6 +45,38 @@ public class MovedOutDirectoryTests(FileSystemTestData testData) : FileSystemTes
 		await ThatChangesInMovedOutDirectoryAreReported(recorder, FileSystem.Path.Combine("outside", "a"),
 				FileSystem.Path.Combine("a", "leak.txt"), false)
 			.ConfigureAwait(false);
+	}
+
+	[Test]
+	public async Task MoveSubdirectoryOut_WhenAChangeInsideFollows_ShouldReportOnlyThatChangeOnLinux()
+	{
+#if FEATURE_FILESYSTEMWATCHER_LINUX_ENDS_WATCH_OF_MOVED_OUT_DIRECTORY
+		SkipIfBrittleTestsShouldBeSkipped(Test.RunsOnMac || Test.RunsOnLinux);
+#else
+		SkipIfBrittleTestsShouldBeSkipped(Test.RunsOnMac);
+#endif
+		FileSystem.Initialize().WithSubdirectories(FileSystem.Path.Combine(Watched, "a"), "outside");
+		using Recorder recorder = StartWatching();
+
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(Watched, Recorder.Blocker), "foo");
+		await That(recorder.Blocking.Wait(ExpectSuccess, CancellationToken)).IsTrue();
+		FileSystem.Directory.Move(FileSystem.Path.Combine(Watched, "a"), FileSystem.Path.Combine("outside", "a"));
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine("outside", "a", "inside.txt"), "foo");
+		recorder.Release.Set();
+
+		await ThatChangesInMovedOutDirectoryAreReported(recorder, FileSystem.Path.Combine("outside", "a"),
+				FileSystem.Path.Combine("a", "leak.txt"), false)
+			.ConfigureAwait(false);
+		string inside = $"Created {FileSystem.Path.Combine("a", "inside.txt")}";
+		if (Test.RunsOnLinux)
+		{
+			await That(recorder.Changes).Contains(inside)
+				.Because("the change inside the moved-out directory reports the move, before the runtime removes the watch");
+		}
+		else
+		{
+			await That(recorder.Changes).DoesNotContain(inside);
+		}
 	}
 
 	[Test]
@@ -104,6 +136,11 @@ public class MovedOutDirectoryTests(FileSystemTestData testData) : FileSystemTes
 				{
 					SetIgnoringDisposed(MarkerCreated);
 				}
+				else if (string.Equals(e.Name, Blocker, StringComparison.Ordinal))
+				{
+					SetIgnoringDisposed(Blocking);
+					WaitIgnoringDisposed(Release);
+				}
 			};
 			fileSystemWatcher.Deleted += (_, e) =>
 			{
@@ -114,15 +151,34 @@ public class MovedOutDirectoryTests(FileSystemTestData testData) : FileSystemTes
 			fileSystemWatcher.Renamed += (_, e) => _changes.Enqueue($"Renamed {e.OldName} -> {e.Name}");
 		}
 
+		public const string Blocker = "blocker.txt";
+
+		public ManualResetEventSlim Blocking { get; } = new();
 		public string[] Changes => [.._changes];
 		public ManualResetEventSlim MarkerCreated { get; } = new();
 		public ManualResetEventSlim MovedOutReported { get; } = new();
+		public ManualResetEventSlim Release { get; } = new();
 
 		public void Dispose()
 		{
+			Release.Set();
 			_fileSystemWatcher.Dispose();
+			Blocking.Dispose();
 			MarkerCreated.Dispose();
 			MovedOutReported.Dispose();
+			Release.Dispose();
+		}
+
+		private static void WaitIgnoringDisposed(ManualResetEventSlim ms)
+		{
+			try
+			{
+				ms.Wait(TimeSpan.FromSeconds(30));
+			}
+			catch (ObjectDisposedException)
+			{
+				// The test already finished
+			}
 		}
 
 		private static void SetIgnoringDisposed(ManualResetEventSlim ms)

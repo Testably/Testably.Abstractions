@@ -84,6 +84,12 @@ When a parent of the watched directory is renamed, Linux follows the move on eve
 
 The content of a moved directory keeps its place relative to that directory, so like the real watcher the mock reports only the rename of the directory itself and nothing for its content.
 
+When a subdirectory is moved out of the watched directory, Linux with `IncludeSubdirectories` keeps its inotify watch, so changes in the moved directory are still reported under its old path:
+
+- **Linux before .NET 11:** the watch is removed only when the moved directory was directly in the watched directory and another change follows before the move was reported, i.e. within 2 ms or while the handlers are busy (see [Deleting the watched directory](#deleting-the-watched-directory) for the held back move). That change is still reported, also when it happened inside the moved-out directory. A subdirectory moved out of a deeper level, or one whose move was reported while the watcher was idle, stays watched until the watcher stops.
+- **Linux since .NET 11:** the watch ends when the move is reported, for every subdirectory. Only a change inside the moved-out directory that reports the move is still reported, which requires it to follow the move almost at once. The mock reports it when it is the next change before the move is delivered.
+- **Windows and Mac:** no change of a moved-out directory is reported.
+
 ## Changes of the watched directory itself
 
 No platform reports a change of the watched directory itself, neither when its timestamps or attributes change nor when it is recreated after a deletion, also with `IncludeSubdirectories` and every `NotifyFilters` value. The mock ignores these changes as well.
