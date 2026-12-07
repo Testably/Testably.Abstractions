@@ -201,9 +201,9 @@ internal partial class FileSystemWatcherMock
 							{
 								DeliverOverflow(changeHandler, cancellationTokenSource);
 							}
-							else
+							else if (queued is { } change)
 							{
-								Deliver(session, queued!, changeHandler, cancellationTokenSource);
+								Deliver(session, change, changeHandler, cancellationTokenSource);
 							}
 						}
 					}
