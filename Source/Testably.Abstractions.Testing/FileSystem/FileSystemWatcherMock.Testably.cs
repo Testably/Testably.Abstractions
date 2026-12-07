@@ -122,11 +122,12 @@ internal partial class FileSystemWatcherMock
 					return;
 				}
 
-				ChangeDescription c = MapFromLinkTarget(change, linkTarget, fullPath);
-				if (IsMovedWithAncestor(c))
+				if (IsMovedWithAncestor(change))
 				{
 					return;
 				}
+
+				ChangeDescription c = MapFromLinkTarget(change, linkTarget, fullPath);
 
 				string location = session.WatchedLocation;
 				c = MapFromMovedOutDirectories(session, c, location, out MovedOutDirectory? reportedBy);

@@ -135,6 +135,41 @@ public class SymbolicLinkEventsTests(FileSystemTestData testData) : FileSystemTe
 	}
 
 	[Test]
+	public async Task IncludeSubdirectories_RenameInSubdirectoryOfDirectorySymbolicLink_ShouldReportThePathOfTheLink()
+	{
+		const string target = "target";
+		const string link = "link";
+		string subdirectory = FileSystem.Path.Combine(target, "sub");
+		FileSystem.Directory.CreateDirectory(subdirectory);
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(subdirectory, "old.txt"), "foo");
+		FileSystem.Directory.CreateSymbolicLink(link, target);
+		RenamedEventArgs? renamed = null;
+		using ManualResetEventSlim renamedReported = new();
+		using IFileSystemWatcher sut = FileSystem.FileSystemWatcher.New(link);
+		sut.IncludeSubdirectories = true;
+		sut.Renamed += (_, e) =>
+		{
+			renamed = e;
+			try
+			{
+				renamedReported.Set();
+			}
+			catch (ObjectDisposedException)
+			{
+				// The test already finished
+			}
+		};
+		sut.EnableRaisingEvents = true;
+
+		FileSystem.File.Move(FileSystem.Path.Combine(subdirectory, "old.txt"),
+			FileSystem.Path.Combine(subdirectory, "new.txt"));
+
+		await That(renamedReported.Wait(ExpectSuccess, CancellationToken)).IsTrue();
+		await That(renamed!.OldFullPath).IsEqualTo(FileSystem.Path.Combine(link, "sub", "old.txt"));
+		await That(renamed.FullPath).IsEqualTo(FileSystem.Path.Combine(link, "sub", "new.txt"));
+	}
+
+	[Test]
 	[AutoArguments]
 	public async Task MoveDirectorySymbolicLink_ShouldKeepWatchingTheTarget(
 		string target, string link, string destination, string fileName)
