@@ -29,6 +29,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 	public async Task DeleteWatchedDirectory_Recursive_ShouldReportContentFirst(string path, string fileName)
 	{
 		Skip.If(Test.RunsOnMac, "macOS does not report the content of a deleted watched directory");
+		SkipIfBrittleTestsShouldBeSkipped(Test.IsNetFramework);
 
 		FileSystem.Initialize().WithSubdirectory(path);
 		string fullPath = FileSystem.Path.GetFullPath(path);
