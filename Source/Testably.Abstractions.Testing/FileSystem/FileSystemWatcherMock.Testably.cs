@@ -171,6 +171,14 @@ internal partial class FileSystemWatcherMock
 				// No platform reports a change of the watched directory itself, not even its recreation.
 				else if (!IsWatchedDirectory(c.Path, location) && IsInWatchedPath(c, location))
 				{
+					if ((_notifyFilters & change.NotifyFilters) == 0)
+					{
+#if !FEATURE_FILESYSTEMWATCHER_LINUX_ENDS_WATCH_OF_MOVED_OUT_DIRECTORY
+						KeepWatchOnMovedOutDirectory(session, c, location);
+#endif
+						return;
+					}
+
 					removal = Removal.None;
 #if FEATURE_FILESYSTEMWATCHER_LINUX_ENDS_WATCH_OF_MOVED_OUT_DIRECTORY
 					EndWatchOfMovedOutDirectories(session);
@@ -184,6 +192,7 @@ internal partial class FileSystemWatcherMock
 
 				Enqueue(session, writer, c, location, removal, reportedBy, movedOut);
 			}, change => (_notifyFilters & change.NotifyFilters) != 0
+			             || FollowsUnreportedDirectoryChange(change)
 			             || IsWatchedDirectoryRemoval(
 				             MapFromLinkTarget(change, session.LinkTarget, fullPath), session.WatchedLocation)
 			             || TryGetLocationAfterParentMove(change, session.LinkTarget ?? session.WatchedLocation, out _)
@@ -541,6 +550,30 @@ internal partial class FileSystemWatcherMock
 	/// </summary>
 	private bool KeepsWatchOnMovedOutDirectories()
 		=> _fileSystem.Execute.IsLinux && _includeSubdirectories;
+
+	/// <summary>
+	///     Before .NET 11, the Linux watcher handles a directory that is moved out without reporting it (its
+	///     <see cref="NotifyFilter" /> lacks <see cref="NotifyFilters.DirectoryName" />) only after the
+	///     <see cref="NotifyFilter" /> check, so it keeps the watch of that directory. The watch also follows further
+	///     moves and ends when the directory is deleted, so the mock must see these changes even when it does not
+	///     report them:
+	///     https://github.com/dotnet/runtime/blob/v10.0.0/src/libraries/System.IO.FileSystem.Watcher/src/System/IO/FileSystemWatcher.Linux.cs#L665-L674
+	///     <para />
+	///     Since .NET 11, the watch ends with the move out before the <see cref="NotifyFilter" /> check.
+	/// </summary>
+	private bool FollowsUnreportedDirectoryChange(ChangeDescription change)
+	{
+#if FEATURE_FILESYSTEMWATCHER_LINUX_ENDS_WATCH_OF_MOVED_OUT_DIRECTORY
+		return false;
+#else
+		return KeepsWatchOnMovedOutDirectories()
+		       && change is
+		       {
+			       FileSystemType: FileSystemTypes.Directory,
+			       ChangeType: WatcherChangeTypes.Renamed or WatcherChangeTypes.Deleted,
+		       };
+#endif
+	}
 
 	/// <summary>
 	///     Keeps watching a directory that the <paramref name="change" /> moves out of the watched directory, see

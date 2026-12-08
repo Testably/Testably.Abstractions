@@ -94,10 +94,58 @@ public class MovedOutDirectoryTests(FileSystemTestData testData) : FileSystemTes
 			.ConfigureAwait(false);
 	}
 
-	private Recorder StartWatching()
+	[Test]
+	[Arguments(false, MovedOutChange.None)]
+	[Arguments(true, MovedOutChange.None)]
+	[Arguments(false, MovedOutChange.MoveAgain)]
+	[Arguments(true, MovedOutChange.MoveAgain)]
+	[Arguments(false, MovedOutChange.DeleteAndRecreate)]
+	public async Task MoveSubdirectoryOut_WithoutDirectoryNameFilter_ShouldReportItsChangesOnLinuxBeforeNet11(
+		bool isNested, MovedOutChange change)
+	{
+		SkipIfBrittleTestsShouldBeSkipped(Test.RunsOnMac);
+		string sub = isNested ? FileSystem.Path.Combine("a", "sub") : "sub";
+		FileSystem.Initialize().WithSubdirectories(FileSystem.Path.Combine(Watched, sub), "outside");
+		using Recorder recorder = StartWatching(NotifyFilters.FileName | NotifyFilters.LastWrite);
+
+		string movedOut = FileSystem.Path.Combine("outside", "sub");
+		FileSystem.Directory.Move(FileSystem.Path.Combine(Watched, sub), movedOut);
+		if (change == MovedOutChange.MoveAgain)
+		{
+			string movedAgain = FileSystem.Path.Combine("outside", "moved-again");
+			FileSystem.Directory.Move(movedOut, movedAgain);
+			movedOut = movedAgain;
+		}
+		else if (change == MovedOutChange.DeleteAndRecreate)
+		{
+			FileSystem.Directory.Delete(movedOut);
+			FileSystem.Directory.CreateDirectory(movedOut);
+		}
+
+		const int longerThanLinuxWaitsForTheMoveTarget = 100;
+		await Task.Delay(longerThanLinuxWaitsForTheMoveTarget, CancellationToken);
+		await ThatChangesInMovedOutDirectoryAreReported(recorder, movedOut,
+				FileSystem.Path.Combine(sub, "leak.txt"),
+				KeepsWatchOnMovedOutDirectory && change != MovedOutChange.DeleteAndRecreate)
+			.ConfigureAwait(false);
+	}
+
+	public enum MovedOutChange
+	{
+		None,
+		MoveAgain,
+		DeleteAndRecreate,
+	}
+
+	private Recorder StartWatching(NotifyFilters? notifyFilter = null)
 	{
 		IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(FileSystem.Path.GetFullPath(Watched));
 		fileSystemWatcher.IncludeSubdirectories = true;
+		if (notifyFilter != null)
+		{
+			fileSystemWatcher.NotifyFilter = notifyFilter.Value;
+		}
+
 		Recorder recorder = new(fileSystemWatcher);
 		fileSystemWatcher.EnableRaisingEvents = true;
 		return recorder;
@@ -113,7 +161,7 @@ public class MovedOutDirectoryTests(FileSystemTestData testData) : FileSystemTes
 		if (isReported)
 		{
 			await That(recorder.Changes).Contains($"Created {reportedName}")
-				.Because("before .NET 11 Linux keeps the inotify watch of the moved-out directory, unless a following change reports the move of a direct subdirectory");
+				.Because("before .NET 11 Linux keeps the inotify watch of the moved-out directory, also when the NotifyFilter does not report its move, unless a following change reports the move of a direct subdirectory or the directory is deleted");
 		}
 		else
 		{
