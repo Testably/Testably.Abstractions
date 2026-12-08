@@ -491,6 +491,7 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 
 			if (!wasEnabled)
 			{
+				_readsOnce = _fileSystem.Execute.IsNetFramework;
 				EnableRaisingEvents = true;
 			}
 
@@ -503,6 +504,8 @@ internal sealed partial class FileSystemWatcherMock : Component, ISupportInitial
 		}
 		finally
 		{
+			_readsOnce = false;
+
 			// Unregister the event handlers.
 			if (reh != null)
 			{

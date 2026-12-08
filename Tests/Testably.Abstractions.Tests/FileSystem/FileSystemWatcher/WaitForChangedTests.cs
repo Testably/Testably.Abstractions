@@ -7,6 +7,7 @@
 
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Threading;
 
 namespace Testably.Abstractions.Tests.FileSystem.FileSystemWatcher;
@@ -205,6 +206,12 @@ public class WaitForChangedTests(FileSystemTestData testData) : FileSystemTestBa
 	[Test]
 	public async Task WaitForChanged_Deleted_ShouldReturnTheDeletedEntry()
 	{
+		Queue<string> files = new(Enumerable.Range(0, 100).Select(i => $"file{i}.txt"));
+		foreach (string file in files)
+		{
+			FileSystem.File.WriteAllText(file, null);
+		}
+
 		using IFileSystemWatcher fileSystemWatcher =
 			FileSystem.FileSystemWatcher.New(BasePath);
 
@@ -212,12 +219,14 @@ public class WaitForChangedTests(FileSystemTestData testData) : FileSystemTestBa
 			fileSystemWatcher, WatcherChangeTypes.Deleted,
 			() =>
 			{
-				string path = Guid.NewGuid().ToString("N");
-				FileSystem.File.WriteAllText(path, null);
-				FileSystem.File.Delete(path);
+				if (files.Count > 0)
+				{
+					FileSystem.File.Delete(files.Dequeue());
+				}
 			});
 
-		await That(result.TimedOut).IsFalse();
+		await That(result.TimedOut).IsFalse()
+			.Because("the trigger only deletes, so even the single read of the .NET Framework contains a deletion");
 		await That(result.ChangeType).IsEqualTo(WatcherChangeTypes.Deleted);
 		await That(result.Name).IsNotNull();
 		await That(result.OldName).IsNull();
@@ -264,6 +273,46 @@ public class WaitForChangedTests(FileSystemTestData testData) : FileSystemTestBa
 		await That(result.Name).IsNotNull();
 		await That(result.OldName).IsNotNull();
 		await That(result.Name).IsNotEqualTo(result.OldName);
+	}
+
+	[Test]
+	[Arguments(false)]
+	[Arguments(true)]
+	public async Task WaitForChanged_ChangeAfterFirstRead_ShouldOnlyBeMissedOnNetFrameworkWhenDisabled(
+		bool enabledBeforeWait)
+	{
+		bool isMissed = Test.IsNetFramework && !enabledBeforeWait;
+		FileSystem.File.WriteAllText("b.txt", null);
+		using ManualResetEventSlim created = new();
+		using IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(BasePath);
+		fileSystemWatcher.Created += (_, _) => created.Set();
+		fileSystemWatcher.EnableRaisingEvents = enabledBeforeWait;
+
+		Task<IWaitForChangedResult> task = Task.Run(
+			() => fileSystemWatcher.WaitForChanged(WatcherChangeTypes.Deleted, isMissed ? 1000 : ExpectSuccess),
+			CancellationToken);
+		while (!created.IsSet && !task.IsCompleted)
+		{
+			FileSystem.File.WriteAllText(Guid.NewGuid().ToString("N"), null);
+			await Task.Delay(10, CancellationToken);
+		}
+
+		FileSystem.File.Delete("b.txt");
+		IWaitForChangedResult result = await task;
+
+		if (isMissed)
+		{
+			await That(result.TimedOut).IsTrue()
+				.Because("the .NET Framework starts only one read when WaitForChanged enables the watcher");
+		}
+		else
+		{
+			await That(result.TimedOut).IsFalse();
+			await That(result.ChangeType).IsEqualTo(WatcherChangeTypes.Deleted);
+			await That(result.Name).IsEqualTo("b.txt");
+		}
+
+		await That(fileSystemWatcher.EnableRaisingEvents).IsEqualTo(enabledBeforeWait);
 	}
 
 	[Test]

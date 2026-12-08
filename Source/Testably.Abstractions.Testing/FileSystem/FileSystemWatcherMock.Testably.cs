@@ -50,6 +50,12 @@ internal partial class FileSystemWatcherMock
 	private IDisposable? _changeHandler;
 	private readonly MockFileSystem _fileSystem;
 
+	/// <summary>
+	///     The .NET Framework starts only one read when <see cref="WaitForChanged(WatcherChangeTypes, int)" /> enables
+	///     a disabled watcher (<c>runOnce</c>), so it misses every change after the first read.
+	/// </summary>
+	private bool _readsOnce;
+
 	/// <inheritdoc cref="IFileSystemEntity.FileSystem" />
 	public IFileSystem FileSystem => _fileSystem;
 
@@ -112,7 +118,10 @@ internal partial class FileSystemWatcherMock
 		string? linkTarget = string.Equals(fullPath, targetPath, _fileSystem.Execute.StringComparisonMode)
 			? null
 			: targetPath;
-		Session session = new(fullPath, token);
+		Session session = new(fullPath, token)
+		{
+			ReadsOnce = _readsOnce,
+		};
 
 		IDisposable changeHandler = _fileSystem.Notify.OnEvent(
 			change =>
@@ -456,7 +465,8 @@ internal partial class FileSystemWatcherMock
 	///     while the delivery waits are reported in the current read, which models a watcher that keeps up; the others
 	///     wait in the buffer for the next read. When the watched directory is removed, the pending read fails, or,
 	///     without a pending read, starting the next read fails, so the buffered changes are lost. An overflow loses
-	///     them as well.
+	///     them as well. A session that <see cref="Session.ReadsOnce" /> starts no read after the first one, so it
+	///     neither delivers nor fails anymore.
 	/// </summary>
 	private static NextDelivery TakeNextFromRead(Session session, ChannelReader<QueuedChange> reader,
 		out QueuedChange? queued)
@@ -465,15 +475,23 @@ internal partial class FileSystemWatcherMock
 		{
 			session.ReadChanges--;
 			session.IsReadPending = false;
+			session.HasRead = true;
 			return NextDelivery.Change;
 		}
 
 		queued = null;
+		if (session is { ReadsOnce: true, HasRead: true })
+		{
+			DiscardBuffer(reader);
+			return NextDelivery.None;
+		}
+
 		if (session.PendingRemoval != null)
 		{
 			DiscardBuffer(reader);
 			queued = session.PendingRemoval;
 			session.PendingRemoval = null;
+			session.HasRead = true;
 			return NextDelivery.Change;
 		}
 
@@ -482,6 +500,7 @@ internal partial class FileSystemWatcherMock
 			DiscardBuffer(reader);
 			session.Overflowed = false;
 			session.IsReadPending = false;
+			session.HasRead = true;
 			return NextDelivery.Overflow;
 		}
 
@@ -489,6 +508,7 @@ internal partial class FileSystemWatcherMock
 		{
 			session.ReadChanges = reader.Count;
 			session.IsReadPending = false;
+			session.HasRead = true;
 			return NextDelivery.Change;
 		}
 
@@ -1677,6 +1697,16 @@ internal partial class FileSystemWatcherMock
 		///     The number of queued changes that belong to a completed read and are delivered in any case.
 		/// </summary>
 		public int ReadChanges { get; set; }
+
+		/// <summary>
+		///     The session starts no read after the first one, see <see cref="_readsOnce" />.
+		/// </summary>
+		public bool ReadsOnce { get; set; }
+
+		/// <summary>
+		///     The first read completed.
+		/// </summary>
+		public bool HasRead { get; set; }
 
 		/// <summary>
 		///     The buffer overflowed and the overflow was not delivered yet. Until then, the platform loses every
