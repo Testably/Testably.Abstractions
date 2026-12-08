@@ -1,6 +1,10 @@
 # FileSystemWatcherMock
 
-This document explains the implementation of the `FileSystemWatcherMock` class.
+This document explains the implementation of the mocked `IFileSystemWatcher`.
+
+## Structure
+
+`FileSystemWatcherFactoryMock` creates one watcher per simulated platform: `WindowsFileSystemWatcherMock`, `LinuxFileSystemWatcherMock` or `MacFileSystemWatcherMock`. They share `FileSystemWatcherMockBase`, which holds the public API, the events, the shared checks before starting and the cases that every platform reports alike. Each platform watcher contains only the behavior of its platform: how it buffers and delivers the changes, how it reacts when the watched directory is removed or moved and how it reports moves between the watched directory and its subdirectories. Differences between .NET versions stay `FEATURE_*` constants inside the platform watcher.
 
 ## Events
 

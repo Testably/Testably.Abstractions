@@ -234,7 +234,7 @@ internal static class ExceptionFactory
 	{
 		Type type = instance switch
 		{
-			FileSystemWatcherMock => typeof(FileSystemWatcher),
+			FileSystemWatcherMockBase => typeof(FileSystemWatcher),
 			_ => instance.GetType(),
 		};
 #if NETFRAMEWORK

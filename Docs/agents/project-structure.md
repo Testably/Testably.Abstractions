@@ -37,7 +37,7 @@ The companion packages contain both the wrapper over the real API and the mock b
 
 | Folder | Content |
 |---|---|
-| `FileSystem/` | `*Mock` implementations of every file system interface (`FileMock`, `DirectoryMock`, `FileStreamMock`, `PathMock`, `FileSystemWatcherMock`, `SafeFileHandleMock`, `RandomAccessMock`, ...), change and notification handling, and the access control, safe file handle and Unix file mode strategies |
+| `FileSystem/` | `*Mock` implementations of every file system interface (`FileMock`, `DirectoryMock`, `FileStreamMock`, `PathMock`, the `FileSystemWatcherMockBase` with one watcher per platform, `SafeFileHandleMock`, `RandomAccessMock`, ...), change and notification handling, and the access control, safe file handle and Unix file mode strategies |
 | `Storage/` | The in-memory storage model: `InMemoryStorage`, `InMemoryContainer`, `InMemoryLocation`, drives and file handles that enforce `FileShare` |
 | `Helpers/` | `Execute` (OS and framework branching, with real and simulated path implementations per OS), `ExceptionFactory` (exceptions matching the real ones), `PathHelper`, `EnumerationOptionsHelper`, `GlobPattern` |
 | `Initializer/` | `FileSystemInitializer` and `DirectoryCleaner`, used by `Initialize()` and `SetCurrentDirectoryToEmptyTemporaryDirectory()` |
