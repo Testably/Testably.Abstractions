@@ -136,7 +136,7 @@ public sealed class FileSystemWatcherMockTests : IDisposable
 	[Test]
 	[AutoArguments(SimulationMode.Windows, 4096, 4096 / 128, false)]
 	[AutoArguments(SimulationMode.Windows, 8192, 8192 / 128, false)]
-#if CAN_SIMULATE_OTHER_OS && !FEATURE_FILESYSTEMWATCHER_LINUX_READS_ON_DEDICATED_THREAD
+#if CAN_SIMULATE_OTHER_OS && !FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 	[AutoArguments(SimulationMode.Linux, 4096, InotifyMaxQueuedEvents, true)]
 	[AutoArguments(SimulationMode.Linux, 8192, InotifyMaxQueuedEvents, true)]
 #endif
@@ -526,7 +526,7 @@ public sealed class FileSystemWatcherMockTests : IDisposable
 		await That(result.IsEnabled).IsTrue();
 	}
 
-#if CAN_SIMULATE_OTHER_OS && !FEATURE_FILESYSTEMWATCHER_LINUX_READS_ON_DEDICATED_THREAD
+#if CAN_SIMULATE_OTHER_OS && !FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 	[Test]
 	public async Task MoveParentOfWatchedDirectory_WhileBufferIsFull_OnLinux_ShouldDeliverNothingAfterTheOverflow()
 	{
@@ -569,7 +569,7 @@ public sealed class FileSystemWatcherMockTests : IDisposable
 #if CAN_SIMULATE_OTHER_OS
 	[Test]
 	[Arguments(SimulationMode.MacOS)]
-#if FEATURE_FILESYSTEMWATCHER_LINUX_READS_ON_DEDICATED_THREAD
+#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 	[Arguments(SimulationMode.Linux)]
 #endif
 	public async Task Error_WhenHandlerIsBlocked_OnPlatformsWithoutBuffer_ShouldNotBeTriggered(
@@ -628,7 +628,7 @@ public sealed class FileSystemWatcherMockTests : IDisposable
 	}
 #endif
 
-#if CAN_SIMULATE_OTHER_OS && FEATURE_FILESYSTEMWATCHER_MAC_REPORTS_REMOVAL_BEFORE_QUEUED_CHANGES
+#if CAN_SIMULATE_OTHER_OS && FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 	[Test]
 	[Arguments(WatchedDirectoryChange.DeleteRecursively)]
 	[Arguments(WatchedDirectoryChange.Move)]
@@ -653,7 +653,7 @@ public sealed class FileSystemWatcherMockTests : IDisposable
 
 	[Test]
 	[Arguments(SimulationMode.Windows, WatchedDirectoryChange.Move, DefaultMaxMessages)]
-#if CAN_SIMULATE_OTHER_OS && !FEATURE_FILESYSTEMWATCHER_REPORTS_MOVED_DIRECTORY
+#if CAN_SIMULATE_OTHER_OS && !FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 	[Arguments(SimulationMode.Linux, WatchedDirectoryChange.Move, InotifyMaxQueuedEvents)]
 #endif
 #if CAN_SIMULATE_OTHER_OS
@@ -677,7 +677,7 @@ public sealed class FileSystemWatcherMockTests : IDisposable
 		]).Because("every change is reported relative to the watched path, also the ones queued before the move");
 	}
 
-#if CAN_SIMULATE_OTHER_OS && !FEATURE_FILESYSTEMWATCHER_LINUX_HOLDS_NO_MOVE_OUT_BACK
+#if CAN_SIMULATE_OTHER_OS && !FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 	[Test]
 	public async Task MoveContentOutAndDeleteWatchedDirectory_OnLinux_ShouldNotReportTheLastMoveOut()
 	{

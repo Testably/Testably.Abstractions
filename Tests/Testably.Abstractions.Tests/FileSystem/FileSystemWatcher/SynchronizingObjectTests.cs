@@ -98,7 +98,7 @@ public class SynchronizingObjectTests(FileSystemTestData testData)
 	public async Task SynchronizingObject_OnError_ShouldRaiseTheErrorThroughTheSynchronizingObject(
 		string path)
 	{
-#if !FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
+#if !FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 		Skip.IfNot(Test.RunsOnWindows,
 			"Before .NET 11 Linux and macOS do not report the removed directory");
 #endif

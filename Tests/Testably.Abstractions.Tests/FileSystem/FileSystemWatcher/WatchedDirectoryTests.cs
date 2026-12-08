@@ -50,7 +50,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 	[Test]
 	public async Task DeleteWatchedDirectory_RestartFromErrorHandler_ShouldWatchAgain()
 	{
-#if !FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
+#if !FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 		Skip.IfNot(Test.RunsOnWindows, "Before .NET 11 Linux and macOS do not report the removed directory");
 #endif
 
@@ -159,7 +159,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 		FileSystem.Directory.CreateDirectory(fullPath);
 		FileSystem.File.WriteAllText(FileSystem.Path.Combine(fullPath, fileName), "foo");
 
-#if FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
+#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 		bool isSeenAgain = false;
 #else
 		bool isSeenAgain = Test.RunsOnMac;
@@ -266,7 +266,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 		FileSystem.Directory.CreateDirectory(watched);
 		FileSystem.File.WriteAllText(FileSystem.Path.Combine(watched, "b.txt"), "foo");
 
-#if FEATURE_FILESYSTEMWATCHER_REPORTS_MOVED_DIRECTORY
+#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 		bool isSeen = false;
 #else
 		bool isSeen = Test.RunsOnMac;
@@ -395,7 +395,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 		}
 		else
 		{
-#if FEATURE_FILESYSTEMWATCHER_MAC_REPORTS_PARENT_MOVE
+#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 			await That(recorder.Error.Wait(ExpectSuccess, CancellationToken)).IsTrue();
 			await That(recorder.Exception).IsExactly<DirectoryNotFoundException>();
 #endif
@@ -405,7 +405,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 		FileSystem.Directory.CreateDirectory(watched);
 		FileSystem.File.WriteAllText(FileSystem.Path.Combine(watched, "b.txt"), "foo");
 
-#if FEATURE_FILESYSTEMWATCHER_MAC_REPORTS_PARENT_MOVE
+#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 		bool isRecreatedSeen = false;
 #else
 		bool isRecreatedSeen = Test.RunsOnMac;
@@ -427,7 +427,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 
 	private bool FollowsMovedDirectory()
 	{
-#if FEATURE_FILESYSTEMWATCHER_REPORTS_MOVED_DIRECTORY
+#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 		return Test.RunsOnWindows;
 #else
 		return !Test.RunsOnMac;
@@ -473,7 +473,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 			return;
 		}
 
-#if FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
+#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 		await That(recorder.Error.Wait(ExpectSuccess, CancellationToken)).IsTrue();
 		await That(recorder.Exception).IsExactly<DirectoryNotFoundException>();
 		await That(recorder.Exception!.HResult).IsEqualTo(-2147024893);

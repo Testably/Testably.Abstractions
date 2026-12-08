@@ -225,7 +225,7 @@ public class SymbolicLinkEventsTests(FileSystemTestData testData) : FileSystemTe
 		}
 		else
 		{
-#if FEATURE_FILESYSTEMWATCHER_MAC_REPORTS_PARENT_MOVE
+#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 			await That(errorRaised.Wait(ExpectSuccess, CancellationToken)).IsTrue()
 				.Because("FSEvents reports the move of a parent of the resolved target path as a removal");
 			await That(error).IsExactly<DirectoryNotFoundException>();

@@ -11,7 +11,7 @@ public class MovedOutDirectoryTests(FileSystemTestData testData) : FileSystemTes
 	private const string Watched = "watched";
 
 	private bool KeepsWatchOnMovedOutDirectory
-#if FEATURE_FILESYSTEMWATCHER_LINUX_ENDS_WATCH_OF_MOVED_OUT_DIRECTORY
+#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 		=> false;
 #else
 		=> Test.RunsOnLinux;
@@ -50,7 +50,7 @@ public class MovedOutDirectoryTests(FileSystemTestData testData) : FileSystemTes
 	[Test]
 	public async Task MoveSubdirectoryOut_WhenAChangeInsideFollows_ShouldReportOnlyThatChangeOnLinux()
 	{
-#if FEATURE_FILESYSTEMWATCHER_LINUX_ENDS_WATCH_OF_MOVED_OUT_DIRECTORY
+#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 		SkipIfBrittleTestsShouldBeSkipped(Test.RunsOnMac || Test.RunsOnLinux);
 #else
 		SkipIfBrittleTestsShouldBeSkipped(Test.RunsOnMac);

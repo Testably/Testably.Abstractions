@@ -173,14 +173,14 @@ internal partial class FileSystemWatcherMock
 				{
 					if ((_notifyFilters & change.NotifyFilters) == 0)
 					{
-#if !FEATURE_FILESYSTEMWATCHER_LINUX_ENDS_WATCH_OF_MOVED_OUT_DIRECTORY
+#if !FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 						KeepWatchOnMovedOutDirectory(session, c, location);
 #endif
 						return;
 					}
 
 					removal = Removal.None;
-#if FEATURE_FILESYSTEMWATCHER_LINUX_ENDS_WATCH_OF_MOVED_OUT_DIRECTORY
+#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 					EndWatchOfMovedOutDirectories(session);
 #endif
 					movedOut = KeepWatchOnMovedOutDirectory(session, c, location);
@@ -533,7 +533,7 @@ internal partial class FileSystemWatcherMock
 	/// </summary>
 	private bool HoldsMoveOutBack(QueuedChange queued)
 	{
-#if FEATURE_FILESYSTEMWATCHER_LINUX_HOLDS_NO_MOVE_OUT_BACK
+#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 		return false;
 #else
 		return _fileSystem.Execute.IsLinux
@@ -563,7 +563,7 @@ internal partial class FileSystemWatcherMock
 	/// </summary>
 	private bool FollowsUnreportedDirectoryChange(ChangeDescription change)
 	{
-#if FEATURE_FILESYSTEMWATCHER_LINUX_ENDS_WATCH_OF_MOVED_OUT_DIRECTORY
+#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 		return false;
 #else
 		return KeepsWatchOnMovedOutDirectories()
@@ -633,7 +633,7 @@ internal partial class FileSystemWatcherMock
 	/// </remarks>
 	private static void RemoveWatchOfReportedMoveOut(Session session, QueuedChange queued)
 	{
-#if FEATURE_FILESYSTEMWATCHER_LINUX_ENDS_WATCH_OF_MOVED_OUT_DIRECTORY
+#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 		if (queued.MovedOut is { } movedOut)
 		{
 			lock (session.SyncRoot)
@@ -653,7 +653,7 @@ internal partial class FileSystemWatcherMock
 #endif
 	}
 
-#if FEATURE_FILESYSTEMWATCHER_LINUX_ENDS_WATCH_OF_MOVED_OUT_DIRECTORY
+#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 	/// <summary>
 	///     Since .NET 11, the next change reports the move out and ends the watch of the moved-out directory, so only
 	///     that one change inside the moved-out directory is reported.
@@ -796,7 +796,7 @@ internal partial class FileSystemWatcherMock
 	/// </summary>
 	private bool StopsDeliveryAfterOverflow()
 	{
-#if FEATURE_FILESYSTEMWATCHER_LINUX_READS_ON_DEDICATED_THREAD
+#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 		return false;
 #else
 		return _fileSystem.Execute.IsLinux;
@@ -831,7 +831,7 @@ internal partial class FileSystemWatcherMock
 	/// </summary>
 	private bool ReportsRemovalBeforeQueuedChanges()
 	{
-#if FEATURE_FILESYSTEMWATCHER_MAC_REPORTS_REMOVAL_BEFORE_QUEUED_CHANGES
+#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 		return _fileSystem.Execute.IsMac;
 #else
 		return false;
@@ -880,7 +880,7 @@ internal partial class FileSystemWatcherMock
 	/// </summary>
 	private bool FollowsMovedDirectory()
 	{
-#if FEATURE_FILESYSTEMWATCHER_REPORTS_MOVED_DIRECTORY
+#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 		return _fileSystem.Execute.IsWindows;
 #else
 		return !_fileSystem.Execute.IsMac;
@@ -893,7 +893,7 @@ internal partial class FileSystemWatcherMock
 	/// </summary>
 	private bool ReportsParentMoveAsRemoval()
 	{
-#if FEATURE_FILESYSTEMWATCHER_MAC_REPORTS_PARENT_MOVE
+#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 		return _fileSystem.Execute.IsMac;
 #else
 		return false;
@@ -988,7 +988,7 @@ internal partial class FileSystemWatcherMock
 		error = null;
 		if (_fileSystem.Execute.IsMac)
 		{
-#if FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
+#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 			error = CreateWatchedDirectoryDeletedOrMovedException(GetMacWatchedPath(session));
 			return true;
 #else
@@ -999,7 +999,7 @@ internal partial class FileSystemWatcherMock
 
 		if (_fileSystem.Execute.IsLinux)
 		{
-#if FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
+#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 			error = CreateWatchedDirectoryDeletedOrMovedException(session.FullPath);
 #endif
 			return true;
