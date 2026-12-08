@@ -321,7 +321,9 @@ internal partial class FileSystemWatcherMock
 				return;
 			}
 
-			QueuedChange change = new(changeDescription, location, session.IsReadPending, reportedBy, movedOut);
+			// The first change completes the pending read, so a removal after it only fails starting the next read.
+			bool failsPendingRead = session is { IsReadPending: true, ReadChanges: 0 };
+			QueuedChange change = new(changeDescription, location, failsPendingRead, reportedBy, movedOut);
 			if (isRemoval && (ReadsInBatches() || ReportsRemovalBeforeQueuedChanges()))
 			{
 				session.PendingRemoval = change;
@@ -1579,7 +1581,8 @@ internal partial class FileSystemWatcherMock
 		public string Location { get; } = location;
 
 		/// <summary>
-		///     A read was pending when the change happened, so on Windows a removal of the watched directory fails it.
+		///     A read was pending without any change when the change happened, so on Windows a removal of the watched
+		///     directory fails it.
 		/// </summary>
 		public bool FailsPendingRead { get; } = failsPendingRead;
 

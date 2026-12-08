@@ -29,22 +29,22 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 	public async Task DeleteWatchedDirectory_Recursive_ShouldReportContentFirst(string path, string fileName)
 	{
 		Skip.If(Test.RunsOnMac, "macOS does not report the content of a deleted watched directory");
-		SkipIfBrittleTestsShouldBeSkipped(Test.IsNetFramework);
 
 		FileSystem.Initialize().WithSubdirectory(path);
 		string fullPath = FileSystem.Path.GetFullPath(path);
 		FileSystem.File.WriteAllText(FileSystem.Path.Combine(fullPath, fileName), "foo");
+		using ManualResetEventSlim deleteReturned = new();
 		using IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(fullPath);
 		using EventRecorder recorder = new(fileSystemWatcher);
+		fileSystemWatcher.Deleted += (_, _) => deleteReturned.Wait(ExpectSuccess);
 		fileSystemWatcher.EnableRaisingEvents = true;
 
 		FileSystem.Directory.Delete(fullPath, true);
+		deleteReturned.Set();
 
 		await That(recorder.Deleted.Wait(ExpectSuccess, CancellationToken)).IsTrue();
 		await That(recorder.Changes).Contains($"Deleted {fileName}");
-		// On .NET, Windows races between the failing pending read (disabled) and the failing next read (enabled).
-		await ThatTheWatchedDirectoryRemovalIsReported(fileSystemWatcher, recorder, fullPath,
-			Test.IsNetFramework ? true : null);
+		await ThatTheWatchedDirectoryRemovalIsReported(fileSystemWatcher, recorder, fullPath, false);
 	}
 
 	[Test]
@@ -448,7 +448,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 	}
 
 	private async Task ThatTheWatchedDirectoryRemovalIsReported(IFileSystemWatcher fileSystemWatcher,
-		EventRecorder recorder, string fullPath, bool? isDisabledOnWindows)
+		EventRecorder recorder, string fullPath, bool isDisabledOnWindows)
 	{
 		if (Test.RunsOnWindows)
 		{
@@ -457,9 +457,17 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 			await That(((Win32Exception)recorder.Exception!).NativeErrorCode).IsEqualTo(5);
 			await That(recorder.Exception!.Message)
 				.IsEqualTo(Test.IsNetFramework ? "Access is denied" : "Access is denied.");
-			if (isDisabledOnWindows != null)
+			if (isDisabledOnWindows)
 			{
-				await That(fileSystemWatcher.EnableRaisingEvents).IsEqualTo(!isDisabledOnWindows.Value);
+				await That(SpinWait.SpinUntil(() => !fileSystemWatcher.EnableRaisingEvents, ExpectSuccess)).IsTrue()
+					.Because("the removal fails the pending read, which disables the watcher, on the .NET Framework "
+					         + "only after the Error handler returned");
+			}
+			else
+			{
+				await That(fileSystemWatcher.EnableRaisingEvents).IsTrue()
+					.Because("the removal happens while the handlers block the next read, whose start fails without "
+					         + "disabling the watcher");
 			}
 
 			return;
