@@ -115,18 +115,18 @@ internal partial class FileSystemWatcherMock
 		CancellationToken token = cancellationTokenSource.Token;
 		string fullPath = GetNormalizedFullPath(_directory);
 		string targetPath = GetNormalizedFullPath(watchedTarget.FullPath);
-		string? linkTarget = string.Equals(fullPath, targetPath, _fileSystem.Execute.StringComparisonMode)
-			? null
-			: targetPath;
 		Session session = new(fullPath, token)
 		{
 			ReadsOnce = _readsOnce,
+			LinkTarget = string.Equals(fullPath, targetPath, _fileSystem.Execute.StringComparisonMode)
+				? null
+				: targetPath,
 		};
 
 		IDisposable changeHandler = _fileSystem.Notify.OnEvent(
 			change =>
 			{
-				if (linkTarget != null && IsWatchedDirectoryRemoval(change, fullPath))
+				if (session.LinkTarget != null && IsWatchedDirectoryRemoval(change, fullPath))
 				{
 					// The real watcher holds the target of the link, so removing the link itself does not affect it.
 					return;
@@ -137,28 +137,28 @@ internal partial class FileSystemWatcherMock
 					return;
 				}
 
-				ChangeDescription c = MapFromLinkTarget(change, linkTarget, fullPath);
+				ChangeDescription c = MapFromLinkTarget(change, session.LinkTarget, fullPath);
 
 				string location = session.WatchedLocation;
 				c = MapFromMovedOutDirectories(session, c, location, out MovedOutDirectory? reportedBy);
 				MovedOutDirectory? movedOut = null;
-				bool isRemoval;
+				Removal removal;
 				if (IsWatchedDirectoryRemoval(c, location))
 				{
 					if (c.ChangeType == WatcherChangeTypes.Renamed && FollowsMovedDirectory())
 					{
 						// The platform raises no event for the move, so it must not take a place in the buffer.
-						session.WatchedLocation = GetNormalizedFullPath(c.Path);
+						FollowWatchedDirectory(session, GetNormalizedFullPath(c.Path));
 						return;
 					}
 
-					isRemoval = true;
+					removal = Removal.WatchedDirectory;
 				}
-				else if (TryGetLocationAfterParentMove(c, location, out string? movedLocation))
+				else if (TryGetLocationAfterParentMove(c, session.LinkTarget ?? location, out string? movedLocation))
 				{
 					if (_fileSystem.Execute.IsLinux)
 					{
-						session.WatchedLocation = movedLocation;
+						FollowWatchedDirectory(session, movedLocation);
 					}
 
 					if (!ReportsParentMoveAsRemoval())
@@ -166,12 +166,12 @@ internal partial class FileSystemWatcherMock
 						return;
 					}
 
-					isRemoval = true;
+					removal = Removal.ParentMove;
 				}
 				// No platform reports a change of the watched directory itself, not even its recreation.
 				else if (!IsWatchedDirectory(c.Path, location) && IsInWatchedPath(c, location))
 				{
-					isRemoval = false;
+					removal = Removal.None;
 #if FEATURE_FILESYSTEMWATCHER_LINUX_ENDS_WATCH_OF_MOVED_OUT_DIRECTORY
 					EndWatchOfMovedOutDirectories(session);
 #endif
@@ -182,11 +182,11 @@ internal partial class FileSystemWatcherMock
 					return;
 				}
 
-				Enqueue(session, writer, c, location, isRemoval, reportedBy, movedOut);
+				Enqueue(session, writer, c, location, removal, reportedBy, movedOut);
 			}, change => (_notifyFilters & change.NotifyFilters) != 0
 			             || IsWatchedDirectoryRemoval(
-				             MapFromLinkTarget(change, linkTarget, fullPath), session.WatchedLocation)
-			             || TryGetLocationAfterParentMove(change, session.WatchedLocation, out _)
+				             MapFromLinkTarget(change, session.LinkTarget, fullPath), session.WatchedLocation)
+			             || TryGetLocationAfterParentMove(change, session.LinkTarget ?? session.WatchedLocation, out _)
 		);
 		_changeHandler = changeHandler;
 
@@ -295,12 +295,11 @@ internal partial class FileSystemWatcherMock
 				StopRaisingEvents();
 			}
 		}
-		else if (TryGetLocationAfterParentMove(c, session.FullPath, out _))
+		else if (queued.Removal == Removal.ParentMove)
 		{
 			// Only queued where the platform reports the parent move as a removal.
 			StopSession(changeHandler, cancellationTokenSource);
-			OnError(new ErrorEventArgs(CreateWatchedDirectoryDeletedOrMovedException(
-				session.FullPath + _fileSystem.Execute.Path.DirectorySeparatorChar)));
+			OnError(new ErrorEventArgs(CreateWatchedDirectoryDeletedOrMovedException(GetMacWatchedPath(session))));
 		}
 		else
 		{
@@ -312,7 +311,7 @@ internal partial class FileSystemWatcherMock
 	///     Writes the <paramref name="changeDescription" /> into the buffer, unless the platform loses it.
 	/// </summary>
 	private void Enqueue(Session session, ChannelWriter<QueuedChange> writer, ChangeDescription changeDescription,
-		string location, bool isRemoval, MovedOutDirectory? reportedBy, MovedOutDirectory? movedOut)
+		string location, Removal removal, MovedOutDirectory? reportedBy, MovedOutDirectory? movedOut)
 	{
 		lock (session.SyncRoot)
 		{
@@ -323,8 +322,8 @@ internal partial class FileSystemWatcherMock
 
 			// The first change completes the pending read, so a removal after it only fails starting the next read.
 			bool failsPendingRead = session is { IsReadPending: true, ReadChanges: 0 };
-			QueuedChange change = new(changeDescription, location, failsPendingRead, reportedBy, movedOut);
-			if (isRemoval && (ReadsInBatches() || ReportsRemovalBeforeQueuedChanges()))
+			QueuedChange change = new(changeDescription, location, removal, failsPendingRead, reportedBy, movedOut);
+			if (removal != Removal.None &&(ReadsInBatches() || ReportsRemovalBeforeQueuedChanges()))
 			{
 				session.PendingRemoval = change;
 				// Wakes up a delivery that waits for changes; a full buffer means that the delivery is busy anyway.
@@ -869,6 +868,30 @@ internal partial class FileSystemWatcherMock
 	}
 
 	/// <summary>
+	///     Moves the watched directory of the <paramref name="session" /> to <paramref name="movedLocation" />. For a
+	///     symbolic link, the real watcher holds the target, so the target moved, while changes are still reported
+	///     below the link.
+	/// </summary>
+	private static void FollowWatchedDirectory(Session session, string movedLocation)
+	{
+		if (session.LinkTarget != null)
+		{
+			session.LinkTarget = movedLocation;
+		}
+		else
+		{
+			session.WatchedLocation = movedLocation;
+		}
+	}
+
+	/// <summary>
+	///     The path in the error when the watched directory is removed on macOS: the runtime watches the real path,
+	///     with symbolic links resolved when the watcher starts, and keeps its trailing separator.
+	/// </summary>
+	private string GetMacWatchedPath(Session session)
+		=> (session.LinkTarget ?? session.FullPath) + _fileSystem.Execute.Path.DirectorySeparatorChar;
+
+	/// <summary>
 	///     Checks whether the change renames a parent directory of the watched <paramref name="location" />.
 	/// </summary>
 	private bool TryGetLocationAfterParentMove(ChangeDescription changeDescription, string location,
@@ -933,8 +956,7 @@ internal partial class FileSystemWatcherMock
 		if (_fileSystem.Execute.IsMac)
 		{
 #if FEATURE_FILESYSTEMWATCHER_REPORTS_DELETED_DIRECTORY
-			error = CreateWatchedDirectoryDeletedOrMovedException(
-				session.FullPath + _fileSystem.Execute.Path.DirectorySeparatorChar);
+			error = CreateWatchedDirectoryDeletedOrMovedException(GetMacWatchedPath(session));
 			return true;
 #else
 			// FSEvents watches the path, so the watcher sees the directory again when it is recreated.
@@ -1569,9 +1591,28 @@ internal partial class FileSystemWatcherMock
 	}
 	#pragma warning restore S3776 // Cognitive Complexity of methods should not be too high
 
+	/// <summary>
+	///     How a change removes the watched directory.
+	/// </summary>
+	private enum Removal
+	{
+		None,
+
+		/// <summary>
+		///     The watched directory itself is deleted or renamed.
+		/// </summary>
+		WatchedDirectory,
+
+		/// <summary>
+		///     A parent of the watched directory is renamed, which only macOS since .NET 11 reports as a removal.
+		/// </summary>
+		ParentMove,
+	}
+
 	private sealed class QueuedChange(
 		ChangeDescription change,
 		string location,
+		Removal removal,
 		bool failsPendingRead,
 		MovedOutDirectory? reportedBy,
 		MovedOutDirectory? movedOut)
@@ -1579,6 +1620,8 @@ internal partial class FileSystemWatcherMock
 		public ChangeDescription Change { get; } = change;
 
 		public string Location { get; } = location;
+
+		public Removal Removal { get; } = removal;
 
 		/// <summary>
 		///     A read was pending without any change when the change happened, so on Windows a removal of the watched
@@ -1680,6 +1723,13 @@ internal partial class FileSystemWatcherMock
 		///     the location it was recorded under, because the moves that change it are not queued.
 		/// </summary>
 		public string WatchedLocation { get; set; } = fullPath;
+
+		/// <summary>
+		///     The current location of the target, when the watched directory is a symbolic link. The real watcher
+		///     holds the target, so only moves of the target or its parents affect it, while the changes are reported
+		///     below the link at <see cref="WatchedLocation" />.
+		/// </summary>
+		public string? LinkTarget { get; set; }
 
 		/// <summary>
 		///     Guards the state below and the buffer, so that concurrent changes see the state in the order of the

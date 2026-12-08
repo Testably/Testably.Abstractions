@@ -176,6 +176,68 @@ public class SymbolicLinkEventsTests(FileSystemTestData testData) : FileSystemTe
 		=> await ThatRemovingTheLinkKeepsWatchingTheTarget(target, link, fileName,
 			() => FileSystem.Directory.Move(link, destination));
 
+	[Test]
+	[AutoArguments]
+	public async Task MoveParentOfDirectorySymbolicLink_ShouldKeepWatchingTheTarget(
+		string target, string parent, string link, string destination, string fileName)
+	{
+		FileSystem.Directory.CreateDirectory(parent);
+
+		await ThatRemovingTheLinkKeepsWatchingTheTarget(
+			FileSystem.Path.GetFullPath(target), FileSystem.Path.Combine(parent, link), fileName,
+			() => FileSystem.Directory.Move(parent, destination));
+	}
+
+	[Test]
+	[Arguments(true)]
+	[Arguments(false)]
+	public async Task MoveParentOfDirectorySymbolicLinkTarget_ShouldReactLikeThePlatform(bool isLinkMovedAlong)
+	{
+		Skip.If(Test.RunsOnWindows,
+			"Windows denies renaming a parent of a watched directory, which the mock does not simulate");
+
+		string target = FileSystem.Path.Combine("parent", "target");
+		FileSystem.Directory.CreateDirectory(target);
+		string link = isLinkMovedAlong ? FileSystem.Path.Combine("parent", "link") : "link";
+		FileSystem.Directory.CreateSymbolicLink(link, isLinkMovedAlong ? "target" : target);
+		using ManualResetEventSlim errorRaised = new();
+		Exception? error = null;
+		using IFileSystemWatcher sut = FileSystem.FileSystemWatcher.New(link);
+		using FileSystemWatcherRecorder recorder = new(sut);
+		sut.Error += (_, e) =>
+		{
+			error = e.GetException();
+			errorRaised.Set();
+		};
+		sut.EnableRaisingEvents = true;
+
+		FileSystem.Directory.Move("parent", "moved");
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine("moved", "target", "a.txt"), "foo");
+
+		if (Test.RunsOnLinux)
+		{
+			bool created = await recorder.WaitUntil(
+				events => events.Contains((WatcherChangeTypes.Created, "a.txt")),
+				ExpectSuccess, CancellationToken);
+			await That(created).IsTrue()
+				.Because("Linux holds the inode of the target, which moves along, also since .NET 11");
+			await That(error).IsNull();
+		}
+		else
+		{
+#if FEATURE_FILESYSTEMWATCHER_MAC_REPORTS_PARENT_MOVE
+			await That(errorRaised.Wait(ExpectSuccess, CancellationToken)).IsTrue()
+				.Because("FSEvents reports the move of a parent of the resolved target path as a removal");
+			await That(error).IsExactly<DirectoryNotFoundException>();
+#endif
+			bool created = await recorder.WaitUntil(
+				events => events.Contains((WatcherChangeTypes.Created, "a.txt")),
+				EnsureTimeout, CancellationToken);
+			await That(created).IsFalse()
+				.Because("macOS watches the path of the target, which the move left");
+		}
+	}
+
 	private async Task ThatRemovingTheLinkKeepsWatchingTheTarget(
 		string target, string link, string fileName, Action removeLink)
 	{
