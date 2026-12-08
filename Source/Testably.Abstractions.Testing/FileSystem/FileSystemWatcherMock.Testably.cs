@@ -984,18 +984,18 @@ internal partial class FileSystemWatcherMock
 	}
 
 	/// <summary>
-	///     Handles an exception from an event handler like the platform: Linux raises it as the <see cref="Error" />
-	///     event, Windows and macOS crash the process.
+	///     Handles an exception from an event handler after the watcher stopped watching: Linux raises it as the
+	///     <see cref="Error" /> event, Windows and macOS only write it to the trace output.
 	/// </summary>
 	/// <remarks>
-	///     If the <see cref="Error" /> handler throws as well, Linux before .NET 11 crashes the process, because the
-	///     runtime raises the event from the <c>catch</c> block of its read loop. Since .NET 11 it ignores that exception.
+	///     The real watcher crashes the process on Windows and macOS, and on Linux before .NET 11 when the
+	///     <see cref="Error" /> handler throws as well. The mock does not, because that would end the whole test run.
 	/// </remarks>
 	private void OnHandlerException(Exception exception)
 	{
 		if (!_fileSystem.Execute.IsLinux)
 		{
-			CrashProcess(exception);
+			TraceIgnoredHandlerException("an event handler", exception);
 			return;
 		}
 
@@ -1003,34 +1003,22 @@ internal partial class FileSystemWatcherMock
 		{
 			OnError(new ErrorEventArgs(exception));
 		}
-#if FEATURE_FILESYSTEMWATCHER_LINUX_IGNORES_ERROR_HANDLER_EXCEPTION
-		catch (Exception)
-		{
-			// Ignored like by the platform
-		}
-#else
 		catch (Exception errorHandlerException)
 		{
-			CrashProcess(errorHandlerException);
+			TraceIgnoredHandlerException("the Error handler", errorHandlerException);
 		}
-#endif
 	}
 
 	/// <summary>
-	///     Crashes the process with the <paramref name="exception" />, keeping its original stack trace.
+	///     Reports a swallowed handler exception, so that a test that stops receiving events can see why.
 	/// </summary>
 	/// <remarks>
-	///     Rethrowing in the delivery task would only fault the task, so the exception is rethrown on a new thread.
-	///     It is not queued to the thread pool, because a busy pool could delay the crash.
+	///     <see cref="Debug" /> is compiled out of the released package, but <see cref="Trace" /> is not.
 	/// </remarks>
-	private static void CrashProcess(Exception exception)
-	{
-		Thread crash = new(() => ExceptionDispatchInfo.Capture(exception).Throw())
-		{
-			IsBackground = true,
-		};
-		crash.Start();
-	}
+	private void TraceIgnoredHandlerException(string handler, Exception exception)
+		=> Trace.WriteLine(
+			$"The mocked FileSystemWatcher for '{_directory}' stopped watching, because {handler} threw: {exception}",
+			"Testably.Abstractions.Testing");
 
 	/// <summary>
 	///     Stops only the session that owns <paramref name="changeHandler" />: the user may already have started a new

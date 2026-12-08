@@ -74,7 +74,7 @@ When an event handler throws, the platforms react differently:
 - **Linux:** stops watching and raises the `Error` event with the exception, while `EnableRaisingEvents` stays `true`. If the `Error` handler throws as well, the process crashes before .NET 11, because the runtime raises the event from the `catch` block of its read loop. Since .NET 11, the exception from the `Error` handler is ignored.
 - **Windows and Mac:** the process crashes, because the exception escapes on a thread pool thread or in the FSEvents callback, where no `try`/`catch` of the program can catch it.
 
-The mock behaves the same in each case. It crashes the process by rethrowing the exception on a thread of its own, which also ends a test run.
+The mock does not crash the process, see [Known gaps](#known-gaps).
 
 ## Moving the watched directory
 
@@ -106,6 +106,7 @@ When more changes happen than the buffer holds while the handlers are busy, the 
 
 ## Known gaps
 
+- Exceptions in event handlers: where the real watcher crashes the process (on Windows and Mac, and on Linux before .NET 11 when the `Error` handler throws as well), the mock swallows the exception, because a crash would end the whole test run. Like on Linux, it stops watching while `EnableRaisingEvents` stays `true`, but on Windows and Mac it raises no `Error` event. It writes the swallowed exception to the trace output (`System.Diagnostics.Trace`, category `Testably.Abstractions.Testing`).
 - Deleting the watched directory recursively: Mac does not report the deletions that FSEvents delivers in the same batch as the deletion of the watched directory, independent of how fast the handlers are. Small directories usually fit into that batch, so none of their content is reported; for larger ones FSEvents delivers earlier batches before, so only the content deleted last is missing (measured: none of 1 entry, mostly none of 20, about 60 to 90 percent of 200 reported). The mock reports the content before it learns about the deletion of the watched directory, so it raises a `Deleted` event for each entry of the content (since .NET 11 for each entry it delivered before the deletion arrived). Suppressing them would require batching the events like FSEvents.
 - Renaming a parent of the watched directory: Windows denies the rename, because the directory handle of the watcher locks it. The mock allows the rename, because the rest of the mock file system does not know about watchers.
 - Timestamps of the watched directory: on .NET Framework the directory handle of the watcher denies setting them with an `IOException` ("The process cannot access the file ... because it is being used by another process."). The mock has no handles for watchers, so it cannot block these calls and allows them.

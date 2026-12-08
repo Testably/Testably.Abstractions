@@ -393,6 +393,97 @@ public sealed class FileSystemWatcherMockTests : IDisposable
 	}
 
 	[Test]
+	[Arguments(SimulationMode.Windows)]
+#if CAN_SIMULATE_OTHER_OS
+	[Arguments(SimulationMode.MacOS)]
+#endif
+	public async Task ThrowingEventHandler_OnWindowsAndMac_ShouldStopWatchingWithoutError(
+		SimulationMode simulationMode)
+	{
+		CancellationToken cancellationToken = TestContext.Current!.Execution.CancellationToken;
+		MockFileSystem fileSystem = CreateFileSystem(simulationMode);
+		string marker = Guid.NewGuid().ToString();
+		int createdCount = 0;
+		int errorCount = 0;
+		using ManualResetEventSlim invoked = new();
+		using RecordingTraceListener traceListener = new();
+		using IFileSystemWatcher fileSystemWatcher =
+			fileSystem.FileSystemWatcher.New(fileSystem.Directory.GetCurrentDirectory());
+		fileSystemWatcher.Created += (_, _) =>
+		{
+			Interlocked.Increment(ref createdCount);
+			// ReSharper disable once AccessToDisposedClosure
+			try
+			{
+				invoked.Set();
+			}
+			catch (ObjectDisposedException)
+			{
+				// Ignore any ObjectDisposedException
+			}
+
+			throw new InvalidOperationException(marker);
+		};
+		fileSystemWatcher.Error += (_, _) => Interlocked.Increment(ref errorCount);
+		fileSystemWatcher.EnableRaisingEvents = true;
+
+		fileSystem.Directory.CreateDirectory("a");
+		await That(invoked.Wait(10000, cancellationToken)).IsTrue();
+		await That(await traceListener.WaitForMessage(marker, cancellationToken)).IsTrue()
+			.Because("the swallowed exception is written to the trace output");
+		fileSystem.Directory.CreateDirectory("b");
+		await Task.Delay(100, cancellationToken);
+
+		await That(Volatile.Read(ref createdCount)).IsEqualTo(1)
+			.Because("the watcher stopped watching after the handler threw");
+		await That(Volatile.Read(ref errorCount)).IsEqualTo(0)
+			.Because("the real watcher crashes the process instead of raising the Error event, which the mock "
+			         + "does not, so that a test run is not aborted");
+		await That(fileSystemWatcher.EnableRaisingEvents).IsTrue();
+	}
+
+	[Test]
+	public async Task ThrowingErrorHandler_OnLinux_ShouldIgnoreTheException()
+	{
+		CancellationToken cancellationToken = TestContext.Current!.Execution.CancellationToken;
+		MockFileSystem fileSystem = CreateFileSystem(SimulationMode.Linux);
+		string marker = Guid.NewGuid().ToString();
+		int errorCount = 0;
+		using ManualResetEventSlim errorRaised = new();
+		using RecordingTraceListener traceListener = new();
+		using IFileSystemWatcher fileSystemWatcher =
+			fileSystem.FileSystemWatcher.New(fileSystem.Directory.GetCurrentDirectory());
+		fileSystemWatcher.Created += (_, _) => throw new InvalidOperationException("thrown by the Created handler");
+		fileSystemWatcher.Error += (_, _) =>
+		{
+			Interlocked.Increment(ref errorCount);
+			// ReSharper disable once AccessToDisposedClosure
+			try
+			{
+				errorRaised.Set();
+			}
+			catch (ObjectDisposedException)
+			{
+				// Ignore any ObjectDisposedException
+			}
+
+			throw new InvalidOperationException(marker);
+		};
+		fileSystemWatcher.EnableRaisingEvents = true;
+
+		fileSystem.Directory.CreateDirectory("a");
+		await That(errorRaised.Wait(10000, cancellationToken)).IsTrue();
+		await That(await traceListener.WaitForMessage(marker, cancellationToken)).IsTrue()
+			.Because("the real watcher crashes the process before .NET 11, which the mock does not, so that a test "
+			         + "run is not aborted, but it writes the swallowed exception to the trace output");
+		await Task.Delay(100, cancellationToken);
+
+		await That(Volatile.Read(ref errorCount)).IsEqualTo(1)
+			.Because("the exception from the Error handler is not raised again");
+		await That(fileSystemWatcher.EnableRaisingEvents).IsTrue();
+	}
+
+	[Test]
 	[Arguments(WatchedDirectoryChange.DeleteRecursively, 3)]
 	[Arguments(WatchedDirectoryChange.DeleteRecursively, DefaultMaxMessages + 1)]
 	[Arguments(WatchedDirectoryChange.MoveContentOutAndDelete, 3)]
@@ -865,9 +956,6 @@ public sealed class FileSystemWatcherMockTests : IDisposable
 		return scenario;
 	}
 
-	/// <remarks>
-	///     Only on Linux, because on Windows and macOS a throwing handler crashes the process.
-	/// </remarks>
 	private static async Task RaiseEventInThrowingHandler(MockFileSystem fileSystem,
 		IFileSystemWatcher fileSystemWatcher)
 	{
@@ -1129,6 +1217,51 @@ public sealed class FileSystemWatcherMockTests : IDisposable
 			{
 				_names.Add(name);
 			}
+		}
+	}
+
+	/// <summary>
+	///     Records the trace output while it is registered. The listeners are global, so the tests look for their own
+	///     marker instead of expecting only their own messages.
+	/// </summary>
+	private sealed class RecordingTraceListener : TraceListener
+	{
+		private readonly ConcurrentQueue<string> _messages = new();
+
+		public RecordingTraceListener()
+		{
+			Trace.Listeners.Add(this);
+		}
+
+		public async Task<bool> WaitForMessage(string marker, CancellationToken cancellationToken)
+		{
+			Stopwatch stopwatch = Stopwatch.StartNew();
+			while (stopwatch.Elapsed < TimeSpan.FromSeconds(10))
+			{
+				if (_messages.Any(message => message.Contains(marker)))
+				{
+					return true;
+				}
+
+				await Task.Delay(10, cancellationToken);
+			}
+
+			return false;
+		}
+
+		/// <inheritdoc cref="TraceListener.Write(string)" />
+		public override void Write(string? message)
+			=> _messages.Enqueue(message ?? "");
+
+		/// <inheritdoc cref="TraceListener.WriteLine(string)" />
+		public override void WriteLine(string? message)
+			=> _messages.Enqueue(message ?? "");
+
+		/// <inheritdoc cref="TraceListener.Dispose(bool)" />
+		protected override void Dispose(bool disposing)
+		{
+			Trace.Listeners.Remove(this);
+			base.Dispose(disposing);
 		}
 	}
 
