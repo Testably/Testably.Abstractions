@@ -7,6 +7,7 @@
 
 	<ItemGroup>
 		<None Include="$(MSBuildThisFileDirectory)../../Docs/Nuget/Testing.md" Pack="true" PackagePath="/Docs/" Link="Docs\Testing.md" />
+		<None Include="$(MSBuildThisFileDirectory)../../THIRD-PARTY-NOTICES" Pack="true" PackagePath="/" Link="THIRD-PARTY-NOTICES" />
 	</ItemGroup>
 
 	<ItemGroup>
