@@ -324,7 +324,7 @@ internal class WindowsFileSystemWatcherMock : FileSystemWatcherMockBase
 		session.FullPath = queued.Location;
 		if (IsWatchedDirectoryRemoval(c, session.FullPath))
 		{
-			if (!StopsOnWatchedDirectoryRemoval(queued.FailsPendingRead, out Exception? error))
+			if (!StopsOnWatchedDirectoryRemoval(out Exception? error))
 			{
 				return;
 			}
@@ -335,7 +335,7 @@ internal class WindowsFileSystemWatcherMock : FileSystemWatcherMockBase
 				OnError(new ErrorEventArgs(error));
 			}
 
-			if (_fileSystem.Execute.IsNetFramework && queued.FailsPendingRead)
+			if (_fileSystem.Execute.IsNetFramework)
 			{
 				// .NET Framework disables the watcher only after the Error event, so this also
 				// stops a session that the Error handler started.
@@ -361,9 +361,7 @@ internal class WindowsFileSystemWatcherMock : FileSystemWatcherMockBase
 				return;
 			}
 
-			// The first change completes the pending read, so a removal after it only fails starting the next read.
-			bool failsPendingRead = session is { IsReadPending: true, ReadChanges: 0 };
-			QueuedChange change = new(changeDescription, location, removal, failsPendingRead);
+			QueuedChange change = new(changeDescription, location, removal);
 			if (removal != Removal.None)
 			{
 				session.PendingRemoval = change;
@@ -483,11 +481,11 @@ internal class WindowsFileSystemWatcherMock : FileSystemWatcherMockBase
 	///     The <paramref name="error" /> must be raised only after the session stopped, so that a restart from the
 	///     <see cref="FileSystemWatcherMockBase.Error" /> handler survives, like in the real watcher.
 	/// </remarks>
-	private bool StopsOnWatchedDirectoryRemoval(bool failsPendingRead, out Exception? error)
+	private bool StopsOnWatchedDirectoryRemoval(out Exception? error)
 	{
-		// Windows clears the flag when the removal fails the pending read, but keeps it when starting the next read
-		// fails; the .NET Framework clears it only after the Error event.
-		if (failsPendingRead && !_fileSystem.Execute.IsNetFramework)
+		// Windows keeps the flag when a busy handler delays the next read, which is a race that the mock does not
+		// model: it always clears the flag. The .NET Framework clears it only after the Error event.
+		if (!_fileSystem.Execute.IsNetFramework)
 		{
 			_enabled = false;
 		}
@@ -587,20 +585,13 @@ internal class WindowsFileSystemWatcherMock : FileSystemWatcherMockBase
 	private sealed class QueuedChange(
 		ChangeDescription change,
 		string location,
-		Removal removal,
-		bool failsPendingRead)
+		Removal removal)
 	{
 		public ChangeDescription Change { get; } = change;
 
 		public string Location { get; } = location;
 
 		public Removal Removal { get; } = removal;
-
-		/// <summary>
-		///     A read was pending without any change when the change happened, so a removal of the watched directory
-		///     fails it.
-		/// </summary>
-		public bool FailsPendingRead { get; } = failsPendingRead;
 	}
 
 	private sealed class WindowsSession(string fullPath, CancellationToken token) : Session(fullPath, token)

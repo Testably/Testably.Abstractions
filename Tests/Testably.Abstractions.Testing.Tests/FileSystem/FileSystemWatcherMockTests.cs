@@ -504,8 +504,8 @@ public sealed class FileSystemWatcherMockTests : IDisposable
 		await That(result.Errors[0]).IsExactly<Win32Exception>();
 		await That(result.Names).IsEqualTo(["blocking"])
 			.Because("the changes that waited for the next read are lost and the recreated directory is not watched");
-		await That(result.IsEnabled).IsTrue()
-			.Because("no read was pending, so starting the next read fails without clearing the flag");
+		await That(result.IsEnabled).IsFalse()
+			.Because("the mock always clears the flag, also where a busy handler keeps it on the real system");
 	}
 
 	[Test]

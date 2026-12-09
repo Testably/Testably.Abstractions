@@ -44,7 +44,57 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 
 		await That(recorder.Deleted.Wait(ExpectSuccess, CancellationToken)).IsTrue();
 		await That(recorder.Changes).Contains($"Deleted {fileName}");
-		await ThatTheWatchedDirectoryRemovalIsReported(fileSystemWatcher, recorder, fullPath, false);
+		// The real watcher keeps the flag while a handler blocks the next read, which the mock does not model.
+		bool isDisabled = FileSystem is MockFileSystem;
+		await ThatTheWatchedDirectoryRemovalIsReported(fileSystemWatcher, recorder, fullPath, isDisabled);
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task DeleteWatchedDirectory_Recursive_WhenHandlersKeepUp_ShouldReportContentAndDisable(string path,
+		string fileName)
+	{
+		Skip.IfNot(Test.RunsOnWindows, "Only Windows disables the watcher when the watched directory is deleted");
+		SkipIfBrittleTestsShouldBeSkipped();
+
+		FileSystem.Initialize().WithSubdirectory(path);
+		string fullPath = FileSystem.Path.GetFullPath(path);
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(fullPath, fileName), "foo");
+		using IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(fullPath);
+		using EventRecorder recorder = new(fileSystemWatcher);
+		fileSystemWatcher.EnableRaisingEvents = true;
+
+		FileSystem.Directory.Delete(fullPath, true);
+
+		await ThatTheWatchedDirectoryRemovalIsReported(fileSystemWatcher, recorder, fullPath, true);
+		await That(recorder.Changes).Contains($"Deleted {fileName}")
+			.Because("the content was read before the removal failed the pending read");
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task DeleteWatchedDirectory_Recursive_ThenRecreateAndEnable_ShouldWatchAgain(string path,
+		string fileName, string newFileName)
+	{
+		Skip.IfNot(Test.RunsOnWindows, "Only Windows disables the watcher when the watched directory is deleted");
+		SkipIfBrittleTestsShouldBeSkipped();
+
+		FileSystem.Initialize().WithSubdirectory(path);
+		string fullPath = FileSystem.Path.GetFullPath(path);
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(fullPath, fileName), "foo");
+		using IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(fullPath);
+		using EventRecorder recorder = new(fileSystemWatcher);
+		fileSystemWatcher.EnableRaisingEvents = true;
+		FileSystem.Directory.Delete(fullPath, true);
+		await ThatTheWatchedDirectoryRemovalIsReported(fileSystemWatcher, recorder, fullPath, true);
+
+		FileSystem.Directory.CreateDirectory(fullPath);
+		fileSystemWatcher.EnableRaisingEvents = true;
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(fullPath, newFileName), "foo");
+
+		await That(recorder.Created.Wait(ExpectSuccess, CancellationToken)).IsTrue()
+			.Because("enabling the watcher is enough to watch the recreated directory, as the removal disabled it");
+		await That(recorder.LastCreatedFullPath).IsEqualTo(FileSystem.Path.Combine(fullPath, newFileName));
 	}
 
 	[Test]
