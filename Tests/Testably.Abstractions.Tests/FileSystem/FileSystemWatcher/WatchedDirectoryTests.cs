@@ -48,6 +48,28 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 	}
 
 	[Test]
+	[AutoArguments]
+	public async Task DeleteWatchedDirectory_Recursive_WhenHandlersKeepUp_ShouldReportContentAndDisable(string path,
+		string fileName)
+	{
+		Skip.IfNot(Test.RunsOnWindows, "Only Windows disables the watcher when the watched directory is deleted");
+		SkipIfBrittleTestsShouldBeSkipped();
+
+		FileSystem.Initialize().WithSubdirectory(path);
+		string fullPath = FileSystem.Path.GetFullPath(path);
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(fullPath, fileName), "foo");
+		using IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(fullPath);
+		using EventRecorder recorder = new(fileSystemWatcher);
+		fileSystemWatcher.EnableRaisingEvents = true;
+
+		FileSystem.Directory.Delete(fullPath, true);
+
+		await ThatTheWatchedDirectoryRemovalIsReported(fileSystemWatcher, recorder, fullPath, true);
+		await That(recorder.Changes).Contains($"Deleted {fileName}")
+			.Because("the content was read before the removal failed the pending read");
+	}
+
+	[Test]
 	public async Task DeleteWatchedDirectory_RestartFromErrorHandler_ShouldWatchAgain()
 	{
 #if !FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
