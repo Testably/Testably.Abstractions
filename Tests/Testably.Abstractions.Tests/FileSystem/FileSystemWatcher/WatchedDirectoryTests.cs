@@ -72,6 +72,32 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 	}
 
 	[Test]
+	[AutoArguments]
+	public async Task DeleteWatchedDirectory_Recursive_ThenRecreateAndEnable_ShouldWatchAgain(string path,
+		string fileName, string newFileName)
+	{
+		Skip.IfNot(Test.RunsOnWindows, "Only Windows disables the watcher when the watched directory is deleted");
+		SkipIfBrittleTestsShouldBeSkipped();
+
+		FileSystem.Initialize().WithSubdirectory(path);
+		string fullPath = FileSystem.Path.GetFullPath(path);
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(fullPath, fileName), "foo");
+		using IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(fullPath);
+		using EventRecorder recorder = new(fileSystemWatcher);
+		fileSystemWatcher.EnableRaisingEvents = true;
+		FileSystem.Directory.Delete(fullPath, true);
+		await ThatTheWatchedDirectoryRemovalIsReported(fileSystemWatcher, recorder, fullPath, true);
+
+		FileSystem.Directory.CreateDirectory(fullPath);
+		fileSystemWatcher.EnableRaisingEvents = true;
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(fullPath, newFileName), "foo");
+
+		await That(recorder.Created.Wait(ExpectSuccess, CancellationToken)).IsTrue()
+			.Because("enabling the watcher is enough to watch the recreated directory, as the removal disabled it");
+		await That(recorder.LastCreatedFullPath).IsEqualTo(FileSystem.Path.Combine(fullPath, newFileName));
+	}
+
+	[Test]
 	public async Task DeleteWatchedDirectory_RestartFromErrorHandler_ShouldWatchAgain()
 	{
 #if !FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
