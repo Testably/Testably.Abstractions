@@ -269,7 +269,7 @@ internal abstract class FileSystemWatcherMockBase : Component, ISupportInitializ
 			if (((int)value & ~NOTIFY_FILTERS_VALID_MASK) != 0)
 			{
 				throw ExceptionFactory.InvalidEnumArgument(
-					nameof(value), (int)value, nameof(NotifyFilters)
+					_fileSystem.Execute, nameof(value), (int)value, typeof(NotifyFilters)
 				);
 			}
 
