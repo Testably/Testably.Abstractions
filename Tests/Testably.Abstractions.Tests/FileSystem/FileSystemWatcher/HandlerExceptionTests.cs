@@ -39,7 +39,7 @@ public class HandlerExceptionTests(FileSystemTestData testData) : FileSystemTest
 		FileSystem.File.WriteAllText("a.txt", "foo");
 
 		await That(errorRaised.Wait(ExpectSuccess, CancellationToken)).IsTrue();
-		Thread.Sleep(ExpectTimeout);
+		Thread.Sleep(EnsureTimeout);
 		await That(Volatile.Read(ref errorCount)).IsEqualTo(1)
 			.Because("the exception from the Error handler is not raised again and does not crash the process");
 		await That(fileSystemWatcher.EnableRaisingEvents).IsTrue();
@@ -83,7 +83,7 @@ public class HandlerExceptionTests(FileSystemTestData testData) : FileSystemTest
 		await That(fileSystemWatcher.EnableRaisingEvents).IsTrue();
 
 		FileSystem.File.WriteAllText("b.txt", "foo");
-		Thread.Sleep(ExpectTimeout);
+		Thread.Sleep(EnsureTimeout);
 
 		await That(Volatile.Read(ref createdCount)).IsEqualTo(1)
 			.Because("the watcher stopped watching after the handler threw");

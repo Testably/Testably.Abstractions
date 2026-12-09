@@ -42,7 +42,7 @@ public class EnableRaisingEventsTests(FileSystemTestData testData) : FileSystemT
 		fileSystemWatcher.EnableRaisingEvents = false;
 
 		FileSystem.Directory.Delete(path2);
-		await That(ms.Wait(ExpectTimeout, CancellationToken)).IsFalse();
+		await That(ms.Wait(EnsureTimeout, CancellationToken)).IsFalse();
 	}
 
 	[Test]
@@ -68,7 +68,7 @@ public class EnableRaisingEventsTests(FileSystemTestData testData) : FileSystemT
 
 		FileSystem.Directory.Delete(path);
 
-		await That(ms.Wait(ExpectTimeout, CancellationToken)).IsFalse();
+		await That(ms.Wait(EnsureTimeout, CancellationToken)).IsFalse();
 	}
 
 	[Test]
@@ -94,7 +94,7 @@ public class EnableRaisingEventsTests(FileSystemTestData testData) : FileSystemT
 		_ = Record.Exception(() => fileSystemWatcher.EnableRaisingEvents = true);
 		FileSystem.Directory.CreateDirectory(path);
 
-		await That(ms.Wait(ExpectTimeout, CancellationToken)).IsFalse()
+		await That(ms.Wait(EnsureTimeout, CancellationToken)).IsFalse()
 			.Because("a watcher without a path never watches anything");
 	}
 
@@ -397,7 +397,7 @@ public class EnableRaisingEventsTests(FileSystemTestData testData) : FileSystemT
 		FileSystem.Directory.CreateDirectory(path);
 		FileSystem.File.WriteAllText(FileSystem.Path.Combine(path, fileName), "foo");
 
-		await That(ms.Wait(ExpectTimeout, CancellationToken)).IsFalse()
+		await That(ms.Wait(EnsureTimeout, CancellationToken)).IsFalse()
 			.Because("the watcher could not watch the directory when it was started");
 	}
 

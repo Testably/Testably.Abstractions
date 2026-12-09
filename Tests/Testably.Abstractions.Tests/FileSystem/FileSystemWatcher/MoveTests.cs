@@ -51,7 +51,7 @@ public partial class MoveTests(FileSystemTestData testData) : FileSystemTestBase
 
 		await That(createdMs.Wait(ExpectSuccess, CancellationToken)).IsTrue();
 
-		await That(deletedMs.Wait(ExpectTimeout, CancellationToken)).IsFalse();
+		await That(deletedMs.Wait(EnsureTimeout, CancellationToken)).IsFalse();
 		await That(renamedMs.Wait(ExpectTimeout, CancellationToken)).IsFalse();
 
 		await That(createdBag).HasSingle().Which
@@ -123,7 +123,7 @@ public partial class MoveTests(FileSystemTestData testData) : FileSystemTestBase
 		await That(deletedMs.Wait(shouldInvokeDeleted ? ExpectSuccess : ExpectTimeout, CancellationToken))
 			.IsEqualTo(shouldInvokeDeleted);
 
-		await That(createdMs.Wait(ExpectTimeout, CancellationToken)).IsFalse();
+		await That(createdMs.Wait(EnsureTimeout, CancellationToken)).IsFalse();
 
 		await That(renamedMs.Wait(ExpectTimeout, CancellationToken)).IsFalse();
 
@@ -207,7 +207,7 @@ public partial class MoveTests(FileSystemTestData testData) : FileSystemTestBase
 		await That(renamedMs.Wait(shouldInvokeRenamed ? ExpectSuccess : ExpectTimeout, CancellationToken))
 			.IsEqualTo(shouldInvokeRenamed);
 
-		await That(deletedMs.Wait(ExpectTimeout, CancellationToken)).IsFalse();
+		await That(deletedMs.Wait(EnsureTimeout, CancellationToken)).IsFalse();
 
 		await That(createdMs.Wait(ExpectTimeout, CancellationToken)).IsFalse();
 

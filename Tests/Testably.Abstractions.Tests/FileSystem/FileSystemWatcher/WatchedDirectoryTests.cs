@@ -79,7 +79,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 
 		if (Test.IsNetFramework)
 		{
-			await That(recorder.Created.Wait(ExpectTimeout, CancellationToken)).IsFalse()
+			await That(recorder.Created.Wait(EnsureTimeout, CancellationToken)).IsFalse()
 				.Because(".NET Framework disables the watcher after the Error event");
 			await That(fileSystemWatcher.EnableRaisingEvents).IsFalse();
 			return;
@@ -109,7 +109,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 
 		FileSystem.Directory.CreateDirectory(watched);
 		FileSystem.File.WriteAllText(FileSystem.Path.Combine(watched, "a.txt"), "foo");
-		_ = recorder.Created.Wait(ExpectTimeout, CancellationToken);
+		_ = recorder.Created.Wait(EnsureTimeout, CancellationToken);
 
 		await That(recorder.Changes.Where(c => c.EndsWith(" "))).IsEmpty()
 			.Because("no platform reports the watched directory itself");
@@ -171,7 +171,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 		}
 		else
 		{
-			await That(recorder.Created.Wait(ExpectTimeout, CancellationToken)).IsFalse()
+			await That(recorder.Created.Wait(EnsureTimeout, CancellationToken)).IsFalse()
 				.Because("the watcher lost the deleted directory");
 		}
 	}
@@ -199,7 +199,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 		}
 		else
 		{
-			await That(recorder.Created.Wait(ExpectTimeout, CancellationToken)).IsFalse();
+			await That(recorder.Created.Wait(EnsureTimeout, CancellationToken)).IsFalse();
 		}
 
 		await That(fileSystemWatcher.Path).IsEqualTo(watched);
@@ -221,7 +221,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 
 		_ = MoveRepeatedly(watched, 1);
 
-		await That(recorder.Deleted.Wait(ExpectTimeout, CancellationToken)).IsFalse()
+		await That(recorder.Deleted.Wait(EnsureTimeout, CancellationToken)).IsFalse()
 			.Because("the content keeps its place relative to the moved directory");
 		// FSEvents on macOS may still report the creation of the content shortly before the watcher started.
 		await That(recorder.Changes.Where(c => !c.StartsWith("Created ") && !c.StartsWith("Changed "))).IsEmpty()
@@ -243,7 +243,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 			FileSystem.Path.Combine(watched, "moved"));
 
 		await That(recorder.Renamed.Wait(ExpectSuccess, CancellationToken)).IsTrue();
-		_ = recorder.Deleted.Wait(ExpectTimeout, CancellationToken);
+		_ = recorder.Deleted.Wait(EnsureTimeout, CancellationToken);
 		await That(recorder.Changes).Contains("Renamed sub -> moved");
 		// FSEvents on macOS may still report the creation of the content under its old location shortly before the
 		// watcher started, but nothing for the content under its new location.
@@ -278,7 +278,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 		}
 		else
 		{
-			await That(recorder.Created.Wait(ExpectTimeout, CancellationToken)).IsFalse();
+			await That(recorder.Created.Wait(EnsureTimeout, CancellationToken)).IsFalse();
 		}
 	}
 
@@ -301,7 +301,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 
 		await That(exception != null || recorder.Error.Wait(ExpectSuccess, CancellationToken)).IsTrue()
 			.Because("the watcher fails to start, because its path no longer exists");
-		await That(recorder.Created.Wait(ExpectTimeout, CancellationToken)).IsFalse()
+		await That(recorder.Created.Wait(EnsureTimeout, CancellationToken)).IsFalse()
 			.Because("the restart drops the moved directory");
 
 		FileSystem.Directory.CreateDirectory(watched);
@@ -399,7 +399,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 			await That(recorder.Error.Wait(ExpectSuccess, CancellationToken)).IsTrue();
 			await That(recorder.Exception).IsExactly<DirectoryNotFoundException>();
 #endif
-			await That(recorder.Created.Wait(ExpectTimeout, CancellationToken)).IsFalse();
+			await That(recorder.Created.Wait(EnsureTimeout, CancellationToken)).IsFalse();
 		}
 
 		FileSystem.Directory.CreateDirectory(watched);
@@ -417,7 +417,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 		}
 		else
 		{
-			await That(recorder.Created.Wait(ExpectTimeout, CancellationToken)).IsFalse();
+			await That(recorder.Created.Wait(EnsureTimeout, CancellationToken)).IsFalse();
 		}
 	}
 
@@ -455,8 +455,13 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 			await That(recorder.Error.Wait(ExpectSuccess, CancellationToken)).IsTrue();
 			await That(recorder.Exception).IsExactly<Win32Exception>();
 			await That(((Win32Exception)recorder.Exception!).NativeErrorCode).IsEqualTo(5);
-			await That(recorder.Exception!.Message)
-				.IsEqualTo(Test.IsNetFramework ? "Access is denied" : "Access is denied.");
+			if (FileSystem is MockFileSystem)
+			{
+				await That(recorder.Exception!.Message)
+					.IsEqualTo(Test.IsNetFramework ? "Access is denied" : "Access is denied.")
+					.Because("the mock reports the English message, while the real one is localized by the operating system");
+			}
+
 			if (isDisabledOnWindows)
 			{
 				await That(SpinWait.SpinUntil(() => !fileSystemWatcher.EnableRaisingEvents, ExpectSuccess)).IsTrue()
@@ -490,7 +495,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 				.IsEqualTo($"The directory being watched '{fullPath}' was deleted or moved.");
 		}
 #else
-		await That(recorder.Error.Wait(ExpectTimeout, CancellationToken)).IsFalse()
+		await That(recorder.Error.Wait(EnsureTimeout, CancellationToken)).IsFalse()
 			.Because("before .NET 11 Linux and macOS do not report the removed directory");
 #endif
 		await That(fileSystemWatcher.EnableRaisingEvents).IsTrue();

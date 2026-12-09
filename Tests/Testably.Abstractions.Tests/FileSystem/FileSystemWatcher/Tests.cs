@@ -273,7 +273,7 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 		FileSystem.Directory.CreateDirectory(path);
 
 		await That(fileSystemWatcher.EnableRaisingEvents).IsTrue();
-		await That(ms.Wait(ExpectTimeout, CancellationToken)).IsFalse()
+		await That(ms.Wait(EnsureTimeout, CancellationToken)).IsFalse()
 			.Because("EndInit only starts a watcher that has a path");
 
 		static void SetIgnoringDisposed(ManualResetEventSlim ms)
@@ -534,7 +534,7 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 			release.Set();
 		}
 
-		await That(created.Wait(ExpectTimeout, CancellationToken)).IsFalse();
+		await That(created.Wait(EnsureTimeout, CancellationToken)).IsFalse();
 	}
 
 	[Test]
@@ -621,7 +621,7 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 	/// </summary>
 	/// <remarks>
 	///     With a <paramref name="marker" />, the marker is created after the release and its event ends the wait.
-	///     Without one (the watcher no longer raises events), the wait ends after <see cref="ExpectTimeout" />.
+	///     Without one (the watcher no longer raises events), the wait ends after <see cref="EnsureTimeout" />.
 	/// </remarks>
 	private async Task<string[]> CreateWhileDeliveryIsBlocked(
 		string watched, string blockingName, string pendingName,
@@ -684,7 +684,7 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 		else
 		{
 			await That(blockingReturned.Wait(ExpectSuccess, CancellationToken)).IsTrue();
-			await That(pendingCreated.Wait(ExpectTimeout, CancellationToken)).IsFalse()
+			await That(pendingCreated.Wait(EnsureTimeout, CancellationToken)).IsFalse()
 				.Because("a stopped watcher that kept its queue would deliver the pending event right after the blocking handler returns");
 		}
 
