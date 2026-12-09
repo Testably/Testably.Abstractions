@@ -234,6 +234,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 18:00:35 2026 \u002B0100",
         "message": "ci: analyze the coverage of all unit test jobs in Sonar instead of running the tests again (#1285)"
+      },
+      {
+        "sha": "89e9939d06fb973116bfbb10fb695e6f6b4adcab",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 18:01:05 2026 \u002B0100",
+        "message": "fix(watcher): always clear EnableRaisingEvents on windows when the watched directory is deleted (#1284)"
       }
     ],
     "labels": [
@@ -275,7 +281,8 @@ window.BENCHMARK_DATA = {
       "d00aa728",
       "c5469dac",
       "4f35f19b",
-      "c37a4704"
+      "c37a4704",
+      "89e9939d"
     ],
     "datasets": [
       {
@@ -320,7 +327,8 @@ window.BENCHMARK_DATA = {
           16425.600317382814,
           31171.885819498697,
           20830.512243652345,
-          23854.869108072915
+          23854.869108072915,
+          21225.062312534876
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -367,6 +375,7 @@ window.BENCHMARK_DATA = {
           40857,
           40856,
           40856,
+          40857,
           40857,
           40857,
           40857,
@@ -423,7 +432,8 @@ window.BENCHMARK_DATA = {
           60648.37880765475,
           108145.95853969028,
           75122.0631998698,
-          72457.49675105169
+          72457.49675105169,
+          80726.38352748325
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -471,6 +481,7 @@ window.BENCHMARK_DATA = {
           170698,
           170697,
           170698,
+          170699,
           170699,
           170699,
           170699
@@ -721,6 +732,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 18:00:35 2026 \u002B0100",
         "message": "ci: analyze the coverage of all unit test jobs in Sonar instead of running the tests again (#1285)"
+      },
+      {
+        "sha": "89e9939d06fb973116bfbb10fb695e6f6b4adcab",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 18:01:05 2026 \u002B0100",
+        "message": "fix(watcher): always clear EnableRaisingEvents on windows when the watched directory is deleted (#1284)"
       }
     ],
     "labels": [
@@ -762,7 +779,8 @@ window.BENCHMARK_DATA = {
       "d00aa728",
       "c5469dac",
       "4f35f19b",
-      "c37a4704"
+      "c37a4704",
+      "89e9939d"
     ],
     "datasets": [
       {
@@ -807,7 +825,8 @@ window.BENCHMARK_DATA = {
           4420.180094401042,
           6260.997212727864,
           5835.788982684796,
-          3838.5808766682944
+          3838.5808766682944,
+          5292.649036114032
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -847,6 +866,7 @@ window.BENCHMARK_DATA = {
           4488,
           4488,
           4488,
+          4416,
           4416,
           4416,
           4416,
@@ -910,7 +930,8 @@ window.BENCHMARK_DATA = {
           3191.5999674479167,
           5979.595900315505,
           5705.751403808594,
-          4094.252206655649
+          4094.252206655649,
+          5244.188184465681
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -922,6 +943,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4024,
           4024,
           4024,
           4024,
@@ -1208,6 +1230,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 18:00:35 2026 \u002B0100",
         "message": "ci: analyze the coverage of all unit test jobs in Sonar instead of running the tests again (#1285)"
+      },
+      {
+        "sha": "89e9939d06fb973116bfbb10fb695e6f6b4adcab",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 18:01:05 2026 \u002B0100",
+        "message": "fix(watcher): always clear EnableRaisingEvents on windows when the watched directory is deleted (#1284)"
       }
     ],
     "labels": [
@@ -1249,7 +1277,8 @@ window.BENCHMARK_DATA = {
       "d00aa728",
       "c5469dac",
       "4f35f19b",
-      "c37a4704"
+      "c37a4704",
+      "89e9939d"
     ],
     "datasets": [
       {
@@ -1294,7 +1323,8 @@ window.BENCHMARK_DATA = {
           3179.715496826172,
           5690.2694620768225,
           5071.083988734654,
-          3634.5821533203125
+          3634.5821533203125,
+          4883.8848063151045
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1334,6 +1364,7 @@ window.BENCHMARK_DATA = {
           4040,
           4040,
           4040,
+          3968,
           3968,
           3968,
           3968,
@@ -1397,7 +1428,8 @@ window.BENCHMARK_DATA = {
           4939.267217000325,
           9494.884020996094,
           9361.49607195173,
-          6661.3665110270185
+          6661.3665110270185,
+          8660.424182128907
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1409,6 +1441,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4344,
           4344,
           4344,
           4344,
@@ -1695,6 +1728,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 18:00:35 2026 \u002B0100",
         "message": "ci: analyze the coverage of all unit test jobs in Sonar instead of running the tests again (#1285)"
+      },
+      {
+        "sha": "89e9939d06fb973116bfbb10fb695e6f6b4adcab",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 18:01:05 2026 \u002B0100",
+        "message": "fix(watcher): always clear EnableRaisingEvents on windows when the watched directory is deleted (#1284)"
       }
     ],
     "labels": [
@@ -1736,7 +1775,8 @@ window.BENCHMARK_DATA = {
       "d00aa728",
       "c5469dac",
       "4f35f19b",
-      "c37a4704"
+      "c37a4704",
+      "89e9939d"
     ],
     "datasets": [
       {
@@ -1781,7 +1821,8 @@ window.BENCHMARK_DATA = {
           681784.9594350961,
           688760.9626116072,
           648351.966936384,
-          662472.9308894231
+          662472.9308894231,
+          665850.5221354166
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1821,6 +1862,7 @@ window.BENCHMARK_DATA = {
           274697,
           274697,
           274697,
+          269873,
           269873,
           269873,
           269873,
@@ -1884,7 +1926,8 @@ window.BENCHMARK_DATA = {
           228237.5439453125,
           235992.12434895834,
           197263.334375,
-          228997.04567307694
+          228997.04567307694,
+          227738.97688802084
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1934,7 +1977,8 @@ window.BENCHMARK_DATA = {
           72111,
           72107,
           72114,
-          72113
+          72113,
+          72114
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2182,6 +2226,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 18:00:35 2026 \u002B0100",
         "message": "ci: analyze the coverage of all unit test jobs in Sonar instead of running the tests again (#1285)"
+      },
+      {
+        "sha": "89e9939d06fb973116bfbb10fb695e6f6b4adcab",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 18:01:05 2026 \u002B0100",
+        "message": "fix(watcher): always clear EnableRaisingEvents on windows when the watched directory is deleted (#1284)"
       }
     ],
     "labels": [
@@ -2223,7 +2273,8 @@ window.BENCHMARK_DATA = {
       "d00aa728",
       "c5469dac",
       "4f35f19b",
-      "c37a4704"
+      "c37a4704",
+      "89e9939d"
     ],
     "datasets": [
       {
@@ -2268,7 +2319,8 @@ window.BENCHMARK_DATA = {
           665148.6932091346,
           662747.951171875,
           637410.1479116586,
-          647871.7955729166
+          647871.7955729166,
+          651210.1762695312
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2318,7 +2370,8 @@ window.BENCHMARK_DATA = {
           218312,
           218314,
           218315,
-          218308
+          218308,
+          218312
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2371,7 +2424,8 @@ window.BENCHMARK_DATA = {
           469367.00179036456,
           489947.094921875,
           399427.09344951925,
-          470629.87086838944
+          470629.87086838944,
+          473133.5089285714
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2421,7 +2475,8 @@ window.BENCHMARK_DATA = {
           68469,
           68470,
           68474,
-          68474
+          68474,
+          68473
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2669,6 +2724,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 18:00:35 2026 \u002B0100",
         "message": "ci: analyze the coverage of all unit test jobs in Sonar instead of running the tests again (#1285)"
+      },
+      {
+        "sha": "89e9939d06fb973116bfbb10fb695e6f6b4adcab",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 18:01:05 2026 \u002B0100",
+        "message": "fix(watcher): always clear EnableRaisingEvents on windows when the watched directory is deleted (#1284)"
       }
     ],
     "labels": [
@@ -2710,7 +2771,8 @@ window.BENCHMARK_DATA = {
       "d00aa728",
       "c5469dac",
       "4f35f19b",
-      "c37a4704"
+      "c37a4704",
+      "89e9939d"
     ],
     "datasets": [
       {
@@ -2755,7 +2817,8 @@ window.BENCHMARK_DATA = {
           1135.4261365618024,
           909.922754423959,
           1263.057280222575,
-          1023.6745862960815
+          1023.6745862960815,
+          1440.2893867492676
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2793,6 +2856,7 @@ window.BENCHMARK_DATA = {
           6088,
           6088,
           6088,
+          5336,
           5336,
           5336,
           5336,
@@ -2858,7 +2922,8 @@ window.BENCHMARK_DATA = {
           3849.155289967855,
           3306.81734085083,
           4260.138439941406,
-          3902.1892355600994
+          3902.1892355600994,
+          3593.081111090524
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2870,6 +2935,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          8344,
           8344,
           8344,
           8344,
@@ -3126,6 +3192,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 18:00:35 2026 \u002B0100",
         "message": "ci: analyze the coverage of all unit test jobs in Sonar instead of running the tests again (#1285)"
+      },
+      {
+        "sha": "89e9939d06fb973116bfbb10fb695e6f6b4adcab",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 18:01:05 2026 \u002B0100",
+        "message": "fix(watcher): always clear EnableRaisingEvents on windows when the watched directory is deleted (#1284)"
       }
     ],
     "labels": [
@@ -3162,7 +3234,8 @@ window.BENCHMARK_DATA = {
       "d00aa728",
       "c5469dac",
       "4f35f19b",
-      "c37a4704"
+      "c37a4704",
+      "89e9939d"
     ],
     "datasets": [
       {
@@ -3202,7 +3275,8 @@ window.BENCHMARK_DATA = {
           45647.832068810094,
           62648.01618303572,
           43016.635704627406,
-          38767.093001302084
+          38767.093001302084,
+          36239.94711538462
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3237,6 +3311,7 @@ window.BENCHMARK_DATA = {
           206395,
           206395,
           206395,
+          206347,
           206347,
           206347,
           206347,
@@ -3295,7 +3370,8 @@ window.BENCHMARK_DATA = {
           93050.57732282366,
           124117.84807942709,
           129926.10260881696,
-          54052.19729817708
+          54052.19729817708,
+          75782.57981520433
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3340,7 +3416,8 @@ window.BENCHMARK_DATA = {
           334515,
           334514,
           334513,
-          334515
+          334515,
+          334514
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3558,6 +3635,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 18:00:35 2026 \u002B0100",
         "message": "ci: analyze the coverage of all unit test jobs in Sonar instead of running the tests again (#1285)"
+      },
+      {
+        "sha": "89e9939d06fb973116bfbb10fb695e6f6b4adcab",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 18:01:05 2026 \u002B0100",
+        "message": "fix(watcher): always clear EnableRaisingEvents on windows when the watched directory is deleted (#1284)"
       }
     ],
     "labels": [
@@ -3594,7 +3677,8 @@ window.BENCHMARK_DATA = {
       "d00aa728",
       "c5469dac",
       "4f35f19b",
-      "c37a4704"
+      "c37a4704",
+      "89e9939d"
     ],
     "datasets": [
       {
@@ -3634,7 +3718,8 @@ window.BENCHMARK_DATA = {
           1699.3801765441895,
           1873.095074244908,
           933.2261899312338,
-          1423.3900451660156
+          1423.3900451660156,
+          1139.779501108023
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3666,6 +3751,7 @@ window.BENCHMARK_DATA = {
           1720,
           1648,
           1648,
+          1552,
           1552,
           1552,
           1552,
@@ -3727,7 +3813,8 @@ window.BENCHMARK_DATA = {
           1899.2988962809245,
           1912.638178898738,
           1483.1951686314173,
-          1478.180170694987
+          1478.180170694987,
+          1768.5414087931315
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3739,6 +3826,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          2616,
           2616,
           2616,
           2616,
@@ -3990,6 +4078,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 18:00:35 2026 \u002B0100",
         "message": "ci: analyze the coverage of all unit test jobs in Sonar instead of running the tests again (#1285)"
+      },
+      {
+        "sha": "89e9939d06fb973116bfbb10fb695e6f6b4adcab",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 18:01:05 2026 \u002B0100",
+        "message": "fix(watcher): always clear EnableRaisingEvents on windows when the watched directory is deleted (#1284)"
       }
     ],
     "labels": [
@@ -4026,7 +4120,8 @@ window.BENCHMARK_DATA = {
       "d00aa728",
       "c5469dac",
       "4f35f19b",
-      "c37a4704"
+      "c37a4704",
+      "89e9939d"
     ],
     "datasets": [
       {
@@ -4066,7 +4161,8 @@ window.BENCHMARK_DATA = {
           9511.04261997768,
           6339.033056640625,
           7041.638899739583,
-          6264.261831430288
+          6264.261831430288,
+          9976.319791666667
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4111,7 +4207,8 @@ window.BENCHMARK_DATA = {
           4361,
           4314,
           4361,
-          4313
+          4313,
+          4361
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4159,7 +4256,8 @@ window.BENCHMARK_DATA = {
           7562.58447265625,
           9473.549874441964,
           7742.132893880208,
-          12444.276106770832
+          12444.276106770832,
+          8440.819655198316
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4204,7 +4302,8 @@ window.BENCHMARK_DATA = {
           16937,
           16937,
           16937,
-          16936
+          16936,
+          16937
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4422,6 +4521,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 18:00:35 2026 \u002B0100",
         "message": "ci: analyze the coverage of all unit test jobs in Sonar instead of running the tests again (#1285)"
+      },
+      {
+        "sha": "89e9939d06fb973116bfbb10fb695e6f6b4adcab",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 18:01:05 2026 \u002B0100",
+        "message": "fix(watcher): always clear EnableRaisingEvents on windows when the watched directory is deleted (#1284)"
       }
     ],
     "labels": [
@@ -4458,7 +4563,8 @@ window.BENCHMARK_DATA = {
       "d00aa728",
       "c5469dac",
       "4f35f19b",
-      "c37a4704"
+      "c37a4704",
+      "89e9939d"
     ],
     "datasets": [
       {
@@ -4498,7 +4604,8 @@ window.BENCHMARK_DATA = {
           96165.99589029948,
           113052.94458007812,
           94489.62981770834,
-          115284.39700520833
+          115284.39700520833,
+          92879.87528483073
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4537,6 +4644,7 @@ window.BENCHMARK_DATA = {
           198029,
           198028,
           198028,
+          198029,
           198029,
           198029,
           198029,
@@ -4591,7 +4699,8 @@ window.BENCHMARK_DATA = {
           66918.50791015624,
           75191.62112630208,
           62943.60509440104,
-          77347.81139322916
+          77347.81139322916,
+          78130.58902994792
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4630,6 +4739,7 @@ window.BENCHMARK_DATA = {
           418291,
           418291,
           418291,
+          418292,
           418292,
           418292,
           418292,
@@ -4854,6 +4964,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 18:00:35 2026 \u002B0100",
         "message": "ci: analyze the coverage of all unit test jobs in Sonar instead of running the tests again (#1285)"
+      },
+      {
+        "sha": "89e9939d06fb973116bfbb10fb695e6f6b4adcab",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 18:01:05 2026 \u002B0100",
+        "message": "fix(watcher): always clear EnableRaisingEvents on windows when the watched directory is deleted (#1284)"
       }
     ],
     "labels": [
@@ -4890,7 +5006,8 @@ window.BENCHMARK_DATA = {
       "d00aa728",
       "c5469dac",
       "4f35f19b",
-      "c37a4704"
+      "c37a4704",
+      "89e9939d"
     ],
     "datasets": [
       {
@@ -4930,7 +5047,8 @@ window.BENCHMARK_DATA = {
           33197.04087611607,
           21180.50625828334,
           19667.679857694187,
-          23616.68231670673
+          23616.68231670673,
+          23425.76810099284
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4963,6 +5081,7 @@ window.BENCHMARK_DATA = {
           45072,
           44192,
           44192,
+          43440,
           43440,
           43440,
           43440,
@@ -5023,7 +5142,8 @@ window.BENCHMARK_DATA = {
           30523.855224609375,
           26360.750113932292,
           25075.968275960287,
-          21905.891872151693
+          21905.891872151693,
+          22408.117583211264
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5035,6 +5155,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          49760,
           49760,
           49760,
           49760,
@@ -5286,6 +5407,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 18:00:35 2026 \u002B0100",
         "message": "ci: analyze the coverage of all unit test jobs in Sonar instead of running the tests again (#1285)"
+      },
+      {
+        "sha": "89e9939d06fb973116bfbb10fb695e6f6b4adcab",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 18:01:05 2026 \u002B0100",
+        "message": "fix(watcher): always clear EnableRaisingEvents on windows when the watched directory is deleted (#1284)"
       }
     ],
     "labels": [
@@ -5322,7 +5449,8 @@ window.BENCHMARK_DATA = {
       "d00aa728",
       "c5469dac",
       "4f35f19b",
-      "c37a4704"
+      "c37a4704",
+      "89e9939d"
     ],
     "datasets": [
       {
@@ -5362,7 +5490,8 @@ window.BENCHMARK_DATA = {
           252413.83297293526,
           169100.94982910156,
           164993.5578125,
-          189211.88255092077
+          189211.88255092077,
+          187731.49993024554
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5407,7 +5536,8 @@ window.BENCHMARK_DATA = {
           341034,
           341465,
           350897,
-          342089
+          342089,
+          342569
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5455,7 +5585,8 @@ window.BENCHMARK_DATA = {
           241035.1949811663,
           226854.14637169472,
           206669.30579427083,
-          169000.8314941406
+          169000.8314941406,
+          176704.39861653646
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5495,6 +5626,7 @@ window.BENCHMARK_DATA = {
           402209,
           402210,
           402210,
+          402209,
           402209,
           402209,
           402209,
@@ -5718,6 +5850,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 18:00:35 2026 \u002B0100",
         "message": "ci: analyze the coverage of all unit test jobs in Sonar instead of running the tests again (#1285)"
+      },
+      {
+        "sha": "89e9939d06fb973116bfbb10fb695e6f6b4adcab",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 18:01:05 2026 \u002B0100",
+        "message": "fix(watcher): always clear EnableRaisingEvents on windows when the watched directory is deleted (#1284)"
       }
     ],
     "labels": [
@@ -5754,7 +5892,8 @@ window.BENCHMARK_DATA = {
       "d00aa728",
       "c5469dac",
       "4f35f19b",
-      "c37a4704"
+      "c37a4704",
+      "89e9939d"
     ],
     "datasets": [
       {
@@ -5794,7 +5933,8 @@ window.BENCHMARK_DATA = {
           172152.3394252232,
           154961.46664663462,
           172499.11951622597,
-          151730.78369140625
+          151730.78369140625,
+          229273.95475260416
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5839,7 +5979,8 @@ window.BENCHMARK_DATA = {
           128265,
           128265,
           128284,
-          128265
+          128265,
+          128284
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5887,7 +6028,8 @@ window.BENCHMARK_DATA = {
           45512.163411458336,
           42814.24947916667,
           43991.852213541664,
-          60282.8125
+          60282.8125,
+          62761.405198317305
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5932,7 +6074,8 @@ window.BENCHMARK_DATA = {
           109177,
           109175,
           109177,
-          109176
+          109176,
+          109177
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
