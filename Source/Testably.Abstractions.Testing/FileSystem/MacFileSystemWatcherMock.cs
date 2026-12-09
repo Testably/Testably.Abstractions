@@ -191,19 +191,21 @@ internal sealed class MacFileSystemWatcherMock : FileSystemWatcherMockBase
 	{
 		ChangeDescription c = queued.Change;
 		session.FullPath = queued.Location;
-		if (IsWatchedDirectoryRemoval(c, session.FullPath))
-		{
-			// Before .NET 11, FSEvents watches the path, so the watcher sees the directory again when it is recreated.
+		if (queued.Removal == Removal.ParentMove
 #if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
-			StopSession(changeHandler, cancellationTokenSource);
-			OnError(new ErrorEventArgs(ExceptionFactory.WatchedDirectoryDeletedOrMoved(GetMacWatchedPath(session))));
+		    || IsWatchedDirectoryRemoval(c, session.FullPath)
 #endif
-		}
-		else if (queued.Removal == Removal.ParentMove)
+		   )
 		{
 			StopSession(changeHandler, cancellationTokenSource);
 			OnError(new ErrorEventArgs(ExceptionFactory.WatchedDirectoryDeletedOrMoved(GetMacWatchedPath(session))));
 		}
+#if !FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
+		else if (IsWatchedDirectoryRemoval(c, session.FullPath))
+		{
+			// FSEvents watches the path, so the watcher sees the directory again when it is recreated.
+		}
+#endif
 		else
 		{
 			NotifyChange(session, c);

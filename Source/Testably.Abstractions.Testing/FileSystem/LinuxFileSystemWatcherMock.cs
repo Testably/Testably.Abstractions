@@ -594,7 +594,7 @@ internal sealed class LinuxFileSystemWatcherMock : FileSystemWatcherMockBase
 			}
 
 			string normalized = GetNormalizedFullPath(changedPath);
-			watch = session.MovedOutDirectories.FirstOrDefault(movedOut
+			watch = session.MovedOutDirectories.Find(movedOut
 				=> normalized.Length > movedOut.Location.Length
 				   && IsSameOrBelow(normalized, movedOut.Location));
 			if (watch == null)

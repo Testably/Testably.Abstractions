@@ -467,7 +467,7 @@ internal abstract class FileSystemWatcherMockBase : Component, ISupportInitializ
 
 			// Block until an appropriate event arrives or until we timeout.
 			Debug.Assert(EnableRaisingEvents, "Expected EnableRaisingEvents to be true");
-			tcs.Task.Wait(timeout);
+			tcs.Task.Wait(timeout, CancellationToken.None);
 
 			// Reset the enabled state to what it was.
 			EnableRaisingEvents = wasEnabled;
@@ -482,6 +482,16 @@ internal abstract class FileSystemWatcherMockBase : Component, ISupportInitializ
 			? tcs.Task.Result
 			: WaitForChangedResultMock.TimedOutResult;
 	}
+
+#if FEATURE_FILESYSTEM_NET_7_OR_GREATER
+	/// <inheritdoc cref="IFileSystemWatcher.WaitForChanged(WatcherChangeTypes, TimeSpan)" />
+	public IWaitForChangedResult WaitForChanged(WatcherChangeTypes changeType, TimeSpan timeout)
+	{
+		using IDisposable registration = RegisterMethod(nameof(WaitForChanged), changeType, timeout);
+
+		return WaitForChanged(changeType, ToTimeoutMilliseconds(timeout));
+	}
+#endif
 
 	/// <summary>
 	///     Registers the handler for the <see cref="WaitForChanged(WatcherChangeTypes, int)" /> result based on what
@@ -579,16 +589,6 @@ internal abstract class FileSystemWatcherMockBase : Component, ISupportInitializ
 			Created -= fseh;
 		}
 	}
-
-#if FEATURE_FILESYSTEM_NET_7_OR_GREATER
-	/// <inheritdoc cref="IFileSystemWatcher.WaitForChanged(WatcherChangeTypes, TimeSpan)" />
-	public IWaitForChangedResult WaitForChanged(WatcherChangeTypes changeType, TimeSpan timeout)
-	{
-		using IDisposable registration = RegisterMethod(nameof(WaitForChanged), changeType, timeout);
-
-		return WaitForChanged(changeType, ToTimeoutMilliseconds(timeout));
-	}
-#endif
 
 	private void CheckPathValidity(string path)
 	{
