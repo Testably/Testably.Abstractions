@@ -75,6 +75,36 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 	}
 
 	[Test]
+	public async Task Dispose_AfterEnablingDisposedWatcher_ShouldOnlyKeepEnabledOnNetFramework()
+	{
+		FileSystem.Initialize();
+		IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(BasePath);
+		fileSystemWatcher.Dispose();
+		_ = Record.Exception(() => fileSystemWatcher.EnableRaisingEvents = true);
+
+		Exception? exception = Record.Exception(() => fileSystemWatcher.Dispose());
+
+		await That(exception).IsNull();
+		await That(fileSystemWatcher.EnableRaisingEvents).IsEqualTo(Test.IsNetFramework)
+			.Because(".NET Framework only clears the enabled flag of a running watcher");
+	}
+
+	[Test]
+	public async Task Dispose_DuringInitAfterEnablingDisposedWatcher_ShouldDisable()
+	{
+		FileSystem.Initialize();
+		IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(BasePath);
+		fileSystemWatcher.Dispose();
+		_ = Record.Exception(() => fileSystemWatcher.EnableRaisingEvents = true);
+		fileSystemWatcher.BeginInit();
+
+		fileSystemWatcher.Dispose();
+
+		await That(fileSystemWatcher.EnableRaisingEvents).IsFalse()
+			.Because(".NET Framework clears the enabled flag of a suspended watcher, even when it was disposed");
+	}
+
+	[Test]
 	public async Task Dispose_WhileEventsAreQueued_ShouldDropQueuedEvents()
 	{
 		const string blockingName = "first";
@@ -110,6 +140,33 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 	}
 
 	[Test]
+	public async Task EnableRaisingEvents_AfterDispose_ShouldOnlySetEnabledOnNetFramework()
+	{
+		FileSystem.Initialize();
+		IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(BasePath);
+		fileSystemWatcher.Dispose();
+
+		Exception? exception = Record.Exception(() => fileSystemWatcher.EnableRaisingEvents = true);
+
+		await That(exception).IsExactly<ObjectDisposedException>();
+		await That(fileSystemWatcher.EnableRaisingEvents).IsEqualTo(Test.IsNetFramework)
+			.Because(".NET Framework sets the enabled flag before it checks whether the watcher was disposed");
+	}
+
+	[Test]
+	public async Task EnableRaisingEvents_SetToFalseAfterEnablingDisposedWatcher_ShouldDisable()
+	{
+		FileSystem.Initialize();
+		IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(BasePath);
+		fileSystemWatcher.Dispose();
+		_ = Record.Exception(() => fileSystemWatcher.EnableRaisingEvents = true);
+
+		fileSystemWatcher.EnableRaisingEvents = false;
+
+		await That(fileSystemWatcher.EnableRaisingEvents).IsFalse();
+	}
+
+	[Test]
 	public async Task EnableRaisingEvents_WhenDisabledWhileEventsAreQueued_ShouldDropQueuedEvents()
 	{
 		const string blockingName = "first";
@@ -141,6 +198,31 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 			(watched, markerName));
 
 		await That(names).IsEqualTo([blockingName, pendingName, markerName]);
+	}
+
+	[Test]
+	public async Task EndInit_AfterDisposeAndEnablingDuringInit_ShouldOnlyThrowOnNetFramework()
+	{
+		FileSystem.Initialize();
+		using IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(BasePath);
+		fileSystemWatcher.Dispose();
+		fileSystemWatcher.BeginInit();
+		fileSystemWatcher.EnableRaisingEvents = true;
+
+		Exception? exception = Record.Exception(() => fileSystemWatcher.EndInit());
+
+		if (Test.IsNetFramework)
+		{
+			await That(exception).IsExactly<ObjectDisposedException>()
+				.Because(".NET Framework checks whether the watcher was disposed on every start");
+		}
+		else
+		{
+			await That(exception).IsNull()
+				.Because(".NET only checks whether the watcher was disposed when EnableRaisingEvents starts it");
+		}
+
+		await That(fileSystemWatcher.EnableRaisingEvents).IsTrue();
 	}
 
 	[Test]
@@ -556,6 +638,57 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 	}
 
 	[Test]
+	[Arguments(nameof(IFileSystemWatcher.Path))]
+	[Arguments(nameof(IFileSystemWatcher.IncludeSubdirectories))]
+	[Arguments(nameof(IFileSystemWatcher.NotifyFilter))]
+	[Arguments(nameof(IFileSystemWatcher.InternalBufferSize))]
+	[Arguments(nameof(IFileSystemWatcher.EndInit))]
+	public async Task Restart_AfterEnablingDisposedWatcher_ShouldOnlyThrowOnNetFramework(string member)
+	{
+		FileSystem.Initialize();
+		string other = FileSystem.Path.Combine(BasePath, "other");
+		FileSystem.Directory.CreateDirectory(other);
+		IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(BasePath);
+		fileSystemWatcher.Dispose();
+		_ = Record.Exception(() => fileSystemWatcher.EnableRaisingEvents = true);
+
+		Exception? exception = Record.Exception(() =>
+		{
+			switch (member)
+			{
+				case nameof(IFileSystemWatcher.Path):
+					fileSystemWatcher.Path = other;
+					break;
+				case nameof(IFileSystemWatcher.IncludeSubdirectories):
+					fileSystemWatcher.IncludeSubdirectories = true;
+					break;
+				case nameof(IFileSystemWatcher.NotifyFilter):
+					fileSystemWatcher.NotifyFilter = NotifyFilters.Size;
+					break;
+				case nameof(IFileSystemWatcher.InternalBufferSize):
+					fileSystemWatcher.InternalBufferSize = 8000;
+					break;
+				default:
+					fileSystemWatcher.EndInit();
+					break;
+			}
+		});
+
+		if (Test.IsNetFramework)
+		{
+			await That(exception).IsExactly<ObjectDisposedException>()
+				.Because("the enabled .NET Framework watcher tries to start again");
+			await That(fileSystemWatcher.EnableRaisingEvents).IsTrue();
+		}
+		else
+		{
+			await That(exception).IsNull()
+				.Because("the .NET watcher stayed disabled, so nothing starts it again");
+			await That(fileSystemWatcher.EnableRaisingEvents).IsFalse();
+		}
+	}
+
+	[Test]
 	public async Task Site_ShouldBeInitializedWithNull()
 	{
 		FileSystem.Initialize();
@@ -612,6 +745,47 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 		fileSystemWatcher.SynchronizingObject = synchronizingObject;
 
 		await That(fileSystemWatcher.SynchronizingObject).IsEqualTo(synchronizingObject);
+	}
+
+	[Test]
+	public async Task WaitForChanged_AfterDispose_ShouldThrowAndOnlySetEnabledOnNetFramework()
+	{
+		FileSystem.Initialize();
+		IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(BasePath);
+		fileSystemWatcher.Dispose();
+
+		Exception? exception = Record.Exception(() =>
+			fileSystemWatcher.WaitForChanged(WatcherChangeTypes.All, 10));
+
+		await That(exception).IsExactly<ObjectDisposedException>()
+			.Because("WaitForChanged enables the disabled watcher");
+		await That(fileSystemWatcher.EnableRaisingEvents).IsEqualTo(Test.IsNetFramework)
+			.Because(".NET Framework sets the enabled flag before it checks whether the watcher was disposed");
+	}
+
+	[Test]
+	public async Task WaitForChanged_AfterEnablingDisposedWatcher_ShouldOnlyThrowOnNet()
+	{
+		FileSystem.Initialize();
+		IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(BasePath);
+		fileSystemWatcher.Dispose();
+		_ = Record.Exception(() => fileSystemWatcher.EnableRaisingEvents = true);
+		IWaitForChangedResult? result = null;
+
+		Exception? exception = Record.Exception(() =>
+			result = fileSystemWatcher.WaitForChanged(WatcherChangeTypes.All, 10));
+
+		if (Test.IsNetFramework)
+		{
+			await That(exception).IsNull()
+				.Because("the .NET Framework watcher is already enabled, so WaitForChanged does not start it");
+			await That(result?.TimedOut).IsTrue();
+		}
+		else
+		{
+			await That(exception).IsExactly<ObjectDisposedException>()
+				.Because("the .NET watcher stayed disabled, so WaitForChanged tries to start it");
+		}
 	}
 
 	/// <summary>
