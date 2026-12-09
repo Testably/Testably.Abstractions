@@ -422,7 +422,15 @@ internal abstract class FileSystemWatcherMockBase : Component, ISupportInitializ
 		// Start listening to events if _enabled was set to true at some point.
 		if (_directory.Length != 0 && _enabled)
 		{
-			StartRaisingEvents();
+			// Only .NET Framework checks whether the watcher was disposed when EndInit starts it.
+			if (_fileSystem.Execute.IsNetFramework)
+			{
+				StartRaisingEventsIfNotDisposed();
+			}
+			else
+			{
+				StartRaisingEvents();
+			}
 		}
 	}
 
@@ -476,7 +484,11 @@ internal abstract class FileSystemWatcherMockBase : Component, ISupportInitializ
 			{
 				//Stop raising events cleans up managed and
 				//unmanaged resources.
-				StopRaisingEvents();
+				// .NET Framework keeps the enabled flag of a disposed watcher, which can never be running again.
+				if (!_fileSystem.Execute.IsNetFramework || !_disposed || IsSuspended())
+				{
+					StopRaisingEvents();
+				}
 
 				// Clean up managed resources
 				_onChangedHandler = null;
@@ -690,6 +702,12 @@ internal abstract class FileSystemWatcherMockBase : Component, ISupportInitializ
 		//Cannot allocate the directoryHandle and the readBuffer if the object has been disposed; finalization has been suppressed.
 		if (_disposed)
 		{
+			if (_fileSystem.Execute.IsNetFramework)
+			{
+				// .NET Framework sets the enabled flag before it fails to start.
+				_enabled = true;
+			}
+
 			throw ExceptionFactory.ObjectDisposed(this);
 		}
 
