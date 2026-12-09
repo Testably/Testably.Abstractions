@@ -69,9 +69,9 @@ Locally, a failing API test also opens a diff tool through `aweXpect.Snapshots.D
 | `Compile` | Restore, calculate the Core and main versions with GitVersion (`core/v` tag prefix for Core) and build the projects of the current `BuildScope` |
 | `ApiChecks` | Run the API test projects of the current `BuildScope` |
 | `UnitTests` | Run the six unit test projects for every target framework (`net48` only on Windows) with TRX and Cobertura output; retried once on failure |
-| `CodeCoverage` | `UnitTests` plus an OpenCover report via ReportGenerator |
+| `CodeCoverage` | `UnitTests` plus a coverage report for Sonar via ReportGenerator. It exports the Cobertura reports with paths relative to the repository to `TestResults/Coverage` and merges the reports that other jobs exported from `ImportedCoverage/` (test results in that folder are taken over as well) |
 | `AotSmokeTests` | Run `Tests/Aot/Testably.Abstractions.AotCompatibility.TestApp` for each of its target frameworks, then publish it with Native AOT for the current platform and run it again; trim and AOT warnings fail the publish. On Windows the native linker needs the Visual Studio C++ build tools and `vswhere.exe` on the `PATH` |
-| `CodeAnalysis` | SonarCloud begin/end around `Compile` and `CodeCoverage`; needs `SonarToken` |
+| `CodeAnalysis` | SonarCloud begin/end around `Compile` and `CodeCoverage`; needs `SonarToken`. CI runs it with `--skip DotNetUnitTests` after the unit test jobs, so it does not repeat the tests and analyzes the merged coverage of Ubuntu, Windows (including .NET Framework) and macOS |
 | `Pack` | Collect the packages into `Artifacts/Packages/Core` and `Artifacts/Packages/Main` |
 | `MutationTestsWindows`, `MutationTestsLinux`, `MutationTests` | Stryker.NET mutation tests (see below) |
 | `MutationTestsDashboard`, `MutationTestsComment` | Upload the mutation reports to the Stryker dashboard and post or update the mutation summary on the pull request (`ci-analysis.yml`, currently disabled) |
@@ -100,7 +100,7 @@ The targets install `dotnet-stryker` (version pinned by the `PackageDownload` in
 
 | Workflow | Trigger | Jobs |
 |---|---|---|
-| `ci.yml` | Pull requests to `main` | Unit tests (`CodeCoverage`) and `AotSmokeTests` on Ubuntu, Windows and macOS, `ApiChecks`, SonarCloud (same-repo PRs only), test result publishing; mutation jobs disabled |
+| `ci.yml` | Pull requests to `main` | Unit tests (`CodeCoverage`) and `AotSmokeTests` on Ubuntu, Windows and macOS, `ApiChecks`, SonarCloud (same-repo PRs only, after the unit tests, with their merged coverage), test result publishing; mutation jobs disabled |
 | `build.yml` | Push to `main`, `v*` and `core/v*` tags | The same checks plus `Pack`; a `core/v*` tag pushes `Artifacts/Packages/Core`, a `v*` tag pushes `Artifacts/Packages/Main` to nuget.org via trusted publishing and creates a GitHub release for non-prerelease tags |
 | `ci-analysis.yml` | Completion of `ci.yml` | Uploads the mutation reports and comments on the pull request; currently disabled together with the mutation jobs |
 | `notify-docs-site.yml` | Push to `main` touching `Docs/pages/docs/**` | Dispatches a rebuild of the docs site |

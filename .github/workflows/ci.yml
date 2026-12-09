@@ -44,6 +44,15 @@ jobs:
                     path: |
                         ./Artifacts/*
                         ./TestResults/*.trx
+            -   name: Upload coverage
+                # The static code analysis merges the coverage of every operating system instead of running the tests again.
+                # It reports the test results of one of them, so that each test counts once.
+                uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+                with:
+                    name: ${{ runner.os }}-coverage
+                    path: |
+                        ./TestResults/Coverage/*.cobertura.xml
+                        ${{ runner.os == 'Linux' && './TestResults/*.trx' || '' }}
 
     aot-smoke-tests:
         name: "AOT smoke tests"
@@ -202,6 +211,7 @@ jobs:
 
     static-code-analysis:
         name: "Static code analysis"
+        needs: [ unit-tests ]
         if: ${{ github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.event.pull_request.base.repo.full_name }}
         runs-on: ubuntu-latest
         env:
@@ -221,8 +231,13 @@ jobs:
                         9.0.x
                         10.0.x
                     global-json-file: global.json
+            -   name: Download the coverage of the unit tests
+                uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+                with:
+                    pattern: "*-coverage"
+                    path: ImportedCoverage
             -   name: Run sonarcloud analysis
-                run: ./build.sh CodeAnalysis
+                run: ./build.sh CodeAnalysis --skip DotNetUnitTests
     
     publish-test-results:
         name: "Publish Tests Results"

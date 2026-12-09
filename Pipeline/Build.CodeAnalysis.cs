@@ -12,6 +12,7 @@ partial class Build
 	Target CodeAnalysisBegin => _ => _
 		.Unlisted()
 		.Before(Compile)
+		.Before(CompileTests)
 		.Before(CodeCoverage)
 		.OnlyWhenDynamic(() => BuildScope == BuildScope.Default)
 		.Executes(() =>
@@ -30,6 +31,7 @@ partial class Build
 	Target CodeAnalysisEnd => _ => _
 		.Unlisted()
 		.DependsOn(Compile)
+		.DependsOn(CompileTests)
 		.DependsOn(CodeCoverage)
 		.OnlyWhenDynamic(() => IsServerBuild && BuildScope == BuildScope.Default)
 		.Executes(() =>
