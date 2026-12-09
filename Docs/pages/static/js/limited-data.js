@@ -210,6 +210,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 14:27:34 2026 \u002B0100",
         "message": "chore: add the third-party notice for the watcher mock and document its behavior changes (#1281)"
+      },
+      {
+        "sha": "d00aa7285945e99feba5d991a96f5ae90f97b7c8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 15:10:28 2026 \u002B0100",
+        "message": "fix: throw InvalidEnumArgumentException for an invalid NotifyFilter on .NET Framework (#1280)"
       }
     ],
     "labels": [
@@ -247,7 +253,8 @@ window.BENCHMARK_DATA = {
       "86f0a2a5",
       "6fbaada2",
       "435c5fb9",
-      "f3268d8e"
+      "f3268d8e",
+      "d00aa728"
     ],
     "datasets": [
       {
@@ -288,7 +295,8 @@ window.BENCHMARK_DATA = {
           19961.59051106771,
           19794.583349609376,
           20281.337506975447,
-          18525.420961507163
+          18525.420961507163,
+          16425.600317382814
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -334,7 +342,8 @@ window.BENCHMARK_DATA = {
           40857,
           40857,
           40856,
-          40856
+          40856,
+          40857
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -383,7 +392,8 @@ window.BENCHMARK_DATA = {
           71528.10960036058,
           74096.07934570312,
           87214.48786808894,
-          80764.27512770433
+          80764.27512770433,
+          60648.37880765475
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -429,7 +439,8 @@ window.BENCHMARK_DATA = {
           170699,
           170699,
           170698,
-          170697
+          170697,
+          170698
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -653,6 +664,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 14:27:34 2026 \u002B0100",
         "message": "chore: add the third-party notice for the watcher mock and document its behavior changes (#1281)"
+      },
+      {
+        "sha": "d00aa7285945e99feba5d991a96f5ae90f97b7c8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 15:10:28 2026 \u002B0100",
+        "message": "fix: throw InvalidEnumArgumentException for an invalid NotifyFilter on .NET Framework (#1280)"
       }
     ],
     "labels": [
@@ -690,7 +707,8 @@ window.BENCHMARK_DATA = {
       "86f0a2a5",
       "6fbaada2",
       "435c5fb9",
-      "f3268d8e"
+      "f3268d8e",
+      "d00aa728"
     ],
     "datasets": [
       {
@@ -731,7 +749,8 @@ window.BENCHMARK_DATA = {
           6160.314561110276,
           5878.6915611853965,
           3775.417251586914,
-          5137.911722819011
+          5137.911722819011,
+          4420.180094401042
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -771,6 +790,7 @@ window.BENCHMARK_DATA = {
           4488,
           4488,
           4488,
+          4416,
           4416,
           4416,
           4416,
@@ -826,7 +846,8 @@ window.BENCHMARK_DATA = {
           6039.352900578426,
           5973.83212515024,
           4076.599499511719,
-          4118.306648763021
+          4118.306648763021,
+          3191.5999674479167
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -838,6 +859,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4024,
           4024,
           4024,
           4024,
@@ -1096,6 +1118,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 14:27:34 2026 \u002B0100",
         "message": "chore: add the third-party notice for the watcher mock and document its behavior changes (#1281)"
+      },
+      {
+        "sha": "d00aa7285945e99feba5d991a96f5ae90f97b7c8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 15:10:28 2026 \u002B0100",
+        "message": "fix: throw InvalidEnumArgumentException for an invalid NotifyFilter on .NET Framework (#1280)"
       }
     ],
     "labels": [
@@ -1133,7 +1161,8 @@ window.BENCHMARK_DATA = {
       "86f0a2a5",
       "6fbaada2",
       "435c5fb9",
-      "f3268d8e"
+      "f3268d8e",
+      "d00aa728"
     ],
     "datasets": [
       {
@@ -1174,7 +1203,8 @@ window.BENCHMARK_DATA = {
           5623.934186662947,
           5193.496483435998,
           3456.7950388590493,
-          3836.0806884765625
+          3836.0806884765625,
+          3179.715496826172
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1214,6 +1244,7 @@ window.BENCHMARK_DATA = {
           4040,
           4040,
           4040,
+          3968,
           3968,
           3968,
           3968,
@@ -1269,7 +1300,8 @@ window.BENCHMARK_DATA = {
           9609.340118408203,
           9680.224524864783,
           6672.037061418806,
-          6610.573976956881
+          6610.573976956881,
+          4939.267217000325
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1281,6 +1313,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4344,
           4344,
           4344,
           4344,
@@ -1539,6 +1572,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 14:27:34 2026 \u002B0100",
         "message": "chore: add the third-party notice for the watcher mock and document its behavior changes (#1281)"
+      },
+      {
+        "sha": "d00aa7285945e99feba5d991a96f5ae90f97b7c8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 15:10:28 2026 \u002B0100",
+        "message": "fix: throw InvalidEnumArgumentException for an invalid NotifyFilter on .NET Framework (#1280)"
       }
     ],
     "labels": [
@@ -1576,7 +1615,8 @@ window.BENCHMARK_DATA = {
       "86f0a2a5",
       "6fbaada2",
       "435c5fb9",
-      "f3268d8e"
+      "f3268d8e",
+      "d00aa728"
     ],
     "datasets": [
       {
@@ -1617,7 +1657,8 @@ window.BENCHMARK_DATA = {
           739993.2259765625,
           820592.3667689732,
           873775.8362379808,
-          675380.287109375
+          675380.287109375,
+          681784.9594350961
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1657,6 +1698,7 @@ window.BENCHMARK_DATA = {
           274697,
           274697,
           274697,
+          269873,
           269873,
           269873,
           269873,
@@ -1712,7 +1754,8 @@ window.BENCHMARK_DATA = {
           217695.52413504463,
           247963.8032924107,
           323044.5936104911,
-          231284.94186197917
+          231284.94186197917,
+          228237.5439453125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1758,7 +1801,8 @@ window.BENCHMARK_DATA = {
           72114,
           72113,
           72111,
-          72114
+          72114,
+          72111
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1982,6 +2026,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 14:27:34 2026 \u002B0100",
         "message": "chore: add the third-party notice for the watcher mock and document its behavior changes (#1281)"
+      },
+      {
+        "sha": "d00aa7285945e99feba5d991a96f5ae90f97b7c8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 15:10:28 2026 \u002B0100",
+        "message": "fix: throw InvalidEnumArgumentException for an invalid NotifyFilter on .NET Framework (#1280)"
       }
     ],
     "labels": [
@@ -2019,7 +2069,8 @@ window.BENCHMARK_DATA = {
       "86f0a2a5",
       "6fbaada2",
       "435c5fb9",
-      "f3268d8e"
+      "f3268d8e",
+      "d00aa728"
     ],
     "datasets": [
       {
@@ -2060,7 +2111,8 @@ window.BENCHMARK_DATA = {
           734124.2956194197,
           806569.6564127604,
           845003.3722098215,
-          643433.6259765625
+          643433.6259765625,
+          665148.6932091346
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2106,7 +2158,8 @@ window.BENCHMARK_DATA = {
           218314,
           218311,
           218314,
-          218315
+          218315,
+          218312
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2155,7 +2208,8 @@ window.BENCHMARK_DATA = {
           456603.2078683036,
           513029.86983816966,
           660147.5825892857,
-          483947.96663411456
+          483947.96663411456,
+          469367.00179036456
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2201,7 +2255,8 @@ window.BENCHMARK_DATA = {
           68471,
           68473,
           68473,
-          68473
+          68473,
+          68469
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2425,6 +2480,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 14:27:34 2026 \u002B0100",
         "message": "chore: add the third-party notice for the watcher mock and document its behavior changes (#1281)"
+      },
+      {
+        "sha": "d00aa7285945e99feba5d991a96f5ae90f97b7c8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 15:10:28 2026 \u002B0100",
+        "message": "fix: throw InvalidEnumArgumentException for an invalid NotifyFilter on .NET Framework (#1280)"
       }
     ],
     "labels": [
@@ -2462,7 +2523,8 @@ window.BENCHMARK_DATA = {
       "86f0a2a5",
       "6fbaada2",
       "435c5fb9",
-      "f3268d8e"
+      "f3268d8e",
+      "d00aa728"
     ],
     "datasets": [
       {
@@ -2503,7 +2565,8 @@ window.BENCHMARK_DATA = {
           1454.132357788086,
           2102.0541422526044,
           1505.9604268391927,
-          1970.0361281803675
+          1970.0361281803675,
+          1135.4261365618024
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2541,6 +2604,7 @@ window.BENCHMARK_DATA = {
           6088,
           6088,
           6088,
+          5336,
           5336,
           5336,
           5336,
@@ -2598,7 +2662,8 @@ window.BENCHMARK_DATA = {
           5134.103132629394,
           5143.260781606038,
           4758.292295309214,
-          4859.1453241984045
+          4859.1453241984045,
+          3849.155289967855
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2610,6 +2675,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          8344,
           8344,
           8344,
           8344,
@@ -2838,6 +2904,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 14:27:34 2026 \u002B0100",
         "message": "chore: add the third-party notice for the watcher mock and document its behavior changes (#1281)"
+      },
+      {
+        "sha": "d00aa7285945e99feba5d991a96f5ae90f97b7c8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 15:10:28 2026 \u002B0100",
+        "message": "fix: throw InvalidEnumArgumentException for an invalid NotifyFilter on .NET Framework (#1280)"
       }
     ],
     "labels": [
@@ -2870,7 +2942,8 @@ window.BENCHMARK_DATA = {
       "86f0a2a5",
       "6fbaada2",
       "435c5fb9",
-      "f3268d8e"
+      "f3268d8e",
+      "d00aa728"
     ],
     "datasets": [
       {
@@ -2906,7 +2979,8 @@ window.BENCHMARK_DATA = {
           52846.03486328125,
           46457.30092075893,
           45834.769810267855,
-          35574.38828125
+          35574.38828125,
+          45647.832068810094
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2941,6 +3015,7 @@ window.BENCHMARK_DATA = {
           206395,
           206395,
           206395,
+          206347,
           206347,
           206347,
           206347,
@@ -2991,7 +3066,8 @@ window.BENCHMARK_DATA = {
           80565.939453125,
           90651.83231608073,
           93731.65380859375,
-          63387.279541015625
+          63387.279541015625,
+          93050.57732282366
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3028,6 +3104,7 @@ window.BENCHMARK_DATA = {
           334514,
           334515,
           334514,
+          334515,
           334515,
           334515,
           334515,
@@ -3226,6 +3303,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 14:27:34 2026 \u002B0100",
         "message": "chore: add the third-party notice for the watcher mock and document its behavior changes (#1281)"
+      },
+      {
+        "sha": "d00aa7285945e99feba5d991a96f5ae90f97b7c8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 15:10:28 2026 \u002B0100",
+        "message": "fix: throw InvalidEnumArgumentException for an invalid NotifyFilter on .NET Framework (#1280)"
       }
     ],
     "labels": [
@@ -3258,7 +3341,8 @@ window.BENCHMARK_DATA = {
       "86f0a2a5",
       "6fbaada2",
       "435c5fb9",
-      "f3268d8e"
+      "f3268d8e",
+      "d00aa728"
     ],
     "datasets": [
       {
@@ -3294,7 +3378,8 @@ window.BENCHMARK_DATA = {
           1299.849447983962,
           1950.9876305716377,
           1495.651324971517,
-          1504.0183486938477
+          1504.0183486938477,
+          1699.3801765441895
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3326,6 +3411,7 @@ window.BENCHMARK_DATA = {
           1720,
           1648,
           1648,
+          1552,
           1552,
           1552,
           1552,
@@ -3379,7 +3465,8 @@ window.BENCHMARK_DATA = {
           1412.6779556274414,
           1792.7640715378982,
           1529.3309778849284,
-          1487.1026910635142
+          1487.1026910635142,
+          1899.2988962809245
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3391,6 +3478,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          2616,
           2616,
           2616,
           2616,
@@ -3614,6 +3702,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 14:27:34 2026 \u002B0100",
         "message": "chore: add the third-party notice for the watcher mock and document its behavior changes (#1281)"
+      },
+      {
+        "sha": "d00aa7285945e99feba5d991a96f5ae90f97b7c8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 15:10:28 2026 \u002B0100",
+        "message": "fix: throw InvalidEnumArgumentException for an invalid NotifyFilter on .NET Framework (#1280)"
       }
     ],
     "labels": [
@@ -3646,7 +3740,8 @@ window.BENCHMARK_DATA = {
       "86f0a2a5",
       "6fbaada2",
       "435c5fb9",
-      "f3268d8e"
+      "f3268d8e",
+      "d00aa728"
     ],
     "datasets": [
       {
@@ -3682,7 +3777,8 @@ window.BENCHMARK_DATA = {
           3132.224295479911,
           8843.37607421875,
           11439.319205729167,
-          8953.845441545758
+          8953.845441545758,
+          9511.04261997768
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3717,6 +3813,7 @@ window.BENCHMARK_DATA = {
           4409,
           4409,
           4409,
+          4361,
           4361,
           4361,
           4361,
@@ -3767,7 +3864,8 @@ window.BENCHMARK_DATA = {
           9152.203515625,
           8882.281575520834,
           9397.409877232143,
-          6970.53359375
+          6970.53359375,
+          7562.58447265625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3808,7 +3906,8 @@ window.BENCHMARK_DATA = {
           16937,
           16937,
           16937,
-          17465
+          17465,
+          16937
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4002,6 +4101,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 14:27:34 2026 \u002B0100",
         "message": "chore: add the third-party notice for the watcher mock and document its behavior changes (#1281)"
+      },
+      {
+        "sha": "d00aa7285945e99feba5d991a96f5ae90f97b7c8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 15:10:28 2026 \u002B0100",
+        "message": "fix: throw InvalidEnumArgumentException for an invalid NotifyFilter on .NET Framework (#1280)"
       }
     ],
     "labels": [
@@ -4034,7 +4139,8 @@ window.BENCHMARK_DATA = {
       "86f0a2a5",
       "6fbaada2",
       "435c5fb9",
-      "f3268d8e"
+      "f3268d8e",
+      "d00aa728"
     ],
     "datasets": [
       {
@@ -4070,7 +4176,8 @@ window.BENCHMARK_DATA = {
           76568.18810221353,
           112671.04867117746,
           114317.25035807291,
-          93957.63696289062
+          93957.63696289062,
+          96165.99589029948
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4109,6 +4216,7 @@ window.BENCHMARK_DATA = {
           198029,
           198028,
           198028,
+          198029,
           198029,
           198029,
           198029
@@ -4155,7 +4263,8 @@ window.BENCHMARK_DATA = {
           44703.96157226562,
           75062.35106482872,
           77647.2912109375,
-          65231.61873372396
+          65231.61873372396,
+          66918.50791015624
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4194,6 +4303,7 @@ window.BENCHMARK_DATA = {
           418291,
           418291,
           418291,
+          418292,
           418292,
           418292,
           418292
@@ -4390,6 +4500,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 14:27:34 2026 \u002B0100",
         "message": "chore: add the third-party notice for the watcher mock and document its behavior changes (#1281)"
+      },
+      {
+        "sha": "d00aa7285945e99feba5d991a96f5ae90f97b7c8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 15:10:28 2026 \u002B0100",
+        "message": "fix: throw InvalidEnumArgumentException for an invalid NotifyFilter on .NET Framework (#1280)"
       }
     ],
     "labels": [
@@ -4422,7 +4538,8 @@ window.BENCHMARK_DATA = {
       "86f0a2a5",
       "6fbaada2",
       "435c5fb9",
-      "f3268d8e"
+      "f3268d8e",
+      "d00aa728"
     ],
     "datasets": [
       {
@@ -4458,7 +4575,8 @@ window.BENCHMARK_DATA = {
           33989.495928083146,
           32746.763334147134,
           25732.407422746932,
-          30634.623112269812
+          30634.623112269812,
+          33197.04087611607
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4491,6 +4609,7 @@ window.BENCHMARK_DATA = {
           45072,
           44192,
           44192,
+          43440,
           43440,
           43440,
           43440,
@@ -4543,7 +4662,8 @@ window.BENCHMARK_DATA = {
           32223.976384480793,
           31564.589891706193,
           23825.41880900065,
-          30589.995994059245
+          30589.995994059245,
+          30523.855224609375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4555,6 +4675,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          49760,
           49760,
           49760,
           49760,
@@ -4778,6 +4899,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 14:27:34 2026 \u002B0100",
         "message": "chore: add the third-party notice for the watcher mock and document its behavior changes (#1281)"
+      },
+      {
+        "sha": "d00aa7285945e99feba5d991a96f5ae90f97b7c8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 15:10:28 2026 \u002B0100",
+        "message": "fix: throw InvalidEnumArgumentException for an invalid NotifyFilter on .NET Framework (#1280)"
       }
     ],
     "labels": [
@@ -4810,7 +4937,8 @@ window.BENCHMARK_DATA = {
       "86f0a2a5",
       "6fbaada2",
       "435c5fb9",
-      "f3268d8e"
+      "f3268d8e",
+      "d00aa728"
     ],
     "datasets": [
       {
@@ -4846,7 +4974,8 @@ window.BENCHMARK_DATA = {
           270955.979280599,
           266674.84748186386,
           207682.18081054688,
-          247312.56162109374
+          247312.56162109374,
+          252413.83297293526
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4887,7 +5016,8 @@ window.BENCHMARK_DATA = {
           341802,
           341226,
           341609,
-          342090
+          342090,
+          341034
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4931,7 +5061,8 @@ window.BENCHMARK_DATA = {
           252446.88249860491,
           252626.70607096356,
           188466.73725585936,
-          244945.1562674386
+          244945.1562674386,
+          241035.1949811663
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4971,6 +5102,7 @@ window.BENCHMARK_DATA = {
           402209,
           402210,
           402210,
+          402209,
           402209,
           402209
         ],
@@ -5166,6 +5298,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 14:27:34 2026 \u002B0100",
         "message": "chore: add the third-party notice for the watcher mock and document its behavior changes (#1281)"
+      },
+      {
+        "sha": "d00aa7285945e99feba5d991a96f5ae90f97b7c8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 15:10:28 2026 \u002B0100",
+        "message": "fix: throw InvalidEnumArgumentException for an invalid NotifyFilter on .NET Framework (#1280)"
       }
     ],
     "labels": [
@@ -5198,7 +5336,8 @@ window.BENCHMARK_DATA = {
       "86f0a2a5",
       "6fbaada2",
       "435c5fb9",
-      "f3268d8e"
+      "f3268d8e",
+      "d00aa728"
     ],
     "datasets": [
       {
@@ -5234,7 +5373,8 @@ window.BENCHMARK_DATA = {
           236208.01590401787,
           190809.19596354166,
           206661.39388020834,
-          115434.75325520833
+          115434.75325520833,
+          172152.3394252232
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5274,6 +5414,7 @@ window.BENCHMARK_DATA = {
           128284,
           128284,
           128284,
+          128265,
           128265,
           128265
         ],
@@ -5319,7 +5460,8 @@ window.BENCHMARK_DATA = {
           65692.40189302884,
           46276.512858072914,
           58614.981770833336,
-          47173.10426682692
+          47173.10426682692,
+          45512.163411458336
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5360,7 +5502,8 @@ window.BENCHMARK_DATA = {
           109177,
           109177,
           109177,
-          109171
+          109171,
+          109177
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
