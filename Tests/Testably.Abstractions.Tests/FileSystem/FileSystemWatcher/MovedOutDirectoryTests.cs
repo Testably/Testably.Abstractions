@@ -10,11 +10,10 @@ public class MovedOutDirectoryTests(FileSystemTestData testData) : FileSystemTes
 	private const string Marker = "marker.txt";
 	private const string Watched = "watched";
 
-	private bool KeepsWatchOnMovedOutDirectory
 #if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
-		=> false;
+	private static bool KeepsWatchOnMovedOutDirectory => false;
 #else
-		=> Test.RunsOnLinux;
+	private bool KeepsWatchOnMovedOutDirectory => Test.RunsOnLinux;
 #endif
 
 	[Test]

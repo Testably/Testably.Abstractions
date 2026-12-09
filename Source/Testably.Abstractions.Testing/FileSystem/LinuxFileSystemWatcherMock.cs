@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading;
@@ -21,18 +20,20 @@ namespace Testably.Abstractions.Testing.FileSystem;
 /// <summary>
 ///     Mocked instance of a <see cref="IFileSystemWatcher" /> that behaves like the watcher on Linux.
 /// </summary>
-internal class LinuxFileSystemWatcherMock : FileSystemWatcherMockBase
+internal sealed class LinuxFileSystemWatcherMock : FileSystemWatcherMockBase
 {
+#if !FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 	/// <summary>
 	///     The default limit of the inotify queue (<c>/proc/sys/fs/inotify/max_queued_events</c>, see inotify(7)),
 	///     which overflows before .NET 11 instead of a buffer of
 	///     <see cref="FileSystemWatcherMockBase.InternalBufferSize" />.
 	/// </summary>
 	private const int INotifyMaxQueuedEvents = 16384;
+#endif
 
 	/// <summary>
 	///     How long the watcher before .NET 11 waits for another change before it reports a move out of the
-	///     watched directory, see <see cref="HoldsMoveOutBack" />.
+	///     watched directory, see <c>HoldsMoveOutBack</c>.
 	/// </summary>
 	/// <remarks>
 	///     The runtime polls inotify for 2 ms, because "community research showed that a few milliseconds was enough
@@ -54,119 +55,6 @@ internal class LinuxFileSystemWatcherMock : FileSystemWatcherMockBase
 	{
 	}
 
-	/// <inheritdoc cref="IFileSystemWatcher.WaitForChanged(WatcherChangeTypes, int)" />
-	public override IWaitForChangedResult WaitForChanged(WatcherChangeTypes changeType, int timeout)
-	{
-		using IDisposable registration = RegisterMethod(nameof(WaitForChanged), changeType, timeout);
-
-		// The full framework implementation doesn't do any argument validation, so
-		// none is done here, either.
-
-		TaskCompletionSource<IWaitForChangedResult>? tcs = new();
-		FileSystemEventHandler? fseh = null;
-		RenamedEventHandler? reh = null;
-
-		// Register the event handlers based on what events are desired.  The full framework
-		// doesn't register for the Error event, so this doesn't either.
-		if ((changeType
-		     & (WatcherChangeTypes.Created
-		        | WatcherChangeTypes.Deleted
-		        | WatcherChangeTypes.Changed))
-		    != 0)
-		{
-			fseh = (_, e) =>
-			{
-				if ((e.ChangeType & changeType) != 0)
-				{
-					tcs.TrySetResult(
-						new WaitForChangedResultMock(
-							e.ChangeType, e.Name, oldName: null, timedOut: false
-						)
-					);
-				}
-			};
-
-			if (changeType.HasFlag(WatcherChangeTypes.Created))
-			{
-				Created += fseh;
-			}
-
-			if (changeType.HasFlag(WatcherChangeTypes.Deleted))
-			{
-				Deleted += fseh;
-			}
-
-			if (changeType.HasFlag(WatcherChangeTypes.Changed))
-			{
-				Changed += fseh;
-			}
-		}
-
-		if (changeType.HasFlag(WatcherChangeTypes.Renamed))
-		{
-			reh = (_, e) =>
-			{
-				if ((e.ChangeType & changeType) != 0)
-				{
-					tcs.TrySetResult(
-						new WaitForChangedResultMock(e.ChangeType, e.Name, e.OldName, timedOut: false)
-					);
-				}
-			};
-
-			Renamed += reh;
-		}
-
-		try
-		{
-			// Enable the FSW if it wasn't already.
-			bool wasEnabled = EnableRaisingEvents;
-
-			if (!wasEnabled)
-			{
-				EnableRaisingEvents = true;
-			}
-
-			// Block until an appropriate event arrives or until we timeout.
-			Debug.Assert(EnableRaisingEvents, "Expected EnableRaisingEvents to be true");
-			tcs.Task.Wait(timeout);
-
-			// Reset the enabled state to what it was.
-			EnableRaisingEvents = wasEnabled;
-		}
-		finally
-		{
-			// Unregister the event handlers.
-			if (reh != null)
-			{
-				Renamed -= reh;
-			}
-
-			if (fseh != null)
-			{
-				if (changeType.HasFlag(WatcherChangeTypes.Changed))
-				{
-					Changed -= fseh;
-				}
-
-				if (changeType.HasFlag(WatcherChangeTypes.Deleted))
-				{
-					Deleted -= fseh;
-				}
-
-				if (changeType.HasFlag(WatcherChangeTypes.Created))
-				{
-					Created -= fseh;
-				}
-			}
-		}
-
-		// Return the results.
-		return tcs.Task.Status == TaskStatus.RanToCompletion
-			? tcs.Task.Result
-			: WaitForChangedResultMock.TimedOutResult;
-	}
-
 	protected override void StartRaisingEventsCore(IStorageLocation watchedTarget,
 		CancellationTokenSource cancellationTokenSource)
 	{
@@ -184,7 +72,9 @@ internal class LinuxFileSystemWatcherMock : FileSystemWatcherMockBase
 		IDisposable changeHandler = _fileSystem.Notify.OnEvent(
 			change => HandleChange(session, channel.Writer, fullPath, change),
 			change => (_notifyFilters & change.NotifyFilters) != 0
+#if !FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 			          || FollowsUnreportedDirectoryChange(change)
+#endif
 			          || IsWatchedDirectoryRemoval(
 				          MapFromLinkTarget(change, session.LinkTarget, fullPath), session.WatchedLocation)
 			          || TryGetLocationAfterParentMove(change, session.LinkTarget ?? session.WatchedLocation, out _)
@@ -275,48 +165,8 @@ internal class LinuxFileSystemWatcherMock : FileSystemWatcherMockBase
 		{
 			while (await reader.WaitToReadAsync(token).ConfigureAwait(false))
 			{
-				while (!token.IsCancellationRequested)
-				{
-					NextDelivery next = TakeNext(session, reader, out QueuedChange? queued);
-					if (next == NextDelivery.None)
-					{
-						break;
-					}
-
-					if (next == NextDelivery.AwaitAfterMoveOut)
-					{
-						if (!await WaitForChangeAfterMoveOut(reader, token).ConfigureAwait(false)
-						    && ReleaseHeldMoveOut(session) is { } moveOut)
-						{
-							Deliver(session, moveOut, changeHandler, cancellationTokenSource);
-						}
-					}
-					else if (next == NextDelivery.Overflow)
-					{
-#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
-						NotifyInternalBufferOverflowEvent();
-#else
-						// Before .NET 11, the watcher delivers nothing more after the overflow, but keeps
-						// EnableRaisingEvents set. Only with IncludeSubdirectories it restarts, to pick up
-						// subdirectories it may have missed.
-						bool restarts = _includeSubdirectories;
-						if (!restarts)
-						{
-							StopSession(changeHandler, cancellationTokenSource);
-						}
-
-						NotifyInternalBufferOverflowEvent();
-						if (restarts)
-						{
-							Restart();
-						}
-#endif
-					}
-					else if (queued is { } change)
-					{
-						Deliver(session, change, changeHandler, cancellationTokenSource);
-					}
-				}
+				await DeliverAvailableChanges(session, reader, changeHandler, cancellationTokenSource)
+					.ConfigureAwait(false);
 			}
 		}
 		catch (OperationCanceledException) when (token.IsCancellationRequested)
@@ -351,17 +201,80 @@ internal class LinuxFileSystemWatcherMock : FileSystemWatcherMockBase
 	}
 
 	/// <summary>
+	///     Delivers the changes of the <paramref name="session" /> until the buffer is empty.
+	/// </summary>
+	private async Task DeliverAvailableChanges(LinuxSession session, ChannelReader<QueuedChange> reader,
+		IDisposable changeHandler, CancellationTokenSource cancellationTokenSource)
+	{
+		CancellationToken token = cancellationTokenSource.Token;
+		while (!token.IsCancellationRequested)
+		{
+			NextDelivery next = TakeNext(session, reader, out QueuedChange? queued);
+			if (next == NextDelivery.None)
+			{
+				return;
+			}
+
+			if (next == NextDelivery.AwaitAfterMoveOut)
+			{
+				if (!await WaitForChangeAfterMoveOut(reader, token).ConfigureAwait(false)
+				    && ReleaseHeldMoveOut(session) is { } moveOut)
+				{
+					Deliver(session, moveOut, changeHandler, cancellationTokenSource);
+				}
+			}
+			else if (next == NextDelivery.Overflow)
+			{
+#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
+				NotifyInternalBufferOverflowEvent();
+#else
+				HandleOverflow(changeHandler, cancellationTokenSource);
+#endif
+			}
+			else if (queued is { } change)
+			{
+				Deliver(session, change, changeHandler, cancellationTokenSource);
+			}
+		}
+	}
+
+#if !FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
+	/// <summary>
+	///     Before .NET 11, the watcher delivers nothing more after the overflow, but keeps
+	///     <see cref="FileSystemWatcherMockBase.EnableRaisingEvents" /> set. Only with
+	///     <see cref="FileSystemWatcherMockBase.IncludeSubdirectories" /> it restarts, to pick up subdirectories it may
+	///     have missed.
+	/// </summary>
+	private void HandleOverflow(IDisposable changeHandler, CancellationTokenSource cancellationTokenSource)
+	{
+		bool restarts = _includeSubdirectories;
+		if (!restarts)
+		{
+			StopSession(changeHandler, cancellationTokenSource);
+		}
+
+		NotifyInternalBufferOverflowEvent();
+		if (restarts)
+		{
+			Restart();
+		}
+	}
+#endif
+
+	/// <summary>
 	///     Delivers a queued change of the <paramref name="session" />, or stops the session when the change removes
 	///     the watched directory.
 	/// </summary>
 	private void Deliver(LinuxSession session, QueuedChange queued, IDisposable changeHandler,
 		CancellationTokenSource cancellationTokenSource)
 	{
+#if !FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 		if (queued.ReportedBy?.IsRemoved == true)
 		{
 			// The runtime ignores the pending events of a watch it removed.
 			return;
 		}
+#endif
 
 		RemoveWatchOfReportedMoveOut(session, queued);
 		ChangeDescription c = queued.Change;
@@ -424,12 +337,14 @@ internal class LinuxFileSystemWatcherMock : FileSystemWatcherMockBase
 				return NextDelivery.None;
 			}
 
+#if !FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 			if (HoldsMoveOutBack(queued))
 			{
 				QueuedChange moveOut = queued;
 				session.HeldMoveOut = moveOut;
 				return TakeAfterHeldMoveOut(session, moveOut, reader, out queued);
 			}
+#endif
 
 			return NextDelivery.Change;
 		}
@@ -501,21 +416,17 @@ internal class LinuxFileSystemWatcherMock : FileSystemWatcherMockBase
 		}
 	}
 
+#if !FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 	/// <summary>
 	///     Before .NET 11, the watcher holds a move out of the watched directory back when another change follows
 	///     within <see cref="MoveOutPollTimeout" />, because that change could complete it as a rename, and reports it
 	///     only before the next change.
 	/// </summary>
 	private bool HoldsMoveOutBack(QueuedChange queued)
-	{
-#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
-		return false;
-#else
-		return queued.Change.ChangeType == WatcherChangeTypes.Renamed
-		       && MatchesWatcherPath(queued.Change.OldPath, _includeSubdirectories, queued.Location)
-		       && !MatchesWatcherPath(queued.Change.Path, true, queued.Location);
+		=> queued.Change.ChangeType == WatcherChangeTypes.Renamed
+		   && MatchesWatcherPath(queued.Change.OldPath, _includeSubdirectories, queued.Location)
+		   && !MatchesWatcherPath(queued.Change.Path, true, queued.Location);
 #endif
-	}
 
 	/// <summary>
 	///     The watcher adds an inotify watch for each subdirectory, which moves with the directory. A directory moved
@@ -525,6 +436,7 @@ internal class LinuxFileSystemWatcherMock : FileSystemWatcherMockBase
 	private bool KeepsWatchOnMovedOutDirectories()
 		=> _includeSubdirectories;
 
+#if !FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 	/// <summary>
 	///     Before .NET 11, the watcher handles a directory that is moved out without reporting it (its
 	///     <see cref="FileSystemWatcherMockBase.NotifyFilter" /> lacks <see cref="NotifyFilters.DirectoryName" />)
@@ -537,18 +449,13 @@ internal class LinuxFileSystemWatcherMock : FileSystemWatcherMockBase
 	///     <see cref="FileSystemWatcherMockBase.NotifyFilter" /> check.
 	/// </summary>
 	private bool FollowsUnreportedDirectoryChange(ChangeDescription change)
-	{
-#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
-		return false;
-#else
-		return KeepsWatchOnMovedOutDirectories()
-		       && change is
-		       {
-			       FileSystemType: FileSystemTypes.Directory,
-			       ChangeType: WatcherChangeTypes.Renamed or WatcherChangeTypes.Deleted,
-		       };
+		=> KeepsWatchOnMovedOutDirectories()
+		   && change is
+		   {
+			   FileSystemType: FileSystemTypes.Directory,
+			   ChangeType: WatcherChangeTypes.Renamed or WatcherChangeTypes.Deleted,
+		   };
 #endif
-	}
 
 	/// <summary>
 	///     Keeps watching a directory that the <paramref name="change" /> moves out of the watched directory, see
@@ -687,15 +594,16 @@ internal class LinuxFileSystemWatcherMock : FileSystemWatcherMockBase
 			}
 
 			string normalized = GetNormalizedFullPath(changedPath);
-			foreach (MovedOutDirectory movedOut in session.MovedOutDirectories.Where(movedOut => normalized.Length > movedOut.Location.Length
-				&& IsSameOrBelow(normalized, movedOut.Location)))
+			watch = session.MovedOutDirectories.Find(movedOut
+				=> normalized.Length > movedOut.Location.Length
+				   && IsSameOrBelow(normalized, movedOut.Location));
+			if (watch == null)
 			{
-				watch = movedOut;
-				return location + _fileSystem.Execute.Path.DirectorySeparatorChar + movedOut.RelativePath
-				       + normalized[movedOut.Location.Length..];
+				return null;
 			}
 
-			return null;
+			return location + _fileSystem.Execute.Path.DirectorySeparatorChar + watch.RelativePath
+			       + normalized[watch.Location.Length..];
 		}
 	}
 
@@ -715,7 +623,8 @@ internal class LinuxFileSystemWatcherMock : FileSystemWatcherMockBase
 		{
 			string oldPath = GetNormalizedFullPath(change.OldPath);
 			string path = GetNormalizedFullPath(change.Path);
-			foreach (MovedOutDirectory movedOut in session.MovedOutDirectories.ToList().Where(movedOut => IsSameOrBelow(movedOut.Location, oldPath)))
+			foreach (MovedOutDirectory movedOut in session.MovedOutDirectories
+				         .Where(movedOut => IsSameOrBelow(movedOut.Location, oldPath)).ToList())
 			{
 				movedOut.Location = path + movedOut.Location[oldPath.Length..];
 				if (IsSameOrBelow(movedOut.Location, location))
@@ -889,16 +798,18 @@ internal class LinuxFileSystemWatcherMock : FileSystemWatcherMockBase
 		/// </summary>
 		public bool IsDirectChild { get; } = isDirectChild;
 
+#if !FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 		/// <summary>
 		///     The runtime removed the watch, so it ignores its pending events.
 		/// </summary>
 		public bool IsRemoved { get; set; }
+#endif
 	}
 
 	private sealed class LinuxSession(string fullPath, CancellationToken token) : Session(fullPath, token)
 	{
 		/// <summary>
-		///     A move out of the watched directory that waits for the next change, see <see cref="HoldsMoveOutBack" />.
+		///     A move out of the watched directory that waits for the next change, see <c>HoldsMoveOutBack</c>.
 		/// </summary>
 		public QueuedChange? HeldMoveOut { get; set; }
 

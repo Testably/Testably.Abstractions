@@ -36,7 +36,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 		using ManualResetEventSlim deleteReturned = new();
 		using IFileSystemWatcher fileSystemWatcher = FileSystem.FileSystemWatcher.New(fullPath);
 		using EventRecorder recorder = new(fileSystemWatcher);
-		fileSystemWatcher.Deleted += (_, _) => deleteReturned.Wait(ExpectSuccess);
+		fileSystemWatcher.Deleted += (_, _) => deleteReturned.Wait(ExpectSuccess, CancellationToken);
 		fileSystemWatcher.EnableRaisingEvents = true;
 
 		FileSystem.Directory.Delete(fullPath, true);
@@ -161,7 +161,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 		FileSystem.File.WriteAllText(FileSystem.Path.Combine(watched, "a.txt"), "foo");
 		await Task.Delay(EnsureTimeout, CancellationToken);
 
-		await That(recorder.Changes.Where(c => c.EndsWith(" "))).IsEmpty()
+		await That(recorder.Changes.Where(c => c is [.., ' '])).IsEmpty()
 			.Because("no platform reports the watched directory itself");
 	}
 
@@ -189,7 +189,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 		FileSystem.File.WriteAllText(FileSystem.Path.Combine(watched, "a.txt"), "foo");
 
 		await That(recorder.Created.Wait(ExpectSuccess, CancellationToken)).IsTrue();
-		await That(recorder.Changes.Where(c => c.EndsWith(" "))).IsEmpty()
+		await That(recorder.Changes.Where(c => c is [.., ' '])).IsEmpty()
 			.Because("no platform reports the watched directory itself");
 	}
 
@@ -274,7 +274,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 		await That(recorder.Deleted.Wait(EnsureTimeout, CancellationToken)).IsFalse()
 			.Because("the content keeps its place relative to the moved directory");
 		// FSEvents on macOS may still report the creation of the content shortly before the watcher started.
-		await That(recorder.Changes.Where(c => !c.StartsWith("Created ") && !c.StartsWith("Changed "))).IsEmpty()
+		await That(recorder.Changes.Where(c => !c.StartsWith("Created ", StringComparison.Ordinal) && !c.StartsWith("Changed ", StringComparison.Ordinal))).IsEmpty()
 			.Because("the content keeps its place relative to the moved directory");
 	}
 
@@ -298,7 +298,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 		// FSEvents on macOS may still report the creation of the content under its old location shortly before the
 		// watcher started, but nothing for the content under its new location.
 		string movedContent = "moved" + FileSystem.Path.DirectorySeparatorChar;
-		await That(recorder.Changes.Where(c => c.Contains(movedContent))).IsEmpty()
+		await That(recorder.Changes.Where(c => c.Contains(movedContent, StringComparison.Ordinal))).IsEmpty()
 			.Because("the content keeps its place relative to the moved directory");
 	}
 

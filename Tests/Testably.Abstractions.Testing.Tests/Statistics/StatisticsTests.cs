@@ -162,7 +162,7 @@ public sealed partial class StatisticsTests
 
 		bool isAcquired = sut.Registration.TryGetLock(out IDisposable release);
 		gateIsHeld.SetResult(true);
-		await await Task.WhenAny(otherFlowHasCalled.Task, otherFlow);
+		await Task.WhenAny(otherFlowHasCalled.Task, otherFlow).Unwrap();
 		Thread thread = new(() => sut.Path.GetFileName("own-flow-on-new-thread"));
 		thread.Start();
 		thread.Join();

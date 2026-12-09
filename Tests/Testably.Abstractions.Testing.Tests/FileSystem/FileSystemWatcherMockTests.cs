@@ -842,16 +842,17 @@ public sealed class FileSystemWatcherMockTests : IDisposable
 			.Because("concurrent changes must neither be lost nor delivered twice");
 	}
 
+#if CAN_SIMULATE_OTHER_OS
+	private static MockFileSystem CreateFileSystem(SimulationMode simulationMode)
+		=> new(o => o.SimulatingOperatingSystem(simulationMode));
+#else
 	private MockFileSystem CreateFileSystem(SimulationMode simulationMode)
 	{
-#if CAN_SIMULATE_OTHER_OS
-		return new MockFileSystem(o => o.SimulatingOperatingSystem(simulationMode));
-#else
 		Skip.IfNot(simulationMode == SimulationMode.Windows && Test.RunsOnWindows,
 			"Without simulation, the mock follows the host, and .NET Framework only runs on Windows.");
 		return FileSystem;
-#endif
 	}
+#endif
 
 	/// <summary>
 	///     Blocks the delivery in the handler of the first change, creates <paramref name="pendingChanges" />
@@ -1236,7 +1237,7 @@ public sealed class FileSystemWatcherMockTests : IDisposable
 			Stopwatch stopwatch = Stopwatch.StartNew();
 			while (stopwatch.Elapsed < TimeSpan.FromSeconds(10))
 			{
-				if (_messages.Any(message => message.Contains(marker)))
+				if (_messages.Any(message => message.Contains(marker, StringComparison.Ordinal)))
 				{
 					return true;
 				}

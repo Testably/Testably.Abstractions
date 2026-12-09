@@ -13,17 +13,17 @@ internal static class StorageContainerExtensions
 		TimeAdjustments timeAdjustments)
 	{
 		DateTime now = container.TimeSystem.DateTime.UtcNow;
-		if ((timeAdjustments & TimeAdjustments.CreationTime) == TimeAdjustments.CreationTime)
+		if (timeAdjustments.HasFlag(TimeAdjustments.CreationTime))
 		{
 			container.CreationTime.Set(now, DateTimeKind.Utc);
 		}
 
-		if ((timeAdjustments & TimeAdjustments.LastAccessTime) == TimeAdjustments.LastAccessTime)
+		if (timeAdjustments.HasFlag(TimeAdjustments.LastAccessTime))
 		{
 			container.LastAccessTime.Set(now, DateTimeKind.Utc);
 		}
 
-		if ((timeAdjustments & TimeAdjustments.LastWriteTime) == TimeAdjustments.LastWriteTime)
+		if (timeAdjustments.HasFlag(TimeAdjustments.LastWriteTime))
 		{
 			container.LastWriteTime.Set(now, DateTimeKind.Utc);
 		}
