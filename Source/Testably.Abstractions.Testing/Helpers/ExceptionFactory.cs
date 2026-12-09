@@ -161,8 +161,11 @@ internal static class ExceptionFactory
 
 	#pragma warning disable MA0015 // Specify the parameter name
 	internal static ArgumentException InvalidEnumArgument(
-		string argumentName, int value, string enumName)
-		=> new($"The value of argument '{argumentName}' ({value}) is invalid for Enum type '{enumName}'.");
+		Execute execute, string argumentName, int value, Type enumType)
+		=> execute.IsNetFramework
+			? new InvalidEnumArgumentException(argumentName, value, enumType)
+			: new ArgumentException(
+				$"The value of argument '{argumentName}' ({value}) is invalid for Enum type '{enumType.Name}'.");
 	#pragma warning restore MA0015 // Specify the parameter name
 
 	internal static IOException InvalidArgument(string path)

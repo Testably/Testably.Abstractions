@@ -5,6 +5,7 @@
 // tests in dotnet/runtime (src/libraries/System.IO.FileSystem.Watcher/tests) to run against the
 // Testably file systems.
 
+using System.ComponentModel;
 using System.IO;
 using System.Threading;
 
@@ -437,6 +438,34 @@ public class NotifyFiltersTests(FileSystemTestData testData) : FileSystemTestBas
 		await That(result!.FullPath).IsEqualTo(FileSystem.Path.GetFullPath(path));
 		await That(result.ChangeType).IsEqualTo(WatcherChangeTypes.Deleted);
 		await That(result.Name).IsEqualTo(FileSystem.Path.GetFileName(path));
+	}
+
+	[Test]
+	public async Task NotifyFilter_InvalidValue_ShouldThrowArgumentException()
+	{
+		FileSystem.Initialize();
+		using IFileSystemWatcher fileSystemWatcher =
+			FileSystem.FileSystemWatcher.New(BasePath);
+
+		void Act()
+		{
+			fileSystemWatcher.NotifyFilter = (NotifyFilters)0x8000;
+		}
+
+		if (Test.IsNetFramework)
+		{
+			await That(Act).ThrowsExactly<InvalidEnumArgumentException>()
+				.WithParamName("value").And
+				.WithMessage(
+					$"The value of argument 'value' (32768) is invalid for Enum type 'NotifyFilters'.{Environment.NewLine}Parameter name: value");
+		}
+		else
+		{
+			await That(Act).ThrowsExactly<ArgumentException>()
+				.WithParamName(null).And
+				.WithMessage(
+					"The value of argument 'value' (32768) is invalid for Enum type 'NotifyFilters'.");
+		}
 	}
 
 	[Test]
