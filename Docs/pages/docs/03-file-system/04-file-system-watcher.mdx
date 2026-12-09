@@ -119,3 +119,15 @@ vault/                       ← the watched path
 </Tabs>
 
 The mock follows the host OS, or the OS chosen with [`SimulatingOperatingSystem`](./02-simulating-os.mdx).
+
+## Behavior beyond the events
+
+The mock also follows the real watcher in how it stops and reports errors. Like the events, this depends on the operating system. On Linux and macOS it also depends on the target framework of the test project, because .NET 11 changed the real watcher there.
+
+- **Deleting or moving the watched directory:** the watcher raises the `Error` event where the real watcher does: on Windows when the directory is deleted, and on Linux and macOS since .NET 11 when it is deleted or moved. After the `Error` event the watcher reports no more changes.
+- **Disabling the watcher:** changes that were not delivered yet are dropped. Setting `Path`, `NotifyFilter`, `IncludeSubdirectories` or `InternalBufferSize` restarts an enabled watcher and drops them as well.
+- **Exceptions in event handlers:** an exception in an event handler stops the watcher. On Linux it is reported through the `Error` event. On Windows and macOS, where the real watcher crashes the process, the mock writes it to `System.Diagnostics.Trace`.
+- **Too many changes at once:** on Windows, when the handlers are slower than the changes arrive and the pending changes exceed the `InternalBufferSize`, they are discarded and the `Error` event is raised.
+- **Symbolic links:** a watcher on a symbolic link to a directory reports the changes in the target directory, with paths below the link.
+
+The [implementation notes](https://github.com/Testably/Testably.Abstractions/blob/main/Docs/FileSystemWatcherMock.md) list the details per operating system and .NET version.
