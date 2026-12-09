@@ -240,6 +240,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 18:01:05 2026 \u002B0100",
         "message": "fix(watcher): always clear EnableRaisingEvents on windows when the watched directory is deleted (#1284)"
+      },
+      {
+        "sha": "db993d9ca925cd9409d265d8262aaccf9f311eb8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 18:11:41 2026 \u002B0100",
+        "message": "refactor: resolve Sonar issues in the watcher mocks and storage (#1286)"
       }
     ],
     "labels": [
@@ -282,7 +288,8 @@ window.BENCHMARK_DATA = {
       "c5469dac",
       "4f35f19b",
       "c37a4704",
-      "89e9939d"
+      "89e9939d",
+      "db993d9c"
     ],
     "datasets": [
       {
@@ -328,7 +335,8 @@ window.BENCHMARK_DATA = {
           31171.885819498697,
           20830.512243652345,
           23854.869108072915,
-          21225.062312534876
+          21225.062312534876,
+          29268.012241908484
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -375,6 +383,7 @@ window.BENCHMARK_DATA = {
           40857,
           40856,
           40856,
+          40857,
           40857,
           40857,
           40857,
@@ -433,7 +442,8 @@ window.BENCHMARK_DATA = {
           108145.95853969028,
           75122.0631998698,
           72457.49675105169,
-          80726.38352748325
+          80726.38352748325,
+          96556.78273111979
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -484,7 +494,8 @@ window.BENCHMARK_DATA = {
           170699,
           170699,
           170699,
-          170699
+          170699,
+          170700
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -738,6 +749,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 18:01:05 2026 \u002B0100",
         "message": "fix(watcher): always clear EnableRaisingEvents on windows when the watched directory is deleted (#1284)"
+      },
+      {
+        "sha": "db993d9ca925cd9409d265d8262aaccf9f311eb8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 18:11:41 2026 \u002B0100",
+        "message": "refactor: resolve Sonar issues in the watcher mocks and storage (#1286)"
       }
     ],
     "labels": [
@@ -780,7 +797,8 @@ window.BENCHMARK_DATA = {
       "c5469dac",
       "4f35f19b",
       "c37a4704",
-      "89e9939d"
+      "89e9939d",
+      "db993d9c"
     ],
     "datasets": [
       {
@@ -826,7 +844,8 @@ window.BENCHMARK_DATA = {
           6260.997212727864,
           5835.788982684796,
           3838.5808766682944,
-          5292.649036114032
+          5292.649036114032,
+          4386.353525015024
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -866,6 +885,7 @@ window.BENCHMARK_DATA = {
           4488,
           4488,
           4488,
+          4416,
           4416,
           4416,
           4416,
@@ -931,7 +951,8 @@ window.BENCHMARK_DATA = {
           5979.595900315505,
           5705.751403808594,
           4094.252206655649,
-          5244.188184465681
+          5244.188184465681,
+          4143.445600237165
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -943,6 +964,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4024,
           4024,
           4024,
           4024,
@@ -1236,6 +1258,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 18:01:05 2026 \u002B0100",
         "message": "fix(watcher): always clear EnableRaisingEvents on windows when the watched directory is deleted (#1284)"
+      },
+      {
+        "sha": "db993d9ca925cd9409d265d8262aaccf9f311eb8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 18:11:41 2026 \u002B0100",
+        "message": "refactor: resolve Sonar issues in the watcher mocks and storage (#1286)"
       }
     ],
     "labels": [
@@ -1278,7 +1306,8 @@ window.BENCHMARK_DATA = {
       "c5469dac",
       "4f35f19b",
       "c37a4704",
-      "89e9939d"
+      "89e9939d",
+      "db993d9c"
     ],
     "datasets": [
       {
@@ -1324,7 +1353,8 @@ window.BENCHMARK_DATA = {
           5690.2694620768225,
           5071.083988734654,
           3634.5821533203125,
-          4883.8848063151045
+          4883.8848063151045,
+          4004.9031851632253
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1364,6 +1394,7 @@ window.BENCHMARK_DATA = {
           4040,
           4040,
           4040,
+          3968,
           3968,
           3968,
           3968,
@@ -1429,7 +1460,8 @@ window.BENCHMARK_DATA = {
           9494.884020996094,
           9361.49607195173,
           6661.3665110270185,
-          8660.424182128907
+          8660.424182128907,
+          6610.378304617746
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1441,6 +1473,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4344,
           4344,
           4344,
           4344,
@@ -1734,6 +1767,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 18:01:05 2026 \u002B0100",
         "message": "fix(watcher): always clear EnableRaisingEvents on windows when the watched directory is deleted (#1284)"
+      },
+      {
+        "sha": "db993d9ca925cd9409d265d8262aaccf9f311eb8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 18:11:41 2026 \u002B0100",
+        "message": "refactor: resolve Sonar issues in the watcher mocks and storage (#1286)"
       }
     ],
     "labels": [
@@ -1776,7 +1815,8 @@ window.BENCHMARK_DATA = {
       "c5469dac",
       "4f35f19b",
       "c37a4704",
-      "89e9939d"
+      "89e9939d",
+      "db993d9c"
     ],
     "datasets": [
       {
@@ -1822,7 +1862,8 @@ window.BENCHMARK_DATA = {
           688760.9626116072,
           648351.966936384,
           662472.9308894231,
-          665850.5221354166
+          665850.5221354166,
+          648117.2989583333
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1862,6 +1903,7 @@ window.BENCHMARK_DATA = {
           274697,
           274697,
           274697,
+          269873,
           269873,
           269873,
           269873,
@@ -1927,7 +1969,8 @@ window.BENCHMARK_DATA = {
           235992.12434895834,
           197263.334375,
           228997.04567307694,
-          227738.97688802084
+          227738.97688802084,
+          191105.3540736607
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1978,6 +2021,7 @@ window.BENCHMARK_DATA = {
           72107,
           72114,
           72113,
+          72114,
           72114
         ],
         "borderColor": "#A052B0",
@@ -2232,6 +2276,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 18:01:05 2026 \u002B0100",
         "message": "fix(watcher): always clear EnableRaisingEvents on windows when the watched directory is deleted (#1284)"
+      },
+      {
+        "sha": "db993d9ca925cd9409d265d8262aaccf9f311eb8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 18:11:41 2026 \u002B0100",
+        "message": "refactor: resolve Sonar issues in the watcher mocks and storage (#1286)"
       }
     ],
     "labels": [
@@ -2274,7 +2324,8 @@ window.BENCHMARK_DATA = {
       "c5469dac",
       "4f35f19b",
       "c37a4704",
-      "89e9939d"
+      "89e9939d",
+      "db993d9c"
     ],
     "datasets": [
       {
@@ -2320,7 +2371,8 @@ window.BENCHMARK_DATA = {
           662747.951171875,
           637410.1479116586,
           647871.7955729166,
-          651210.1762695312
+          651210.1762695312,
+          639319.7424479167
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2371,7 +2423,8 @@ window.BENCHMARK_DATA = {
           218314,
           218315,
           218308,
-          218312
+          218312,
+          218315
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2425,7 +2478,8 @@ window.BENCHMARK_DATA = {
           489947.094921875,
           399427.09344951925,
           470629.87086838944,
-          473133.5089285714
+          473133.5089285714,
+          394350.0606863839
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2476,7 +2530,8 @@ window.BENCHMARK_DATA = {
           68470,
           68474,
           68474,
-          68473
+          68473,
+          68474
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2730,6 +2785,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 18:01:05 2026 \u002B0100",
         "message": "fix(watcher): always clear EnableRaisingEvents on windows when the watched directory is deleted (#1284)"
+      },
+      {
+        "sha": "db993d9ca925cd9409d265d8262aaccf9f311eb8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 18:11:41 2026 \u002B0100",
+        "message": "refactor: resolve Sonar issues in the watcher mocks and storage (#1286)"
       }
     ],
     "labels": [
@@ -2772,7 +2833,8 @@ window.BENCHMARK_DATA = {
       "c5469dac",
       "4f35f19b",
       "c37a4704",
-      "89e9939d"
+      "89e9939d",
+      "db993d9c"
     ],
     "datasets": [
       {
@@ -2818,7 +2880,8 @@ window.BENCHMARK_DATA = {
           909.922754423959,
           1263.057280222575,
           1023.6745862960815,
-          1440.2893867492676
+          1440.2893867492676,
+          1539.5421387808663
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2856,6 +2919,7 @@ window.BENCHMARK_DATA = {
           6088,
           6088,
           6088,
+          5336,
           5336,
           5336,
           5336,
@@ -2923,7 +2987,8 @@ window.BENCHMARK_DATA = {
           3306.81734085083,
           4260.138439941406,
           3902.1892355600994,
-          3593.081111090524
+          3593.081111090524,
+          5317.080000741141
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2935,6 +3000,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          8344,
           8344,
           8344,
           8344,
@@ -3198,6 +3264,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 18:01:05 2026 \u002B0100",
         "message": "fix(watcher): always clear EnableRaisingEvents on windows when the watched directory is deleted (#1284)"
+      },
+      {
+        "sha": "db993d9ca925cd9409d265d8262aaccf9f311eb8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 18:11:41 2026 \u002B0100",
+        "message": "refactor: resolve Sonar issues in the watcher mocks and storage (#1286)"
       }
     ],
     "labels": [
@@ -3235,7 +3307,8 @@ window.BENCHMARK_DATA = {
       "c5469dac",
       "4f35f19b",
       "c37a4704",
-      "89e9939d"
+      "89e9939d",
+      "db993d9c"
     ],
     "datasets": [
       {
@@ -3276,7 +3349,8 @@ window.BENCHMARK_DATA = {
           62648.01618303572,
           43016.635704627406,
           38767.093001302084,
-          36239.94711538462
+          36239.94711538462,
+          34873.15902944712
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3311,6 +3385,7 @@ window.BENCHMARK_DATA = {
           206395,
           206395,
           206395,
+          206347,
           206347,
           206347,
           206347,
@@ -3371,7 +3446,8 @@ window.BENCHMARK_DATA = {
           124117.84807942709,
           129926.10260881696,
           54052.19729817708,
-          75782.57981520433
+          75782.57981520433,
+          72863.76220703125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3417,7 +3493,8 @@ window.BENCHMARK_DATA = {
           334514,
           334513,
           334515,
-          334514
+          334514,
+          334513
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3641,6 +3718,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 18:01:05 2026 \u002B0100",
         "message": "fix(watcher): always clear EnableRaisingEvents on windows when the watched directory is deleted (#1284)"
+      },
+      {
+        "sha": "db993d9ca925cd9409d265d8262aaccf9f311eb8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 18:11:41 2026 \u002B0100",
+        "message": "refactor: resolve Sonar issues in the watcher mocks and storage (#1286)"
       }
     ],
     "labels": [
@@ -3678,7 +3761,8 @@ window.BENCHMARK_DATA = {
       "c5469dac",
       "4f35f19b",
       "c37a4704",
-      "89e9939d"
+      "89e9939d",
+      "db993d9c"
     ],
     "datasets": [
       {
@@ -3719,7 +3803,8 @@ window.BENCHMARK_DATA = {
           1873.095074244908,
           933.2261899312338,
           1423.3900451660156,
-          1139.779501108023
+          1139.779501108023,
+          1281.270271888146
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3751,6 +3836,7 @@ window.BENCHMARK_DATA = {
           1720,
           1648,
           1648,
+          1552,
           1552,
           1552,
           1552,
@@ -3814,7 +3900,8 @@ window.BENCHMARK_DATA = {
           1912.638178898738,
           1483.1951686314173,
           1478.180170694987,
-          1768.5414087931315
+          1768.5414087931315,
+          1323.7842461722237
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3826,6 +3913,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          2616,
           2616,
           2616,
           2616,
@@ -4084,6 +4172,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 18:01:05 2026 \u002B0100",
         "message": "fix(watcher): always clear EnableRaisingEvents on windows when the watched directory is deleted (#1284)"
+      },
+      {
+        "sha": "db993d9ca925cd9409d265d8262aaccf9f311eb8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 18:11:41 2026 \u002B0100",
+        "message": "refactor: resolve Sonar issues in the watcher mocks and storage (#1286)"
       }
     ],
     "labels": [
@@ -4121,7 +4215,8 @@ window.BENCHMARK_DATA = {
       "c5469dac",
       "4f35f19b",
       "c37a4704",
-      "89e9939d"
+      "89e9939d",
+      "db993d9c"
     ],
     "datasets": [
       {
@@ -4162,7 +4257,8 @@ window.BENCHMARK_DATA = {
           6339.033056640625,
           7041.638899739583,
           6264.261831430288,
-          9976.319791666667
+          9976.319791666667,
+          7724.662632533482
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4208,7 +4304,8 @@ window.BENCHMARK_DATA = {
           4314,
           4361,
           4313,
-          4361
+          4361,
+          4313
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4257,7 +4354,8 @@ window.BENCHMARK_DATA = {
           9473.549874441964,
           7742.132893880208,
           12444.276106770832,
-          8440.819655198316
+          8440.819655198316,
+          8400.35801595052
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4303,6 +4401,7 @@ window.BENCHMARK_DATA = {
           16937,
           16937,
           16936,
+          16937,
           16937
         ],
         "borderColor": "#A052B0",
@@ -4527,6 +4626,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 18:01:05 2026 \u002B0100",
         "message": "fix(watcher): always clear EnableRaisingEvents on windows when the watched directory is deleted (#1284)"
+      },
+      {
+        "sha": "db993d9ca925cd9409d265d8262aaccf9f311eb8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 18:11:41 2026 \u002B0100",
+        "message": "refactor: resolve Sonar issues in the watcher mocks and storage (#1286)"
       }
     ],
     "labels": [
@@ -4564,7 +4669,8 @@ window.BENCHMARK_DATA = {
       "c5469dac",
       "4f35f19b",
       "c37a4704",
-      "89e9939d"
+      "89e9939d",
+      "db993d9c"
     ],
     "datasets": [
       {
@@ -4605,7 +4711,8 @@ window.BENCHMARK_DATA = {
           113052.94458007812,
           94489.62981770834,
           115284.39700520833,
-          92879.87528483073
+          92879.87528483073,
+          124562.60321044922
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4644,6 +4751,7 @@ window.BENCHMARK_DATA = {
           198029,
           198028,
           198028,
+          198029,
           198029,
           198029,
           198029,
@@ -4700,7 +4808,8 @@ window.BENCHMARK_DATA = {
           75191.62112630208,
           62943.60509440104,
           77347.81139322916,
-          78130.58902994792
+          78130.58902994792,
+          80552.71176757812
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4739,6 +4848,7 @@ window.BENCHMARK_DATA = {
           418291,
           418291,
           418291,
+          418292,
           418292,
           418292,
           418292,
@@ -4970,6 +5080,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 18:01:05 2026 \u002B0100",
         "message": "fix(watcher): always clear EnableRaisingEvents on windows when the watched directory is deleted (#1284)"
+      },
+      {
+        "sha": "db993d9ca925cd9409d265d8262aaccf9f311eb8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 18:11:41 2026 \u002B0100",
+        "message": "refactor: resolve Sonar issues in the watcher mocks and storage (#1286)"
       }
     ],
     "labels": [
@@ -5007,7 +5123,8 @@ window.BENCHMARK_DATA = {
       "c5469dac",
       "4f35f19b",
       "c37a4704",
-      "89e9939d"
+      "89e9939d",
+      "db993d9c"
     ],
     "datasets": [
       {
@@ -5048,7 +5165,8 @@ window.BENCHMARK_DATA = {
           21180.50625828334,
           19667.679857694187,
           23616.68231670673,
-          23425.76810099284
+          23425.76810099284,
+          36190.150931222095
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5081,6 +5199,7 @@ window.BENCHMARK_DATA = {
           45072,
           44192,
           44192,
+          43440,
           43440,
           43440,
           43440,
@@ -5143,7 +5262,8 @@ window.BENCHMARK_DATA = {
           26360.750113932292,
           25075.968275960287,
           21905.891872151693,
-          22408.117583211264
+          22408.117583211264,
+          31188.992578125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5155,6 +5275,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          49760,
           49760,
           49760,
           49760,
@@ -5413,6 +5534,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 18:01:05 2026 \u002B0100",
         "message": "fix(watcher): always clear EnableRaisingEvents on windows when the watched directory is deleted (#1284)"
+      },
+      {
+        "sha": "db993d9ca925cd9409d265d8262aaccf9f311eb8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 18:11:41 2026 \u002B0100",
+        "message": "refactor: resolve Sonar issues in the watcher mocks and storage (#1286)"
       }
     ],
     "labels": [
@@ -5450,7 +5577,8 @@ window.BENCHMARK_DATA = {
       "c5469dac",
       "4f35f19b",
       "c37a4704",
-      "89e9939d"
+      "89e9939d",
+      "db993d9c"
     ],
     "datasets": [
       {
@@ -5491,7 +5619,8 @@ window.BENCHMARK_DATA = {
           169100.94982910156,
           164993.5578125,
           189211.88255092077,
-          187731.49993024554
+          187731.49993024554,
+          289635.2565220424
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5537,7 +5666,8 @@ window.BENCHMARK_DATA = {
           341465,
           350897,
           342089,
-          342569
+          342569,
+          341370
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5586,7 +5716,8 @@ window.BENCHMARK_DATA = {
           226854.14637169472,
           206669.30579427083,
           169000.8314941406,
-          176704.39861653646
+          176704.39861653646,
+          243363.7222377232
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5632,7 +5763,8 @@ window.BENCHMARK_DATA = {
           402209,
           402209,
           402209,
-          402209
+          402209,
+          402210
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5856,6 +5988,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 18:01:05 2026 \u002B0100",
         "message": "fix(watcher): always clear EnableRaisingEvents on windows when the watched directory is deleted (#1284)"
+      },
+      {
+        "sha": "db993d9ca925cd9409d265d8262aaccf9f311eb8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 18:11:41 2026 \u002B0100",
+        "message": "refactor: resolve Sonar issues in the watcher mocks and storage (#1286)"
       }
     ],
     "labels": [
@@ -5893,7 +6031,8 @@ window.BENCHMARK_DATA = {
       "c5469dac",
       "4f35f19b",
       "c37a4704",
-      "89e9939d"
+      "89e9939d",
+      "db993d9c"
     ],
     "datasets": [
       {
@@ -5934,7 +6073,8 @@ window.BENCHMARK_DATA = {
           154961.46664663462,
           172499.11951622597,
           151730.78369140625,
-          229273.95475260416
+          229273.95475260416,
+          118413.85171274039
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5980,6 +6120,7 @@ window.BENCHMARK_DATA = {
           128265,
           128284,
           128265,
+          128284,
           128284
         ],
         "borderColor": "#63A2AC",
@@ -6029,7 +6170,8 @@ window.BENCHMARK_DATA = {
           42814.24947916667,
           43991.852213541664,
           60282.8125,
-          62761.405198317305
+          62761.405198317305,
+          45055.407151442305
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6075,6 +6217,7 @@ window.BENCHMARK_DATA = {
           109175,
           109177,
           109176,
+          109177,
           109177
         ],
         "borderColor": "#A052B0",
