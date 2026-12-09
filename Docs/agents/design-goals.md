@@ -37,7 +37,7 @@ When goals conflict, the earlier one wins.
 - **Use the mock's own context, never the host.** Branch on the mock's `Execute` (`IsWindows`, `IsLinux`, `IsMac`, `IsNetFramework`) instead of the host OS, resolve paths with `Execute.Path` and the mock's current directory instead of `System.IO.Path`, and take timestamps from the mock's `TimeSystem` instead of `DateTime.Now`. A host API in the mock breaks the simulated operating systems and couples tests to the state of the test process.
 - **Create exceptions in `ExceptionFactory`.** It produces the type, message and `HResult` of the real exception for the simulated OS and framework.
 - **Register statistics.** Every public member of a mock starts with `using IDisposable registration = ...StatisticsRegistration...Register...(...)`, so that `MockFileSystem.Statistics` records the call.
-- **Notify changes.** Changes to the storage go through `ChangeHandler.NotifyPendingChange` and `NotifyCompletedChange`, so that interception, notifications and the `FileSystemWatcherMock` observe them.
+- **Notify changes.** Changes to the storage go through `ChangeHandler.NotifyPendingChange` and `NotifyCompletedChange`, so that interception, notifications and the file system watcher mocks observe them.
 - **Keep state thread-safe** with `ConcurrentDictionary` or a `lock`, and keep the locked section short.
 
 ### The mock-only API

@@ -27,7 +27,7 @@ internal sealed class FileSystemWatcherFactoryMock
 		using IDisposable registration = _fileSystem.StatisticsRegistration
 			.FileSystemWatcher.RegisterMethod(nameof(New));
 
-		return FileSystemWatcherMock.New(_fileSystem);
+		return CreateWatcher();
 	}
 
 	/// <inheritdoc cref="IFileSystemWatcherFactory.New(string)" />
@@ -37,10 +37,18 @@ internal sealed class FileSystemWatcherFactoryMock
 			.FileSystemWatcher.RegisterMethod(nameof(New),
 				path);
 
-		FileSystemWatcherMock fileSystemWatcherMock =
-			FileSystemWatcherMock.New(_fileSystem);
-		fileSystemWatcherMock.Path = path.EnsureValidArgument(_fileSystem);
-		return fileSystemWatcherMock;
+		path = path.EnsureValidArgument(_fileSystem);
+		if (_fileSystem.Execute.IsWindows)
+		{
+			return new WindowsFileSystemWatcherMock(_fileSystem, path);
+		}
+
+		if (_fileSystem.Execute.IsMac)
+		{
+			return new MacFileSystemWatcherMock(_fileSystem, path);
+		}
+
+		return new LinuxFileSystemWatcherMock(_fileSystem, path);
 	}
 
 	/// <inheritdoc cref="IFileSystemWatcherFactory.New(string, string)" />
@@ -50,11 +58,18 @@ internal sealed class FileSystemWatcherFactoryMock
 			.FileSystemWatcher.RegisterMethod(nameof(New),
 				path, filter);
 
-		FileSystemWatcherMock fileSystemWatcherMock =
-			FileSystemWatcherMock.New(_fileSystem);
-		fileSystemWatcherMock.Path = path.EnsureValidArgument(_fileSystem);
-		fileSystemWatcherMock.Filter = filter;
-		return fileSystemWatcherMock;
+		path = path.EnsureValidArgument(_fileSystem);
+		if (_fileSystem.Execute.IsWindows)
+		{
+			return new WindowsFileSystemWatcherMock(_fileSystem, path, filter);
+		}
+
+		if (_fileSystem.Execute.IsMac)
+		{
+			return new MacFileSystemWatcherMock(_fileSystem, path, filter);
+		}
+
+		return new LinuxFileSystemWatcherMock(_fileSystem, path, filter);
 	}
 
 	/// <inheritdoc cref="IFileSystemWatcherFactory.Wrap(FileSystemWatcher)" />
@@ -71,8 +86,7 @@ internal sealed class FileSystemWatcherFactoryMock
 			return null;
 		}
 
-		FileSystemWatcherMock fileSystemWatcherMock =
-			FileSystemWatcherMock.New(_fileSystem);
+		FileSystemWatcherMockBase fileSystemWatcherMock = CreateWatcher();
 		fileSystemWatcherMock.Path = fileSystemWatcher.Path;
 #if FEATURE_FILESYSTEMWATCHER_ADVANCED
 		foreach (string filter in fileSystemWatcher.Filters)
@@ -93,4 +107,19 @@ internal sealed class FileSystemWatcherFactoryMock
 	}
 
 	#endregion
+
+	private FileSystemWatcherMockBase CreateWatcher()
+	{
+		if (_fileSystem.Execute.IsWindows)
+		{
+			return new WindowsFileSystemWatcherMock(_fileSystem);
+		}
+
+		if (_fileSystem.Execute.IsMac)
+		{
+			return new MacFileSystemWatcherMock(_fileSystem);
+		}
+
+		return new LinuxFileSystemWatcherMock(_fileSystem);
+	}
 }

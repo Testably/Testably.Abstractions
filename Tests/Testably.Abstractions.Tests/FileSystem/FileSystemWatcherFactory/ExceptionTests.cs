@@ -1,3 +1,10 @@
+// Licensed to the .NET Foundation under one or more agreements.
+// The .NET Foundation licenses this file to you under the MIT license.
+//
+// Modified by Testably: some tests in this file are adapted from the System.IO.FileSystemWatcher
+// tests in dotnet/runtime (src/libraries/System.IO.FileSystem.Watcher/tests) to run against the
+// Testably file systems.
+
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -107,6 +114,35 @@ public class ExceptionTests(FileSystemTestData testData) : FileSystemTestBase(te
 			.AndIf(!ignoreParamCheck && !Test.IsNetFramework, x => x.WithParamName(paramName))
 			.Because(
 				$"\n{callback}\n has whitespace parameter for '{paramName}' (ignored: {ignoreParamCheck})");
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task New_WithNotExistingDirectory_ShouldThrowArgumentException(string path)
+	{
+		void Act()
+		{
+			_ = FileSystem.FileSystemWatcher.New(path);
+		}
+
+		await That(Act).Throws<ArgumentException>()
+			.WithHResult(-2147024809).And
+			.WithMessage().Containing(path);
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task New_WithNotExistingDirectoryAndFilter_ShouldThrowArgumentException(
+		string path)
+	{
+		void Act()
+		{
+			_ = FileSystem.FileSystemWatcher.New(path, "*");
+		}
+
+		await That(Act).Throws<ArgumentException>()
+			.WithHResult(-2147024809).And
+			.WithMessage().Containing(path);
 	}
 
 	#region Helpers
