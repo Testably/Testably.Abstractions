@@ -62,7 +62,7 @@ public partial class MoveTests
 		await That(createdMs.Wait(includeSubdirectories ? ExpectSuccess : ExpectTimeout, CancellationToken))
 			.IsEqualTo(includeSubdirectories);
 
-		await That(deletedMs.Wait(ExpectTimeout, CancellationToken)).IsFalse();
+		await That(deletedMs.Wait(EnsureTimeout, CancellationToken)).IsFalse();
 		await That(renamedMs.Wait(ExpectTimeout, CancellationToken)).IsFalse();
 
 		await ThatIsSingleOrEmpty(createdBag, !includeSubdirectories);
@@ -138,7 +138,7 @@ public partial class MoveTests
 		await That(createdMs.Wait(includeSubdirectories ? ExpectSuccess : ExpectTimeout, CancellationToken))
 			.IsEqualTo(includeSubdirectories);
 
-		await That(renamedMs.Wait(ExpectTimeout, CancellationToken)).IsFalse();
+		await That(renamedMs.Wait(EnsureTimeout, CancellationToken)).IsFalse();
 
 		await That(deletedBag).HasSingle();
 
@@ -235,7 +235,7 @@ public partial class MoveTests
 		await That(deletedMs.Wait(includeSubdirectories ? ExpectSuccess : ExpectTimeout, CancellationToken))
 			.IsEqualTo(includeSubdirectories);
 
-		await That(renamedMs.Wait(ExpectTimeout, CancellationToken)).IsFalse();
+		await That(renamedMs.Wait(EnsureTimeout, CancellationToken)).IsFalse();
 
 		await ThatIsSingleOrEmpty(createdBag, !isCreated);
 		await ThatIsSingleOrEmpty(deletedBag, !includeSubdirectories);
@@ -339,7 +339,7 @@ public partial class MoveTests
 		await That(deletedMs.Wait(includeSubdirectories ? ExpectSuccess : ExpectTimeout, CancellationToken))
 			.IsEqualTo(includeSubdirectories);
 
-		await That(renamedMs.Wait(ExpectTimeout, CancellationToken)).IsFalse();
+		await That(renamedMs.Wait(EnsureTimeout, CancellationToken)).IsFalse();
 
 		await ThatIsSingleOrEmpty(createdBag, !isCreated);
 		await ThatIsSingleOrEmpty(deletedBag, !includeSubdirectories);

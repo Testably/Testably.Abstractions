@@ -44,7 +44,7 @@ public class IncludeSubdirectoriesTests(FileSystemTestData testData) : FileSyste
 		fileSystemWatcher.IncludeSubdirectories = false;
 		fileSystemWatcher.EnableRaisingEvents = true;
 		FileSystem.Directory.Delete(FileSystem.Path.Combine(baseDirectory, path));
-		await That(ms.Wait(ExpectSuccess, CancellationToken)).IsFalse();
+		await That(ms.Wait(EnsureTimeout, CancellationToken)).IsFalse();
 
 		await That(result).IsNull();
 	}
@@ -84,7 +84,7 @@ public class IncludeSubdirectoriesTests(FileSystemTestData testData) : FileSyste
 		fileSystemWatcher.IncludeSubdirectories = true;
 		fileSystemWatcher.EnableRaisingEvents = true;
 		FileSystem.Directory.Delete(otherDirectory);
-		await That(ms.Wait(ExpectSuccess, CancellationToken)).IsFalse();
+		await That(ms.Wait(EnsureTimeout, CancellationToken)).IsFalse();
 
 		await That(result).IsNull();
 	}
@@ -122,7 +122,7 @@ public class IncludeSubdirectoriesTests(FileSystemTestData testData) : FileSyste
 		fileSystemWatcher.IncludeSubdirectories = true;
 		fileSystemWatcher.EnableRaisingEvents = true;
 		FileSystem.File.WriteAllText(FileSystem.Path.Combine(sibling, fileName), "foo");
-		await That(ms.Wait(ExpectTimeout, CancellationToken)).IsFalse();
+		await That(ms.Wait(EnsureTimeout, CancellationToken)).IsFalse();
 
 		await That(result).IsNull();
 	}

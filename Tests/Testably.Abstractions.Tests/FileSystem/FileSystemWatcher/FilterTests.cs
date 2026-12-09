@@ -78,7 +78,7 @@ public class FilterTests(FileSystemTestData testData) : FileSystemTestBase(testD
 		fileSystemWatcher.Filter = filter;
 		fileSystemWatcher.EnableRaisingEvents = true;
 		FileSystem.Directory.Delete(path);
-		await That(ms.Wait(ExpectTimeout, CancellationToken)).IsFalse();
+		await That(ms.Wait(EnsureTimeout, CancellationToken)).IsFalse();
 
 		await That(result).IsNull();
 	}
@@ -210,7 +210,7 @@ public class FilterTests(FileSystemTestData testData) : FileSystemTestBase(testD
 		}
 		else
 		{
-			await That(ms.Wait(ExpectTimeout, CancellationToken)).IsFalse()
+			await That(ms.Wait(EnsureTimeout, CancellationToken)).IsFalse()
 				.Because("since .NET Core '\"' is a literal character in the filter");
 		}
 	}

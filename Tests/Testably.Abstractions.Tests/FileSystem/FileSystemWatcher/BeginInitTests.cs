@@ -24,7 +24,7 @@ public class BeginInitTests(FileSystemTestData testData) : FileSystemTestBase(te
 		sut.EnableRaisingEvents = true;
 		FileSystem.File.WriteAllText(path, null);
 
-		await That(ms.Wait(ExpectTimeout, CancellationToken)).IsFalse();
+		await That(ms.Wait(EnsureTimeout, CancellationToken)).IsFalse();
 	}
 
 	[Test]
@@ -82,7 +82,7 @@ public class BeginInitTests(FileSystemTestData testData) : FileSystemTestBase(te
 		FileSystem.File.WriteAllText(path, null);
 
 		await That(sut.EnableRaisingEvents).IsFalse();
-		await That(ms.Wait(ExpectTimeout, CancellationToken)).IsFalse();
+		await That(ms.Wait(EnsureTimeout, CancellationToken)).IsFalse();
 	}
 
 	[Test]
@@ -98,7 +98,7 @@ public class BeginInitTests(FileSystemTestData testData) : FileSystemTestBase(te
 		FileSystem.File.WriteAllText(path, null);
 
 		await That(sut.EnableRaisingEvents).IsFalse();
-		await That(ms.Wait(ExpectTimeout, CancellationToken)).IsFalse();
+		await That(ms.Wait(EnsureTimeout, CancellationToken)).IsFalse();
 	}
 
 	private static FileSystemEventHandler Signal(ManualResetEventSlim ms)
