@@ -1139,6 +1139,12 @@ internal abstract class FileSystemWatcherMockBase : Component, ISupportInitializ
 	}
 
 	/// <summary>
+	///     Lets tests cancel the event delivery of the <paramref name="watcher" /> while it is running.
+	/// </summary>
+	internal static CancellationTokenSource? GetCancellationTokenSource(FileSystemWatcherMockBase watcher)
+		=> watcher._cancellationTokenSource;
+
+	/// <summary>
 	///     Starts watching the <paramref name="watchedTarget" /> after <see cref="StartRaisingEvents" /> checked that
 	///     the watcher can start.
 	/// </summary>

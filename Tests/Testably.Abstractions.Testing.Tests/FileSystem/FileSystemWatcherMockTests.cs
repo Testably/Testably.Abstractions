@@ -11,8 +11,8 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Threading;
+using Testably.Abstractions.Testing.FileSystem;
 using Testably.Abstractions.Testing.Initializer;
 
 namespace Testably.Abstractions.Testing.Tests.FileSystem;
@@ -968,10 +968,8 @@ public sealed class FileSystemWatcherMockTests : IDisposable
 
 		fileSystemWatcher.Created += ThrowingHandler;
 		fileSystemWatcher.EnableRaisingEvents = true;
-		CancellationTokenSource deliveryCancellation = (CancellationTokenSource)fileSystemWatcher
-			.GetType()
-			.GetField("_cancellationTokenSource", BindingFlags.Instance | BindingFlags.NonPublic)!
-			.GetValue(fileSystemWatcher)!;
+		CancellationTokenSource deliveryCancellation = FileSystemWatcherMockBase
+			.GetCancellationTokenSource((FileSystemWatcherMockBase)fileSystemWatcher)!;
 		fileSystem.Directory.CreateDirectory("throwing-handler");
 		await That(invoked.Wait(10000, TestContext.Current!.Execution.CancellationToken)).IsTrue();
 		fileSystemWatcher.Created -= ThrowingHandler;
