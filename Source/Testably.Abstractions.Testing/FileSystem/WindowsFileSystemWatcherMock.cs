@@ -6,7 +6,6 @@
 // to watch the MockFileSystem instead of the real file system.
 
 using System;
-using System.Diagnostics;
 using System.IO;
 using System.Threading;
 using System.Threading.Channels;
@@ -19,7 +18,7 @@ namespace Testably.Abstractions.Testing.FileSystem;
 /// <summary>
 ///     Mocked instance of a <see cref="IFileSystemWatcher" /> that behaves like the watcher on Windows.
 /// </summary>
-internal class WindowsFileSystemWatcherMock : FileSystemWatcherMockBase
+internal sealed class WindowsFileSystemWatcherMock : FileSystemWatcherMockBase
 {
 	/// <summary>
 	///     Simulated bytes per message to calculate the size of the channel relative to the
@@ -49,117 +48,15 @@ internal class WindowsFileSystemWatcherMock : FileSystemWatcherMockBase
 	/// <inheritdoc cref="IFileSystemWatcher.WaitForChanged(WatcherChangeTypes, int)" />
 	public override IWaitForChangedResult WaitForChanged(WatcherChangeTypes changeType, int timeout)
 	{
-		using IDisposable registration = RegisterMethod(nameof(WaitForChanged), changeType, timeout);
-
-		// The full framework implementation doesn't do any argument validation, so
-		// none is done here, either.
-
-		TaskCompletionSource<IWaitForChangedResult>? tcs = new();
-		FileSystemEventHandler? fseh = null;
-		RenamedEventHandler? reh = null;
-
-		// Register the event handlers based on what events are desired.  The full framework
-		// doesn't register for the Error event, so this doesn't either.
-		if ((changeType
-		     & (WatcherChangeTypes.Created
-		        | WatcherChangeTypes.Deleted
-		        | WatcherChangeTypes.Changed))
-		    != 0)
-		{
-			fseh = (_, e) =>
-			{
-				if ((e.ChangeType & changeType) != 0)
-				{
-					tcs.TrySetResult(
-						new WaitForChangedResultMock(
-							e.ChangeType, e.Name, oldName: null, timedOut: false
-						)
-					);
-				}
-			};
-
-			if (changeType.HasFlag(WatcherChangeTypes.Created))
-			{
-				Created += fseh;
-			}
-
-			if (changeType.HasFlag(WatcherChangeTypes.Deleted))
-			{
-				Deleted += fseh;
-			}
-
-			if (changeType.HasFlag(WatcherChangeTypes.Changed))
-			{
-				Changed += fseh;
-			}
-		}
-
-		if (changeType.HasFlag(WatcherChangeTypes.Renamed))
-		{
-			reh = (_, e) =>
-			{
-				if ((e.ChangeType & changeType) != 0)
-				{
-					tcs.TrySetResult(
-						new WaitForChangedResultMock(e.ChangeType, e.Name, e.OldName, timedOut: false)
-					);
-				}
-			};
-
-			Renamed += reh;
-		}
-
+		_readsOnce = !_enabled && _fileSystem.Execute.IsNetFramework;
 		try
 		{
-			// Enable the FSW if it wasn't already.
-			bool wasEnabled = EnableRaisingEvents;
-
-			if (!wasEnabled)
-			{
-				_readsOnce = _fileSystem.Execute.IsNetFramework;
-				EnableRaisingEvents = true;
-			}
-
-			// Block until an appropriate event arrives or until we timeout.
-			Debug.Assert(EnableRaisingEvents, "Expected EnableRaisingEvents to be true");
-			tcs.Task.Wait(timeout);
-
-			// Reset the enabled state to what it was.
-			EnableRaisingEvents = wasEnabled;
+			return base.WaitForChanged(changeType, timeout);
 		}
 		finally
 		{
 			_readsOnce = false;
-
-			// Unregister the event handlers.
-			if (reh != null)
-			{
-				Renamed -= reh;
-			}
-
-			if (fseh != null)
-			{
-				if (changeType.HasFlag(WatcherChangeTypes.Changed))
-				{
-					Changed -= fseh;
-				}
-
-				if (changeType.HasFlag(WatcherChangeTypes.Deleted))
-				{
-					Deleted -= fseh;
-				}
-
-				if (changeType.HasFlag(WatcherChangeTypes.Created))
-				{
-					Created -= fseh;
-				}
-			}
 		}
-
-		// Return the results.
-		return tcs.Task.Status == TaskStatus.RanToCompletion
-			? tcs.Task.Result
-			: WaitForChangedResultMock.TimedOutResult;
 	}
 
 	protected override void StartRaisingEventsCore(IStorageLocation watchedTarget,

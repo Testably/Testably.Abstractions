@@ -6,7 +6,6 @@
 // to watch the MockFileSystem instead of the real file system.
 
 using System;
-using System.Diagnostics;
 using System.IO;
 using System.Threading;
 using System.Threading.Channels;
@@ -19,7 +18,7 @@ namespace Testably.Abstractions.Testing.FileSystem;
 /// <summary>
 ///     Mocked instance of a <see cref="IFileSystemWatcher" /> that behaves like the watcher on macOS.
 /// </summary>
-internal class MacFileSystemWatcherMock : FileSystemWatcherMockBase
+internal sealed class MacFileSystemWatcherMock : FileSystemWatcherMockBase
 {
 	public MacFileSystemWatcherMock(MockFileSystem fileSystem) : base(fileSystem)
 	{
@@ -32,119 +31,6 @@ internal class MacFileSystemWatcherMock : FileSystemWatcherMockBase
 	public MacFileSystemWatcherMock(MockFileSystem fileSystem, string path, string filter)
 		: base(fileSystem, path, filter)
 	{
-	}
-
-	/// <inheritdoc cref="IFileSystemWatcher.WaitForChanged(WatcherChangeTypes, int)" />
-	public override IWaitForChangedResult WaitForChanged(WatcherChangeTypes changeType, int timeout)
-	{
-		using IDisposable registration = RegisterMethod(nameof(WaitForChanged), changeType, timeout);
-
-		// The full framework implementation doesn't do any argument validation, so
-		// none is done here, either.
-
-		TaskCompletionSource<IWaitForChangedResult> tcs = new();
-		FileSystemEventHandler? fseh = null;
-		RenamedEventHandler? reh = null;
-
-		// Register the event handlers based on what events are desired.  The full framework
-		// doesn't register for the Error event, so this doesn't either.
-		if ((changeType
-		     & (WatcherChangeTypes.Created
-		        | WatcherChangeTypes.Deleted
-		        | WatcherChangeTypes.Changed))
-		    != 0)
-		{
-			fseh = (_, e) =>
-			{
-				if ((e.ChangeType & changeType) != 0)
-				{
-					tcs.TrySetResult(
-						new WaitForChangedResultMock(
-							e.ChangeType, e.Name, oldName: null, timedOut: false
-						)
-					);
-				}
-			};
-
-			if (changeType.HasFlag(WatcherChangeTypes.Created))
-			{
-				Created += fseh;
-			}
-
-			if (changeType.HasFlag(WatcherChangeTypes.Deleted))
-			{
-				Deleted += fseh;
-			}
-
-			if (changeType.HasFlag(WatcherChangeTypes.Changed))
-			{
-				Changed += fseh;
-			}
-		}
-
-		if (changeType.HasFlag(WatcherChangeTypes.Renamed))
-		{
-			reh = (_, e) =>
-			{
-				if ((e.ChangeType & changeType) != 0)
-				{
-					tcs.TrySetResult(
-						new WaitForChangedResultMock(e.ChangeType, e.Name, e.OldName, timedOut: false)
-					);
-				}
-			};
-
-			Renamed += reh;
-		}
-
-		try
-		{
-			// Enable the FSW if it wasn't already.
-			bool wasEnabled = EnableRaisingEvents;
-
-			if (!wasEnabled)
-			{
-				EnableRaisingEvents = true;
-			}
-
-			// Block until an appropriate event arrives or until we timeout.
-			Debug.Assert(EnableRaisingEvents, "Expected EnableRaisingEvents to be true");
-			tcs.Task.Wait(timeout);
-
-			// Reset the enabled state to what it was.
-			EnableRaisingEvents = wasEnabled;
-		}
-		finally
-		{
-			// Unregister the event handlers.
-			if (reh != null)
-			{
-				Renamed -= reh;
-			}
-
-			if (fseh != null)
-			{
-				if (changeType.HasFlag(WatcherChangeTypes.Changed))
-				{
-					Changed -= fseh;
-				}
-
-				if (changeType.HasFlag(WatcherChangeTypes.Deleted))
-				{
-					Deleted -= fseh;
-				}
-
-				if (changeType.HasFlag(WatcherChangeTypes.Created))
-				{
-					Created -= fseh;
-				}
-			}
-		}
-
-		// Return the results.
-		return tcs.Task.Status == TaskStatus.RanToCompletion
-			? tcs.Task.Result
-			: WaitForChangedResultMock.TimedOutResult;
 	}
 
 	protected override void StartRaisingEventsCore(IStorageLocation watchedTarget,
@@ -307,16 +193,11 @@ internal class MacFileSystemWatcherMock : FileSystemWatcherMockBase
 		session.FullPath = queued.Location;
 		if (IsWatchedDirectoryRemoval(c, session.FullPath))
 		{
-			if (!StopsOnWatchedDirectoryRemoval(session, out Exception? error))
-			{
-				return;
-			}
-
+			// Before .NET 11, FSEvents watches the path, so the watcher sees the directory again when it is recreated.
+#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
 			StopSession(changeHandler, cancellationTokenSource);
-			if (error != null)
-			{
-				OnError(new ErrorEventArgs(error));
-			}
+			OnError(new ErrorEventArgs(ExceptionFactory.WatchedDirectoryDeletedOrMoved(GetMacWatchedPath(session))));
+#endif
 		}
 		else if (queued.Removal == Removal.ParentMove)
 		{
@@ -403,26 +284,6 @@ internal class MacFileSystemWatcherMock : FileSystemWatcherMockBase
 	/// </summary>
 	private string GetMacWatchedPath(MacSession session)
 		=> (session.LinkTarget ?? session.FullPath) + _fileSystem.Execute.Path.DirectorySeparatorChar;
-
-	/// <summary>
-	///     Reacts like the real watcher when the watched directory itself is deleted or renamed.
-	/// </summary>
-	/// <returns><see langword="true" />, when the watcher stops watching.</returns>
-	/// <remarks>
-	///     The <paramref name="error" /> must be raised only after the session stopped, so that a restart from the
-	///     <see cref="FileSystemWatcherMockBase.Error" /> handler survives, like in the real watcher.
-	/// </remarks>
-	private bool StopsOnWatchedDirectoryRemoval(MacSession session, out Exception? error)
-	{
-#if FEATURE_FILESYSTEMWATCHER_NET11_BEHAVIOR
-		error = ExceptionFactory.WatchedDirectoryDeletedOrMoved(GetMacWatchedPath(session));
-		return true;
-#else
-		error = null;
-		// FSEvents watches the path, so the watcher sees the directory again when it is recreated.
-		return false;
-#endif
-	}
 
 	/// <summary>
 	///     The real watcher never watches anything without a path: on macOS it throws.

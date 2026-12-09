@@ -30,7 +30,7 @@ public class ExecutionContextFlowTests(FileSystemTestData testData) : FileSystem
 		local.Value = 168;
 		FileSystem.File.WriteAllText(fileName, null);
 
-		await That(Task.WaitAll([result1.Task, result2.Task], ExpectSuccess)).IsTrue();
+		await That(Task.WaitAll([result1.Task, result2.Task], ExpectSuccess, CancellationToken)).IsTrue();
 		await That(result1.Task.Result).IsEqualTo(Test.IsNetFramework ? 0 : 42)
 			.Because(".NET Framework does not flow the execution context to the handlers");
 		await That(result2.Task.Result).IsEqualTo(Test.IsNetFramework ? 0 : 84);

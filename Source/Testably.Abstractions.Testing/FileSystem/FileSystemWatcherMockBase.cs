@@ -18,6 +18,7 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Threading;
+using System.Threading.Tasks;
 using Testably.Abstractions.Testing.Helpers;
 using Testably.Abstractions.Testing.Statistics;
 using Testably.Abstractions.Testing.Storage;
@@ -102,10 +103,10 @@ internal abstract class FileSystemWatcherMockBase : Component, ISupportInitializ
 	/// <devdoc>
 	///     Initializes a new instance of the <see cref='System.IO.FileSystemWatcher' /> class.
 	/// </devdoc>
-	protected internal FileSystemWatcherMockBase(MockFileSystem fileSystem)
+	private protected FileSystemWatcherMockBase(MockFileSystem fileSystem)
 	{
 		_fileSystem = fileSystem;
-		_filters = new NormalizedFilterCollection(fileSystem);
+		_filters = new NormalizedFilterCollection();
 		_directory = string.Empty;
 	}
 
@@ -113,7 +114,7 @@ internal abstract class FileSystemWatcherMockBase : Component, ISupportInitializ
 	///     Initializes a new instance of the <see cref='System.IO.FileSystemWatcher' /> class,
 	///     given the specified directory to monitor.
 	/// </devdoc>
-	protected internal FileSystemWatcherMockBase(MockFileSystem fileSystem, string path) : this(fileSystem)
+	private protected FileSystemWatcherMockBase(MockFileSystem fileSystem, string path) : this(fileSystem)
 	{
 		CheckPathValidity(path);
 		_directory = path;
@@ -123,7 +124,7 @@ internal abstract class FileSystemWatcherMockBase : Component, ISupportInitializ
 	///     Initializes a new instance of the <see cref='System.IO.FileSystemWatcher' /> class,
 	///     given the specified directory and type of files to monitor.
 	/// </devdoc>
-	protected internal FileSystemWatcherMockBase(MockFileSystem fileSystem, string path, string filter) : this(fileSystem, path)
+	private protected FileSystemWatcherMockBase(MockFileSystem fileSystem, string path, string filter) : this(fileSystem, path)
 	{
 		Filter = filter ?? throw new ArgumentNullException(nameof(filter));
 	}
@@ -443,8 +444,141 @@ internal abstract class FileSystemWatcherMockBase : Component, ISupportInitializ
 	}
 
 	/// <inheritdoc cref="IFileSystemWatcher.WaitForChanged(WatcherChangeTypes, int)" />
-	public abstract IWaitForChangedResult WaitForChanged(WatcherChangeTypes changeType,
-		int timeout);
+	public virtual IWaitForChangedResult WaitForChanged(WatcherChangeTypes changeType, int timeout)
+	{
+		using IDisposable registration = RegisterMethod(nameof(WaitForChanged), changeType, timeout);
+
+		// The full framework implementation doesn't do any argument validation, so
+		// none is done here, either.
+
+		TaskCompletionSource<IWaitForChangedResult> tcs = new();
+		FileSystemEventHandler? fseh = AddWaitForChangedHandler(changeType, tcs);
+		RenamedEventHandler? reh = AddWaitForRenamedHandler(changeType, tcs);
+
+		try
+		{
+			// Enable the FSW if it wasn't already.
+			bool wasEnabled = EnableRaisingEvents;
+
+			if (!wasEnabled)
+			{
+				EnableRaisingEvents = true;
+			}
+
+			// Block until an appropriate event arrives or until we timeout.
+			Debug.Assert(EnableRaisingEvents, "Expected EnableRaisingEvents to be true");
+			tcs.Task.Wait(timeout);
+
+			// Reset the enabled state to what it was.
+			EnableRaisingEvents = wasEnabled;
+		}
+		finally
+		{
+			RemoveWaitForChangedHandlers(changeType, fseh, reh);
+		}
+
+		// Return the results.
+		return tcs.Task.Status == TaskStatus.RanToCompletion
+			? tcs.Task.Result
+			: WaitForChangedResultMock.TimedOutResult;
+	}
+
+	/// <summary>
+	///     Registers the handler for the <see cref="WaitForChanged(WatcherChangeTypes, int)" /> result based on what
+	///     events are desired. The full framework doesn't register for the Error event, so this doesn't either.
+	/// </summary>
+	private FileSystemEventHandler? AddWaitForChangedHandler(WatcherChangeTypes changeType,
+		TaskCompletionSource<IWaitForChangedResult> tcs)
+	{
+		if ((changeType
+		     & (WatcherChangeTypes.Created
+		        | WatcherChangeTypes.Deleted
+		        | WatcherChangeTypes.Changed))
+		    == 0)
+		{
+			return null;
+		}
+
+		FileSystemEventHandler fseh = (_, e) =>
+		{
+			if ((e.ChangeType & changeType) != 0)
+			{
+				tcs.TrySetResult(
+					new WaitForChangedResultMock(
+						e.ChangeType, e.Name, oldName: null, timedOut: false
+					)
+				);
+			}
+		};
+
+		if (changeType.HasFlag(WatcherChangeTypes.Created))
+		{
+			Created += fseh;
+		}
+
+		if (changeType.HasFlag(WatcherChangeTypes.Deleted))
+		{
+			Deleted += fseh;
+		}
+
+		if (changeType.HasFlag(WatcherChangeTypes.Changed))
+		{
+			Changed += fseh;
+		}
+
+		return fseh;
+	}
+
+	private RenamedEventHandler? AddWaitForRenamedHandler(WatcherChangeTypes changeType,
+		TaskCompletionSource<IWaitForChangedResult> tcs)
+	{
+		if (!changeType.HasFlag(WatcherChangeTypes.Renamed))
+		{
+			return null;
+		}
+
+		RenamedEventHandler reh = (_, e) =>
+		{
+			if ((e.ChangeType & changeType) != 0)
+			{
+				tcs.TrySetResult(
+					new WaitForChangedResultMock(e.ChangeType, e.Name, e.OldName, timedOut: false)
+				);
+			}
+		};
+
+		Renamed += reh;
+		return reh;
+	}
+
+	private void RemoveWaitForChangedHandlers(WatcherChangeTypes changeType, FileSystemEventHandler? fseh,
+		RenamedEventHandler? reh)
+	{
+		if (reh != null)
+		{
+			Renamed -= reh;
+		}
+
+		if (fseh == null)
+		{
+			return;
+		}
+
+		if (changeType.HasFlag(WatcherChangeTypes.Changed))
+		{
+			Changed -= fseh;
+		}
+
+		if (changeType.HasFlag(WatcherChangeTypes.Deleted))
+		{
+			Deleted -= fseh;
+		}
+
+		if (changeType.HasFlag(WatcherChangeTypes.Created))
+		{
+			Created -= fseh;
+		}
+	}
 
 #if FEATURE_FILESYSTEM_NET_7_OR_GREATER
 	/// <inheritdoc cref="IFileSystemWatcher.WaitForChanged(WatcherChangeTypes, TimeSpan)" />
@@ -1179,20 +1313,19 @@ internal abstract class FileSystemWatcherMockBase : Component, ISupportInitializ
 	/// </summary>
 	protected abstract void FailToStartOnMissingDirectory();
 
-	private bool MatchesFilter(string filter, string name)
-	{
 #if NETFRAMEWORK
+	private static bool MatchesFilter(string filter, string name)
 		// .NET Framework matches with the Win32 rules, always ignores the case and lets "*" and "*.*" match every name.
-		return string.Equals(filter, "*", StringComparison.Ordinal)
-		       || string.Equals(filter, "*.*", StringComparison.Ordinal)
-		       || FileSystemName.MatchesWin32Expression(filter, name, ignoreCase: true);
+		=> string.Equals(filter, "*", StringComparison.Ordinal)
+		   || string.Equals(filter, "*.*", StringComparison.Ordinal)
+		   || FileSystemName.MatchesWin32Expression(filter, name, ignoreCase: true);
 #else
-		return FileSystemName.MatchesSimpleExpression(
+	private bool MatchesFilter(string filter, string name)
+		=> FileSystemName.MatchesSimpleExpression(
 			filter, name,
 			ignoreCase: _fileSystem.Execute.StringComparisonMode == StringComparison.OrdinalIgnoreCase
 		);
 #endif
-	}
 
 	protected abstract bool IsWatchableDirectory(string path);
 
@@ -1271,11 +1404,8 @@ internal abstract class FileSystemWatcherMockBase : Component, ISupportInitializ
 
 	private sealed class NormalizedFilterCollection : Collection<string>
 	{
-		private readonly MockFileSystem _fileSystem;
-
-		internal NormalizedFilterCollection(MockFileSystem fileSystem) : base(new ImmutableStringList())
+		internal NormalizedFilterCollection() : base(new ImmutableStringList())
 		{
-			_fileSystem = fileSystem;
 		}
 
 		internal string[] GetFilters() => ((ImmutableStringList)Items).Items;
@@ -1286,13 +1416,13 @@ internal abstract class FileSystemWatcherMockBase : Component, ISupportInitializ
 		protected override void SetItem(int index, string item)
 			=> base.SetItem(index, Normalize(item));
 
-		private string Normalize(string item)
+		private static string Normalize(string item)
 		{
 #if NETFRAMEWORK
 			return string.IsNullOrEmpty(item) ? DEFAULT_FILTER : item;
 #else
 			return string.IsNullOrEmpty(item)
-			       || string.Equals(item, "*.*", _fileSystem.Execute.StringComparisonMode)
+			       || string.Equals(item, "*.*", StringComparison.Ordinal)
 				? DEFAULT_FILTER
 				: item;
 #endif

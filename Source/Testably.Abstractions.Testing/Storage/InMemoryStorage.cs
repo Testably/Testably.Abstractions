@@ -1165,7 +1165,7 @@ internal sealed class InMemoryStorage : IStorage
 			end--;
 		}
 
-		if (!isUncPath && end > start && itemPath.IndexOf(separator, start, end - start) < 0)
+		if (!isUncPath && end > start && itemPath.AsSpan(start, end - start).IndexOf(separator) < 0)
 		{
 			return directoryPath;
 		}
