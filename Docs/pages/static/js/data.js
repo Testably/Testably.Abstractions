@@ -222,6 +222,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 15:49:51 2026 \u002B0100",
         "message": "test: make the watcher tests independent of the OS language and wait longer for events that must not arrive (#1282)"
+      },
+      {
+        "sha": "4f35f19bdd9f9e8bb5392878e75f144c5bc68e90",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 16:01:29 2026 \u002B0100",
+        "message": "fix(watcher): keep the .NET Framework state after enabling a disposed watcher (#1283)"
       }
     ],
     "labels": [
@@ -261,7 +267,8 @@ window.BENCHMARK_DATA = {
       "435c5fb9",
       "f3268d8e",
       "d00aa728",
-      "c5469dac"
+      "c5469dac",
+      "4f35f19b"
     ],
     "datasets": [
       {
@@ -304,7 +311,8 @@ window.BENCHMARK_DATA = {
           20281.337506975447,
           18525.420961507163,
           16425.600317382814,
-          31171.885819498697
+          31171.885819498697,
+          20830.512243652345
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -351,6 +359,7 @@ window.BENCHMARK_DATA = {
           40857,
           40856,
           40856,
+          40857,
           40857,
           40857
         ],
@@ -403,7 +412,8 @@ window.BENCHMARK_DATA = {
           87214.48786808894,
           80764.27512770433,
           60648.37880765475,
-          108145.95853969028
+          108145.95853969028,
+          75122.0631998698
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -451,6 +461,7 @@ window.BENCHMARK_DATA = {
           170698,
           170697,
           170698,
+          170699,
           170699
         ],
         "borderColor": "#A052B0",
@@ -687,6 +698,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 15:49:51 2026 \u002B0100",
         "message": "test: make the watcher tests independent of the OS language and wait longer for events that must not arrive (#1282)"
+      },
+      {
+        "sha": "4f35f19bdd9f9e8bb5392878e75f144c5bc68e90",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 16:01:29 2026 \u002B0100",
+        "message": "fix(watcher): keep the .NET Framework state after enabling a disposed watcher (#1283)"
       }
     ],
     "labels": [
@@ -726,7 +743,8 @@ window.BENCHMARK_DATA = {
       "435c5fb9",
       "f3268d8e",
       "d00aa728",
-      "c5469dac"
+      "c5469dac",
+      "4f35f19b"
     ],
     "datasets": [
       {
@@ -769,7 +787,8 @@ window.BENCHMARK_DATA = {
           3775.417251586914,
           5137.911722819011,
           4420.180094401042,
-          6260.997212727864
+          6260.997212727864,
+          5835.788982684796
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -809,6 +828,7 @@ window.BENCHMARK_DATA = {
           4488,
           4488,
           4488,
+          4416,
           4416,
           4416,
           4416,
@@ -868,7 +888,8 @@ window.BENCHMARK_DATA = {
           4076.599499511719,
           4118.306648763021,
           3191.5999674479167,
-          5979.595900315505
+          5979.595900315505,
+          5705.751403808594
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -880,6 +901,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4024,
           4024,
           4024,
           4024,
@@ -1152,6 +1174,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 15:49:51 2026 \u002B0100",
         "message": "test: make the watcher tests independent of the OS language and wait longer for events that must not arrive (#1282)"
+      },
+      {
+        "sha": "4f35f19bdd9f9e8bb5392878e75f144c5bc68e90",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 16:01:29 2026 \u002B0100",
+        "message": "fix(watcher): keep the .NET Framework state after enabling a disposed watcher (#1283)"
       }
     ],
     "labels": [
@@ -1191,7 +1219,8 @@ window.BENCHMARK_DATA = {
       "435c5fb9",
       "f3268d8e",
       "d00aa728",
-      "c5469dac"
+      "c5469dac",
+      "4f35f19b"
     ],
     "datasets": [
       {
@@ -1234,7 +1263,8 @@ window.BENCHMARK_DATA = {
           3456.7950388590493,
           3836.0806884765625,
           3179.715496826172,
-          5690.2694620768225
+          5690.2694620768225,
+          5071.083988734654
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1274,6 +1304,7 @@ window.BENCHMARK_DATA = {
           4040,
           4040,
           4040,
+          3968,
           3968,
           3968,
           3968,
@@ -1333,7 +1364,8 @@ window.BENCHMARK_DATA = {
           6672.037061418806,
           6610.573976956881,
           4939.267217000325,
-          9494.884020996094
+          9494.884020996094,
+          9361.49607195173
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1345,6 +1377,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4344,
           4344,
           4344,
           4344,
@@ -1617,6 +1650,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 15:49:51 2026 \u002B0100",
         "message": "test: make the watcher tests independent of the OS language and wait longer for events that must not arrive (#1282)"
+      },
+      {
+        "sha": "4f35f19bdd9f9e8bb5392878e75f144c5bc68e90",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 16:01:29 2026 \u002B0100",
+        "message": "fix(watcher): keep the .NET Framework state after enabling a disposed watcher (#1283)"
       }
     ],
     "labels": [
@@ -1656,7 +1695,8 @@ window.BENCHMARK_DATA = {
       "435c5fb9",
       "f3268d8e",
       "d00aa728",
-      "c5469dac"
+      "c5469dac",
+      "4f35f19b"
     ],
     "datasets": [
       {
@@ -1699,7 +1739,8 @@ window.BENCHMARK_DATA = {
           873775.8362379808,
           675380.287109375,
           681784.9594350961,
-          688760.9626116072
+          688760.9626116072,
+          648351.966936384
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1739,6 +1780,7 @@ window.BENCHMARK_DATA = {
           274697,
           274697,
           274697,
+          269873,
           269873,
           269873,
           269873,
@@ -1798,7 +1840,8 @@ window.BENCHMARK_DATA = {
           323044.5936104911,
           231284.94186197917,
           228237.5439453125,
-          235992.12434895834
+          235992.12434895834,
+          197263.334375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1846,7 +1889,8 @@ window.BENCHMARK_DATA = {
           72111,
           72114,
           72111,
-          72107
+          72107,
+          72114
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2082,6 +2126,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 15:49:51 2026 \u002B0100",
         "message": "test: make the watcher tests independent of the OS language and wait longer for events that must not arrive (#1282)"
+      },
+      {
+        "sha": "4f35f19bdd9f9e8bb5392878e75f144c5bc68e90",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 16:01:29 2026 \u002B0100",
+        "message": "fix(watcher): keep the .NET Framework state after enabling a disposed watcher (#1283)"
       }
     ],
     "labels": [
@@ -2121,7 +2171,8 @@ window.BENCHMARK_DATA = {
       "435c5fb9",
       "f3268d8e",
       "d00aa728",
-      "c5469dac"
+      "c5469dac",
+      "4f35f19b"
     ],
     "datasets": [
       {
@@ -2164,7 +2215,8 @@ window.BENCHMARK_DATA = {
           845003.3722098215,
           643433.6259765625,
           665148.6932091346,
-          662747.951171875
+          662747.951171875,
+          637410.1479116586
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2212,7 +2264,8 @@ window.BENCHMARK_DATA = {
           218314,
           218315,
           218312,
-          218314
+          218314,
+          218315
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2263,7 +2316,8 @@ window.BENCHMARK_DATA = {
           660147.5825892857,
           483947.96663411456,
           469367.00179036456,
-          489947.094921875
+          489947.094921875,
+          399427.09344951925
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2311,7 +2365,8 @@ window.BENCHMARK_DATA = {
           68473,
           68473,
           68469,
-          68470
+          68470,
+          68474
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2547,6 +2602,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 15:49:51 2026 \u002B0100",
         "message": "test: make the watcher tests independent of the OS language and wait longer for events that must not arrive (#1282)"
+      },
+      {
+        "sha": "4f35f19bdd9f9e8bb5392878e75f144c5bc68e90",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 16:01:29 2026 \u002B0100",
+        "message": "fix(watcher): keep the .NET Framework state after enabling a disposed watcher (#1283)"
       }
     ],
     "labels": [
@@ -2586,7 +2647,8 @@ window.BENCHMARK_DATA = {
       "435c5fb9",
       "f3268d8e",
       "d00aa728",
-      "c5469dac"
+      "c5469dac",
+      "4f35f19b"
     ],
     "datasets": [
       {
@@ -2629,7 +2691,8 @@ window.BENCHMARK_DATA = {
           1505.9604268391927,
           1970.0361281803675,
           1135.4261365618024,
-          909.922754423959
+          909.922754423959,
+          1263.057280222575
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2667,6 +2730,7 @@ window.BENCHMARK_DATA = {
           6088,
           6088,
           6088,
+          5336,
           5336,
           5336,
           5336,
@@ -2728,7 +2792,8 @@ window.BENCHMARK_DATA = {
           4758.292295309214,
           4859.1453241984045,
           3849.155289967855,
-          3306.81734085083
+          3306.81734085083,
+          4260.138439941406
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2740,6 +2805,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          8344,
           8344,
           8344,
           8344,
@@ -2982,6 +3048,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 15:49:51 2026 \u002B0100",
         "message": "test: make the watcher tests independent of the OS language and wait longer for events that must not arrive (#1282)"
+      },
+      {
+        "sha": "4f35f19bdd9f9e8bb5392878e75f144c5bc68e90",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 16:01:29 2026 \u002B0100",
+        "message": "fix(watcher): keep the .NET Framework state after enabling a disposed watcher (#1283)"
       }
     ],
     "labels": [
@@ -3016,7 +3088,8 @@ window.BENCHMARK_DATA = {
       "435c5fb9",
       "f3268d8e",
       "d00aa728",
-      "c5469dac"
+      "c5469dac",
+      "4f35f19b"
     ],
     "datasets": [
       {
@@ -3054,7 +3127,8 @@ window.BENCHMARK_DATA = {
           45834.769810267855,
           35574.38828125,
           45647.832068810094,
-          62648.01618303572
+          62648.01618303572,
+          43016.635704627406
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3089,6 +3163,7 @@ window.BENCHMARK_DATA = {
           206395,
           206395,
           206395,
+          206347,
           206347,
           206347,
           206347,
@@ -3143,7 +3218,8 @@ window.BENCHMARK_DATA = {
           93731.65380859375,
           63387.279541015625,
           93050.57732282366,
-          124117.84807942709
+          124117.84807942709,
+          129926.10260881696
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3186,7 +3262,8 @@ window.BENCHMARK_DATA = {
           334515,
           334515,
           334515,
-          334514
+          334514,
+          334513
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3392,6 +3469,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 15:49:51 2026 \u002B0100",
         "message": "test: make the watcher tests independent of the OS language and wait longer for events that must not arrive (#1282)"
+      },
+      {
+        "sha": "4f35f19bdd9f9e8bb5392878e75f144c5bc68e90",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 16:01:29 2026 \u002B0100",
+        "message": "fix(watcher): keep the .NET Framework state after enabling a disposed watcher (#1283)"
       }
     ],
     "labels": [
@@ -3426,7 +3509,8 @@ window.BENCHMARK_DATA = {
       "435c5fb9",
       "f3268d8e",
       "d00aa728",
-      "c5469dac"
+      "c5469dac",
+      "4f35f19b"
     ],
     "datasets": [
       {
@@ -3464,7 +3548,8 @@ window.BENCHMARK_DATA = {
           1495.651324971517,
           1504.0183486938477,
           1699.3801765441895,
-          1873.095074244908
+          1873.095074244908,
+          933.2261899312338
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3496,6 +3581,7 @@ window.BENCHMARK_DATA = {
           1720,
           1648,
           1648,
+          1552,
           1552,
           1552,
           1552,
@@ -3553,7 +3639,8 @@ window.BENCHMARK_DATA = {
           1529.3309778849284,
           1487.1026910635142,
           1899.2988962809245,
-          1912.638178898738
+          1912.638178898738,
+          1483.1951686314173
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3565,6 +3652,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          2616,
           2616,
           2616,
           2616,
@@ -3802,6 +3890,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 15:49:51 2026 \u002B0100",
         "message": "test: make the watcher tests independent of the OS language and wait longer for events that must not arrive (#1282)"
+      },
+      {
+        "sha": "4f35f19bdd9f9e8bb5392878e75f144c5bc68e90",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 16:01:29 2026 \u002B0100",
+        "message": "fix(watcher): keep the .NET Framework state after enabling a disposed watcher (#1283)"
       }
     ],
     "labels": [
@@ -3836,7 +3930,8 @@ window.BENCHMARK_DATA = {
       "435c5fb9",
       "f3268d8e",
       "d00aa728",
-      "c5469dac"
+      "c5469dac",
+      "4f35f19b"
     ],
     "datasets": [
       {
@@ -3874,7 +3969,8 @@ window.BENCHMARK_DATA = {
           11439.319205729167,
           8953.845441545758,
           9511.04261997768,
-          6339.033056640625
+          6339.033056640625,
+          7041.638899739583
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3917,7 +4013,8 @@ window.BENCHMARK_DATA = {
           4361,
           4361,
           4361,
-          4314
+          4314,
+          4361
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3963,7 +4060,8 @@ window.BENCHMARK_DATA = {
           9397.409877232143,
           6970.53359375,
           7562.58447265625,
-          9473.549874441964
+          9473.549874441964,
+          7742.132893880208
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4005,6 +4103,7 @@ window.BENCHMARK_DATA = {
           16937,
           16937,
           17465,
+          16937,
           16937,
           16937
         ],
@@ -4212,6 +4311,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 15:49:51 2026 \u002B0100",
         "message": "test: make the watcher tests independent of the OS language and wait longer for events that must not arrive (#1282)"
+      },
+      {
+        "sha": "4f35f19bdd9f9e8bb5392878e75f144c5bc68e90",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 16:01:29 2026 \u002B0100",
+        "message": "fix(watcher): keep the .NET Framework state after enabling a disposed watcher (#1283)"
       }
     ],
     "labels": [
@@ -4246,7 +4351,8 @@ window.BENCHMARK_DATA = {
       "435c5fb9",
       "f3268d8e",
       "d00aa728",
-      "c5469dac"
+      "c5469dac",
+      "4f35f19b"
     ],
     "datasets": [
       {
@@ -4284,7 +4390,8 @@ window.BENCHMARK_DATA = {
           114317.25035807291,
           93957.63696289062,
           96165.99589029948,
-          113052.94458007812
+          113052.94458007812,
+          94489.62981770834
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4323,6 +4430,7 @@ window.BENCHMARK_DATA = {
           198029,
           198028,
           198028,
+          198029,
           198029,
           198029,
           198029,
@@ -4373,7 +4481,8 @@ window.BENCHMARK_DATA = {
           77647.2912109375,
           65231.61873372396,
           66918.50791015624,
-          75191.62112630208
+          75191.62112630208,
+          62943.60509440104
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4412,6 +4521,7 @@ window.BENCHMARK_DATA = {
           418291,
           418291,
           418291,
+          418292,
           418292,
           418292,
           418292,
@@ -4622,6 +4732,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 15:49:51 2026 \u002B0100",
         "message": "test: make the watcher tests independent of the OS language and wait longer for events that must not arrive (#1282)"
+      },
+      {
+        "sha": "4f35f19bdd9f9e8bb5392878e75f144c5bc68e90",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 16:01:29 2026 \u002B0100",
+        "message": "fix(watcher): keep the .NET Framework state after enabling a disposed watcher (#1283)"
       }
     ],
     "labels": [
@@ -4656,7 +4772,8 @@ window.BENCHMARK_DATA = {
       "435c5fb9",
       "f3268d8e",
       "d00aa728",
-      "c5469dac"
+      "c5469dac",
+      "4f35f19b"
     ],
     "datasets": [
       {
@@ -4694,7 +4811,8 @@ window.BENCHMARK_DATA = {
           25732.407422746932,
           30634.623112269812,
           33197.04087611607,
-          21180.50625828334
+          21180.50625828334,
+          19667.679857694187
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4727,6 +4845,7 @@ window.BENCHMARK_DATA = {
           45072,
           44192,
           44192,
+          43440,
           43440,
           43440,
           43440,
@@ -4783,7 +4902,8 @@ window.BENCHMARK_DATA = {
           23825.41880900065,
           30589.995994059245,
           30523.855224609375,
-          26360.750113932292
+          26360.750113932292,
+          25075.968275960287
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4795,6 +4915,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          49760,
           49760,
           49760,
           49760,
@@ -5032,6 +5153,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 15:49:51 2026 \u002B0100",
         "message": "test: make the watcher tests independent of the OS language and wait longer for events that must not arrive (#1282)"
+      },
+      {
+        "sha": "4f35f19bdd9f9e8bb5392878e75f144c5bc68e90",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 16:01:29 2026 \u002B0100",
+        "message": "fix(watcher): keep the .NET Framework state after enabling a disposed watcher (#1283)"
       }
     ],
     "labels": [
@@ -5066,7 +5193,8 @@ window.BENCHMARK_DATA = {
       "435c5fb9",
       "f3268d8e",
       "d00aa728",
-      "c5469dac"
+      "c5469dac",
+      "4f35f19b"
     ],
     "datasets": [
       {
@@ -5104,7 +5232,8 @@ window.BENCHMARK_DATA = {
           207682.18081054688,
           247312.56162109374,
           252413.83297293526,
-          169100.94982910156
+          169100.94982910156,
+          164993.5578125
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5147,7 +5276,8 @@ window.BENCHMARK_DATA = {
           341609,
           342090,
           341034,
-          341465
+          341465,
+          350897
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5193,7 +5323,8 @@ window.BENCHMARK_DATA = {
           188466.73725585936,
           244945.1562674386,
           241035.1949811663,
-          226854.14637169472
+          226854.14637169472,
+          206669.30579427083
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5233,6 +5364,7 @@ window.BENCHMARK_DATA = {
           402209,
           402210,
           402210,
+          402209,
           402209,
           402209,
           402209,
@@ -5442,6 +5574,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Wed Dec 9 15:49:51 2026 \u002B0100",
         "message": "test: make the watcher tests independent of the OS language and wait longer for events that must not arrive (#1282)"
+      },
+      {
+        "sha": "4f35f19bdd9f9e8bb5392878e75f144c5bc68e90",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 16:01:29 2026 \u002B0100",
+        "message": "fix(watcher): keep the .NET Framework state after enabling a disposed watcher (#1283)"
       }
     ],
     "labels": [
@@ -5476,7 +5614,8 @@ window.BENCHMARK_DATA = {
       "435c5fb9",
       "f3268d8e",
       "d00aa728",
-      "c5469dac"
+      "c5469dac",
+      "4f35f19b"
     ],
     "datasets": [
       {
@@ -5514,7 +5653,8 @@ window.BENCHMARK_DATA = {
           206661.39388020834,
           115434.75325520833,
           172152.3394252232,
-          154961.46664663462
+          154961.46664663462,
+          172499.11951622597
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5557,7 +5697,8 @@ window.BENCHMARK_DATA = {
           128265,
           128265,
           128265,
-          128265
+          128265,
+          128284
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5603,7 +5744,8 @@ window.BENCHMARK_DATA = {
           58614.981770833336,
           47173.10426682692,
           45512.163411458336,
-          42814.24947916667
+          42814.24947916667,
+          43991.852213541664
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5646,7 +5788,8 @@ window.BENCHMARK_DATA = {
           109177,
           109171,
           109177,
-          109175
+          109175,
+          109177
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
