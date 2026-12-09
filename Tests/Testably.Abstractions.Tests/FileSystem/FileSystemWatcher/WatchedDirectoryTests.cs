@@ -109,7 +109,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 
 		FileSystem.Directory.CreateDirectory(watched);
 		FileSystem.File.WriteAllText(FileSystem.Path.Combine(watched, "a.txt"), "foo");
-		_ = recorder.Created.Wait(EnsureTimeout, CancellationToken);
+		await Task.Delay(EnsureTimeout, CancellationToken);
 
 		await That(recorder.Changes.Where(c => c.EndsWith(" "))).IsEmpty()
 			.Because("no platform reports the watched directory itself");
@@ -243,7 +243,7 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 			FileSystem.Path.Combine(watched, "moved"));
 
 		await That(recorder.Renamed.Wait(ExpectSuccess, CancellationToken)).IsTrue();
-		_ = recorder.Deleted.Wait(EnsureTimeout, CancellationToken);
+		await Task.Delay(EnsureTimeout, CancellationToken);
 		await That(recorder.Changes).Contains("Renamed sub -> moved");
 		// FSEvents on macOS may still report the creation of the content under its old location shortly before the
 		// watcher started, but nothing for the content under its new location.
