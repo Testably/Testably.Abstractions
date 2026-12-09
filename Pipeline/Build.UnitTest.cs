@@ -60,6 +60,28 @@ partial class Build
 			}
 		});
 
+	/// <summary>
+	///     Builds the test projects without running them, so that the code analysis also covers the test code when the
+	///     unit tests are skipped.
+	/// </summary>
+	Target CompileTests => _ => _
+		.Unlisted()
+		.DependsOn(Compile)
+		.OnlyWhenDynamic(() => BuildScope != BuildScope.CoreOnly)
+		.Executes(() =>
+		{
+			foreach (Project project in UnitTestProjects)
+			{
+				DotNetBuild(s => s
+					.SetProjectFile(project)
+					.SetConfiguration(Configuration)
+					.EnableNoLogo()
+					.EnableNoRestore()
+					.SetProcessAdditionalArguments($"/p:SolutionDir={RootDirectory}/",
+						$"/p:NetCoreOnly={!EnvironmentInfo.IsWin}"));
+			}
+		});
+
 	Project[] UnitTestProjects =>
 	[
 		Solution.Tests.Testably_Abstractions_Parity_Tests,
