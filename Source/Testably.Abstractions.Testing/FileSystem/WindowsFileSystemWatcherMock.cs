@@ -28,22 +28,6 @@ internal class WindowsFileSystemWatcherMock : FileSystemWatcherMockBase
 	private const int BytesPerMessage = 128;
 
 	/// <summary>
-	///     The milliseconds that the deletion of the watched directory waits for running handlers to keep up.
-	/// </summary>
-	/// <remarks>
-	///     The real watcher delivers the changes of a recursive deletion before the watched directory itself is
-	///     removed, unless a handler is busy. The mock removes the content within microseconds, so without the wait
-	///     its delivery would mostly fall behind.
-	/// </remarks>
-	private const int KeepUpTimeout = 100;
-
-	/// <summary>
-	///     The milliseconds that the deletion of the watched directory waits for a starved thread pool to start the
-	///     delivery, before it assumes that the handlers keep up.
-	/// </summary>
-	private const int DeliveryStartTimeout = 1000;
-
-	/// <summary>
 	///     The .NET Framework starts only one read when <see cref="WaitForChanged(WatcherChangeTypes, int)" /> enables
 	///     a disabled watcher (<c>runOnce</c>), so it misses every change after the first read.
 	/// </summary>
@@ -232,7 +216,6 @@ internal class WindowsFileSystemWatcherMock : FileSystemWatcherMockBase
 
 		string location = session.WatchedLocation;
 		Removal removal;
-		bool isDeliveryLate = false;
 		if (IsWatchedDirectoryRemoval(c, location))
 		{
 			if (c.ChangeType == WatcherChangeTypes.Renamed)
@@ -244,7 +227,6 @@ internal class WindowsFileSystemWatcherMock : FileSystemWatcherMockBase
 			}
 
 			removal = Removal.WatchedDirectory;
-			isDeliveryLate = !WaitForTheHandlers(session);
 		}
 		else if (TryGetLocationAfterParentMove(c, session.LinkTarget ?? location, out _))
 		{
@@ -265,7 +247,7 @@ internal class WindowsFileSystemWatcherMock : FileSystemWatcherMockBase
 			return;
 		}
 
-		Enqueue(session, writer, c, location, removal, isDeliveryLate);
+		Enqueue(session, writer, c, location, removal);
 	}
 
 	/// <summary>
@@ -342,7 +324,7 @@ internal class WindowsFileSystemWatcherMock : FileSystemWatcherMockBase
 		session.FullPath = queued.Location;
 		if (IsWatchedDirectoryRemoval(c, session.FullPath))
 		{
-			if (!StopsOnWatchedDirectoryRemoval(queued.FailsPendingRead, out Exception? error))
+			if (!StopsOnWatchedDirectoryRemoval(out Exception? error))
 			{
 				return;
 			}
@@ -353,7 +335,7 @@ internal class WindowsFileSystemWatcherMock : FileSystemWatcherMockBase
 				OnError(new ErrorEventArgs(error));
 			}
 
-			if (_fileSystem.Execute.IsNetFramework && queued.FailsPendingRead)
+			if (_fileSystem.Execute.IsNetFramework)
 			{
 				// .NET Framework disables the watcher only after the Error event, so this also
 				// stops a session that the Error handler started.
@@ -367,12 +349,10 @@ internal class WindowsFileSystemWatcherMock : FileSystemWatcherMockBase
 	}
 
 	/// <summary>
-	///     Writes the <paramref name="changeDescription" /> into the buffer, unless the platform loses it. When the
-	///     delivery did not even start in time, nothing tells that the handlers fall behind, so a removal fails the
-	///     pending read.
+	///     Writes the <paramref name="changeDescription" /> into the buffer, unless the platform loses it.
 	/// </summary>
 	private static void Enqueue(WindowsSession session, ChannelWriter<QueuedChange> writer,
-		ChangeDescription changeDescription, string location, Removal removal, bool isDeliveryLate)
+		ChangeDescription changeDescription, string location, Removal removal)
 	{
 		lock (session.SyncRoot)
 		{
@@ -381,9 +361,7 @@ internal class WindowsFileSystemWatcherMock : FileSystemWatcherMockBase
 				return;
 			}
 
-			// The first change completes the pending read, so a removal after it only fails starting the next read.
-			QueuedChange change = new(changeDescription, location, removal,
-				session.IsWaitingForChanges || isDeliveryLate);
+			QueuedChange change = new(changeDescription, location, removal);
 			if (removal != Removal.None)
 			{
 				session.PendingRemoval = change;
@@ -472,34 +450,6 @@ internal class WindowsFileSystemWatcherMock : FileSystemWatcherMockBase
 		}
 	}
 
-	/// <summary>
-	///     Waits until the delivery reported the queued changes, but only up to <see cref="KeepUpTimeout" /> once it
-	///     runs the handlers, so that a busy thread pool does not look like a busy handler.
-	/// </summary>
-	/// <returns>
-	///     <see langword="false" />, when the delivery did not start within <see cref="DeliveryStartTimeout" />.
-	/// </returns>
-	private static bool WaitForTheHandlers(WindowsSession session)
-	{
-		if (!SpinWait.SpinUntil(
-			    () => IsInState(session, s => !s.IsReadPending || s.ReadChanges == 0 || s.IsStopped),
-			    DeliveryStartTimeout))
-		{
-			return false;
-		}
-
-		_ = SpinWait.SpinUntil(() => IsInState(session, s => s.IsWaitingForChanges || s.IsStopped), KeepUpTimeout);
-		return true;
-	}
-
-	private static bool IsInState(WindowsSession session, Func<WindowsSession, bool> predicate)
-	{
-		lock (session.SyncRoot)
-		{
-			return predicate(session);
-		}
-	}
-
 	private static void DiscardBuffer(ChannelReader<QueuedChange> reader)
 	{
 		while (reader.TryRead(out _))
@@ -531,11 +481,11 @@ internal class WindowsFileSystemWatcherMock : FileSystemWatcherMockBase
 	///     The <paramref name="error" /> must be raised only after the session stopped, so that a restart from the
 	///     <see cref="FileSystemWatcherMockBase.Error" /> handler survives, like in the real watcher.
 	/// </remarks>
-	private bool StopsOnWatchedDirectoryRemoval(bool failsPendingRead, out Exception? error)
+	private bool StopsOnWatchedDirectoryRemoval(out Exception? error)
 	{
-		// Windows clears the flag when the removal fails the pending read, but keeps it when starting the next read
-		// fails; the .NET Framework clears it only after the Error event.
-		if (failsPendingRead && !_fileSystem.Execute.IsNetFramework)
+		// Windows keeps the flag when a busy handler delays the next read, which is a race that the mock does not
+		// model: it always clears the flag. The .NET Framework clears it only after the Error event.
+		if (!_fileSystem.Execute.IsNetFramework)
 		{
 			_enabled = false;
 		}
@@ -635,20 +585,13 @@ internal class WindowsFileSystemWatcherMock : FileSystemWatcherMockBase
 	private sealed class QueuedChange(
 		ChangeDescription change,
 		string location,
-		Removal removal,
-		bool failsPendingRead)
+		Removal removal)
 	{
 		public ChangeDescription Change { get; } = change;
 
 		public string Location { get; } = location;
 
 		public Removal Removal { get; } = removal;
-
-		/// <summary>
-		///     A read was pending without any change when the change happened, or the delivery did not start in time
-		///     and the handlers are assumed to keep up, so a removal of the watched directory fails it.
-		/// </summary>
-		public bool FailsPendingRead { get; } = failsPendingRead;
 	}
 
 	private sealed class WindowsSession(string fullPath, CancellationToken token) : Session(fullPath, token)
@@ -662,11 +605,6 @@ internal class WindowsFileSystemWatcherMock : FileSystemWatcherMockBase
 		///     The number of queued changes that belong to a completed read and are delivered in any case.
 		/// </summary>
 		public int ReadChanges { get; set; }
-
-		/// <summary>
-		///     The delivery reported every change and waits for the next one.
-		/// </summary>
-		public bool IsWaitingForChanges => IsReadPending && ReadChanges == 0;
 
 		/// <summary>
 		///     The session starts no read after the first one, see <see cref="_readsOnce" />.

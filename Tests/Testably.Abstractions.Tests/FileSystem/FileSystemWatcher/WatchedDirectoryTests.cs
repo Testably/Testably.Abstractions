@@ -44,7 +44,9 @@ public class WatchedDirectoryTests(FileSystemTestData testData) : FileSystemTest
 
 		await That(recorder.Deleted.Wait(ExpectSuccess, CancellationToken)).IsTrue();
 		await That(recorder.Changes).Contains($"Deleted {fileName}");
-		await ThatTheWatchedDirectoryRemovalIsReported(fileSystemWatcher, recorder, fullPath, false);
+		// The real watcher keeps the flag while a handler blocks the next read, which the mock does not model.
+		bool isDisabled = FileSystem is MockFileSystem;
+		await ThatTheWatchedDirectoryRemovalIsReported(fileSystemWatcher, recorder, fullPath, isDisabled);
 	}
 
 	[Test]
