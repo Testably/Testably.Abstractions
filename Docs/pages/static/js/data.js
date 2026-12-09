@@ -198,6 +198,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
         "message": "chore: Bump Polyfill from 11.4.5 to 12.0.0 (#1278)"
+      },
+      {
+        "sha": "435c5fb9d84e3bf78b40316f49b285ab07720d92",
+        "author": "Paul Wintrich",
+        "date": "Wed Dec 9 13:51:10 2026 \u002B0100",
+        "message": "refactor: reworked the FileSystemWatcherMock (#1275)"
       }
     ],
     "labels": [
@@ -233,7 +239,8 @@ window.BENCHMARK_DATA = {
       "0c3b5240",
       "e4cdc1c2",
       "86f0a2a5",
-      "6fbaada2"
+      "6fbaada2",
+      "435c5fb9"
     ],
     "datasets": [
       {
@@ -272,7 +279,8 @@ window.BENCHMARK_DATA = {
           32491.764876302084,
           21237.41160888672,
           19961.59051106771,
-          19794.583349609376
+          19794.583349609376,
+          20281.337506975447
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -316,7 +324,8 @@ window.BENCHMARK_DATA = {
           40856,
           40857,
           40857,
-          40857
+          40857,
+          40856
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -363,7 +372,8 @@ window.BENCHMARK_DATA = {
           111858.02975260417,
           78462.55235188802,
           71528.10960036058,
-          74096.07934570312
+          74096.07934570312,
+          87214.48786808894
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -407,7 +417,8 @@ window.BENCHMARK_DATA = {
           170699,
           170699,
           170699,
-          170699
+          170699,
+          170698
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -619,6 +630,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
         "message": "chore: Bump Polyfill from 11.4.5 to 12.0.0 (#1278)"
+      },
+      {
+        "sha": "435c5fb9d84e3bf78b40316f49b285ab07720d92",
+        "author": "Paul Wintrich",
+        "date": "Wed Dec 9 13:51:10 2026 \u002B0100",
+        "message": "refactor: reworked the FileSystemWatcherMock (#1275)"
       }
     ],
     "labels": [
@@ -654,7 +671,8 @@ window.BENCHMARK_DATA = {
       "0c3b5240",
       "e4cdc1c2",
       "86f0a2a5",
-      "6fbaada2"
+      "6fbaada2",
+      "435c5fb9"
     ],
     "datasets": [
       {
@@ -693,7 +711,8 @@ window.BENCHMARK_DATA = {
           5459.182556152344,
           6185.705909142127,
           6160.314561110276,
-          5878.6915611853965
+          5878.6915611853965,
+          3775.417251586914
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -733,6 +752,7 @@ window.BENCHMARK_DATA = {
           4488,
           4488,
           4488,
+          4416,
           4416,
           4416,
           4416,
@@ -784,7 +804,8 @@ window.BENCHMARK_DATA = {
           6017.211111215444,
           6051.9280344645185,
           6039.352900578426,
-          5973.83212515024
+          5973.83212515024,
+          4076.599499511719
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -796,6 +817,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4024,
           4024,
           4024,
           4024,
@@ -1040,6 +1062,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
         "message": "chore: Bump Polyfill from 11.4.5 to 12.0.0 (#1278)"
+      },
+      {
+        "sha": "435c5fb9d84e3bf78b40316f49b285ab07720d92",
+        "author": "Paul Wintrich",
+        "date": "Wed Dec 9 13:51:10 2026 \u002B0100",
+        "message": "refactor: reworked the FileSystemWatcherMock (#1275)"
       }
     ],
     "labels": [
@@ -1075,7 +1103,8 @@ window.BENCHMARK_DATA = {
       "0c3b5240",
       "e4cdc1c2",
       "86f0a2a5",
-      "6fbaada2"
+      "6fbaada2",
+      "435c5fb9"
     ],
     "datasets": [
       {
@@ -1114,7 +1143,8 @@ window.BENCHMARK_DATA = {
           5101.707257952009,
           5427.043783334585,
           5623.934186662947,
-          5193.496483435998
+          5193.496483435998,
+          3456.7950388590493
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1154,6 +1184,7 @@ window.BENCHMARK_DATA = {
           4040,
           4040,
           4040,
+          3968,
           3968,
           3968,
           3968,
@@ -1205,7 +1236,8 @@ window.BENCHMARK_DATA = {
           9430.503521259014,
           9341.092520577567,
           9609.340118408203,
-          9680.224524864783
+          9680.224524864783,
+          6672.037061418806
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1217,6 +1249,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4344,
           4344,
           4344,
           4344,
@@ -1461,6 +1494,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
         "message": "chore: Bump Polyfill from 11.4.5 to 12.0.0 (#1278)"
+      },
+      {
+        "sha": "435c5fb9d84e3bf78b40316f49b285ab07720d92",
+        "author": "Paul Wintrich",
+        "date": "Wed Dec 9 13:51:10 2026 \u002B0100",
+        "message": "refactor: reworked the FileSystemWatcherMock (#1275)"
       }
     ],
     "labels": [
@@ -1496,7 +1535,8 @@ window.BENCHMARK_DATA = {
       "0c3b5240",
       "e4cdc1c2",
       "86f0a2a5",
-      "6fbaada2"
+      "6fbaada2",
+      "435c5fb9"
     ],
     "datasets": [
       {
@@ -1535,7 +1575,8 @@ window.BENCHMARK_DATA = {
           482638.9559151786,
           621323.5130208334,
           739993.2259765625,
-          820592.3667689732
+          820592.3667689732,
+          873775.8362379808
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1575,6 +1616,7 @@ window.BENCHMARK_DATA = {
           274697,
           274697,
           274697,
+          269873,
           269873,
           269873,
           269873,
@@ -1626,7 +1668,8 @@ window.BENCHMARK_DATA = {
           167302.26438802082,
           187756.94308035713,
           217695.52413504463,
-          247963.8032924107
+          247963.8032924107,
+          323044.5936104911
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1670,7 +1713,8 @@ window.BENCHMARK_DATA = {
           72141,
           72114,
           72114,
-          72113
+          72113,
+          72111
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1882,6 +1926,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
         "message": "chore: Bump Polyfill from 11.4.5 to 12.0.0 (#1278)"
+      },
+      {
+        "sha": "435c5fb9d84e3bf78b40316f49b285ab07720d92",
+        "author": "Paul Wintrich",
+        "date": "Wed Dec 9 13:51:10 2026 \u002B0100",
+        "message": "refactor: reworked the FileSystemWatcherMock (#1275)"
       }
     ],
     "labels": [
@@ -1917,7 +1967,8 @@ window.BENCHMARK_DATA = {
       "0c3b5240",
       "e4cdc1c2",
       "86f0a2a5",
-      "6fbaada2"
+      "6fbaada2",
+      "435c5fb9"
     ],
     "datasets": [
       {
@@ -1956,7 +2007,8 @@ window.BENCHMARK_DATA = {
           469805.4677734375,
           615066.4693080357,
           734124.2956194197,
-          806569.6564127604
+          806569.6564127604,
+          845003.3722098215
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2000,7 +2052,8 @@ window.BENCHMARK_DATA = {
           218315,
           218315,
           218314,
-          218311
+          218311,
+          218314
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2047,7 +2100,8 @@ window.BENCHMARK_DATA = {
           334470.0242745536,
           393441.44283854164,
           456603.2078683036,
-          513029.86983816966
+          513029.86983816966,
+          660147.5825892857
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2091,6 +2145,7 @@ window.BENCHMARK_DATA = {
           68506,
           68474,
           68471,
+          68473,
           68473
         ],
         "borderColor": "#A052B0",
@@ -2303,6 +2358,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
         "message": "chore: Bump Polyfill from 11.4.5 to 12.0.0 (#1278)"
+      },
+      {
+        "sha": "435c5fb9d84e3bf78b40316f49b285ab07720d92",
+        "author": "Paul Wintrich",
+        "date": "Wed Dec 9 13:51:10 2026 \u002B0100",
+        "message": "refactor: reworked the FileSystemWatcherMock (#1275)"
       }
     ],
     "labels": [
@@ -2338,7 +2399,8 @@ window.BENCHMARK_DATA = {
       "0c3b5240",
       "e4cdc1c2",
       "86f0a2a5",
-      "6fbaada2"
+      "6fbaada2",
+      "435c5fb9"
     ],
     "datasets": [
       {
@@ -2377,7 +2439,8 @@ window.BENCHMARK_DATA = {
           1066.801456451416,
           727.2563858032227,
           1454.132357788086,
-          2102.0541422526044
+          2102.0541422526044,
+          1505.9604268391927
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2415,6 +2478,7 @@ window.BENCHMARK_DATA = {
           6088,
           6088,
           6088,
+          5336,
           5336,
           5336,
           5336,
@@ -2468,7 +2532,8 @@ window.BENCHMARK_DATA = {
           3756.1786201477053,
           2923.9123009272985,
           5134.103132629394,
-          5143.260781606038
+          5143.260781606038,
+          4758.292295309214
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2480,6 +2545,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          8344,
           8344,
           8344,
           8344,
@@ -2694,6 +2760,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
         "message": "chore: Bump Polyfill from 11.4.5 to 12.0.0 (#1278)"
+      },
+      {
+        "sha": "435c5fb9d84e3bf78b40316f49b285ab07720d92",
+        "author": "Paul Wintrich",
+        "date": "Wed Dec 9 13:51:10 2026 \u002B0100",
+        "message": "refactor: reworked the FileSystemWatcherMock (#1275)"
       }
     ],
     "labels": [
@@ -2724,7 +2796,8 @@ window.BENCHMARK_DATA = {
       "0c3b5240",
       "e4cdc1c2",
       "86f0a2a5",
-      "6fbaada2"
+      "6fbaada2",
+      "435c5fb9"
     ],
     "datasets": [
       {
@@ -2758,7 +2831,8 @@ window.BENCHMARK_DATA = {
           40480.515869140625,
           43757.76087239583,
           52846.03486328125,
-          46457.30092075893
+          46457.30092075893,
+          45834.769810267855
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2793,6 +2867,7 @@ window.BENCHMARK_DATA = {
           206395,
           206395,
           206395,
+          206347,
           206347,
           206347,
           206347,
@@ -2839,7 +2914,8 @@ window.BENCHMARK_DATA = {
           85313.96794782366,
           86300.55217633929,
           80565.939453125,
-          90651.83231608073
+          90651.83231608073,
+          93731.65380859375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2876,6 +2952,7 @@ window.BENCHMARK_DATA = {
           334514,
           334515,
           334514,
+          334515,
           334515,
           334515,
           334515
@@ -3060,6 +3137,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
         "message": "chore: Bump Polyfill from 11.4.5 to 12.0.0 (#1278)"
+      },
+      {
+        "sha": "435c5fb9d84e3bf78b40316f49b285ab07720d92",
+        "author": "Paul Wintrich",
+        "date": "Wed Dec 9 13:51:10 2026 \u002B0100",
+        "message": "refactor: reworked the FileSystemWatcherMock (#1275)"
       }
     ],
     "labels": [
@@ -3090,7 +3173,8 @@ window.BENCHMARK_DATA = {
       "0c3b5240",
       "e4cdc1c2",
       "86f0a2a5",
-      "6fbaada2"
+      "6fbaada2",
+      "435c5fb9"
     ],
     "datasets": [
       {
@@ -3124,7 +3208,8 @@ window.BENCHMARK_DATA = {
           1283.6804758707683,
           1275.832022530692,
           1299.849447983962,
-          1950.9876305716377
+          1950.9876305716377,
+          1495.651324971517
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3156,6 +3241,7 @@ window.BENCHMARK_DATA = {
           1720,
           1648,
           1648,
+          1552,
           1552,
           1552,
           1552,
@@ -3205,7 +3291,8 @@ window.BENCHMARK_DATA = {
           1380.119483947754,
           1418.747083223783,
           1412.6779556274414,
-          1792.7640715378982
+          1792.7640715378982,
+          1529.3309778849284
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3217,6 +3304,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          2616,
           2616,
           2616,
           2616,
@@ -3426,6 +3514,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
         "message": "chore: Bump Polyfill from 11.4.5 to 12.0.0 (#1278)"
+      },
+      {
+        "sha": "435c5fb9d84e3bf78b40316f49b285ab07720d92",
+        "author": "Paul Wintrich",
+        "date": "Wed Dec 9 13:51:10 2026 \u002B0100",
+        "message": "refactor: reworked the FileSystemWatcherMock (#1275)"
       }
     ],
     "labels": [
@@ -3456,7 +3550,8 @@ window.BENCHMARK_DATA = {
       "0c3b5240",
       "e4cdc1c2",
       "86f0a2a5",
-      "6fbaada2"
+      "6fbaada2",
+      "435c5fb9"
     ],
     "datasets": [
       {
@@ -3490,7 +3585,8 @@ window.BENCHMARK_DATA = {
           2144.9666341145835,
           6648.033121744792,
           3132.224295479911,
-          8843.37607421875
+          8843.37607421875,
+          11439.319205729167
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3525,6 +3621,7 @@ window.BENCHMARK_DATA = {
           4409,
           4409,
           4409,
+          4361,
           4361,
           4361,
           4361,
@@ -3571,7 +3668,8 @@ window.BENCHMARK_DATA = {
           10396.669873046874,
           6103.688659667969,
           9152.203515625,
-          8882.281575520834
+          8882.281575520834,
+          9397.409877232143
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3602,6 +3700,7 @@ window.BENCHMARK_DATA = {
           16937,
           16937,
           17465,
+          16937,
           16937,
           16937,
           16937,
@@ -3792,6 +3891,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
         "message": "chore: Bump Polyfill from 11.4.5 to 12.0.0 (#1278)"
+      },
+      {
+        "sha": "435c5fb9d84e3bf78b40316f49b285ab07720d92",
+        "author": "Paul Wintrich",
+        "date": "Wed Dec 9 13:51:10 2026 \u002B0100",
+        "message": "refactor: reworked the FileSystemWatcherMock (#1275)"
       }
     ],
     "labels": [
@@ -3822,7 +3927,8 @@ window.BENCHMARK_DATA = {
       "0c3b5240",
       "e4cdc1c2",
       "86f0a2a5",
-      "6fbaada2"
+      "6fbaada2",
+      "435c5fb9"
     ],
     "datasets": [
       {
@@ -3856,7 +3962,8 @@ window.BENCHMARK_DATA = {
           74230.29933268229,
           78533.58209228516,
           76568.18810221353,
-          112671.04867117746
+          112671.04867117746,
+          114317.25035807291
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3895,6 +4002,7 @@ window.BENCHMARK_DATA = {
           198029,
           198028,
           198028,
+          198029,
           198029
         ],
         "borderColor": "#63A2AC",
@@ -3937,7 +4045,8 @@ window.BENCHMARK_DATA = {
           56931.35044508714,
           45558.29026576451,
           44703.96157226562,
-          75062.35106482872
+          75062.35106482872,
+          77647.2912109375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3976,6 +4085,7 @@ window.BENCHMARK_DATA = {
           418291,
           418291,
           418291,
+          418292,
           418292
         ],
         "borderColor": "#A052B0",
@@ -4158,6 +4268,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
         "message": "chore: Bump Polyfill from 11.4.5 to 12.0.0 (#1278)"
+      },
+      {
+        "sha": "435c5fb9d84e3bf78b40316f49b285ab07720d92",
+        "author": "Paul Wintrich",
+        "date": "Wed Dec 9 13:51:10 2026 \u002B0100",
+        "message": "refactor: reworked the FileSystemWatcherMock (#1275)"
       }
     ],
     "labels": [
@@ -4188,7 +4304,8 @@ window.BENCHMARK_DATA = {
       "0c3b5240",
       "e4cdc1c2",
       "86f0a2a5",
-      "6fbaada2"
+      "6fbaada2",
+      "435c5fb9"
     ],
     "datasets": [
       {
@@ -4222,7 +4339,8 @@ window.BENCHMARK_DATA = {
           32468.179081508093,
           17469.999582926434,
           33989.495928083146,
-          32746.763334147134
+          32746.763334147134,
+          25732.407422746932
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4255,6 +4373,7 @@ window.BENCHMARK_DATA = {
           45072,
           44192,
           44192,
+          43440,
           43440,
           43440,
           43440,
@@ -4303,7 +4422,8 @@ window.BENCHMARK_DATA = {
           31922.922137920672,
           16232.605564371745,
           32223.976384480793,
-          31564.589891706193
+          31564.589891706193,
+          23825.41880900065
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4315,6 +4435,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          49760,
           49760,
           49760,
           49760,
@@ -4524,6 +4645,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
         "message": "chore: Bump Polyfill from 11.4.5 to 12.0.0 (#1278)"
+      },
+      {
+        "sha": "435c5fb9d84e3bf78b40316f49b285ab07720d92",
+        "author": "Paul Wintrich",
+        "date": "Wed Dec 9 13:51:10 2026 \u002B0100",
+        "message": "refactor: reworked the FileSystemWatcherMock (#1275)"
       }
     ],
     "labels": [
@@ -4554,7 +4681,8 @@ window.BENCHMARK_DATA = {
       "0c3b5240",
       "e4cdc1c2",
       "86f0a2a5",
-      "6fbaada2"
+      "6fbaada2",
+      "435c5fb9"
     ],
     "datasets": [
       {
@@ -4588,7 +4716,8 @@ window.BENCHMARK_DATA = {
           260735.90747070312,
           137297.75428989955,
           270955.979280599,
-          266674.84748186386
+          266674.84748186386,
+          207682.18081054688
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4627,7 +4756,8 @@ window.BENCHMARK_DATA = {
           341994,
           341993,
           341802,
-          341226
+          341226,
+          341609
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4669,7 +4799,8 @@ window.BENCHMARK_DATA = {
           252017.15205078124,
           126088.22759137835,
           252446.88249860491,
-          252626.70607096356
+          252626.70607096356,
+          188466.73725585936
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4708,7 +4839,8 @@ window.BENCHMARK_DATA = {
           402210,
           402209,
           402210,
-          402210
+          402210,
+          402209
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4890,6 +5022,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
         "message": "chore: Bump Polyfill from 11.4.5 to 12.0.0 (#1278)"
+      },
+      {
+        "sha": "435c5fb9d84e3bf78b40316f49b285ab07720d92",
+        "author": "Paul Wintrich",
+        "date": "Wed Dec 9 13:51:10 2026 \u002B0100",
+        "message": "refactor: reworked the FileSystemWatcherMock (#1275)"
       }
     ],
     "labels": [
@@ -4920,7 +5058,8 @@ window.BENCHMARK_DATA = {
       "0c3b5240",
       "e4cdc1c2",
       "86f0a2a5",
-      "6fbaada2"
+      "6fbaada2",
+      "435c5fb9"
     ],
     "datasets": [
       {
@@ -4954,7 +5093,8 @@ window.BENCHMARK_DATA = {
           175453.58999399038,
           219549.52511160713,
           236208.01590401787,
-          190809.19596354166
+          190809.19596354166,
+          206661.39388020834
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4993,7 +5133,8 @@ window.BENCHMARK_DATA = {
           128265,
           128284,
           128284,
-          128284
+          128284,
+          128265
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5035,7 +5176,8 @@ window.BENCHMARK_DATA = {
           45253.44651442308,
           62349.14272836538,
           65692.40189302884,
-          46276.512858072914
+          46276.512858072914,
+          58614.981770833336
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5068,6 +5210,7 @@ window.BENCHMARK_DATA = {
           109177,
           109176,
           109173,
+          109177,
           109177,
           109177,
           109177,
