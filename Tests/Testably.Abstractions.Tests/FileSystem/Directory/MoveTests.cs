@@ -75,6 +75,80 @@ public class MoveTests(FileSystemTestData testData) : FileSystemTestBase(testDat
 
 	[Test]
 	[AutoArguments]
+	public async Task Move_IntoNestedSubdirectoryOfItself_ShouldThrowIOException_AndNotMoveAnything(
+		string source, string destinationName)
+	{
+		IFileSystemDirectoryInitializer<IFileSystem> initialized =
+			FileSystem.Initialize()
+				.WithSubdirectory(source).Initialized(s => s
+					.WithAFile()
+					.WithASubdirectory().Initialized(t => t
+						.WithAFile()));
+		string destination = FileSystem.Path.Combine(initialized[2].FullName, destinationName);
+
+		void Act()
+		{
+			FileSystem.Directory.Move(source, destination);
+		}
+
+		await That(Act).ThrowsExactly<IOException>()
+			.WithHResult(Test.RunsOnWindows ? -2147024891 : 22);
+		await That(FileSystem.Directory.Exists(destination)).IsFalse();
+		await That(FileSystem.Directory.GetFileSystemEntries(source, "*", SearchOption.AllDirectories))
+			.HasCount(3).Because("the move is rejected before any entry is moved");
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task Move_IntoOwnExistingSubdirectory_ShouldThrowIOException_AndNotMoveAnything(
+		string source)
+	{
+		IFileSystemDirectoryInitializer<IFileSystem> initialized =
+			FileSystem.Initialize()
+				.WithSubdirectory(source).Initialized(s => s
+					.WithAFile()
+					.WithASubdirectory().Initialized(t => t
+						.WithAFile()));
+		string destination = initialized[2].FullName;
+
+		void Act()
+		{
+			FileSystem.Directory.Move(source, destination);
+		}
+
+		await That(Act).ThrowsExactly<IOException>()
+			.WithHResult(Test.RunsOnWindows ? -2147024809 : -2146232800)
+			.Because(".NET on Unix checks for an existing destination before it renames the directory");
+		await That(FileSystem.Directory.GetFileSystemEntries(source, "*", SearchOption.AllDirectories))
+			.HasCount(3).Because("the move is rejected before any entry is moved");
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task Move_IntoOwnSubdirectory_ShouldThrowIOException_AndNotMoveAnything(
+		string source, string destinationName)
+	{
+		FileSystem.Initialize()
+			.WithSubdirectory(source).Initialized(s => s
+				.WithAFile()
+				.WithASubdirectory().Initialized(t => t
+					.WithAFile()));
+		string destination = FileSystem.Path.Combine(source, destinationName);
+
+		void Act()
+		{
+			FileSystem.Directory.Move(source, destination);
+		}
+
+		await That(Act).ThrowsExactly<IOException>()
+			.WithHResult(Test.RunsOnWindows ? -2147024809 : 22);
+		await That(FileSystem.Directory.Exists(destination)).IsFalse();
+		await That(FileSystem.Directory.GetFileSystemEntries(source, "*", SearchOption.AllDirectories))
+			.HasCount(3).Because("the move is rejected before any entry is moved");
+	}
+
+	[Test]
+	[AutoArguments]
 	public async Task Move_ShouldMoveAttributes(string source, string destination)
 	{
 		FileSystem.Initialize()

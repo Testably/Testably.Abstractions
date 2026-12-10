@@ -621,6 +621,7 @@ internal sealed class InMemoryStorage : IStorage
 		bool recursive = false)
 	{
 		ThrowIfParentDoesNotExist(destination, _ => ExceptionFactory.DirectoryNotFound());
+		ThrowIfDirectoryIsMovedIntoItself(source, destination);
 
 		List<Rollback> rollbacks = [];
 		try
@@ -1572,6 +1573,38 @@ internal sealed class InMemoryStorage : IStorage
 			throw ExceptionFactory.ProcessCannotAccessTheFile(location.FullPath,
 				-2147024864);
 		}
+	}
+
+	/// <summary>
+	///     Windows rejects the move into the own subtree with an invalid parameter, or with denied access when the
+	///     destination is nested deeper, while .NET on Unix rejects an existing destination before <c>rename</c> fails
+	///     with <c>EINVAL</c>.
+	/// </summary>
+	private void ThrowIfDirectoryIsMovedIntoItself(IStorageLocation source,
+		IStorageLocation destination)
+	{
+		char separator = _fileSystem.Execute.Path.DirectorySeparatorChar;
+		string sourcePath = source.FullPath.TrimEnd(separator);
+		string destinationPath = destination.FullPath;
+		if (destinationPath.Length <= sourcePath.Length + 1 ||
+		    destinationPath[sourcePath.Length] != separator ||
+		    !destinationPath.StartsWith(sourcePath, _fileSystem.Execute.StringComparisonMode) ||
+		    !_containers.TryGetValue(source, out IStorageContainer? container) ||
+		    container.Type != FileSystemTypes.Directory)
+		{
+			return;
+		}
+
+		if (_fileSystem.Execute.IsWindows)
+		{
+			throw destination.GetParent() is { } destinationParent && source.Equals(destinationParent)
+				? ExceptionFactory.MoveDirectoryIntoItself(_fileSystem.Execute)
+				: ExceptionFactory.IOAccessDenied(source.FullPath);
+		}
+
+		throw _containers.ContainsKey(destination)
+			? ExceptionFactory.MoveDestinationAlreadyExists(destination.FullPath)
+			: ExceptionFactory.MoveDirectoryIntoItself(_fileSystem.Execute);
 	}
 
 	private void ThrowIfParentDoesNotExist(IStorageLocation location,

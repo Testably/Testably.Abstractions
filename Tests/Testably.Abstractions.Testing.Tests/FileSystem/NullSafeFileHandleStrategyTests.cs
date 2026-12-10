@@ -8,7 +8,7 @@ public class NullSafeFileHandleStrategyTests
 	[Test]
 	public async Task MapSafeFileHandle_InvalidHandle_ShouldThrowArgumentException()
 	{
-		using SafeFileHandle fileHandle = new(IntPtr.Zero, false);
+		using SafeFileHandle fileHandle = new(new IntPtr(-1), false);
 		NullSafeFileHandleStrategy sut = new();
 
 		void Act()
