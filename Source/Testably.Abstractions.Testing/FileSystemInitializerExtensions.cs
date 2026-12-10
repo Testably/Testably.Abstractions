@@ -205,15 +205,17 @@ public static class FileSystemInitializerExtensions
 				$"The directory '{sourceDirectory}' does not exist.");
 		}
 
+		DateTime directoryLastAccessTimeUtc = Directory.GetLastAccessTimeUtc(sourceDirectory);
 		fileSystem.Directory.CreateDirectory(targetDirectory);
 		foreach (string file in Directory.EnumerateFiles(sourceDirectory))
 		{
 			string fileName = Path.GetFileName(file);
 			string targetFilePath = fileSystem.Path.Combine(targetDirectory, fileName);
+			DateTime fileLastAccessTimeUtc = File.GetLastAccessTimeUtc(file);
 			fileSystem.File.WriteAllBytes(targetFilePath, File.ReadAllBytes(file));
 			fileSystem.File.SetCreationTimeUtc(targetFilePath, File.GetCreationTimeUtc(file));
 			fileSystem.File.SetLastWriteTimeUtc(targetFilePath, File.GetLastWriteTimeUtc(file));
-			fileSystem.File.SetLastAccessTimeUtc(targetFilePath, File.GetLastAccessTimeUtc(file));
+			fileSystem.File.SetLastAccessTimeUtc(targetFilePath, fileLastAccessTimeUtc);
 			fileSystem.File.SetAttributes(targetFilePath, File.GetAttributes(file));
 		}
 
@@ -228,8 +230,7 @@ public static class FileSystemInitializerExtensions
 			Directory.GetCreationTimeUtc(sourceDirectory));
 		fileSystem.Directory.SetLastWriteTimeUtc(targetDirectory,
 			Directory.GetLastWriteTimeUtc(sourceDirectory));
-		fileSystem.Directory.SetLastAccessTimeUtc(targetDirectory,
-			Directory.GetLastAccessTimeUtc(sourceDirectory));
+		fileSystem.Directory.SetLastAccessTimeUtc(targetDirectory, directoryLastAccessTimeUtc);
 	}
 
 	private static string GetFileNameFromResourcePath(string resourcePath, string assemblyNamePrefix)
