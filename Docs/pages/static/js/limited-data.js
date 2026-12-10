@@ -2,12 +2,6 @@ window.BENCHMARK_DATA = {
   "Complete": {
     "commits": [
       {
-        "sha": "08688d5f042ddbe7e0885b7c0e8d93d44fe0ad2f",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 18:30:09 2026 \u002B0100",
-        "message": "perf: avoid copying the file content when flushing a mock file stream (#1242)"
-      },
-      {
         "sha": "d6001d7dae9e10e63509c7f2171f8656c9a6949c",
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 19:41:09 2026 \u002B0100",
@@ -300,10 +294,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 14:41:09 2026 \u002B0100",
         "message": "chore: suppress intentional and false-positive Sonar findings (#1299)"
+      },
+      {
+        "sha": "a2f281fe0259411ba27a28d6cba7fe7e9e4c07ca",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 18:24:11 2026 \u002B0100",
+        "message": "test: avoid race with in-flight watcher events in replay test (#1302)"
       }
     ],
     "labels": [
-      "08688d5f",
       "d6001d7d",
       "281bf1cc",
       "fa51e30f",
@@ -352,14 +351,14 @@ window.BENCHMARK_DATA = {
       "b90f0786",
       "d4efd64b",
       "3ceaea1e",
-      "4950b915"
+      "4950b915",
+      "a2f281fe"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          125978.25885881696,
           112291.30416666667,
           85516.76722935268,
           89415.31227463942,
@@ -408,7 +407,8 @@ window.BENCHMARK_DATA = {
           19791.927978515625,
           20495.604583740234,
           20606.818986002603,
-          29473.73810686384
+          29473.73810686384,
+          34486.658430989584
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -420,7 +420,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          113611,
           113611,
           113611,
           113611,
@@ -469,7 +468,8 @@ window.BENCHMARK_DATA = {
           40840,
           40841,
           40841,
-          40840
+          40840,
+          40841
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -484,7 +484,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          117364.02378627232,
           107761.44315592448,
           72710.16807454427,
           75305.74851888021,
@@ -533,7 +532,8 @@ window.BENCHMARK_DATA = {
           84071.14958844866,
           76105.31447753907,
           77657.44962855747,
-          110483.19775390625
+          110483.19775390625,
+          90327.78037109374
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -545,7 +545,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          170700,
           170699,
           170699,
           170699,
@@ -594,6 +593,7 @@ window.BENCHMARK_DATA = {
           168387,
           168385,
           168385,
+          168387,
           168387
         ],
         "borderColor": "#A052B0",
@@ -609,12 +609,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=10\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "08688d5f042ddbe7e0885b7c0e8d93d44fe0ad2f",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 18:30:09 2026 \u002B0100",
-        "message": "perf: avoid copying the file content when flushing a mock file stream (#1242)"
-      },
       {
         "sha": "d6001d7dae9e10e63509c7f2171f8656c9a6949c",
         "author": "Valentin Breu\u00DF",
@@ -908,10 +902,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 14:41:09 2026 \u002B0100",
         "message": "chore: suppress intentional and false-positive Sonar findings (#1299)"
+      },
+      {
+        "sha": "a2f281fe0259411ba27a28d6cba7fe7e9e4c07ca",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 18:24:11 2026 \u002B0100",
+        "message": "test: avoid race with in-flight watcher events in replay test (#1302)"
       }
     ],
     "labels": [
-      "08688d5f",
       "d6001d7d",
       "281bf1cc",
       "fa51e30f",
@@ -960,14 +959,14 @@ window.BENCHMARK_DATA = {
       "b90f0786",
       "d4efd64b",
       "3ceaea1e",
-      "4950b915"
+      "4950b915",
+      "a2f281fe"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          6410.253675333659,
           7990.957745143345,
           7125.18950007512,
           6081.637459891183,
@@ -1016,7 +1015,8 @@ window.BENCHMARK_DATA = {
           3977.6801401774087,
           3720.430607386998,
           3488.3409138997395,
-          5653.254552205403
+          5653.254552205403,
+          5857.569493611653
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1028,7 +1028,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          6040,
           6040,
           6072,
           6072,
@@ -1077,6 +1076,7 @@ window.BENCHMARK_DATA = {
           4408,
           4408,
           4408,
+          4408,
           4408
         ],
         "borderColor": "#63A2AC",
@@ -1092,7 +1092,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          4643.859964643206,
           6850.7497767130535,
           6470.888131277902,
           4793.603533063616,
@@ -1141,7 +1140,8 @@ window.BENCHMARK_DATA = {
           4069.8345467703684,
           4103.216748918806,
           2812.376779409555,
-          5461.11601969401
+          5461.11601969401,
+          5795.362520658053
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1218,12 +1218,6 @@ window.BENCHMARK_DATA = {
   "Enumerate (N=10\u0026Pattern=*.txt)": {
     "commits": [
       {
-        "sha": "08688d5f042ddbe7e0885b7c0e8d93d44fe0ad2f",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 18:30:09 2026 \u002B0100",
-        "message": "perf: avoid copying the file content when flushing a mock file stream (#1242)"
-      },
-      {
         "sha": "d6001d7dae9e10e63509c7f2171f8656c9a6949c",
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 19:41:09 2026 \u002B0100",
@@ -1516,10 +1510,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 14:41:09 2026 \u002B0100",
         "message": "chore: suppress intentional and false-positive Sonar findings (#1299)"
+      },
+      {
+        "sha": "a2f281fe0259411ba27a28d6cba7fe7e9e4c07ca",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 18:24:11 2026 \u002B0100",
+        "message": "test: avoid race with in-flight watcher events in replay test (#1302)"
       }
     ],
     "labels": [
-      "08688d5f",
       "d6001d7d",
       "281bf1cc",
       "fa51e30f",
@@ -1568,14 +1567,14 @@ window.BENCHMARK_DATA = {
       "b90f0786",
       "d4efd64b",
       "3ceaea1e",
-      "4950b915"
+      "4950b915",
+      "a2f281fe"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          6348.926529475621,
           8761.940542093913,
           7151.390664236887,
           6081.5754961286275,
@@ -1624,7 +1623,8 @@ window.BENCHMARK_DATA = {
           3769.480924479167,
           3570.6282399495444,
           2953.5863124302455,
-          5671.913789876302
+          5671.913789876302,
+          5489.294076772837
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1636,7 +1636,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          5720,
           5720,
           5752,
           5752,
@@ -1685,6 +1684,7 @@ window.BENCHMARK_DATA = {
           3960,
           3960,
           3960,
+          3960,
           3960
         ],
         "borderColor": "#63A2AC",
@@ -1700,7 +1700,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          7203.838280359904,
           11557.201964823405,
           10265.361335167518,
           7507.2728271484375,
@@ -1749,7 +1748,8 @@ window.BENCHMARK_DATA = {
           4535.797644042968,
           4543.0625,
           3016.49562726702,
-          5919.595062255859
+          5919.595062255859,
+          6511.338660606971
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1802,7 +1802,7 @@ window.BENCHMARK_DATA = {
           4344,
           4344,
           4344,
-          4344,
+          4136,
           4136,
           4136,
           4136,
@@ -1825,12 +1825,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "08688d5f042ddbe7e0885b7c0e8d93d44fe0ad2f",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 18:30:09 2026 \u002B0100",
-        "message": "perf: avoid copying the file content when flushing a mock file stream (#1242)"
-      },
       {
         "sha": "d6001d7dae9e10e63509c7f2171f8656c9a6949c",
         "author": "Valentin Breu\u00DF",
@@ -2124,10 +2118,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 14:41:09 2026 \u002B0100",
         "message": "chore: suppress intentional and false-positive Sonar findings (#1299)"
+      },
+      {
+        "sha": "a2f281fe0259411ba27a28d6cba7fe7e9e4c07ca",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 18:24:11 2026 \u002B0100",
+        "message": "test: avoid race with in-flight watcher events in replay test (#1302)"
       }
     ],
     "labels": [
-      "08688d5f",
       "d6001d7d",
       "281bf1cc",
       "fa51e30f",
@@ -2176,14 +2175,14 @@ window.BENCHMARK_DATA = {
       "b90f0786",
       "d4efd64b",
       "3ceaea1e",
-      "4950b915"
+      "4950b915",
+      "a2f281fe"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          705252.2022181919,
           969562.2145647322,
           680309.0935997596,
           678223.6828125,
@@ -2232,7 +2231,8 @@ window.BENCHMARK_DATA = {
           902719.8895833333,
           625118.8762770433,
           670894.5770833333,
-          878884.794921875
+          878884.794921875,
+          455955.07882254466
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2244,7 +2244,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          326953,
           326958,
           326974,
           326970,
@@ -2293,6 +2292,7 @@ window.BENCHMARK_DATA = {
           269865,
           269865,
           269865,
+          269865,
           269865
         ],
         "borderColor": "#63A2AC",
@@ -2308,7 +2308,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          287028.46168870194,
           435919.858586238,
           284387.58111979166,
           260463.16781850962,
@@ -2357,7 +2356,8 @@ window.BENCHMARK_DATA = {
           321489.13694411056,
           191960.02134486608,
           227538.7074497768,
-          319870.0938895089
+          319870.0938895089,
+          150179.7133091518
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2369,7 +2369,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          72138,
           72138,
           72114,
           72114,
@@ -2418,7 +2417,8 @@ window.BENCHMARK_DATA = {
           72114,
           72114,
           72113,
-          72114
+          72114,
+          72104
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2433,12 +2433,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*.txt)": {
     "commits": [
-      {
-        "sha": "08688d5f042ddbe7e0885b7c0e8d93d44fe0ad2f",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 18:30:09 2026 \u002B0100",
-        "message": "perf: avoid copying the file content when flushing a mock file stream (#1242)"
-      },
       {
         "sha": "d6001d7dae9e10e63509c7f2171f8656c9a6949c",
         "author": "Valentin Breu\u00DF",
@@ -2732,10 +2726,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 14:41:09 2026 \u002B0100",
         "message": "chore: suppress intentional and false-positive Sonar findings (#1299)"
+      },
+      {
+        "sha": "a2f281fe0259411ba27a28d6cba7fe7e9e4c07ca",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 18:24:11 2026 \u002B0100",
+        "message": "test: avoid race with in-flight watcher events in replay test (#1302)"
       }
     ],
     "labels": [
-      "08688d5f",
       "d6001d7d",
       "281bf1cc",
       "fa51e30f",
@@ -2784,14 +2783,14 @@ window.BENCHMARK_DATA = {
       "b90f0786",
       "d4efd64b",
       "3ceaea1e",
-      "4950b915"
+      "4950b915",
+      "a2f281fe"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          716742.6134765625,
           1004090.7448381697,
           693305.6254507211,
           687372.2986653646,
@@ -2840,7 +2839,8 @@ window.BENCHMARK_DATA = {
           884351.4364583333,
           617120.6946149553,
           655751.2020833333,
-          849311.9527064732
+          849311.9527064732,
+          428540.97467447916
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2852,7 +2852,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          291352,
           291356,
           291382,
           291380,
@@ -2901,7 +2900,8 @@ window.BENCHMARK_DATA = {
           218307,
           218307,
           218307,
-          218307
+          218307,
+          218306
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2916,7 +2916,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          523241.9098307292,
           861299.5257161459,
           526275.2681790865,
           474186.4696514423,
@@ -2965,7 +2964,8 @@ window.BENCHMARK_DATA = {
           392506.2005208333,
           224014.779296875,
           269166.40750558034,
-          385430.3468191964
+          385430.3468191964,
+          175958.27096354167
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2977,7 +2977,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          68501,
           68501,
           68474,
           68474,
@@ -3026,7 +3025,8 @@ window.BENCHMARK_DATA = {
           68266,
           68266,
           68266,
-          68265
+          68265,
+          68256
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3041,12 +3041,6 @@ window.BENCHMARK_DATA = {
   },
   "CreateMock": {
     "commits": [
-      {
-        "sha": "08688d5f042ddbe7e0885b7c0e8d93d44fe0ad2f",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 18:30:09 2026 \u002B0100",
-        "message": "perf: avoid copying the file content when flushing a mock file stream (#1242)"
-      },
       {
         "sha": "d6001d7dae9e10e63509c7f2171f8656c9a6949c",
         "author": "Valentin Breu\u00DF",
@@ -3340,10 +3334,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 14:41:09 2026 \u002B0100",
         "message": "chore: suppress intentional and false-positive Sonar findings (#1299)"
+      },
+      {
+        "sha": "a2f281fe0259411ba27a28d6cba7fe7e9e4c07ca",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 18:24:11 2026 \u002B0100",
+        "message": "test: avoid race with in-flight watcher events in replay test (#1302)"
       }
     ],
     "labels": [
-      "08688d5f",
       "d6001d7d",
       "281bf1cc",
       "fa51e30f",
@@ -3392,14 +3391,14 @@ window.BENCHMARK_DATA = {
       "b90f0786",
       "d4efd64b",
       "3ceaea1e",
-      "4950b915"
+      "4950b915",
+      "a2f281fe"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          4835.509000338041,
           5329.926654052734,
           4244.0099889119465,
           2984.3352040608725,
@@ -3448,7 +3447,8 @@ window.BENCHMARK_DATA = {
           1298.7765556335448,
           855.6126091820853,
           710.3180005000188,
-          789.7010521207537
+          789.7010521207537,
+          1495.3312798817954
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3460,7 +3460,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          16344,
           16344,
           16344,
           16344,
@@ -3509,6 +3508,7 @@ window.BENCHMARK_DATA = {
           5336,
           5336,
           5336,
+          5336,
           5336
         ],
         "borderColor": "#63A2AC",
@@ -3524,7 +3524,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          5171.465235900879,
           5079.625560215542,
           3957.778362819127,
           2780.3713919321694,
@@ -3573,7 +3572,8 @@ window.BENCHMARK_DATA = {
           5091.240497843424,
           3082.9309251149493,
           2815.88515625,
-          3048.280794290396
+          3048.280794290396,
+          3727.8279459817068
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3626,7 +3626,7 @@ window.BENCHMARK_DATA = {
           8344,
           8344,
           8344,
-          8344,
+          8280,
           8280,
           8280,
           8280,
@@ -3936,6 +3936,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 14:41:09 2026 \u002B0100",
         "message": "chore: suppress intentional and false-positive Sonar findings (#1299)"
+      },
+      {
+        "sha": "a2f281fe0259411ba27a28d6cba7fe7e9e4c07ca",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 18:24:11 2026 \u002B0100",
+        "message": "test: avoid race with in-flight watcher events in replay test (#1302)"
       }
     ],
     "labels": [
@@ -3986,7 +3992,8 @@ window.BENCHMARK_DATA = {
       "b90f0786",
       "d4efd64b",
       "3ceaea1e",
-      "4950b915"
+      "4950b915",
+      "a2f281fe"
     ],
     "datasets": [
       {
@@ -4040,7 +4047,8 @@ window.BENCHMARK_DATA = {
           34106.82711356027,
           38588.21292550223,
           43180.277531550484,
-          48167.790226862984
+          48167.790226862984,
+          47896.41556803385
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4075,6 +4083,7 @@ window.BENCHMARK_DATA = {
           206395,
           206395,
           206395,
+          206347,
           206347,
           206347,
           206347,
@@ -4161,7 +4170,8 @@ window.BENCHMARK_DATA = {
           51393.910853794645,
           76994.412109375,
           90399.5810922476,
-          91539.30325520833
+          91539.30325520833,
+          91198.91245814732
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4217,6 +4227,7 @@ window.BENCHMARK_DATA = {
           332915,
           332915,
           332914,
+          332915,
           332915,
           332915,
           332915,
@@ -4522,6 +4533,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 14:41:09 2026 \u002B0100",
         "message": "chore: suppress intentional and false-positive Sonar findings (#1299)"
+      },
+      {
+        "sha": "a2f281fe0259411ba27a28d6cba7fe7e9e4c07ca",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 18:24:11 2026 \u002B0100",
+        "message": "test: avoid race with in-flight watcher events in replay test (#1302)"
       }
     ],
     "labels": [
@@ -4572,7 +4589,8 @@ window.BENCHMARK_DATA = {
       "b90f0786",
       "d4efd64b",
       "3ceaea1e",
-      "4950b915"
+      "4950b915",
+      "a2f281fe"
     ],
     "datasets": [
       {
@@ -4626,7 +4644,8 @@ window.BENCHMARK_DATA = {
           1329.7562319437664,
           938.6248888288226,
           1040.3575655619304,
-          2015.4412256876628
+          2015.4412256876628,
+          1238.255522410075
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4658,6 +4677,7 @@ window.BENCHMARK_DATA = {
           1720,
           1648,
           1648,
+          1552,
           1552,
           1552,
           1552,
@@ -4747,7 +4767,8 @@ window.BENCHMARK_DATA = {
           1402.7873357137044,
           1493.4314127604166,
           1082.6739857991536,
-          1816.0638046264648
+          1816.0638046264648,
+          1325.3885258265905
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4759,6 +4780,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          2616,
           2616,
           2616,
           2616,
@@ -5108,6 +5130,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 14:41:09 2026 \u002B0100",
         "message": "chore: suppress intentional and false-positive Sonar findings (#1299)"
+      },
+      {
+        "sha": "a2f281fe0259411ba27a28d6cba7fe7e9e4c07ca",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 18:24:11 2026 \u002B0100",
+        "message": "test: avoid race with in-flight watcher events in replay test (#1302)"
       }
     ],
     "labels": [
@@ -5158,7 +5186,8 @@ window.BENCHMARK_DATA = {
       "b90f0786",
       "d4efd64b",
       "3ceaea1e",
-      "4950b915"
+      "4950b915",
+      "a2f281fe"
     ],
     "datasets": [
       {
@@ -5212,7 +5241,8 @@ window.BENCHMARK_DATA = {
           5328.976253255209,
           7347.194222005209,
           7628.156787109375,
-          11511.718418666294
+          11511.718418666294,
+          4398.134342447916
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5271,6 +5301,7 @@ window.BENCHMARK_DATA = {
           4362,
           4361,
           4361,
+          4649,
           4649
         ],
         "borderColor": "#63A2AC",
@@ -5333,7 +5364,8 @@ window.BENCHMARK_DATA = {
           7172.5552978515625,
           9277.037386067708,
           9853.027571614582,
-          8000.862269810268
+          8000.862269810268,
+          7832.701676432292
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5392,7 +5424,8 @@ window.BENCHMARK_DATA = {
           16936,
           16936,
           16937,
-          16985
+          16985,
+          16936
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5694,6 +5727,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 14:41:09 2026 \u002B0100",
         "message": "chore: suppress intentional and false-positive Sonar findings (#1299)"
+      },
+      {
+        "sha": "a2f281fe0259411ba27a28d6cba7fe7e9e4c07ca",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 18:24:11 2026 \u002B0100",
+        "message": "test: avoid race with in-flight watcher events in replay test (#1302)"
       }
     ],
     "labels": [
@@ -5744,7 +5783,8 @@ window.BENCHMARK_DATA = {
       "b90f0786",
       "d4efd64b",
       "3ceaea1e",
-      "4950b915"
+      "4950b915",
+      "a2f281fe"
     ],
     "datasets": [
       {
@@ -5798,7 +5838,8 @@ window.BENCHMARK_DATA = {
           72197.08571777344,
           91906.85869140625,
           96363.93165690104,
-          119739.460546875
+          119739.460546875,
+          79235.97108677456
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5837,6 +5878,7 @@ window.BENCHMARK_DATA = {
           198029,
           198028,
           198028,
+          198029,
           198029,
           198029,
           198029,
@@ -5919,7 +5961,8 @@ window.BENCHMARK_DATA = {
           56902.56883138021,
           60544.847115652905,
           68122.9150390625,
-          77102.36750139509
+          77102.36750139509,
+          48018.080875651045
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5978,7 +6021,8 @@ window.BENCHMARK_DATA = {
           418292,
           418292,
           418292,
-          418292
+          418292,
+          418291
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6280,6 +6324,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 14:41:09 2026 \u002B0100",
         "message": "chore: suppress intentional and false-positive Sonar findings (#1299)"
+      },
+      {
+        "sha": "a2f281fe0259411ba27a28d6cba7fe7e9e4c07ca",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 18:24:11 2026 \u002B0100",
+        "message": "test: avoid race with in-flight watcher events in replay test (#1302)"
       }
     ],
     "labels": [
@@ -6330,7 +6380,8 @@ window.BENCHMARK_DATA = {
       "b90f0786",
       "d4efd64b",
       "3ceaea1e",
-      "4950b915"
+      "4950b915",
+      "a2f281fe"
     ],
     "datasets": [
       {
@@ -6384,7 +6435,8 @@ window.BENCHMARK_DATA = {
           32831.72123500279,
           33066.259868915266,
           17138.404168265206,
-          32704.61719970703
+          32704.61719970703,
+          24115.194451904295
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6417,6 +6469,7 @@ window.BENCHMARK_DATA = {
           45072,
           44192,
           44192,
+          43440,
           43440,
           43440,
           43440,
@@ -6505,7 +6558,8 @@ window.BENCHMARK_DATA = {
           32186.826378455527,
           31126.14396885463,
           16022.354561941964,
-          30694.634501139324
+          30694.634501139324,
+          22835.746674601236
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6557,6 +6611,7 @@ window.BENCHMARK_DATA = {
           49760,
           49760,
           49760,
+          49696,
           49696,
           49696,
           49696,
@@ -6866,6 +6921,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 14:41:09 2026 \u002B0100",
         "message": "chore: suppress intentional and false-positive Sonar findings (#1299)"
+      },
+      {
+        "sha": "a2f281fe0259411ba27a28d6cba7fe7e9e4c07ca",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 18:24:11 2026 \u002B0100",
+        "message": "test: avoid race with in-flight watcher events in replay test (#1302)"
       }
     ],
     "labels": [
@@ -6916,7 +6977,8 @@ window.BENCHMARK_DATA = {
       "b90f0786",
       "d4efd64b",
       "3ceaea1e",
-      "4950b915"
+      "4950b915",
+      "a2f281fe"
     ],
     "datasets": [
       {
@@ -6970,7 +7032,8 @@ window.BENCHMARK_DATA = {
           256696.62014973958,
           264485.56747671275,
           140685.19859212238,
-          263232.48786272324
+          263232.48786272324,
+          197780.93481445312
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7029,7 +7092,8 @@ window.BENCHMARK_DATA = {
           342138,
           341418,
           340841,
-          342090
+          342090,
+          349265
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7091,7 +7155,8 @@ window.BENCHMARK_DATA = {
           253754.97583007812,
           247187.649937221,
           124912.12001953126,
-          244977.40194266182
+          244977.40194266182,
+          178116.7661295573
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7149,6 +7214,7 @@ window.BENCHMARK_DATA = {
           402145,
           402146,
           402146,
+          402145,
           402145,
           402145
         ],
@@ -7452,6 +7518,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 14:41:09 2026 \u002B0100",
         "message": "chore: suppress intentional and false-positive Sonar findings (#1299)"
+      },
+      {
+        "sha": "a2f281fe0259411ba27a28d6cba7fe7e9e4c07ca",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 18:24:11 2026 \u002B0100",
+        "message": "test: avoid race with in-flight watcher events in replay test (#1302)"
       }
     ],
     "labels": [
@@ -7502,7 +7574,8 @@ window.BENCHMARK_DATA = {
       "b90f0786",
       "d4efd64b",
       "3ceaea1e",
-      "4950b915"
+      "4950b915",
+      "a2f281fe"
     ],
     "datasets": [
       {
@@ -7556,7 +7629,8 @@ window.BENCHMARK_DATA = {
           190184.546875,
           161374.16848958333,
           86264.88528645833,
-          80231.91462053571
+          80231.91462053571,
+          172792.5775669643
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7615,7 +7689,8 @@ window.BENCHMARK_DATA = {
           128265,
           125628,
           125609,
-          125628
+          125628,
+          125656
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7677,7 +7752,8 @@ window.BENCHMARK_DATA = {
           48740.057917668266,
           49008.33849158654,
           44750.199544270836,
-          60973.77036830357
+          60973.77036830357,
+          66228.95345052083
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7732,6 +7808,7 @@ window.BENCHMARK_DATA = {
           109177,
           109177,
           109173,
+          109177,
           109177,
           109177,
           109177,
