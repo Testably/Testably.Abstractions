@@ -276,6 +276,120 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 	}
 
 	[Test]
+	public async Task BeginWriteAndBeginRead_ShouldRoundtrip()
+	{
+		using IMemoryMappedFile mappedFile = FileSystem.CreateMappedFile();
+		using Stream stream = mappedFile.CreateViewStream(0, 50);
+		byte[] payload = [1, 2, 3, 4, 5,];
+		byte[] result = new byte[payload.Length];
+
+		stream.EndWrite(stream.BeginWrite(payload, 0, payload.Length, null, null));
+		stream.Position = 0;
+		int read = stream.EndRead(stream.BeginRead(result, 0, result.Length, null, null));
+
+		await That(read).IsEqualTo(payload.Length);
+		await That(result).IsEqualTo(payload);
+	}
+
+	[Test]
+	public async Task CopyToAsync_ShouldCopyRemainingBytesOfTheView()
+	{
+		using IMemoryMappedFile mappedFile = FileSystem.CreateMappedFile();
+		using Stream stream = mappedFile.CreateViewStream(0, 10);
+		stream.Write([1, 2, 3,], 0, 3);
+		stream.Position = 1;
+		using MemoryStream destination = new();
+
+		await stream.CopyToAsync(destination, 4096, CancellationToken);
+
+		await That(destination.ToArray()).IsEqualTo(new byte[] { 2, 3, 0, 0, 0, 0, 0, 0, 0, });
+	}
+
+	[Test]
+	public async Task Timeouts_ShouldNotBeSupported()
+	{
+		using IMemoryMappedFile mappedFile = FileSystem.CreateMappedFile();
+		using Stream stream = mappedFile.CreateViewStream(0, 50);
+
+		void GetReadTimeout() => _ = stream.ReadTimeout;
+		void SetReadTimeout() => stream.ReadTimeout = 1;
+		void GetWriteTimeout() => _ = stream.WriteTimeout;
+		void SetWriteTimeout() => stream.WriteTimeout = 1;
+
+		await That(stream.CanTimeout).IsFalse();
+		await That(GetReadTimeout).Throws<InvalidOperationException>();
+		await That(SetReadTimeout).Throws<InvalidOperationException>();
+		await That(GetWriteTimeout).Throws<InvalidOperationException>();
+		await That(SetWriteTimeout).Throws<InvalidOperationException>();
+	}
+
+	[Test]
+	public async Task WriteAsyncAndReadAsync_ShouldRoundtrip()
+	{
+		using IMemoryMappedFile mappedFile = FileSystem.CreateMappedFile();
+		using Stream stream = mappedFile.CreateViewStream(0, 50);
+		byte[] payload = [1, 2, 3, 4, 5,];
+		byte[] result = new byte[payload.Length];
+
+		await stream.WriteAsync(payload, 0, payload.Length, CancellationToken);
+		await stream.FlushAsync(CancellationToken);
+		stream.Position = 0;
+		int read = await stream.ReadAsync(result, 0, result.Length, CancellationToken);
+
+		await That(read).IsEqualTo(payload.Length);
+		await That(result).IsEqualTo(payload);
+	}
+
+#if FEATURE_SPAN
+	[Test]
+	public async Task WriteAsyncAndReadAsync_WithMemory_ShouldRoundtrip()
+	{
+		using IMemoryMappedFile mappedFile = FileSystem.CreateMappedFile();
+		using Stream stream = mappedFile.CreateViewStream(0, 50);
+		byte[] payload = [1, 2, 3, 4, 5,];
+		byte[] result = new byte[payload.Length];
+
+		await stream.WriteAsync(payload.AsMemory(), CancellationToken);
+		stream.Position = 0;
+		int read = await stream.ReadAsync(result.AsMemory(), CancellationToken);
+
+		await That(read).IsEqualTo(payload.Length);
+		await That(result).IsEqualTo(payload);
+	}
+#endif
+
+	[Test]
+	public async Task WriteByteAndReadByte_ShouldRoundtrip()
+	{
+		using IMemoryMappedFile mappedFile = FileSystem.CreateMappedFile();
+		using Stream stream = mappedFile.CreateViewStream(0, 50);
+
+		stream.WriteByte(42);
+		stream.Position = 0;
+		int result = stream.ReadByte();
+
+		await That(result).IsEqualTo(42);
+	}
+
+#if FEATURE_SPAN
+	[Test]
+	public async Task WriteAndRead_WithSpan_ShouldRoundtrip()
+	{
+		using IMemoryMappedFile mappedFile = FileSystem.CreateMappedFile();
+		using Stream stream = mappedFile.CreateViewStream(0, 50);
+		byte[] payload = [1, 2, 3, 4, 5,];
+		byte[] result = new byte[payload.Length];
+
+		stream.Write(payload.AsSpan());
+		stream.Position = 0;
+		int read = stream.Read(result.AsSpan());
+
+		await That(read).IsEqualTo(payload.Length);
+		await That(result).IsEqualTo(payload);
+	}
+#endif
+
+	[Test]
 	public async Task WriteOnlyViewStream_ShouldNotSupportReading()
 	{
 		using IMemoryMappedFile mappedFile = FileSystem.CreateMappedFile();

@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace Testably.Abstractions.Testing.Tests;
 
 public partial class NotificationHandlerExtensionsTests
@@ -38,6 +40,20 @@ public partial class NotificationHandlerExtensionsTests
 
 			await That(exception).IsExactly<TimeoutException>();
 			await That(notificationCount).IsEqualTo(0);
+		}
+
+		[Test]
+		public async Task TimeChanged_WithoutPredicate_ShouldNotifyAllChanges()
+		{
+			List<DateTime> receivedTimes = [];
+
+			using (NotificationHandlerExtensions.TimeChanged(TimeSystem.On, receivedTimes.Add))
+			{
+				TimeSystem.TimeProvider.AdvanceBy(TimeSpan.FromSeconds(1));
+				TimeSystem.TimeProvider.AdvanceBy(TimeSpan.FromSeconds(2));
+			}
+
+			await That(receivedTimes).HasCount(2);
 		}
 	}
 }

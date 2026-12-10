@@ -46,6 +46,20 @@ public class TaskTests(TimeSystemTestData testData) : TimeSystemTestBase(testDat
 
 	[Test]
 	public async Task
+		Delay_Milliseconds_WithoutCancellationToken_ShouldDelayForSpecifiedMilliseconds()
+	{
+		int millisecondsTimeout = 100;
+
+		DateTime before = TimeSystem.DateTime.UtcNow;
+		await TimeSystem.Task.Delay(millisecondsTimeout);
+		DateTime after = TimeSystem.DateTime.UtcNow;
+
+		await That(after)
+			.IsOnOrAfter(before.AddMilliseconds(millisecondsTimeout).ApplySystemClockTolerance());
+	}
+
+	[Test]
+	public async Task
 		Delay_Timespan_Cancelled_ShouldThrowTaskCanceledException()
 	{
 		TimeSpan timeout = TimeSpan.FromMilliseconds(100);
@@ -77,6 +91,19 @@ public class TaskTests(TimeSystemTestData testData) : TimeSystemTestBase(testDat
 
 		DateTime before = TimeSystem.DateTime.UtcNow;
 		await TimeSystem.Task.Delay(timeout, CancellationToken);
+		DateTime after = TimeSystem.DateTime.UtcNow;
+
+		await That(after).IsOnOrAfter(before.Add(timeout).ApplySystemClockTolerance());
+	}
+
+	[Test]
+	public async Task
+		Delay_Timespan_WithoutCancellationToken_ShouldDelayForSpecifiedMilliseconds()
+	{
+		TimeSpan timeout = TimeSpan.FromMilliseconds(100);
+
+		DateTime before = TimeSystem.DateTime.UtcNow;
+		await TimeSystem.Task.Delay(timeout);
 		DateTime after = TimeSystem.DateTime.UtcNow;
 
 		await That(after).IsOnOrAfter(before.Add(timeout).ApplySystemClockTolerance());

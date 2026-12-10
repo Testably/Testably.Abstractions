@@ -209,6 +209,67 @@ public class ChangeHandlerTests
 	}
 
 	[Test]
+	[AutoArguments]
+	public async Task OnEvent_WithoutNotificationHistory_ShouldStillNotify(string path)
+	{
+		MockFileSystem fileSystem = new(o => o.WithoutNotificationHistory());
+		using IAwaitableCallback<ChangeDescription> onEvent = fileSystem.Notify
+			.OnEvent(predicate: c => c.ChangeType == WatcherChangeTypes.Created);
+
+		fileSystem.File.WriteAllText(path, null);
+
+		ChangeDescription[] received =
+			await onEvent.WaitAsync(timeout: TimeSpan.FromSeconds(5));
+		await That(received.Length).IsEqualTo(1);
+		await That(received[0].Path).IsEqualTo(fileSystem.Path.GetFullPath(path));
+	}
+
+	[Test]
+	public async Task OnTriggered_WithoutNotificationHistory_ShouldStillNotify()
+	{
+		MockFileSystem fileSystem = new(o => o.WithoutNotificationHistory());
+		fileSystem.InitializeIn(".");
+		IFileSystemWatcher watcher = fileSystem.FileSystemWatcher.New(".");
+		watcher.EnableRaisingEvents = true;
+		using IAwaitableCallback<WatcherChangeDescription> onEvent = fileSystem.Watcher
+			.OnTriggered(predicate: c => c.ChangeType == WatcherChangeTypes.Created);
+
+		fileSystem.File.WriteAllText("foo.txt", "some-text");
+
+		WatcherChangeDescription[] received =
+			await onEvent.WaitAsync(timeout: TimeSpan.FromSeconds(30));
+		await That(received.Length).IsEqualTo(1);
+		await That(received[0].FileSystemWatcher).IsSameAs(watcher);
+	}
+
+	[Test]
+	public async Task OnTriggeredOrReplay_CallbackThrowsDuringReplay_ShouldNotLeakWaiter()
+	{
+		FileSystem.InitializeIn(".");
+		IFileSystemWatcher watcher = FileSystem.FileSystemWatcher.New(".");
+		watcher.EnableRaisingEvents = true;
+		using IAwaitableCallback<WatcherChangeDescription> warmup =
+			FileSystem.Watcher.OnTriggered();
+		FileSystem.File.WriteAllText("foo.txt", "some-text");
+		warmup.Wait(timeout: 30000);
+
+		void Subscribe()
+			=> FileSystem.Watcher.OnTriggeredOrReplay(_
+				=> throw new InvalidOperationException("boom"));
+
+		await That(Subscribe).Throws<InvalidOperationException>().WithMessage("boom");
+
+		using IAwaitableCallback<WatcherChangeDescription> onEvent = FileSystem.Watcher
+			.OnTriggered(predicate: c => c.ChangeType == WatcherChangeTypes.Created);
+		FileSystem.File.WriteAllText("bar.txt", "more-text");
+
+		WatcherChangeDescription[] received =
+			await onEvent.WaitAsync(timeout: TimeSpan.FromSeconds(30));
+		await That(received.Length).IsEqualTo(1)
+			.Because("the throwing callback was unregistered, so later emissions still reach the other callbacks");
+	}
+
+	[Test]
 	public async Task OnTriggeredOrReplay_ShouldAlsoReceiveFutureEmissions()
 	{
 		FileSystem.InitializeIn(".");

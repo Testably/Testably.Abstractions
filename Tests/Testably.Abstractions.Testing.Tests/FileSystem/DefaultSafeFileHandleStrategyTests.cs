@@ -1,4 +1,3 @@
-#if NET6_0_OR_GREATER
 using Microsoft.Win32.SafeHandles;
 using System.Collections.Generic;
 using Testably.Abstractions.Testing.FileSystem;
@@ -27,8 +26,8 @@ public class DefaultSafeFileHandleStrategyTests
 	[Test]
 	public async Task MapSafeFileHandle_ShouldReturnExpectedValue()
 	{
-		SafeFileHandle fooSafeFileHandle = new();
-		SafeFileHandle barSafeFileHandle = new();
+		SafeFileHandle fooSafeFileHandle = new(IntPtr.Zero, false);
+		SafeFileHandle barSafeFileHandle = new(IntPtr.Zero, false);
 		Dictionary<SafeFileHandle, SafeFileHandleMock> mapping = new()
 		{
 			{
@@ -47,4 +46,3 @@ public class DefaultSafeFileHandleStrategyTests
 		await That(sut.MapSafeFileHandle(barSafeFileHandle).Path).IsEqualTo("bar");
 	}
 }
-#endif

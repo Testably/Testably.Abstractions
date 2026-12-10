@@ -119,6 +119,58 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 	}
 
 	[Test]
+	public async Task FilelessFactoryOverloads_OnRealFileSystem_ShouldShareTheNamedMapping()
+	{
+		Skip.If(FileSystem is MockFileSystem);
+		Skip.IfNot(Test.RunsOnWindows);
+
+		string mapName = Guid.NewGuid().ToString("N");
+		string otherMapName = Guid.NewGuid().ToString("N");
+
+		#pragma warning disable CA1416
+		using IMemoryMappedFile created = FileSystem.MemoryMappedFile.CreateNew(
+			mapName, 1024, MemoryMappedFileAccess.ReadWrite);
+		using IMemoryMappedFile otherCreated = FileSystem.MemoryMappedFile.CreateNew(
+			otherMapName, 1024, MemoryMappedFileAccess.ReadWrite, MemoryMappedFileOptions.None,
+			HandleInheritability.None);
+		using (IMemoryMappedViewAccessor writeAccessor = created.CreateViewAccessor())
+		{
+			writeAccessor.Write(0, 4242);
+		}
+
+		using (IMemoryMappedViewAccessor writeAccessor = otherCreated.CreateViewAccessor())
+		{
+			writeAccessor.Write(0, 2424);
+		}
+
+		using IMemoryMappedFile createdOrOpened =
+			FileSystem.MemoryMappedFile.CreateOrOpen(mapName, 1024);
+		using IMemoryMappedFile createdOrOpenedWithAccess = FileSystem.MemoryMappedFile
+			.CreateOrOpen(mapName, 1024, MemoryMappedFileAccess.ReadWrite);
+		using IMemoryMappedFile createdOrOpenedWithOptions = FileSystem.MemoryMappedFile
+			.CreateOrOpen(otherMapName, 1024, MemoryMappedFileAccess.ReadWrite,
+				MemoryMappedFileOptions.None, HandleInheritability.None);
+		using IMemoryMappedFile opened = FileSystem.MemoryMappedFile
+			.OpenExisting(mapName, MemoryMappedFileRights.Read);
+		using IMemoryMappedFile openedWithInheritability = FileSystem.MemoryMappedFile
+			.OpenExisting(mapName, MemoryMappedFileRights.Read, HandleInheritability.None);
+		#pragma warning restore CA1416
+
+		await That(ReadFirstInt32(createdOrOpened)).IsEqualTo(4242);
+		await That(ReadFirstInt32(createdOrOpenedWithAccess)).IsEqualTo(4242);
+		await That(ReadFirstInt32(createdOrOpenedWithOptions)).IsEqualTo(2424);
+		await That(ReadFirstInt32(opened)).IsEqualTo(4242);
+		await That(ReadFirstInt32(openedWithInheritability)).IsEqualTo(4242);
+
+		static int ReadFirstInt32(IMemoryMappedFile mappedFile)
+		{
+			using IMemoryMappedViewAccessor accessor =
+				mappedFile.CreateViewAccessor(0, 0, MemoryMappedFileAccess.Read);
+			return accessor.ReadInt32(0);
+		}
+	}
+
+	[Test]
 	public async Task FilelessFactoryMethods_OnMockFileSystem_ShouldThrowNotSupported()
 	{
 		Skip.IfNot(FileSystem is MockFileSystem);
