@@ -3,6 +3,7 @@ using Testably.Abstractions.Helpers;
 
 namespace Testably.Abstractions.RandomSystem;
 
+#pragma warning disable S2245 // The factory has to mirror `System.Random`, which is not meant for cryptography.
 internal sealed class RandomFactory : IRandomFactory
 {
 	[ThreadStatic] private static IRandom? _shared;
@@ -46,3 +47,4 @@ internal sealed class RandomFactory : IRandomFactory
 		return new RandomWrapper(new Random(seed));
 	}
 }
+#pragma warning restore S2245

@@ -174,8 +174,10 @@ internal sealed class PathWrapper : IPath
 	#pragma warning restore S5445
 
 	/// <inheritdoc cref="IPath.GetTempPath()" />
+	#pragma warning disable S5443 // The wrapper has to mirror `Path.GetTempPath` of the BCL.
 	public string GetTempPath()
 		=> Path.GetTempPath();
+	#pragma warning restore S5443
 
 #if FEATURE_SPAN
 	/// <inheritdoc cref="IPath.HasExtension(ReadOnlySpan{char})" />
