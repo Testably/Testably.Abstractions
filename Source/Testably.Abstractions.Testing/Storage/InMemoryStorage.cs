@@ -1252,22 +1252,23 @@ internal sealed class InMemoryStorage : IStorage
 #endif
 
 	/// <summary>
-	///     Returns the direct children of the <paramref name="location" /> in the same order as a top-level
-	///     <see cref="EnumerateLocations" /> with the default options, which sorts all descendants before it skips the
-	///     nested ones.
+	///     Groups all descendants of the <paramref name="location" /> by the full path of their parent, so that a
+	///     recursive move scans the containers once instead of once per moved directory.
 	/// </summary>
-	private List<IStorageLocation> GetDirectChildren(IStorageLocation location)
+	private Dictionary<string, List<IStorageLocation>> GetDescendantsByParent(IStorageLocation location)
 	{
 #if FEATURE_FILESYSTEM_RANDOMACCESS
 		_fileSystem.SafeFileHandleRegistry.ReleaseClosedHandles();
 #endif
 		char separator = _fileSystem.Execute.Path.DirectorySeparatorChar;
-		string separatorText = separator.ToString();
 		string fullPath = location.FullPath;
 		string prefix = fullPath.Length > 0 && fullPath[fullPath.Length - 1] == separator
 			? fullPath
 			: fullPath + separator;
-		List<IStorageLocation> children = [];
+		Dictionary<string, List<IStorageLocation>> descendantsByParent = new(
+			_fileSystem.Execute.StringComparisonMode == StringComparison.Ordinal
+				? StringComparer.Ordinal
+				: StringComparer.OrdinalIgnoreCase);
 		// Enumerating the dictionary itself avoids the snapshot of all keys that `Keys` would allocate.
 		foreach (KeyValuePair<IStorageLocation, IStorageContainer> item in _containers)
 		{
@@ -1275,14 +1276,42 @@ internal sealed class InMemoryStorage : IStorage
 			string path = key.FullPath;
 			if (path.Length > prefix.Length &&
 			    path.StartsWith(prefix, _fileSystem.Execute.StringComparisonMode) &&
-			    !key.Equals(location) &&
-			    path.IndexOf(separatorText, prefix.Length, StringComparison.Ordinal) is var index && (index < 0 || index == path.Length - 1))
+			    !key.Equals(location))
 			{
+				int end = path.Length;
+				while (end > prefix.Length && path[end - 1] == separator)
+				{
+					end--;
+				}
+
+				string parentPath = path.Substring(0, path.LastIndexOf(separator, end - 1));
+				if (!descendantsByParent.TryGetValue(parentPath, out List<IStorageLocation>? children))
+				{
+					children = [];
+					descendantsByParent.Add(parentPath, children);
+				}
+
 				children.Add(key);
 			}
 		}
 
-		return children.OrderBy(x => x.FullPath).ToList();
+		return descendantsByParent;
+	}
+
+	/// <summary>
+	///     Returns the direct children of the <paramref name="location" /> ordered by their full path.
+	/// </summary>
+	private static List<IStorageLocation> GetDirectChildren(IStorageLocation location,
+		Dictionary<string, List<IStorageLocation>> descendantsByParent, char separator)
+	{
+		if (!descendantsByParent.TryGetValue(location.FullPath.TrimEnd(separator),
+			out List<IStorageLocation>? children))
+		{
+			return [];
+		}
+
+		children.Sort((x, y) => string.CompareOrdinal(x.FullPath, y.FullPath));
+		return children;
 	}
 
 	private bool IsAccessGrantedDuringEnumeration(string fullPath,
@@ -1308,7 +1337,8 @@ internal sealed class InMemoryStorage : IStorage
 		bool overwrite,
 		bool recursive,
 		FileSystemTypes? sourceType,
-		List<Rollback>? rollbacks = null)
+		List<Rollback>? rollbacks = null,
+		Dictionary<string, List<IStorageLocation>>? descendantsByParent = null)
 	{
 		if (!_containers.TryGetValue(source,
 			out IStorageContainer? container))
@@ -1339,7 +1369,8 @@ internal sealed class InMemoryStorage : IStorage
 		// A file has no children, and enumerating them would scan all containers once per moved file.
 		List<IStorageLocation> children = container.Type == FileSystemTypes.File
 			? []
-			: GetDirectChildren(source);
+			: GetDirectChildren(source, descendantsByParent ??= GetDescendantsByParent(source),
+				_fileSystem.Execute.Path.DirectorySeparatorChar);
 		if (children.Count > 0 && !recursive)
 		{
 			throw ExceptionFactory.DirectoryNotEmpty(_fileSystem.Execute, source.FullPath);
@@ -1355,7 +1386,8 @@ internal sealed class InMemoryStorage : IStorage
 					.GetMoveLocation(child, source, destination);
 				MoveInternal(child, childDestination, overwrite, recursive: true,
 					sourceType,
-					rollbacks: rollbacks);
+					rollbacks,
+					descendantsByParent);
 			}
 
 			ChangeDescription fileSystemChange =
