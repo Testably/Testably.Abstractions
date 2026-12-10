@@ -56,7 +56,6 @@
 	</ItemGroup>
 	<ItemGroup>
 		<PackageVersion Include="Testably.Abstractions.Interface" Version="[11.1.0,11.2.0)"/>
-		<PackageVersion Include="Testably.Abstractions" Version="[11.1.0,11.2.0)"/>
 		<PackageVersion Include="Testably.Abstractions.Testing" Version="6.6.0"/>
 	</ItemGroup>
 	<ItemGroup>
