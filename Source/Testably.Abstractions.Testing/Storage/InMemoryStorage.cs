@@ -1592,7 +1592,7 @@ internal sealed class InMemoryStorage : IStorage
 
 		if (_fileSystem.Execute.IsWindows)
 		{
-			throw source.Equals(destination.GetParent())
+			throw destination.GetParent() is { } destinationParent && source.Equals(destinationParent)
 				? ExceptionFactory.MoveDirectoryIntoItself(_fileSystem.Execute)
 				: ExceptionFactory.IOAccessDenied(source.FullPath);
 		}
