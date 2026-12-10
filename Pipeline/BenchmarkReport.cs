@@ -137,7 +137,7 @@ static class BenchmarkReport
 			rawResultsLength += rawResults.Length;
 			sb.AppendLine(rawResultsLength <= MaxRawResultsLength
 				? rawResults
-				: $"_The raw results of `{file.Name}` do not fit into this comment, see the artifact `Benchmarks-{file.Name}` of the workflow run._");
+				: $"_The raw results of `{file.Name}` do not fit into this comment, see the `Benchmarks-*` artifacts of the workflow run._");
 			sb.AppendLine();
 		}
 

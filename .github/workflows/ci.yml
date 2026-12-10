@@ -174,8 +174,7 @@ jobs:
                 benchmark:
                     - CompleteTestBenchmarks
                     - DirectoryTreeBenchmarks
-                    - Enumeration10Benchmarks
-                    - Enumeration1000Benchmarks
+                    - Enumeration
                     - FileInfoBenchmarks
                     - FileRoundTripBenchmarks
                     - FileStreamBenchmarks
