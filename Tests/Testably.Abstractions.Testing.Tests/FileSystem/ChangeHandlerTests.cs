@@ -254,8 +254,9 @@ public class ChangeHandlerTests
 		warmup.Wait(timeout: 30000);
 
 		void Subscribe()
-			=> FileSystem.Watcher.OnTriggeredOrReplay(_
-				=> throw new InvalidOperationException("boom"));
+			=> FileSystem.Watcher.OnTriggeredOrReplay(
+				_ => throw new InvalidOperationException("boom"),
+				c => c.ChangeType == WatcherChangeTypes.Created);
 
 		await That(Subscribe).Throws<InvalidOperationException>().WithMessage("boom");
 
