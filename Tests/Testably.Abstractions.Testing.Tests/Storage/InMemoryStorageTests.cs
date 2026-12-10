@@ -197,6 +197,27 @@ public class InMemoryStorageTests
 	}
 
 	[Test]
+	public async Task Move_WhenCallbackCreatesFileInSubdirectoryNotYetMoved_ShouldAlsoMoveIt()
+	{
+		MockFileSystem fileSystem = new();
+		fileSystem.Initialize()
+			.WithSubdirectory("source").Initialized(s => s
+				.WithFile("a.txt")
+				.WithSubdirectory("z"));
+		string createdFile = Path.Combine("source", "z", "new.txt");
+		using IDisposable _ = fileSystem.Notify.OnEvent(
+			_ => fileSystem.File.WriteAllText(createdFile, "content"),
+			c => c.ChangeType == WatcherChangeTypes.Renamed &&
+			     c.Path.EndsWith("a.txt", StringComparison.Ordinal));
+
+		fileSystem.Directory.Move("source", "destination");
+
+		await That(fileSystem.File.Exists(Path.Combine("destination", "z", "new.txt"))).IsTrue()
+			.Because("the callback runs after 'a.txt' is moved, but before 'z' is moved");
+		await That(fileSystem.File.Exists(createdFile)).IsFalse();
+	}
+
+	[Test]
 	[AutoArguments]
 	public async Task Replace_WithBackup_ShouldChangeAvailableFreeSpace(
 		int file1Size, int file2Size, int file3Size)
