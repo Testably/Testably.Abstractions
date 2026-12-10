@@ -248,7 +248,6 @@ namespace Testably.Abstractions.Testing.FileSystem
     public class NullSafeFileHandleStrategy : Testably.Abstractions.Testing.FileSystem.SafeFileHandleStrategy
     {
         public NullSafeFileHandleStrategy() { }
-        [System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage(Justification = "SafeFileHandle cannot be unit tested.")]
         public override Testably.Abstractions.Testing.FileSystem.SafeFileHandleMock MapSafeFileHandle(Microsoft.Win32.SafeHandles.SafeFileHandle fileHandle) { }
     }
     public class SafeFileHandleMock
