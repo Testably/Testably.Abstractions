@@ -2,12 +2,6 @@ window.BENCHMARK_DATA = {
   "Complete": {
     "commits": [
       {
-        "sha": "18dc6f8437164a324053bd4515587148de786f23",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 13:40:29 2026 \u002B0100",
-        "message": "ci: add benchmarks against System.IO.Abstractions (#1240)"
-      },
-      {
         "sha": "8a9738102a3ac97627b0db34710b0187f8cd8b87",
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 13:54:18 2026 \u002B0100",
@@ -300,10 +294,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:25:03 2026 \u002B0100",
         "message": "test: cover the gaps reported by Sonar (#1298)"
+      },
+      {
+        "sha": "d4efd64bdbdd94036b4452eb7169a1e69d37ed8f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:29:33 2026 \u002B0100",
+        "message": "perf: scan the containers once per directory move (#1295)"
       }
     ],
     "labels": [
-      "18dc6f84",
       "8a973810",
       "d554fb35",
       "08688d5f",
@@ -352,14 +351,14 @@ window.BENCHMARK_DATA = {
       "8f6fbe01",
       "ebfe08e4",
       "2cd663fe",
-      "b90f0786"
+      "b90f0786",
+      "d4efd64b"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          90815.49308894231,
           116557.3568359375,
           83024.0362141927,
           125978.25885881696,
@@ -408,7 +407,8 @@ window.BENCHMARK_DATA = {
           37590.105189732145,
           31448.69695172991,
           36099.80572916667,
-          19791.927978515625
+          19791.927978515625,
+          20495.604583740234
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -420,7 +420,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          114699,
           114699,
           113699,
           113611,
@@ -469,7 +468,8 @@ window.BENCHMARK_DATA = {
           40857,
           40840,
           40840,
-          40840
+          40840,
+          40841
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -484,7 +484,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          73660.97040264423,
           118830.13169642857,
           70835.3853515625,
           117364.02378627232,
@@ -533,7 +532,8 @@ window.BENCHMARK_DATA = {
           107760.4363141741,
           110888.00401088169,
           109709.03274972098,
-          84071.14958844866
+          84071.14958844866,
+          76105.31447753907
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -545,7 +545,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          170699,
           170700,
           170699,
           170700,
@@ -594,7 +593,8 @@ window.BENCHMARK_DATA = {
           168387,
           168387,
           168387,
-          168387
+          168387,
+          168385
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -609,12 +609,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=10\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "18dc6f8437164a324053bd4515587148de786f23",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 13:40:29 2026 \u002B0100",
-        "message": "ci: add benchmarks against System.IO.Abstractions (#1240)"
-      },
       {
         "sha": "8a9738102a3ac97627b0db34710b0187f8cd8b87",
         "author": "Valentin Breu\u00DF",
@@ -908,10 +902,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:25:03 2026 \u002B0100",
         "message": "test: cover the gaps reported by Sonar (#1298)"
+      },
+      {
+        "sha": "d4efd64bdbdd94036b4452eb7169a1e69d37ed8f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:29:33 2026 \u002B0100",
+        "message": "perf: scan the containers once per directory move (#1295)"
       }
     ],
     "labels": [
-      "18dc6f84",
       "8a973810",
       "d554fb35",
       "08688d5f",
@@ -960,14 +959,14 @@ window.BENCHMARK_DATA = {
       "8f6fbe01",
       "ebfe08e4",
       "2cd663fe",
-      "b90f0786"
+      "b90f0786",
+      "d4efd64b"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          7550.577056884766,
           4362.400796450102,
           4460.491538492838,
           6410.253675333659,
@@ -1016,7 +1015,8 @@ window.BENCHMARK_DATA = {
           4035.62619527181,
           5535.719177246094,
           4627.040187290737,
-          3977.6801401774087
+          3977.6801401774087,
+          3720.430607386998
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1028,7 +1028,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          6040,
           6040,
           6040,
           6040,
@@ -1077,6 +1076,7 @@ window.BENCHMARK_DATA = {
           4416,
           4408,
           4408,
+          4408,
           4408
         ],
         "borderColor": "#63A2AC",
@@ -1092,7 +1092,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          5898.923741658528,
           3280.531248855591,
           3144.2673482259115,
           4643.859964643206,
@@ -1141,7 +1140,8 @@ window.BENCHMARK_DATA = {
           4028.2716369628906,
           5958.168701171875,
           3406.4661677433896,
-          4069.8345467703684
+          4069.8345467703684,
+          4103.216748918806
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1218,12 +1218,6 @@ window.BENCHMARK_DATA = {
   "Enumerate (N=10\u0026Pattern=*.txt)": {
     "commits": [
       {
-        "sha": "18dc6f8437164a324053bd4515587148de786f23",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 13:40:29 2026 \u002B0100",
-        "message": "ci: add benchmarks against System.IO.Abstractions (#1240)"
-      },
-      {
         "sha": "8a9738102a3ac97627b0db34710b0187f8cd8b87",
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 13:54:18 2026 \u002B0100",
@@ -1516,10 +1510,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:25:03 2026 \u002B0100",
         "message": "test: cover the gaps reported by Sonar (#1298)"
+      },
+      {
+        "sha": "d4efd64bdbdd94036b4452eb7169a1e69d37ed8f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:29:33 2026 \u002B0100",
+        "message": "perf: scan the containers once per directory move (#1295)"
       }
     ],
     "labels": [
-      "18dc6f84",
       "8a973810",
       "d554fb35",
       "08688d5f",
@@ -1568,14 +1567,14 @@ window.BENCHMARK_DATA = {
       "8f6fbe01",
       "ebfe08e4",
       "2cd663fe",
-      "b90f0786"
+      "b90f0786",
+      "d4efd64b"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          7730.804481506348,
           4498.408233055701,
           4332.064102172852,
           6348.926529475621,
@@ -1624,7 +1623,8 @@ window.BENCHMARK_DATA = {
           3850.0353044782364,
           5251.551348005022,
           3116.3428170340403,
-          3769.480924479167
+          3769.480924479167,
+          3570.6282399495444
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1636,7 +1636,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          5720,
           5720,
           5720,
           5720,
@@ -1685,6 +1684,7 @@ window.BENCHMARK_DATA = {
           3968,
           3960,
           3960,
+          3960,
           3960
         ],
         "borderColor": "#63A2AC",
@@ -1700,7 +1700,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          8892.343344370523,
           4979.911379300631,
           4880.9429931640625,
           7203.838280359904,
@@ -1749,7 +1748,8 @@ window.BENCHMARK_DATA = {
           4582.795673076923,
           6671.833227539062,
           3849.4185921805247,
-          4535.797644042968
+          4535.797644042968,
+          4543.0625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1805,7 +1805,7 @@ window.BENCHMARK_DATA = {
           4344,
           4344,
           4344,
-          4344,
+          4136,
           4136,
           4136,
           4136,
@@ -1825,12 +1825,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "18dc6f8437164a324053bd4515587148de786f23",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 13:40:29 2026 \u002B0100",
-        "message": "ci: add benchmarks against System.IO.Abstractions (#1240)"
-      },
       {
         "sha": "8a9738102a3ac97627b0db34710b0187f8cd8b87",
         "author": "Valentin Breu\u00DF",
@@ -2124,10 +2118,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:25:03 2026 \u002B0100",
         "message": "test: cover the gaps reported by Sonar (#1298)"
+      },
+      {
+        "sha": "d4efd64bdbdd94036b4452eb7169a1e69d37ed8f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:29:33 2026 \u002B0100",
+        "message": "perf: scan the containers once per directory move (#1295)"
       }
     ],
     "labels": [
-      "18dc6f84",
       "8a973810",
       "d554fb35",
       "08688d5f",
@@ -2176,14 +2175,14 @@ window.BENCHMARK_DATA = {
       "8f6fbe01",
       "ebfe08e4",
       "2cd663fe",
-      "b90f0786"
+      "b90f0786",
+      "d4efd64b"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          876866.1480887277,
           478755.91636439733,
           466292.928780692,
           705252.2022181919,
@@ -2232,7 +2231,8 @@ window.BENCHMARK_DATA = {
           885345.8740885417,
           850511.0259765625,
           861405.9954427084,
-          902719.8895833333
+          902719.8895833333,
+          625118.8762770433
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2244,7 +2244,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          326949,
           326950,
           326950,
           326953,
@@ -2293,6 +2292,7 @@ window.BENCHMARK_DATA = {
           269873,
           269865,
           269865,
+          269865,
           269865
         ],
         "borderColor": "#63A2AC",
@@ -2308,7 +2308,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          379627.4311686198,
           191123.2173508864,
           182151.01782226562,
           287028.46168870194,
@@ -2357,7 +2356,8 @@ window.BENCHMARK_DATA = {
           329373.97881610575,
           242328.02078683037,
           282348.96717247594,
-          321489.13694411056
+          321489.13694411056,
+          191960.02134486608
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2369,7 +2369,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          72138,
           72136,
           72136,
           72138,
@@ -2418,6 +2417,7 @@ window.BENCHMARK_DATA = {
           72114,
           72112,
           72113,
+          72114,
           72114
         ],
         "borderColor": "#A052B0",
@@ -2433,12 +2433,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*.txt)": {
     "commits": [
-      {
-        "sha": "18dc6f8437164a324053bd4515587148de786f23",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 13:40:29 2026 \u002B0100",
-        "message": "ci: add benchmarks against System.IO.Abstractions (#1240)"
-      },
       {
         "sha": "8a9738102a3ac97627b0db34710b0187f8cd8b87",
         "author": "Valentin Breu\u00DF",
@@ -2732,10 +2726,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:25:03 2026 \u002B0100",
         "message": "test: cover the gaps reported by Sonar (#1298)"
+      },
+      {
+        "sha": "d4efd64bdbdd94036b4452eb7169a1e69d37ed8f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:29:33 2026 \u002B0100",
+        "message": "perf: scan the containers once per directory move (#1295)"
       }
     ],
     "labels": [
-      "18dc6f84",
       "8a973810",
       "d554fb35",
       "08688d5f",
@@ -2784,14 +2783,14 @@ window.BENCHMARK_DATA = {
       "8f6fbe01",
       "ebfe08e4",
       "2cd663fe",
-      "b90f0786"
+      "b90f0786",
+      "d4efd64b"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          892115.8911830357,
           490873.63127790176,
           477046.9509684245,
           716742.6134765625,
@@ -2840,7 +2839,8 @@ window.BENCHMARK_DATA = {
           847533.5871394231,
           838851.7251674107,
           848696.8776506697,
-          884351.4364583333
+          884351.4364583333,
+          617120.6946149553
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2852,7 +2852,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          291349,
           291349,
           291350,
           291352,
@@ -2901,6 +2900,7 @@ window.BENCHMARK_DATA = {
           218315,
           218304,
           218307,
+          218307,
           218307
         ],
         "borderColor": "#63A2AC",
@@ -2916,7 +2916,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          664904.094140625,
           369230.4501604353,
           358178.89114815847,
           523241.9098307292,
@@ -2965,7 +2964,8 @@ window.BENCHMARK_DATA = {
           385920.63641826925,
           286938.0098407452,
           327031.67399088544,
-          392506.2005208333
+          392506.2005208333,
+          224014.779296875
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2977,7 +2977,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          68501,
           68498,
           68498,
           68501,
@@ -3026,6 +3025,7 @@ window.BENCHMARK_DATA = {
           68266,
           68262,
           68266,
+          68266,
           68266
         ],
         "borderColor": "#A052B0",
@@ -3041,12 +3041,6 @@ window.BENCHMARK_DATA = {
   },
   "CreateMock": {
     "commits": [
-      {
-        "sha": "18dc6f8437164a324053bd4515587148de786f23",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 13:40:29 2026 \u002B0100",
-        "message": "ci: add benchmarks against System.IO.Abstractions (#1240)"
-      },
       {
         "sha": "8a9738102a3ac97627b0db34710b0187f8cd8b87",
         "author": "Valentin Breu\u00DF",
@@ -3340,10 +3334,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:25:03 2026 \u002B0100",
         "message": "test: cover the gaps reported by Sonar (#1298)"
+      },
+      {
+        "sha": "d4efd64bdbdd94036b4452eb7169a1e69d37ed8f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:29:33 2026 \u002B0100",
+        "message": "perf: scan the containers once per directory move (#1295)"
       }
     ],
     "labels": [
-      "18dc6f84",
       "8a973810",
       "d554fb35",
       "08688d5f",
@@ -3392,14 +3391,14 @@ window.BENCHMARK_DATA = {
       "8f6fbe01",
       "ebfe08e4",
       "2cd663fe",
-      "b90f0786"
+      "b90f0786",
+      "d4efd64b"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          3873.015458170573,
           4330.15598042806,
           4356.95914662679,
           4835.509000338041,
@@ -3448,7 +3447,8 @@ window.BENCHMARK_DATA = {
           1215.732565198626,
           1101.0893346150717,
           1471.1706145150322,
-          1298.7765556335448
+          1298.7765556335448,
+          855.6126091820853
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3460,7 +3460,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          16344,
           16344,
           16344,
           16344,
@@ -3509,6 +3508,7 @@ window.BENCHMARK_DATA = {
           5336,
           5336,
           5336,
+          5336,
           5336
         ],
         "borderColor": "#63A2AC",
@@ -3524,7 +3524,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          4368.570028577532,
           3817.576567077637,
           3943.783376057943,
           5171.465235900879,
@@ -3573,7 +3572,8 @@ window.BENCHMARK_DATA = {
           3647.6347819010416,
           3858.8893552507675,
           3741.2407968961274,
-          5091.240497843424
+          5091.240497843424,
+          3082.9309251149493
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3629,7 +3629,7 @@ window.BENCHMARK_DATA = {
           8344,
           8344,
           8344,
-          8344,
+          8280,
           8280,
           8280,
           8280,
@@ -3918,6 +3918,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:25:03 2026 \u002B0100",
         "message": "test: cover the gaps reported by Sonar (#1298)"
+      },
+      {
+        "sha": "d4efd64bdbdd94036b4452eb7169a1e69d37ed8f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:29:33 2026 \u002B0100",
+        "message": "perf: scan the containers once per directory move (#1295)"
       }
     ],
     "labels": [
@@ -3965,7 +3971,8 @@ window.BENCHMARK_DATA = {
       "8f6fbe01",
       "ebfe08e4",
       "2cd663fe",
-      "b90f0786"
+      "b90f0786",
+      "d4efd64b"
     ],
     "datasets": [
       {
@@ -4016,7 +4023,8 @@ window.BENCHMARK_DATA = {
           34213.86361929087,
           42055.75390625,
           29580.797721354167,
-          34106.82711356027
+          34106.82711356027,
+          38588.21292550223
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4051,6 +4059,7 @@ window.BENCHMARK_DATA = {
           206395,
           206395,
           206395,
+          206347,
           206347,
           206347,
           206347,
@@ -4131,7 +4140,8 @@ window.BENCHMARK_DATA = {
           98064.21435546875,
           82696.0349469866,
           50536.41214192708,
-          51393.910853794645
+          51393.910853794645,
+          76994.412109375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4187,6 +4197,7 @@ window.BENCHMARK_DATA = {
           332915,
           332915,
           332914,
+          332915,
           332915
         ],
         "borderColor": "#A052B0",
@@ -4471,6 +4482,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:25:03 2026 \u002B0100",
         "message": "test: cover the gaps reported by Sonar (#1298)"
+      },
+      {
+        "sha": "d4efd64bdbdd94036b4452eb7169a1e69d37ed8f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:29:33 2026 \u002B0100",
+        "message": "perf: scan the containers once per directory move (#1295)"
       }
     ],
     "labels": [
@@ -4518,7 +4535,8 @@ window.BENCHMARK_DATA = {
       "8f6fbe01",
       "ebfe08e4",
       "2cd663fe",
-      "b90f0786"
+      "b90f0786",
+      "d4efd64b"
     ],
     "datasets": [
       {
@@ -4569,7 +4587,8 @@ window.BENCHMARK_DATA = {
           1129.5639587402343,
           2413.873398917062,
           1293.449117388044,
-          1329.7562319437664
+          1329.7562319437664,
+          938.6248888288226
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4601,6 +4620,7 @@ window.BENCHMARK_DATA = {
           1720,
           1648,
           1648,
+          1552,
           1552,
           1552,
           1552,
@@ -4684,7 +4704,8 @@ window.BENCHMARK_DATA = {
           1873.3343571254186,
           1945.9780949183873,
           1404.2771559495193,
-          1402.7873357137044
+          1402.7873357137044,
+          1493.4314127604166
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4696,6 +4717,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          2616,
           2616,
           2616,
           2616,
@@ -5024,6 +5046,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:25:03 2026 \u002B0100",
         "message": "test: cover the gaps reported by Sonar (#1298)"
+      },
+      {
+        "sha": "d4efd64bdbdd94036b4452eb7169a1e69d37ed8f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:29:33 2026 \u002B0100",
+        "message": "perf: scan the containers once per directory move (#1295)"
       }
     ],
     "labels": [
@@ -5071,7 +5099,8 @@ window.BENCHMARK_DATA = {
       "8f6fbe01",
       "ebfe08e4",
       "2cd663fe",
-      "b90f0786"
+      "b90f0786",
+      "d4efd64b"
     ],
     "datasets": [
       {
@@ -5122,7 +5151,8 @@ window.BENCHMARK_DATA = {
           6833.566064453125,
           8617.836321149554,
           8645.37861328125,
-          5328.976253255209
+          5328.976253255209,
+          7347.194222005209
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5178,7 +5208,8 @@ window.BENCHMARK_DATA = {
           4649,
           4361,
           4361,
-          4362
+          4362,
+          4361
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5237,7 +5268,8 @@ window.BENCHMARK_DATA = {
           9260.416446940104,
           6550.753068033854,
           9878.951236979166,
-          7172.5552978515625
+          7172.5552978515625,
+          9277.037386067708
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5292,6 +5324,7 @@ window.BENCHMARK_DATA = {
           16937,
           16937,
           16937,
+          16936,
           16936,
           16936
         ],
@@ -5577,6 +5610,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:25:03 2026 \u002B0100",
         "message": "test: cover the gaps reported by Sonar (#1298)"
+      },
+      {
+        "sha": "d4efd64bdbdd94036b4452eb7169a1e69d37ed8f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:29:33 2026 \u002B0100",
+        "message": "perf: scan the containers once per directory move (#1295)"
       }
     ],
     "labels": [
@@ -5624,7 +5663,8 @@ window.BENCHMARK_DATA = {
       "8f6fbe01",
       "ebfe08e4",
       "2cd663fe",
-      "b90f0786"
+      "b90f0786",
+      "d4efd64b"
     ],
     "datasets": [
       {
@@ -5675,7 +5715,8 @@ window.BENCHMARK_DATA = {
           100668.44534505208,
           92459.3647984096,
           114446.45981852214,
-          72197.08571777344
+          72197.08571777344,
+          91906.85869140625
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5714,6 +5755,7 @@ window.BENCHMARK_DATA = {
           198029,
           198028,
           198028,
+          198029,
           198029,
           198029,
           198029,
@@ -5790,7 +5832,8 @@ window.BENCHMARK_DATA = {
           76248.16110026042,
           60939.57268880208,
           76128.93756510416,
-          56902.56883138021
+          56902.56883138021,
+          60544.847115652905
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5829,6 +5872,7 @@ window.BENCHMARK_DATA = {
           418291,
           418291,
           418291,
+          418292,
           418292,
           418292,
           418292,
@@ -6130,6 +6174,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:25:03 2026 \u002B0100",
         "message": "test: cover the gaps reported by Sonar (#1298)"
+      },
+      {
+        "sha": "d4efd64bdbdd94036b4452eb7169a1e69d37ed8f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:29:33 2026 \u002B0100",
+        "message": "perf: scan the containers once per directory move (#1295)"
       }
     ],
     "labels": [
@@ -6177,7 +6227,8 @@ window.BENCHMARK_DATA = {
       "8f6fbe01",
       "ebfe08e4",
       "2cd663fe",
-      "b90f0786"
+      "b90f0786",
+      "d4efd64b"
     ],
     "datasets": [
       {
@@ -6228,7 +6279,8 @@ window.BENCHMARK_DATA = {
           17664.659460885185,
           33560.622161865234,
           23393.642323811848,
-          32831.72123500279
+          32831.72123500279,
+          33066.259868915266
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6261,6 +6313,7 @@ window.BENCHMARK_DATA = {
           45072,
           44192,
           44192,
+          43440,
           43440,
           43440,
           43440,
@@ -6343,7 +6396,8 @@ window.BENCHMARK_DATA = {
           17133.24970703125,
           33763.47133585612,
           21787.555395507814,
-          32186.826378455527
+          32186.826378455527,
+          31126.14396885463
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6395,6 +6449,7 @@ window.BENCHMARK_DATA = {
           49760,
           49760,
           49760,
+          49696,
           49696,
           49696,
           49696,
@@ -6683,6 +6738,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:25:03 2026 \u002B0100",
         "message": "test: cover the gaps reported by Sonar (#1298)"
+      },
+      {
+        "sha": "d4efd64bdbdd94036b4452eb7169a1e69d37ed8f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:29:33 2026 \u002B0100",
+        "message": "perf: scan the containers once per directory move (#1295)"
       }
     ],
     "labels": [
@@ -6730,7 +6791,8 @@ window.BENCHMARK_DATA = {
       "8f6fbe01",
       "ebfe08e4",
       "2cd663fe",
-      "b90f0786"
+      "b90f0786",
+      "d4efd64b"
     ],
     "datasets": [
       {
@@ -6781,7 +6843,8 @@ window.BENCHMARK_DATA = {
           152231.80754394532,
           265124.4881998698,
           189491.72106119792,
-          256696.62014973958
+          256696.62014973958,
+          264485.56747671275
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6837,7 +6900,8 @@ window.BENCHMARK_DATA = {
           341897,
           341514,
           341945,
-          342138
+          342138,
+          341418
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6896,7 +6960,8 @@ window.BENCHMARK_DATA = {
           130431.03699544272,
           265681.2329589844,
           178274.88841145832,
-          253754.97583007812
+          253754.97583007812,
+          247187.649937221
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6952,6 +7017,7 @@ window.BENCHMARK_DATA = {
           402145,
           402146,
           402145,
+          402146,
           402146
         ],
         "borderColor": "#A052B0",
@@ -7236,6 +7302,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:25:03 2026 \u002B0100",
         "message": "test: cover the gaps reported by Sonar (#1298)"
+      },
+      {
+        "sha": "d4efd64bdbdd94036b4452eb7169a1e69d37ed8f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:29:33 2026 \u002B0100",
+        "message": "perf: scan the containers once per directory move (#1295)"
       }
     ],
     "labels": [
@@ -7283,7 +7355,8 @@ window.BENCHMARK_DATA = {
       "8f6fbe01",
       "ebfe08e4",
       "2cd663fe",
-      "b90f0786"
+      "b90f0786",
+      "d4efd64b"
     ],
     "datasets": [
       {
@@ -7334,7 +7407,8 @@ window.BENCHMARK_DATA = {
           221996.9564453125,
           181127.33175223213,
           132978.28828125,
-          190184.546875
+          190184.546875,
+          161374.16848958333
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7390,7 +7464,8 @@ window.BENCHMARK_DATA = {
           128284,
           128265,
           128284,
-          128265
+          128265,
+          125628
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7449,7 +7524,8 @@ window.BENCHMARK_DATA = {
           62193.16448102678,
           56037.90221354167,
           48522.333723958334,
-          48740.057917668266
+          48740.057917668266,
+          49008.33849158654
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7504,6 +7580,7 @@ window.BENCHMARK_DATA = {
           109177,
           109177,
           109173,
+          109177,
           109177,
           109177
         ],
