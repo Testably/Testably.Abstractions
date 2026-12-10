@@ -37,7 +37,6 @@ public static class FileSystemInitializerExtensions
 	///     <paramref name="relativePath" /> or should include all subdirectories.<br />
 	///     The default value is <see cref="SearchOption.AllDirectories" />.
 	/// </param>
-	#pragma warning disable MA0051 // Method is too long
 	public static void InitializeEmbeddedResourcesFromAssembly(this IFileSystem fileSystem,
 		string directoryPath,
 		Assembly assembly,
@@ -63,21 +62,7 @@ public static class FileSystemInitializerExtensions
 
 		foreach (string resourcePath in resourcePaths)
 		{
-			string fileName = resourcePath;
-			if (fileName.StartsWith(assemblyNamePrefix, StringComparison.Ordinal))
-			{
-				fileName = fileName.Substring(assemblyNamePrefix.Length);
-			}
-
-			fileName = fileName.Replace('.', Path.DirectorySeparatorChar);
-			int lastSeparator = fileName.LastIndexOf(Path.DirectorySeparatorChar, StringComparison.Ordinal);
-			if (lastSeparator > 0)
-			{
-				#pragma warning disable CA1845
-				fileName = fileName.Substring(0, lastSeparator) + "." +
-				           fileName.Substring(lastSeparator + 1);
-				#pragma warning restore CA1845
-			}
+			string fileName = GetFileNameFromResourcePath(resourcePath, assemblyNamePrefix);
 
 			if (relativePath != null)
 			{
@@ -106,7 +91,6 @@ public static class FileSystemInitializerExtensions
 			}
 		}
 	}
-	#pragma warning restore MA0051 // Method is too long
 
 	/// <summary>
 	///     Initializes the <see cref="IFileSystem" /> from the real <paramref name="sourceDirectory" /> into the
@@ -246,6 +230,27 @@ public static class FileSystemInitializerExtensions
 			Directory.GetLastWriteTimeUtc(sourceDirectory));
 		fileSystem.Directory.SetLastAccessTimeUtc(targetDirectory,
 			Directory.GetLastAccessTimeUtc(sourceDirectory));
+	}
+
+	private static string GetFileNameFromResourcePath(string resourcePath, string assemblyNamePrefix)
+	{
+		string fileName = resourcePath;
+		if (fileName.StartsWith(assemblyNamePrefix, StringComparison.Ordinal))
+		{
+			fileName = fileName.Substring(assemblyNamePrefix.Length);
+		}
+
+		fileName = fileName.Replace('.', Path.DirectorySeparatorChar);
+		int lastSeparator = fileName.LastIndexOf(Path.DirectorySeparatorChar, StringComparison.Ordinal);
+		if (lastSeparator > 0)
+		{
+			#pragma warning disable CA1845
+			fileName = fileName.Substring(0, lastSeparator) + "." +
+			           fileName.Substring(lastSeparator + 1);
+			#pragma warning restore CA1845
+		}
+
+		return fileName;
 	}
 
 	private static void InitializeFileFromEmbeddedResource(this IFileSystem fileSystem,

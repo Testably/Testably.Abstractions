@@ -137,32 +137,6 @@ internal sealed partial class Execute
 		/// </summary>
 		protected override int GetRootLength(string path)
 		{
-			bool IsDeviceUNC(string p)
-				=> p.Length > 7
-				   && IsDevice(p)
-				   && IsDirectorySeparator(p[7])
-				   && p[4] == 'U'
-				   && p[5] == 'N'
-				   && p[6] == 'C';
-
-			bool IsDevice(string p)
-				=> IsExtended(p)
-				   ||
-				   (
-					   p.Length > 3
-					   && IsDirectorySeparator(p[0])
-					   && IsDirectorySeparator(p[1])
-					   && (p[2] == '.' || p[2] == '?')
-					   && IsDirectorySeparator(p[3])
-				   );
-
-			bool IsExtended(string p)
-				=> p.Length > 3
-				   && p[0] == '\\'
-				   && (p[1] == '\\' || p[1] == '?')
-				   && p[2] == '?'
-				   && p[3] == '\\';
-
 			int pathLength = path.Length;
 
 			if (pathLength > 0 && IsDirectorySeparator(path[0]))
@@ -201,6 +175,32 @@ internal sealed partial class Execute
 
 			return 0;
 		}
+
+		private bool IsDeviceUNC(string p)
+			=> p.Length > 7
+			   && IsDevice(p)
+			   && IsDirectorySeparator(p[7])
+			   && p[4] == 'U'
+			   && p[5] == 'N'
+			   && p[6] == 'C';
+
+		private bool IsDevice(string p)
+			=> IsExtended(p)
+			   ||
+			   (
+				   p.Length > 3
+				   && IsDirectorySeparator(p[0])
+				   && IsDirectorySeparator(p[1])
+				   && (p[2] == '.' || p[2] == '?')
+				   && IsDirectorySeparator(p[3])
+			   );
+
+		private static bool IsExtended(string p)
+			=> p.Length > 3
+			   && p[0] == '\\'
+			   && (p[1] == '\\' || p[1] == '?')
+			   && p[2] == '?'
+			   && p[3] == '\\';
 
 		private int GetRootLengthWithDeviceSyntax(string path)
 		{
@@ -300,23 +300,7 @@ internal sealed partial class Execute
 		/// </summary>
 		protected override string NormalizeDirectorySeparators(string path)
 		{
-			bool IsAlreadyNormalized()
-			{
-				for (int i = 1; i < path.Length; i++)
-				{
-					char current = path[i];
-					if (IsDirectorySeparator(current)
-					    && (current != DirectorySeparatorChar
-					        || (i + 1 < path.Length && IsDirectorySeparator(path[i + 1]))))
-					{
-						return false;
-					}
-				}
-
-				return true;
-			}
-
-			if (IsAlreadyNormalized())
+			if (IsAlreadyNormalized(path))
 			{
 				return path;
 			}
@@ -348,6 +332,22 @@ internal sealed partial class Execute
 			}
 
 			return builder.ToString();
+		}
+
+		private bool IsAlreadyNormalized(string path)
+		{
+			for (int i = 1; i < path.Length; i++)
+			{
+				char current = path[i];
+				if (IsDirectorySeparator(current)
+				    && (current != DirectorySeparatorChar
+				        || (i + 1 < path.Length && IsDirectorySeparator(path[i + 1]))))
+				{
+					return false;
+				}
+			}
+
+			return true;
 		}
 	}
 }
