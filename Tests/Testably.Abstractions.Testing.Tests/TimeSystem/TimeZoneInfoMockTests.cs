@@ -68,6 +68,25 @@ public class TimeZoneInfoMockTests
 	}
 
 	[Test]
+	public async Task TimeSystem_ShouldReturnMockTimeSystem()
+	{
+		MockTimeSystem timeSystem = new();
+
+		await That(timeSystem.TimeZoneInfo.TimeSystem).IsSameAs(timeSystem);
+	}
+
+	[Test]
+	public async Task Utc_ShouldReturnUtcTimeZone()
+	{
+		TimeZoneInfo timeZone = TimeZoneInfo.CreateCustomTimeZone(
+			"Custom/Plus06", TimeSpan.FromHours(6), "Custom +06", "Custom +06");
+		MockTimeSystem timeSystem = new(TimeProviderFactory.Random(timeZone));
+
+		await That(timeSystem.TimeZoneInfo.Utc).IsSameAs(TimeZoneInfo.Utc)
+			.Because("only the local time zone is configurable");
+	}
+
+	[Test]
 	public async Task SettingLocalTimeZone_ShouldRegisterItForLookup()
 	{
 		TimeZoneInfo timeZone = TimeZoneInfo.CreateCustomTimeZone(

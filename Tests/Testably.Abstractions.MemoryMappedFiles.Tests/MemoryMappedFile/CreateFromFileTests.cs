@@ -207,6 +207,24 @@ public class CreateFromFileTests(FileSystemTestData testData)
 	}
 
 	[Test]
+	public async Task CreateFromFile_WithCapacityButWithoutAccess_ShouldAllowWriting()
+	{
+		FileSystem.File.WriteAllBytes("data.bin", new byte[10]);
+
+		using (IMemoryMappedFile mappedFile = FileSystem.MemoryMappedFile.CreateFromFile(
+			"data.bin", FileMode.Open, null, 100))
+		{
+			using IMemoryMappedViewAccessor accessor = mappedFile.CreateViewAccessor();
+			accessor.Write(50, (byte)42);
+		}
+
+		byte[] result = FileSystem.File.ReadAllBytes("data.bin");
+		await That(result.Length).IsEqualTo(100);
+		await That(result[50]).IsEqualTo((byte)42)
+			.Because("the overload without an access defaults to `MemoryMappedFileAccess.ReadWrite`");
+	}
+
+	[Test]
 	public async Task CreateFromFile_WithLargerCapacity_WithoutViewWrites_ShouldGrowFile()
 	{
 		FileSystem.File.WriteAllBytes("data.bin", new byte[10]);
