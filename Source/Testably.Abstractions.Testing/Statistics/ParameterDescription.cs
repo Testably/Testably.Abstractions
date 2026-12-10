@@ -64,9 +64,11 @@ public abstract class ParameterDescription
 	///     Checks, if the value of the parameter equals <paramref name="value" />.
 	/// </summary>
 	/// <remarks>When the types match, uses <see cref="object.Equals(object)" />.</remarks>
+	#pragma warning disable S3060 // The public `Is` overloads have to check which subclass recorded the parameter.
 	public bool Is<T>(T value)
 		=> this is GenericParameterDescription<T> d &&
 		   IsEqual(value, d.Value);
+	#pragma warning restore S3060
 
 	/// <summary>
 	///     Checks, if the sequence of values of the parameter equals <paramref name="value" />.
@@ -77,11 +79,13 @@ public abstract class ParameterDescription
 	///         cref="Enumerable.SequenceEqual{T}(System.Collections.Generic.IEnumerable{T},System.Collections.Generic.IEnumerable{T})" />
 	///     .
 	/// </remarks>
+	#pragma warning disable S3060 // The public `Is` overloads have to check which subclass recorded the parameter.
 	public bool Is<T>(T[] value)
 	{
 		return this is GenericParameterDescription<T[]> d &&
 		       value.SequenceEqual(d.Value);
 	}
+	#pragma warning restore S3060
 
 #if FEATURE_SPAN
 	/// <summary>
@@ -109,18 +113,22 @@ public abstract class ParameterDescription
 	/// <summary>
 	///     Checks, if the value of the parameter equals <paramref name="value" />.
 	/// </summary>
+	#pragma warning disable S3060 // The public `Is` overloads have to check which subclass recorded the parameter.
 	public bool Is<T>(SpanParameterDescription<T> value)
 		=> this is SpanParameterDescription<T> d &&
 		   d.IsReadOnly == value.IsReadOnly &&
 		   d.Value.SequenceEqual(value.Value);
+	#pragma warning restore S3060
 #endif
 
 	/// <summary>
 	///     Checks, if the span value of the parameter matches the <paramref name="comparer" />.
 	/// </summary>
+	#pragma warning disable S3060 // The public `Is` overloads have to check which subclass recorded the parameter.
 	public bool Is<T>(Func<T, bool> comparer)
 		=> this is GenericParameterDescription<T> d &&
 		   comparer(d.Value);
+	#pragma warning restore S3060
 
 	private static bool IsEqual<T>(T value1, T value2)
 	{

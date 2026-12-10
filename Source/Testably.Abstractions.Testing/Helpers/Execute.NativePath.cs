@@ -204,8 +204,10 @@ internal sealed partial class Execute
 			=> CreateTempFileName(fileSystem);
 
 		/// <inheritdoc cref="Path.GetTempPath()" />
+		#pragma warning disable S5443 // The mock has to return the temporary path of the real system.
 		public string GetTempPath()
 			=> System.IO.Path.GetTempPath();
+		#pragma warning restore S5443
 
 #if FEATURE_SPAN
 		/// <inheritdoc cref="Path.HasExtension(ReadOnlySpan{char})" />

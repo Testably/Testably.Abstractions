@@ -842,11 +842,13 @@ internal sealed class InMemoryStorage : IStorage
 				return container;
 			});
 
+		#pragma warning disable S2583 // False positive: the factory of `GetOrAdd` sets `fileSystemChange` when it creates the container.
 		if (fileSystemChange != null)
 		{
 			_fileSystem.ChangeHandler.NotifyCompletedChange(fileSystemChange);
 			return true;
 		}
+		#pragma warning restore S2583
 
 		container = null;
 		return false;
@@ -1132,10 +1134,12 @@ internal sealed class InMemoryStorage : IStorage
 			_fileSystem.Execute.StringComparisonMode))
 		{
 #if NETSTANDARD2_1
+			#pragma warning disable S1066 // The other targets also check the recursion depth in the enclosing branch.
 			if (!enumerationOptions.RecurseSubdirectories)
 			{
 				return false;
 			}
+			#pragma warning restore S1066
 #else
 			recursionDepth = CountSeparators(parentPath, directoryPath.Length);
 			if (!enumerationOptions.RecurseSubdirectories ||

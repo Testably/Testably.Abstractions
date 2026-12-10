@@ -21,5 +21,7 @@ public interface ITimer : ITimeSystemEntity, IDisposable
 	bool Change(TimeSpan dueTime, TimeSpan period);
 
 	/// <inheritdoc cref="Timer.Dispose(WaitHandle)" />
+	#pragma warning disable S2953 // The interface has to mirror `Timer.Dispose(WaitHandle)` of the BCL.
 	bool Dispose(WaitHandle notifyObject);
+	#pragma warning restore S2953
 }

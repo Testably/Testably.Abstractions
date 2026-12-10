@@ -5,6 +5,7 @@ using System.Text;
 // ReSharper disable InconsistentNaming
 // ReSharper disable TooWideLocalVariableScope
 // ReSharper disable once CheckNamespace
+#pragma warning disable S125, S907, S1871, S3776 // Kept as close as possible to the copied BCL implementation.
 namespace System.IO.Enumeration;
 
 /// <summary>

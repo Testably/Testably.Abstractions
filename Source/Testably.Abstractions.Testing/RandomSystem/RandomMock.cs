@@ -57,7 +57,9 @@ internal sealed class RandomMock : IRandom
 #endif
 		if (seed != SharedSeed)
 		{
+			#pragma warning disable S2245 // The mock has to mirror `System.Random`, which is not meant for cryptography.
 			_random = new RandomWrapper(new Random(seed));
+			#pragma warning restore S2245
 		}
 		else
 		{

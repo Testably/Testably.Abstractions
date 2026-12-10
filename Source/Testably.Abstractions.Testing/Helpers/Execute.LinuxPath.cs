@@ -77,8 +77,10 @@ internal sealed partial class Execute
 		}
 
 		/// <inheritdoc cref="IPath.GetTempPath()" />
+		#pragma warning disable S5443 // The simulated path only exists in memory and mirrors the default temporary path on Linux.
 		public override string GetTempPath()
 			=> "/tmp/";
+		#pragma warning restore S5443
 
 		/// <inheritdoc cref="IPath.IsPathRooted(string)" />
 		public override bool IsPathRooted(string? path)

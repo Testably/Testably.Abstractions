@@ -20,7 +20,9 @@ public interface IStatistics
 ///     Contains statistical information about the mock usage.
 /// </summary>
 // ReSharper disable once UnusedTypeParameter
+#pragma warning disable S2326 // The type parameter only exists to make the statistics type-safe.
 public interface IStatistics<TType> : IStatistics
 {
 	// Empty wrapper interface to by type-safe.
 }
+#pragma warning restore S2326
