@@ -189,6 +189,11 @@ internal static class ExceptionFactory
 #endif
 		};
 
+	internal static IOException MoveDirectoryIntoItself(Execute execute)
+		=> execute.IsWindows
+			? new IOException("The parameter is incorrect.", -2147024809)
+			: new IOException("Invalid argument", 22);
+
 	internal static IOException MoveSourceMustBeDifferentThanDestination()
 		=> new("Source and destination path must be different.", -2146232800);
 
@@ -457,12 +462,7 @@ internal static class ExceptionFactory
 		};
 
 	internal static IOException IOAccessDenied(string path)
-		=> new($"Access to the path '{path}' is denied.")
-		{
-#if FEATURE_EXCEPTION_HRESULT
-			HResult = -2147024891,
-#endif
-		};
+		=> new($"Access to the path '{path}' is denied.", -2147024891);
 
 	internal static PlatformNotSupportedException UnixFileModeNotSupportedOnThisPlatform()
 		=> new("Unix file modes are not supported on this platform.")
