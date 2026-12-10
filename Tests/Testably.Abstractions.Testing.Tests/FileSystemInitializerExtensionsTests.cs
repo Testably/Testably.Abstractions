@@ -386,6 +386,8 @@ public class FileSystemInitializerExtensionsTests
 	[Test]
 	public async Task InitializeFromRealDirectory_ShouldCopyFileCreationTime()
 	{
+		Skip.IfNot(Test.RunsOnWindows,
+			"Linux does not have a creation timestamp: https://unix.stackexchange.com/a/102692");
 		SkipIfRealFileSystemShouldBeSkipped();
 
 		MockFileSystem fileSystem = new();
@@ -467,6 +469,8 @@ public class FileSystemInitializerExtensionsTests
 	[Test]
 	public async Task InitializeFromRealDirectory_ShouldCopyDirectoryCreationTime()
 	{
+		Skip.IfNot(Test.RunsOnWindows,
+			"Linux does not have a creation timestamp: https://unix.stackexchange.com/a/102692");
 		SkipIfRealFileSystemShouldBeSkipped();
 
 		MockFileSystem fileSystem = new();
@@ -588,10 +592,10 @@ public class FileSystemInitializerExtensionsTests
 	private static void SkipIfRealFileSystemShouldBeSkipped()
 	{
 #if DEBUG
-		Skip.If(Settings.RealFileSystemTests == Settings.TestSettingStatus.AlwaysDisabled,
+		Skip.If(Settings.RealFileSystemTests != Settings.TestSettingStatus.AlwaysEnabled,
 			$"Tests against the real file system are {Settings.RealFileSystemTests}. You can enable them by executing the corresponding tests in Testably.Abstractions.TestSettings.RealFileSystemTests.");
 #else
-		Skip.If(Settings.RealFileSystemTests != Settings.TestSettingStatus.AlwaysEnabled,
+		Skip.If(Settings.RealFileSystemTests == Settings.TestSettingStatus.AlwaysDisabled,
 			$"Tests against the real file system are {Settings.RealFileSystemTests}. You can enable them by executing the corresponding tests in Testably.Abstractions.TestSettings.RealFileSystemTests.");
 #endif
 	}
