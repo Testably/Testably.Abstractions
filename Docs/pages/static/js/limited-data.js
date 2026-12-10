@@ -2,12 +2,6 @@ window.BENCHMARK_DATA = {
   "Complete": {
     "commits": [
       {
-        "sha": "d554fb35a1653fdaeeb5eef654043ebefde800c1",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 16:39:25 2026 \u002B0100",
-        "message": "perf: avoid boxing in AdjustTimes and per-miss allocations in NullContainer (#1244)"
-      },
-      {
         "sha": "08688d5f042ddbe7e0885b7c0e8d93d44fe0ad2f",
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 18:30:09 2026 \u002B0100",
@@ -300,10 +294,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:54:01 2026 \u002B0100",
         "message": "fix: copy the last access time before reading the real directory (#1297)"
+      },
+      {
+        "sha": "4950b915a507a6c4e3fb09af24a116a8b847b634",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 14:41:09 2026 \u002B0100",
+        "message": "chore: suppress intentional and false-positive Sonar findings (#1299)"
       }
     ],
     "labels": [
-      "d554fb35",
       "08688d5f",
       "d6001d7d",
       "281bf1cc",
@@ -352,14 +351,14 @@ window.BENCHMARK_DATA = {
       "2cd663fe",
       "b90f0786",
       "d4efd64b",
-      "3ceaea1e"
+      "3ceaea1e",
+      "4950b915"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          83024.0362141927,
           125978.25885881696,
           112291.30416666667,
           85516.76722935268,
@@ -408,7 +407,8 @@ window.BENCHMARK_DATA = {
           36099.80572916667,
           19791.927978515625,
           20495.604583740234,
-          20606.818986002603
+          20606.818986002603,
+          29473.73810686384
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -420,7 +420,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          113699,
           113611,
           113611,
           113611,
@@ -469,7 +468,8 @@ window.BENCHMARK_DATA = {
           40840,
           40840,
           40841,
-          40841
+          40841,
+          40840
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -484,7 +484,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          70835.3853515625,
           117364.02378627232,
           107761.44315592448,
           72710.16807454427,
@@ -533,7 +532,8 @@ window.BENCHMARK_DATA = {
           109709.03274972098,
           84071.14958844866,
           76105.31447753907,
-          77657.44962855747
+          77657.44962855747,
+          110483.19775390625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -545,7 +545,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          170699,
           170700,
           170699,
           170699,
@@ -594,7 +593,8 @@ window.BENCHMARK_DATA = {
           168387,
           168387,
           168385,
-          168385
+          168385,
+          168387
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -609,12 +609,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=10\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "d554fb35a1653fdaeeb5eef654043ebefde800c1",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 16:39:25 2026 \u002B0100",
-        "message": "perf: avoid boxing in AdjustTimes and per-miss allocations in NullContainer (#1244)"
-      },
       {
         "sha": "08688d5f042ddbe7e0885b7c0e8d93d44fe0ad2f",
         "author": "Valentin Breu\u00DF",
@@ -908,10 +902,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:54:01 2026 \u002B0100",
         "message": "fix: copy the last access time before reading the real directory (#1297)"
+      },
+      {
+        "sha": "4950b915a507a6c4e3fb09af24a116a8b847b634",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 14:41:09 2026 \u002B0100",
+        "message": "chore: suppress intentional and false-positive Sonar findings (#1299)"
       }
     ],
     "labels": [
-      "d554fb35",
       "08688d5f",
       "d6001d7d",
       "281bf1cc",
@@ -960,14 +959,14 @@ window.BENCHMARK_DATA = {
       "2cd663fe",
       "b90f0786",
       "d4efd64b",
-      "3ceaea1e"
+      "3ceaea1e",
+      "4950b915"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          4460.491538492838,
           6410.253675333659,
           7990.957745143345,
           7125.18950007512,
@@ -1016,7 +1015,8 @@ window.BENCHMARK_DATA = {
           4627.040187290737,
           3977.6801401774087,
           3720.430607386998,
-          3488.3409138997395
+          3488.3409138997395,
+          5653.254552205403
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1028,7 +1028,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          6040,
           6040,
           6040,
           6072,
@@ -1077,6 +1076,7 @@ window.BENCHMARK_DATA = {
           4408,
           4408,
           4408,
+          4408,
           4408
         ],
         "borderColor": "#63A2AC",
@@ -1092,7 +1092,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          3144.2673482259115,
           4643.859964643206,
           6850.7497767130535,
           6470.888131277902,
@@ -1141,7 +1140,8 @@ window.BENCHMARK_DATA = {
           3406.4661677433896,
           4069.8345467703684,
           4103.216748918806,
-          2812.376779409555
+          2812.376779409555,
+          5461.11601969401
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1218,12 +1218,6 @@ window.BENCHMARK_DATA = {
   "Enumerate (N=10\u0026Pattern=*.txt)": {
     "commits": [
       {
-        "sha": "d554fb35a1653fdaeeb5eef654043ebefde800c1",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 16:39:25 2026 \u002B0100",
-        "message": "perf: avoid boxing in AdjustTimes and per-miss allocations in NullContainer (#1244)"
-      },
-      {
         "sha": "08688d5f042ddbe7e0885b7c0e8d93d44fe0ad2f",
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 18:30:09 2026 \u002B0100",
@@ -1516,10 +1510,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:54:01 2026 \u002B0100",
         "message": "fix: copy the last access time before reading the real directory (#1297)"
+      },
+      {
+        "sha": "4950b915a507a6c4e3fb09af24a116a8b847b634",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 14:41:09 2026 \u002B0100",
+        "message": "chore: suppress intentional and false-positive Sonar findings (#1299)"
       }
     ],
     "labels": [
-      "d554fb35",
       "08688d5f",
       "d6001d7d",
       "281bf1cc",
@@ -1568,14 +1567,14 @@ window.BENCHMARK_DATA = {
       "2cd663fe",
       "b90f0786",
       "d4efd64b",
-      "3ceaea1e"
+      "3ceaea1e",
+      "4950b915"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          4332.064102172852,
           6348.926529475621,
           8761.940542093913,
           7151.390664236887,
@@ -1624,7 +1623,8 @@ window.BENCHMARK_DATA = {
           3116.3428170340403,
           3769.480924479167,
           3570.6282399495444,
-          2953.5863124302455
+          2953.5863124302455,
+          5671.913789876302
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1636,7 +1636,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          5720,
           5720,
           5720,
           5752,
@@ -1685,6 +1684,7 @@ window.BENCHMARK_DATA = {
           3960,
           3960,
           3960,
+          3960,
           3960
         ],
         "borderColor": "#63A2AC",
@@ -1700,7 +1700,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          4880.9429931640625,
           7203.838280359904,
           11557.201964823405,
           10265.361335167518,
@@ -1749,7 +1748,8 @@ window.BENCHMARK_DATA = {
           3849.4185921805247,
           4535.797644042968,
           4543.0625,
-          3016.49562726702
+          3016.49562726702,
+          5919.595062255859
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1803,7 +1803,7 @@ window.BENCHMARK_DATA = {
           4344,
           4344,
           4344,
-          4344,
+          4136,
           4136,
           4136,
           4136,
@@ -1825,12 +1825,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "d554fb35a1653fdaeeb5eef654043ebefde800c1",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 16:39:25 2026 \u002B0100",
-        "message": "perf: avoid boxing in AdjustTimes and per-miss allocations in NullContainer (#1244)"
-      },
       {
         "sha": "08688d5f042ddbe7e0885b7c0e8d93d44fe0ad2f",
         "author": "Valentin Breu\u00DF",
@@ -2124,10 +2118,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:54:01 2026 \u002B0100",
         "message": "fix: copy the last access time before reading the real directory (#1297)"
+      },
+      {
+        "sha": "4950b915a507a6c4e3fb09af24a116a8b847b634",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 14:41:09 2026 \u002B0100",
+        "message": "chore: suppress intentional and false-positive Sonar findings (#1299)"
       }
     ],
     "labels": [
-      "d554fb35",
       "08688d5f",
       "d6001d7d",
       "281bf1cc",
@@ -2176,14 +2175,14 @@ window.BENCHMARK_DATA = {
       "2cd663fe",
       "b90f0786",
       "d4efd64b",
-      "3ceaea1e"
+      "3ceaea1e",
+      "4950b915"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          466292.928780692,
           705252.2022181919,
           969562.2145647322,
           680309.0935997596,
@@ -2232,7 +2231,8 @@ window.BENCHMARK_DATA = {
           861405.9954427084,
           902719.8895833333,
           625118.8762770433,
-          670894.5770833333
+          670894.5770833333,
+          878884.794921875
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2244,7 +2244,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          326950,
           326953,
           326958,
           326974,
@@ -2293,6 +2292,7 @@ window.BENCHMARK_DATA = {
           269865,
           269865,
           269865,
+          269865,
           269865
         ],
         "borderColor": "#63A2AC",
@@ -2308,7 +2308,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          182151.01782226562,
           287028.46168870194,
           435919.858586238,
           284387.58111979166,
@@ -2357,7 +2356,8 @@ window.BENCHMARK_DATA = {
           282348.96717247594,
           321489.13694411056,
           191960.02134486608,
-          227538.7074497768
+          227538.7074497768,
+          319870.0938895089
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2369,7 +2369,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          72136,
           72138,
           72138,
           72114,
@@ -2418,7 +2417,8 @@ window.BENCHMARK_DATA = {
           72113,
           72114,
           72114,
-          72113
+          72113,
+          72114
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2433,12 +2433,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*.txt)": {
     "commits": [
-      {
-        "sha": "d554fb35a1653fdaeeb5eef654043ebefde800c1",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 16:39:25 2026 \u002B0100",
-        "message": "perf: avoid boxing in AdjustTimes and per-miss allocations in NullContainer (#1244)"
-      },
       {
         "sha": "08688d5f042ddbe7e0885b7c0e8d93d44fe0ad2f",
         "author": "Valentin Breu\u00DF",
@@ -2732,10 +2726,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:54:01 2026 \u002B0100",
         "message": "fix: copy the last access time before reading the real directory (#1297)"
+      },
+      {
+        "sha": "4950b915a507a6c4e3fb09af24a116a8b847b634",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 14:41:09 2026 \u002B0100",
+        "message": "chore: suppress intentional and false-positive Sonar findings (#1299)"
       }
     ],
     "labels": [
-      "d554fb35",
       "08688d5f",
       "d6001d7d",
       "281bf1cc",
@@ -2784,14 +2783,14 @@ window.BENCHMARK_DATA = {
       "2cd663fe",
       "b90f0786",
       "d4efd64b",
-      "3ceaea1e"
+      "3ceaea1e",
+      "4950b915"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          477046.9509684245,
           716742.6134765625,
           1004090.7448381697,
           693305.6254507211,
@@ -2840,7 +2839,8 @@ window.BENCHMARK_DATA = {
           848696.8776506697,
           884351.4364583333,
           617120.6946149553,
-          655751.2020833333
+          655751.2020833333,
+          849311.9527064732
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2852,7 +2852,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          291350,
           291352,
           291356,
           291382,
@@ -2901,6 +2900,7 @@ window.BENCHMARK_DATA = {
           218307,
           218307,
           218307,
+          218307,
           218307
         ],
         "borderColor": "#63A2AC",
@@ -2916,7 +2916,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          358178.89114815847,
           523241.9098307292,
           861299.5257161459,
           526275.2681790865,
@@ -2965,7 +2964,8 @@ window.BENCHMARK_DATA = {
           327031.67399088544,
           392506.2005208333,
           224014.779296875,
-          269166.40750558034
+          269166.40750558034,
+          385430.3468191964
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2977,7 +2977,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          68498,
           68501,
           68501,
           68474,
@@ -3026,7 +3025,8 @@ window.BENCHMARK_DATA = {
           68266,
           68266,
           68266,
-          68266
+          68266,
+          68265
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3041,12 +3041,6 @@ window.BENCHMARK_DATA = {
   },
   "CreateMock": {
     "commits": [
-      {
-        "sha": "d554fb35a1653fdaeeb5eef654043ebefde800c1",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 16:39:25 2026 \u002B0100",
-        "message": "perf: avoid boxing in AdjustTimes and per-miss allocations in NullContainer (#1244)"
-      },
       {
         "sha": "08688d5f042ddbe7e0885b7c0e8d93d44fe0ad2f",
         "author": "Valentin Breu\u00DF",
@@ -3340,10 +3334,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:54:01 2026 \u002B0100",
         "message": "fix: copy the last access time before reading the real directory (#1297)"
+      },
+      {
+        "sha": "4950b915a507a6c4e3fb09af24a116a8b847b634",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 14:41:09 2026 \u002B0100",
+        "message": "chore: suppress intentional and false-positive Sonar findings (#1299)"
       }
     ],
     "labels": [
-      "d554fb35",
       "08688d5f",
       "d6001d7d",
       "281bf1cc",
@@ -3392,14 +3391,14 @@ window.BENCHMARK_DATA = {
       "2cd663fe",
       "b90f0786",
       "d4efd64b",
-      "3ceaea1e"
+      "3ceaea1e",
+      "4950b915"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          4356.95914662679,
           4835.509000338041,
           5329.926654052734,
           4244.0099889119465,
@@ -3448,7 +3447,8 @@ window.BENCHMARK_DATA = {
           1471.1706145150322,
           1298.7765556335448,
           855.6126091820853,
-          710.3180005000188
+          710.3180005000188,
+          789.7010521207537
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3460,7 +3460,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          16344,
           16344,
           16344,
           16344,
@@ -3509,6 +3508,7 @@ window.BENCHMARK_DATA = {
           5336,
           5336,
           5336,
+          5336,
           5336
         ],
         "borderColor": "#63A2AC",
@@ -3524,7 +3524,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          3943.783376057943,
           5171.465235900879,
           5079.625560215542,
           3957.778362819127,
@@ -3573,7 +3572,8 @@ window.BENCHMARK_DATA = {
           3741.2407968961274,
           5091.240497843424,
           3082.9309251149493,
-          2815.88515625
+          2815.88515625,
+          3048.280794290396
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3627,7 +3627,7 @@ window.BENCHMARK_DATA = {
           8344,
           8344,
           8344,
-          8344,
+          8280,
           8280,
           8280,
           8280,
@@ -3930,6 +3930,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:54:01 2026 \u002B0100",
         "message": "fix: copy the last access time before reading the real directory (#1297)"
+      },
+      {
+        "sha": "4950b915a507a6c4e3fb09af24a116a8b847b634",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 14:41:09 2026 \u002B0100",
+        "message": "chore: suppress intentional and false-positive Sonar findings (#1299)"
       }
     ],
     "labels": [
@@ -3979,7 +3985,8 @@ window.BENCHMARK_DATA = {
       "2cd663fe",
       "b90f0786",
       "d4efd64b",
-      "3ceaea1e"
+      "3ceaea1e",
+      "4950b915"
     ],
     "datasets": [
       {
@@ -4032,7 +4039,8 @@ window.BENCHMARK_DATA = {
           29580.797721354167,
           34106.82711356027,
           38588.21292550223,
-          43180.277531550484
+          43180.277531550484,
+          48167.790226862984
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4067,6 +4075,7 @@ window.BENCHMARK_DATA = {
           206395,
           206395,
           206395,
+          206347,
           206347,
           206347,
           206347,
@@ -4151,7 +4160,8 @@ window.BENCHMARK_DATA = {
           50536.41214192708,
           51393.910853794645,
           76994.412109375,
-          90399.5810922476
+          90399.5810922476,
+          91539.30325520833
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4207,6 +4217,7 @@ window.BENCHMARK_DATA = {
           332915,
           332915,
           332914,
+          332915,
           332915,
           332915,
           332915
@@ -4505,6 +4516,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:54:01 2026 \u002B0100",
         "message": "fix: copy the last access time before reading the real directory (#1297)"
+      },
+      {
+        "sha": "4950b915a507a6c4e3fb09af24a116a8b847b634",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 14:41:09 2026 \u002B0100",
+        "message": "chore: suppress intentional and false-positive Sonar findings (#1299)"
       }
     ],
     "labels": [
@@ -4554,7 +4571,8 @@ window.BENCHMARK_DATA = {
       "2cd663fe",
       "b90f0786",
       "d4efd64b",
-      "3ceaea1e"
+      "3ceaea1e",
+      "4950b915"
     ],
     "datasets": [
       {
@@ -4607,7 +4625,8 @@ window.BENCHMARK_DATA = {
           1293.449117388044,
           1329.7562319437664,
           938.6248888288226,
-          1040.3575655619304
+          1040.3575655619304,
+          2015.4412256876628
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4639,6 +4658,7 @@ window.BENCHMARK_DATA = {
           1720,
           1648,
           1648,
+          1552,
           1552,
           1552,
           1552,
@@ -4726,7 +4746,8 @@ window.BENCHMARK_DATA = {
           1404.2771559495193,
           1402.7873357137044,
           1493.4314127604166,
-          1082.6739857991536
+          1082.6739857991536,
+          1816.0638046264648
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4738,6 +4759,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          2616,
           2616,
           2616,
           2616,
@@ -5080,6 +5102,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:54:01 2026 \u002B0100",
         "message": "fix: copy the last access time before reading the real directory (#1297)"
+      },
+      {
+        "sha": "4950b915a507a6c4e3fb09af24a116a8b847b634",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 14:41:09 2026 \u002B0100",
+        "message": "chore: suppress intentional and false-positive Sonar findings (#1299)"
       }
     ],
     "labels": [
@@ -5129,7 +5157,8 @@ window.BENCHMARK_DATA = {
       "2cd663fe",
       "b90f0786",
       "d4efd64b",
-      "3ceaea1e"
+      "3ceaea1e",
+      "4950b915"
     ],
     "datasets": [
       {
@@ -5182,7 +5211,8 @@ window.BENCHMARK_DATA = {
           8645.37861328125,
           5328.976253255209,
           7347.194222005209,
-          7628.156787109375
+          7628.156787109375,
+          11511.718418666294
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5240,7 +5270,8 @@ window.BENCHMARK_DATA = {
           4361,
           4362,
           4361,
-          4361
+          4361,
+          4649
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5301,7 +5332,8 @@ window.BENCHMARK_DATA = {
           9878.951236979166,
           7172.5552978515625,
           9277.037386067708,
-          9853.027571614582
+          9853.027571614582,
+          8000.862269810268
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5359,7 +5391,8 @@ window.BENCHMARK_DATA = {
           16936,
           16936,
           16936,
-          16937
+          16937,
+          16985
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5655,6 +5688,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:54:01 2026 \u002B0100",
         "message": "fix: copy the last access time before reading the real directory (#1297)"
+      },
+      {
+        "sha": "4950b915a507a6c4e3fb09af24a116a8b847b634",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 14:41:09 2026 \u002B0100",
+        "message": "chore: suppress intentional and false-positive Sonar findings (#1299)"
       }
     ],
     "labels": [
@@ -5704,7 +5743,8 @@ window.BENCHMARK_DATA = {
       "2cd663fe",
       "b90f0786",
       "d4efd64b",
-      "3ceaea1e"
+      "3ceaea1e",
+      "4950b915"
     ],
     "datasets": [
       {
@@ -5757,7 +5797,8 @@ window.BENCHMARK_DATA = {
           114446.45981852214,
           72197.08571777344,
           91906.85869140625,
-          96363.93165690104
+          96363.93165690104,
+          119739.460546875
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5796,6 +5837,7 @@ window.BENCHMARK_DATA = {
           198029,
           198028,
           198028,
+          198029,
           198029,
           198029,
           198029,
@@ -5876,7 +5918,8 @@ window.BENCHMARK_DATA = {
           76128.93756510416,
           56902.56883138021,
           60544.847115652905,
-          68122.9150390625
+          68122.9150390625,
+          77102.36750139509
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5915,6 +5958,7 @@ window.BENCHMARK_DATA = {
           418291,
           418291,
           418291,
+          418292,
           418292,
           418292,
           418292,
@@ -6230,6 +6274,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:54:01 2026 \u002B0100",
         "message": "fix: copy the last access time before reading the real directory (#1297)"
+      },
+      {
+        "sha": "4950b915a507a6c4e3fb09af24a116a8b847b634",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 14:41:09 2026 \u002B0100",
+        "message": "chore: suppress intentional and false-positive Sonar findings (#1299)"
       }
     ],
     "labels": [
@@ -6279,7 +6329,8 @@ window.BENCHMARK_DATA = {
       "2cd663fe",
       "b90f0786",
       "d4efd64b",
-      "3ceaea1e"
+      "3ceaea1e",
+      "4950b915"
     ],
     "datasets": [
       {
@@ -6332,7 +6383,8 @@ window.BENCHMARK_DATA = {
           23393.642323811848,
           32831.72123500279,
           33066.259868915266,
-          17138.404168265206
+          17138.404168265206,
+          32704.61719970703
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6365,6 +6417,7 @@ window.BENCHMARK_DATA = {
           45072,
           44192,
           44192,
+          43440,
           43440,
           43440,
           43440,
@@ -6451,7 +6504,8 @@ window.BENCHMARK_DATA = {
           21787.555395507814,
           32186.826378455527,
           31126.14396885463,
-          16022.354561941964
+          16022.354561941964,
+          30694.634501139324
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6503,6 +6557,7 @@ window.BENCHMARK_DATA = {
           49760,
           49760,
           49760,
+          49696,
           49696,
           49696,
           49696,
@@ -6805,6 +6860,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:54:01 2026 \u002B0100",
         "message": "fix: copy the last access time before reading the real directory (#1297)"
+      },
+      {
+        "sha": "4950b915a507a6c4e3fb09af24a116a8b847b634",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 14:41:09 2026 \u002B0100",
+        "message": "chore: suppress intentional and false-positive Sonar findings (#1299)"
       }
     ],
     "labels": [
@@ -6854,7 +6915,8 @@ window.BENCHMARK_DATA = {
       "2cd663fe",
       "b90f0786",
       "d4efd64b",
-      "3ceaea1e"
+      "3ceaea1e",
+      "4950b915"
     ],
     "datasets": [
       {
@@ -6907,7 +6969,8 @@ window.BENCHMARK_DATA = {
           189491.72106119792,
           256696.62014973958,
           264485.56747671275,
-          140685.19859212238
+          140685.19859212238,
+          263232.48786272324
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6965,7 +7028,8 @@ window.BENCHMARK_DATA = {
           341945,
           342138,
           341418,
-          340841
+          340841,
+          342090
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7026,7 +7090,8 @@ window.BENCHMARK_DATA = {
           178274.88841145832,
           253754.97583007812,
           247187.649937221,
-          124912.12001953126
+          124912.12001953126,
+          244977.40194266182
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7084,6 +7149,7 @@ window.BENCHMARK_DATA = {
           402145,
           402146,
           402146,
+          402145,
           402145
         ],
         "borderColor": "#A052B0",
@@ -7380,6 +7446,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:54:01 2026 \u002B0100",
         "message": "fix: copy the last access time before reading the real directory (#1297)"
+      },
+      {
+        "sha": "4950b915a507a6c4e3fb09af24a116a8b847b634",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 14:41:09 2026 \u002B0100",
+        "message": "chore: suppress intentional and false-positive Sonar findings (#1299)"
       }
     ],
     "labels": [
@@ -7429,7 +7501,8 @@ window.BENCHMARK_DATA = {
       "2cd663fe",
       "b90f0786",
       "d4efd64b",
-      "3ceaea1e"
+      "3ceaea1e",
+      "4950b915"
     ],
     "datasets": [
       {
@@ -7482,7 +7555,8 @@ window.BENCHMARK_DATA = {
           132978.28828125,
           190184.546875,
           161374.16848958333,
-          86264.88528645833
+          86264.88528645833,
+          80231.91462053571
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7540,7 +7614,8 @@ window.BENCHMARK_DATA = {
           128284,
           128265,
           125628,
-          125609
+          125609,
+          125628
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7601,7 +7676,8 @@ window.BENCHMARK_DATA = {
           48522.333723958334,
           48740.057917668266,
           49008.33849158654,
-          44750.199544270836
+          44750.199544270836,
+          60973.77036830357
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7656,6 +7732,7 @@ window.BENCHMARK_DATA = {
           109177,
           109177,
           109173,
+          109177,
           109177,
           109177,
           109177,
