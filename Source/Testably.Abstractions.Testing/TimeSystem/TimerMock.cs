@@ -13,9 +13,11 @@ namespace Testably.Abstractions.Testing.TimeSystem;
 internal sealed class TimerMock : ITimerMock
 {
 #if FEATURE_TIMEPROVIDER
+	#pragma warning disable S3011 // Read-only access: the private `Task.DelayPromiseWithCancellation` cannot be referenced, and a missing member falls back to `null`.
 	private static readonly FieldInfo? DelayRegistrationField = typeof(Task)
 		.GetNestedType("DelayPromiseWithCancellation", BindingFlags.NonPublic)?
 		.GetField("_registration", BindingFlags.Instance | BindingFlags.NonPublic);
+	#pragma warning restore S3011
 #endif
 
 	private readonly TimerCallback _callback;

@@ -750,46 +750,9 @@ internal sealed partial class Execute
 			{
 				char c = path[i];
 
-				if (IsDirectorySeparator(c) && i + 1 < path.Length)
+				if (IsDirectorySeparator(c) && TrySkipRelativeSegment(path, sb, skip, ref i))
 				{
-					// Skip this character if it's a directory separator and if the next character is, too,
-					// e.g. "parent//child" => "parent/child"
-					if (IsDirectorySeparator(path[i + 1]))
-					{
-						continue;
-					}
-
-					// Skip this character and the next if it's referring to the current directory,
-					// e.g. "parent/./child" => "parent/child"
-					if ((i + 2 == path.Length || IsDirectorySeparator(path[i + 2])) &&
-					    path[i + 1] == '.')
-					{
-						i++;
-						continue;
-					}
-
-					// Skip this character and the next two if it's referring to the parent directory,
-					// e.g. "parent/child/../grandchild" => "parent/grandchild"
-					if (i + 2 < path.Length &&
-					    (i + 3 == path.Length || IsDirectorySeparator(path[i + 3])) &&
-					    path[i + 1] == '.' && path[i + 2] == '.')
-					{
-						// Unwind back to the last slash (and if there isn't one, clear out everything).
-						for (int s = sb.Length - 1; s >= skip; s--)
-						{
-							if (IsDirectorySeparator(sb[s]))
-							{
-								sb.Length =
-									i + 3 >= path.Length && s == skip
-										? s + 1
-										: s; // to avoid removing the complete "\tmp\" segment in cases like \\?\C:\tmp\..\, C:\tmp\..
-								break;
-							}
-						}
-
-						i += 2;
-						continue;
-					}
+					continue;
 				}
 
 				// Normalize the directory separator if needed
@@ -815,6 +778,64 @@ internal sealed partial class Execute
 			}
 
 			return sb.ToString();
+		}
+
+		/// <summary>
+		///     Skips the relative segment that starts with the directory separator at <paramref name="i" />, if any.
+		/// </summary>
+		private bool TrySkipRelativeSegment(string path, StringBuilder sb, int skip, ref int i)
+		{
+			if (i + 1 >= path.Length)
+			{
+				return false;
+			}
+
+			// Skip this character if it's a directory separator and if the next character is, too,
+			// e.g. "parent//child" => "parent/child"
+			if (IsDirectorySeparator(path[i + 1]))
+			{
+				return true;
+			}
+
+			// Skip this character and the next if it's referring to the current directory,
+			// e.g. "parent/./child" => "parent/child"
+			if ((i + 2 == path.Length || IsDirectorySeparator(path[i + 2])) &&
+			    path[i + 1] == '.')
+			{
+				i++;
+				return true;
+			}
+
+			// Skip this character and the next two if it's referring to the parent directory,
+			// e.g. "parent/child/../grandchild" => "parent/grandchild"
+			if (i + 2 < path.Length &&
+			    (i + 3 == path.Length || IsDirectorySeparator(path[i + 3])) &&
+			    path[i + 1] == '.' && path[i + 2] == '.')
+			{
+				RemoveLastSegment(sb, skip, i + 3 >= path.Length);
+				i += 2;
+				return true;
+			}
+
+			return false;
+		}
+
+		/// <summary>
+		///     Unwind back to the last slash (and if there isn't one, clear out everything).
+		/// </summary>
+		private void RemoveLastSegment(StringBuilder sb, int skip, bool isAtEndOfPath)
+		{
+			for (int s = sb.Length - 1; s >= skip; s--)
+			{
+				if (IsDirectorySeparator(sb[s]))
+				{
+					sb.Length =
+						isAtEndOfPath && s == skip
+							? s + 1
+							: s; // to avoid removing the complete "\tmp\" segment in cases like \\?\C:\tmp\..\, C:\tmp\..
+					return;
+				}
+			}
 		}
 
 		private bool TryGetExtensionIndex(string path, [NotNullWhen(true)] out int? dotIndex)

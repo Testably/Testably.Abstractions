@@ -345,28 +345,9 @@ internal sealed class InMemoryStorage : IStorage
 			if (enumerationOptions.ReturnSpecialDirectories &&
 			    type == FileSystemTypes.Directory)
 			{
-				IStorageDrive? drive = _fileSystem.Storage.GetDrive(fullPath);
-				if (drive == null &&
-				    !fullPath.IsUncPath(_fileSystem))
+				foreach (IStorageLocation specialDirectory in EnumerateSpecialDirectories(location, fullPath))
 				{
-					drive = _fileSystem.Storage.MainDrive;
-				}
-
-				string prefix =
-					location.FriendlyName.EndsWith(_fileSystem.Execute.Path.DirectorySeparatorChar,
-					StringComparison.Ordinal)
-						? location.FriendlyName
-						: location.FriendlyName + _fileSystem.Execute.Path.DirectorySeparatorChar;
-
-				yield return InMemoryLocation.New(_fileSystem, drive, fullPath,
-					$"{prefix}.");
-				string? parentPath = _fileSystem.Execute.Path.GetDirectoryName(
-					fullPath.TrimEnd(_fileSystem.Execute.Path
-						.DirectorySeparatorChar));
-				if (parentPath != null || !_fileSystem.Execute.IsWindows)
-				{
-					yield return InMemoryLocation.New(_fileSystem, drive, parentPath ?? "/",
-						$"{prefix}..");
+					yield return specialDirectory;
 				}
 			}
 
@@ -385,31 +366,66 @@ internal sealed class InMemoryStorage : IStorage
 				// Directories must be checked even when only files are enumerated, as they are recursed into.
 				if (IncludeItemInEnumeration(item, fullPathWithoutTrailingSlash,
 					    enumerationOptions, accessibleAncestors) &&
-				    (type & item.Value.Type) == item.Value.Type)
+				    (type & item.Value.Type) == item.Value.Type &&
+				    MatchesSearchPattern(item.Key.FullPath, enumerationOptions,
+					    preparedSearchPattern, searchPattern))
 				{
-					string itemPath = item.Key.FullPath;
-					if (itemPath.EndsWith(_fileSystem.Execute.Path.DirectorySeparatorChar,
-						    StringComparison.Ordinal))
-					{
-						itemPath = itemPath.TrimEnd(_fileSystem.Execute.Path.DirectorySeparatorChar);
-					}
-
-					string name = _fileSystem.Execute.Path.GetFileName(itemPath);
-					if (EnumerationOptionsHelper.MatchesPreparedPattern(
-						    _fileSystem.Execute,
-						    enumerationOptions,
-						    name,
-						    preparedSearchPattern) ||
-					    (_fileSystem.Execute.IsNetFramework &&
-					     SearchPatternMatchesFileExtensionOnNetFramework(
-						     searchPattern,
-						     _fileSystem.Execute.Path.GetExtension(name))))
-					{
-						yield return item.Key;
-					}
+					yield return item.Key;
 				}
 			}
 		}
+	}
+
+	private IEnumerable<IStorageLocation> EnumerateSpecialDirectories(
+		IStorageLocation location,
+		string fullPath)
+	{
+		IStorageDrive? drive = _fileSystem.Storage.GetDrive(fullPath);
+		if (drive == null &&
+		    !fullPath.IsUncPath(_fileSystem))
+		{
+			drive = _fileSystem.Storage.MainDrive;
+		}
+
+		string prefix =
+			location.FriendlyName.EndsWith(_fileSystem.Execute.Path.DirectorySeparatorChar,
+			StringComparison.Ordinal)
+				? location.FriendlyName
+				: location.FriendlyName + _fileSystem.Execute.Path.DirectorySeparatorChar;
+
+		yield return InMemoryLocation.New(_fileSystem, drive, fullPath,
+			$"{prefix}.");
+		string? parentPath = _fileSystem.Execute.Path.GetDirectoryName(
+			fullPath.TrimEnd(_fileSystem.Execute.Path
+				.DirectorySeparatorChar));
+		if (parentPath != null || !_fileSystem.Execute.IsWindows)
+		{
+			yield return InMemoryLocation.New(_fileSystem, drive, parentPath ?? "/",
+				$"{prefix}..");
+		}
+	}
+
+	private bool MatchesSearchPattern(string itemPath,
+		EnumerationOptions enumerationOptions,
+		string preparedSearchPattern,
+		string searchPattern)
+	{
+		if (itemPath.EndsWith(_fileSystem.Execute.Path.DirectorySeparatorChar,
+			StringComparison.Ordinal))
+		{
+			itemPath = itemPath.TrimEnd(_fileSystem.Execute.Path.DirectorySeparatorChar);
+		}
+
+		string name = _fileSystem.Execute.Path.GetFileName(itemPath);
+		return EnumerationOptionsHelper.MatchesPreparedPattern(
+			       _fileSystem.Execute,
+			       enumerationOptions,
+			       name,
+			       preparedSearchPattern) ||
+		       (_fileSystem.Execute.IsNetFramework &&
+		        SearchPatternMatchesFileExtensionOnNetFramework(
+			        searchPattern,
+			        _fileSystem.Execute.Path.GetExtension(name)));
 	}
 
 	/// <inheritdoc cref="IStorage.GetContainer(IStorageLocation)" />
@@ -687,24 +703,8 @@ internal sealed class InMemoryStorage : IStorage
 				if (_containers.TryRemove(destination,
 					out IStorageContainer? existingDestinationContainer))
 				{
-					if (backup != null &&
-					    _containers.TryAdd(backup, existingDestinationContainer.UpdateLocation(backup)))
-					{
-						if (_fileSystem.Execute.IsWindows &&
-						    sourceContainer.Type == FileSystemTypes.File)
-						{
-							existingDestinationContainer.Attributes |= FileAttributes.Archive;
-						}
-
-						int destinationBytesLength =
-							existingDestinationContainer.GetBytes().Length;
-						destination.Drive?.ChangeUsedBytes(-1 * destinationBytesLength);
-						backup.Drive?.ChangeUsedBytes(destinationBytesLength);
-					}
-					else
-					{
-						existingDestinationContainer.Unlink();
-					}
+					BackupOrUnlinkReplacedDestination(destination, backup,
+						sourceContainer, existingDestinationContainer);
 
 					if (_containers.TryRemove(source,
 						out IStorageContainer? existingSourceContainer))
@@ -712,25 +712,8 @@ internal sealed class InMemoryStorage : IStorage
 						int sourceBytesLength = existingSourceContainer.GetBytes().Length;
 						source.Drive?.ChangeUsedBytes(-1 * sourceBytesLength);
 						destination.Drive?.ChangeUsedBytes(sourceBytesLength);
-						if (_fileSystem.Execute.IsWindows &&
-						    sourceContainer.Type == FileSystemTypes.File)
-						{
-							FileAttributes targetAttributes =
-								existingDestinationContainer.Attributes |
-								FileAttributes.Archive;
-							if (existingSourceContainer.Attributes.HasFlag(FileAttributes
-								.ReadOnly))
-							{
-								targetAttributes |= FileAttributes.ReadOnly;
-							}
-
-							existingSourceContainer.Attributes = targetAttributes;
-
-							existingSourceContainer.CreationTime.Set(
-								existingDestinationContainer.CreationTime.Get(
-									DateTimeKind.Utc),
-								DateTimeKind.Utc);
-						}
+						ApplyReplacedDestinationMetadata(sourceContainer,
+							existingSourceContainer, existingDestinationContainer);
 
 						_containers.TryAdd(destination, existingSourceContainer.UpdateLocation(destination));
 						return destination;
@@ -739,6 +722,56 @@ internal sealed class InMemoryStorage : IStorage
 
 				return null;
 			}
+		}
+	}
+
+	private void BackupOrUnlinkReplacedDestination(IStorageLocation destination,
+		IStorageLocation? backup,
+		IStorageContainer sourceContainer,
+		IStorageContainer existingDestinationContainer)
+	{
+		if (backup != null &&
+		    _containers.TryAdd(backup, existingDestinationContainer.UpdateLocation(backup)))
+		{
+			if (_fileSystem.Execute.IsWindows &&
+			    sourceContainer.Type == FileSystemTypes.File)
+			{
+				existingDestinationContainer.Attributes |= FileAttributes.Archive;
+			}
+
+			int destinationBytesLength =
+				existingDestinationContainer.GetBytes().Length;
+			destination.Drive?.ChangeUsedBytes(-1 * destinationBytesLength);
+			backup.Drive?.ChangeUsedBytes(destinationBytesLength);
+		}
+		else
+		{
+			existingDestinationContainer.Unlink();
+		}
+	}
+
+	private void ApplyReplacedDestinationMetadata(IStorageContainer sourceContainer,
+		IStorageContainer existingSourceContainer,
+		IStorageContainer existingDestinationContainer)
+	{
+		if (_fileSystem.Execute.IsWindows &&
+		    sourceContainer.Type == FileSystemTypes.File)
+		{
+			FileAttributes targetAttributes =
+				existingDestinationContainer.Attributes |
+				FileAttributes.Archive;
+			if (existingSourceContainer.Attributes.HasFlag(FileAttributes
+				.ReadOnly))
+			{
+				targetAttributes |= FileAttributes.ReadOnly;
+			}
+
+			existingSourceContainer.Attributes = targetAttributes;
+
+			existingSourceContainer.CreationTime.Set(
+				existingDestinationContainer.CreationTime.Get(
+					DateTimeKind.Utc),
+				DateTimeKind.Utc);
 		}
 	}
 
@@ -1299,13 +1332,7 @@ internal sealed class InMemoryStorage : IStorage
 			overwrite = true;
 		}
 
-		if (container.Type == FileSystemTypes.Directory &&
-		    source.FullPath.Equals(destination.FullPath, _fileSystem.Execute.IsNetFramework
-			    ? StringComparison.OrdinalIgnoreCase
-			    : StringComparison.Ordinal))
-		{
-			throw ExceptionFactory.MoveSourceMustBeDifferentThanDestination();
-		}
+		ThrowIfDirectoryIsMovedOntoItself(container, source, destination);
 
 		sourceType ??= container.Type;
 
@@ -1337,43 +1364,67 @@ internal sealed class InMemoryStorage : IStorage
 					ToNotifyFilters(container.Type),
 					destination,
 					source);
-			if (_containers.TryRemove(source, out IStorageContainer? sourceContainer))
-			{
-				if (overwrite &&
-				    _containers.TryRemove(destination,
-					    out IStorageContainer? existingContainer))
-				{
-					existingContainer.Unlink();
-				}
+			return MoveContainer(source, destination, overwrite, sourceType.Value,
+				fileSystemChange, rollbacks) ?? source;
+		}
+	}
 
-				if (_containers.TryAdd(destination, sourceContainer.UpdateLocation(destination)))
-				{
-					int bytesLength = sourceContainer.GetBytes().Length;
-					source.Drive?.ChangeUsedBytes(-1 * bytesLength);
-					destination.Drive?.ChangeUsedBytes(bytesLength);
-					if (_fileSystem.Execute.IsWindows &&
-					    sourceContainer.Type == FileSystemTypes.File)
-					{
-						sourceContainer.Attributes |= FileAttributes.Archive;
-					}
+	private void ThrowIfDirectoryIsMovedOntoItself(IStorageContainer container,
+		IStorageLocation source,
+		IStorageLocation destination)
+	{
+		if (container.Type == FileSystemTypes.Directory &&
+		    source.FullPath.Equals(destination.FullPath, _fileSystem.Execute.IsNetFramework
+			    ? StringComparison.OrdinalIgnoreCase
+			    : StringComparison.Ordinal))
+		{
+			throw ExceptionFactory.MoveSourceMustBeDifferentThanDestination();
+		}
+	}
 
-					rollbacks?.Add(new Rollback(destination, source, sourceType));
-					_fileSystem.ChangeHandler.NotifyCompletedChange(fileSystemChange);
-					return destination;
-				}
-
-				_containers.TryAdd(source, sourceContainer);
-				int hResult = -2147024891;
-				if (sourceType != FileSystemTypes.Directory)
-				{
-					hResult = _fileSystem.Execute.IsWindows ? -2147024713 : 17;
-				}
-
-				throw ExceptionFactory.CannotCreateFileWhenAlreadyExists(hResult);
-			}
+	private IStorageLocation? MoveContainer(IStorageLocation source,
+		IStorageLocation destination,
+		bool overwrite,
+		FileSystemTypes sourceType,
+		ChangeDescription fileSystemChange,
+		List<Rollback>? rollbacks)
+	{
+		if (!_containers.TryRemove(source, out IStorageContainer? sourceContainer))
+		{
+			return null;
 		}
 
-		return source;
+		if (overwrite &&
+		    _containers.TryRemove(destination,
+			    out IStorageContainer? existingContainer))
+		{
+			existingContainer.Unlink();
+		}
+
+		if (_containers.TryAdd(destination, sourceContainer.UpdateLocation(destination)))
+		{
+			int bytesLength = sourceContainer.GetBytes().Length;
+			source.Drive?.ChangeUsedBytes(-1 * bytesLength);
+			destination.Drive?.ChangeUsedBytes(bytesLength);
+			if (_fileSystem.Execute.IsWindows &&
+			    sourceContainer.Type == FileSystemTypes.File)
+			{
+				sourceContainer.Attributes |= FileAttributes.Archive;
+			}
+
+			rollbacks?.Add(new Rollback(destination, source, sourceType));
+			_fileSystem.ChangeHandler.NotifyCompletedChange(fileSystemChange);
+			return destination;
+		}
+
+		_containers.TryAdd(source, sourceContainer);
+		int hResult = -2147024891;
+		if (sourceType != FileSystemTypes.Directory)
+		{
+			hResult = _fileSystem.Execute.IsWindows ? -2147024713 : 17;
+		}
+
+		throw ExceptionFactory.CannotCreateFileWhenAlreadyExists(hResult);
 	}
 
 #if FEATURE_FILESYSTEM_LINK
