@@ -22,6 +22,14 @@ partial class Build
 				.SetProjectKey("Testably_Testably.Abstractions")
 				.AddVSTestReports(TestResultsDirectory / "*.trx")
 				.AddGenericCoveragePaths(TestResultsDirectory / "reports" / "SonarQube.xml")
+				// Sonar counts default parameter values that reference a member as executable lines, but interfaces
+				// produce no code that a test could cover. Polyfills only replace framework APIs on older targets.
+				.AddCoverageExclusions(
+					"Source/**/Polyfills/**",
+					"Source/Testably.Abstractions.FileSystem.Interface/IFile.cs",
+					"Source/Testably.Abstractions.Testing/RandomSystem/IRandomProvider.cs",
+					"Source/Testably.Abstractions.Testing/Storage/IStorage.cs",
+					"Source/Testably.Abstractions.Testing/Storage/IStorageDrive.cs")
 				.SetPullRequestOrBranchName(GitHubActions, BranchName)
 				.SetVersion(SemVer)
 				.SetQualityGateWait(GitHubActions?.IsPullRequest == true)
