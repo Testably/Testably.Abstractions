@@ -189,6 +189,10 @@ internal static class ExceptionFactory
 #endif
 		};
 
+	internal static IOException MoveDestinationAlreadyExists(string path)
+		=> new($"Cannot create '{path}' because a file or directory with the same name already exists.",
+			-2146232800);
+
 	internal static IOException MoveDirectoryIntoItself(Execute execute)
 		=> execute.IsWindows
 			? new IOException("The parameter is incorrect.", -2147024809)

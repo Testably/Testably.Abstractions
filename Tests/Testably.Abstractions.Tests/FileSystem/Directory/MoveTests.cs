@@ -100,6 +100,31 @@ public class MoveTests(FileSystemTestData testData) : FileSystemTestBase(testDat
 
 	[Test]
 	[AutoArguments]
+	public async Task Move_IntoOwnExistingSubdirectory_ShouldThrowIOException_AndNotMoveAnything(
+		string source)
+	{
+		IFileSystemDirectoryInitializer<IFileSystem> initialized =
+			FileSystem.Initialize()
+				.WithSubdirectory(source).Initialized(s => s
+					.WithAFile()
+					.WithASubdirectory().Initialized(t => t
+						.WithAFile()));
+		string destination = initialized[2].FullName;
+
+		void Act()
+		{
+			FileSystem.Directory.Move(source, destination);
+		}
+
+		await That(Act).ThrowsExactly<IOException>()
+			.WithHResult(Test.RunsOnWindows ? -2147024809 : -2146232800)
+			.Because(".NET on Unix checks for an existing destination before it renames the directory");
+		await That(FileSystem.Directory.GetFileSystemEntries(source, "*", SearchOption.AllDirectories))
+			.HasCount(3).Because("the move is rejected before any entry is moved");
+	}
+
+	[Test]
+	[AutoArguments]
 	public async Task Move_IntoOwnSubdirectory_ShouldThrowIOException_AndNotMoveAnything(
 		string source, string destinationName)
 	{

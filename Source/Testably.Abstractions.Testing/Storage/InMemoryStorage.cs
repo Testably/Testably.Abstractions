@@ -1573,7 +1573,8 @@ internal sealed class InMemoryStorage : IStorage
 
 	/// <summary>
 	///     Windows rejects the move into the own subtree with an invalid parameter, or with denied access when the
-	///     destination is nested deeper, while Unix rejects it with <c>EINVAL</c> unless the destination already exists.
+	///     destination is nested deeper, while .NET on Unix rejects an existing destination before <c>rename</c> fails
+	///     with <c>EINVAL</c>.
 	/// </summary>
 	private void ThrowIfDirectoryIsMovedIntoItself(IStorageLocation source,
 		IStorageLocation destination)
@@ -1597,10 +1598,9 @@ internal sealed class InMemoryStorage : IStorage
 				: ExceptionFactory.IOAccessDenied(source.FullPath);
 		}
 
-		if (!_containers.ContainsKey(destination))
-		{
-			throw ExceptionFactory.MoveDirectoryIntoItself(_fileSystem.Execute);
-		}
+		throw _containers.ContainsKey(destination)
+			? ExceptionFactory.MoveDestinationAlreadyExists(destination.FullPath)
+			: ExceptionFactory.MoveDirectoryIntoItself(_fileSystem.Execute);
 	}
 
 	private void ThrowIfParentDoesNotExist(IStorageLocation location,
