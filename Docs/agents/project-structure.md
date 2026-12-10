@@ -62,4 +62,4 @@ Key design points:
 | `Tests/Testably.Abstractions.Parity.Tests` | `ParityTests`, one `Net*ParityTests` subclass per framework, shared exclusions in `TestHelpers/Parity.cs` |
 | `Tests/Api/*` | API snapshot tests with one `ApiApprovalTests/<Assembly>/<framework>.awexpect-snapshot.cs` per assembly and framework |
 
-The test helpers reference the released `Testably.Abstractions` package and the `Testably.Abstractions.Testing` project.
+The test helpers reference the `Testably.Abstractions` and `Testably.Abstractions.Testing` projects, so the real file system rows test the wrappers of this commit. At runtime the source build of `Testably.Abstractions.Interface` replaces the released package that `Testably.Abstractions.Testing` is compiled against.
