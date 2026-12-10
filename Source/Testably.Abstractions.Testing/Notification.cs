@@ -50,6 +50,8 @@ public static class Notification
 
 		#region INotificationFactory<TValue> Members
 
+		public bool HasCallbacks => _callbackWaiters is { IsEmpty: false, };
+
 		public void InvokeCallbacks(TValue value)
 		{
 			ConcurrentDictionary<Guid, CallbackWaiter>? callbackWaiters = _callbackWaiters;
@@ -296,6 +298,8 @@ public static class Notification
 
 	internal interface INotificationFactory<TValue>
 	{
+		bool HasCallbacks { get; }
+
 		void InvokeCallbacks(TValue value);
 
 		IAwaitableCallback<TValue> RegisterCallback(

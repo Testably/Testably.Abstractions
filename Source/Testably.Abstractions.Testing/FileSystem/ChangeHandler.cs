@@ -154,6 +154,13 @@ internal sealed class ChangeHandler
 
 	#endregion
 
+	/// <summary>
+	///     Indicates, if a callback is registered that runs synchronously during a change and could change the file
+	///     system in turn.
+	/// </summary>
+	internal bool HasChangeCallbacks
+		=> _changeOccurringCallbacks.HasCallbacks || _changeOccurredCallbacks.HasCallbacks;
+
 	internal void NotifyCompletedChange(ChangeDescription? fileSystemChange)
 	{
 		if (fileSystemChange is null)

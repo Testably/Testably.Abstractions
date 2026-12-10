@@ -1367,10 +1367,18 @@ internal sealed class InMemoryStorage : IStorage
 		sourceType ??= container.Type;
 
 		// A file has no children, and enumerating them would scan all containers once per moved file.
-		List<IStorageLocation> children = container.Type == FileSystemTypes.File
-			? []
-			: GetDirectChildren(source, descendantsByParent ??= GetDescendantsByParent(source),
+		List<IStorageLocation> children = [];
+		if (container.Type != FileSystemTypes.File)
+		{
+			// Change callbacks run during the move and could create entries beneath a directory that is not moved yet.
+			if (descendantsByParent == null || _fileSystem.ChangeHandler.HasChangeCallbacks)
+			{
+				descendantsByParent = GetDescendantsByParent(source);
+			}
+
+			children = GetDirectChildren(source, descendantsByParent,
 				_fileSystem.Execute.Path.DirectorySeparatorChar);
+		}
 		if (children.Count > 0 && !recursive)
 		{
 			throw ExceptionFactory.DirectoryNotEmpty(_fileSystem.Execute, source.FullPath);
