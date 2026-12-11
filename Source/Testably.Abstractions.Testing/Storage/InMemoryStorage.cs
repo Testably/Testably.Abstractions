@@ -79,21 +79,9 @@ internal sealed class InMemoryStorage : IStorage
 	{
 		ThrowIfParentDoesNotExist(destination, _ => ExceptionFactory.DirectoryNotFound());
 
-		if (!_containers.TryGetValue(source,
-			out IStorageContainer? sourceContainer))
+		if (!TryGetCopySource(source, out IStorageContainer? sourceContainer))
 		{
 			return null;
-		}
-
-		if (sourceContainer.LinkTarget != null)
-		{
-			IStorageLocation targetLocation = source;
-			sourceContainer = this.FollowSymbolicLinks(_fileSystem, sourceContainer, ref targetLocation);
-			if (sourceContainer is NullContainer)
-			{
-				this.ThrowIfLinkTargetDirectoryIsInvalid(_fileSystem, source, targetLocation);
-				return null;
-			}
 		}
 
 		if (sourceContainer.Type != FileSystemTypes.File)
@@ -1632,6 +1620,33 @@ internal sealed class InMemoryStorage : IStorage
 		{
 			throw exceptionCallback(parentLocation);
 		}
+	}
+
+	/// <summary>
+	///     The source of a copy is the final target of a symbolic link.
+	/// </summary>
+	private bool TryGetCopySource(IStorageLocation source,
+		[NotNullWhen(true)] out IStorageContainer? container)
+	{
+		if (!_containers.TryGetValue(source, out container))
+		{
+			return false;
+		}
+
+		if (container.LinkTarget == null)
+		{
+			return true;
+		}
+
+		IStorageLocation targetLocation = source;
+		container = this.FollowSymbolicLinks(_fileSystem, container, ref targetLocation);
+		if (container is NullContainer)
+		{
+			this.ThrowIfLinkTargetDirectoryIsInvalid(_fileSystem, source, targetLocation);
+			return false;
+		}
+
+		return true;
 	}
 
 	/// <summary>
