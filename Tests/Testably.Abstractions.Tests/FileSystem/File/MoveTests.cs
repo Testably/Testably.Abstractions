@@ -322,10 +322,29 @@ public class MoveTests(FileSystemTestData testData) : FileSystemTestBase(testDat
 		await That(FileSystem.File.Exists(destinationName)).IsFalse();
 	}
 
+	[Test]
+	[AutoArguments]
+	public async Task Move_DestinationBelowFile_ShouldThrowDirectoryNotFoundException(
+		string sourceName, string file, string destinationName)
+	{
+		FileSystem.File.WriteAllText(sourceName, "foo");
+		FileSystem.File.WriteAllText(file, "bar");
+
+		void Act()
+		{
+			FileSystem.File.Move(sourceName, FileSystem.Path.Combine(file, destinationName));
+		}
+
+		await That(Act).Throws<DirectoryNotFoundException>()
+			.WithHResult(-2147024893);
+		await That(FileSystem.File.ReadAllText(sourceName)).IsEqualTo("foo");
+		await That(FileSystem.File.ReadAllText(file)).IsEqualTo("bar");
+	}
+
 #if FEATURE_FILESYSTEM_LINK
 	[Test]
 	[AutoArguments]
-	public async Task Move_DestinationBelowDirectorySymbolicLinkToFile_ShouldThrowDirectoryNotFoundException(
+	public async Task Move_DestinationBelowDirectorySymbolicLinkToFile_ShouldThrowAndNotMove(
 		string sourceName, string link, string targetFile, string destinationName)
 	{
 		FileSystem.File.WriteAllText(sourceName, "foo");
@@ -338,8 +357,19 @@ public class MoveTests(FileSystemTestData testData) : FileSystemTestBase(testDat
 			FileSystem.File.Move(sourceName, destination);
 		}
 
-		await That(Act).Throws<DirectoryNotFoundException>()
-			.WithHResult(-2147024893);
+		if (Test.RunsOnWindows)
+		{
+			await That(Act).ThrowsExactly<IOException>()
+				.WithMessage("The parameter is incorrect.").And
+				.WithHResult(-2147024809)
+				.Because("Windows reports ERROR_INVALID_PARAMETER for a parent that is a directory link to a file");
+		}
+		else
+		{
+			await That(Act).Throws<DirectoryNotFoundException>()
+				.WithHResult(-2147024893);
+		}
+
 		await That(FileSystem.File.ReadAllText(sourceName)).IsEqualTo("foo");
 		await That(FileSystem.File.ReadAllText(targetFile)).IsEqualTo("bar");
 	}

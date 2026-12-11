@@ -1884,7 +1884,8 @@ internal sealed class InMemoryStorage : IStorage
 	/// <summary>
 	///     The real system reports a destination below a file without a path, except that a file moved with
 	///     <paramref name="overwrite" /> on Unix names the destination, and a directory moved on Unix fails with an
-	///     <see cref="IOException" /> naming the source.
+	///     <see cref="IOException" /> naming the source. Windows reports <c>ERROR_INVALID_PARAMETER</c> instead of
+	///     <c>ERROR_PATH_NOT_FOUND</c> when the parent is a directory symbolic link to a file.
 	/// </summary>
 	private void ThrowIfMoveDestinationIsBelowFile(IStorageLocation givenSource, IStorageLocation source,
 		IStorageLocation destination, IStorageLocation givenDestination, bool overwrite)
@@ -1896,7 +1897,9 @@ internal sealed class InMemoryStorage : IStorage
 
 		if (_fileSystem.Execute.IsWindows)
 		{
-			throw ExceptionFactory.DirectoryNotFound();
+			throw GetContainer(givenDestination.GetParent())?.LinkTarget != null
+				? ExceptionFactory.MoveDestinationBelowLinkToFile()
+				: ExceptionFactory.DirectoryNotFound();
 		}
 
 		if (_containers.TryGetValue(source, out IStorageContainer? sourceContainer) &&

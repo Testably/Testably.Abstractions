@@ -423,6 +423,35 @@ public class MoveTests(FileSystemTestData testData) : FileSystemTestBase(testDat
 		await That(FileSystem.Directory.Exists(nextTo)).IsTrue();
 	}
 
+	[Test]
+	[AutoArguments]
+	public async Task Move_DestinationBelowFile_ShouldThrowAndNotMove(
+		string source, string file, string destinationName)
+	{
+		FileSystem.Directory.CreateDirectory(source);
+		FileSystem.File.WriteAllText(file, "foo");
+
+		void Act()
+		{
+			FileSystem.Directory.Move(source, FileSystem.Path.Combine(file, destinationName));
+		}
+
+		if (Test.RunsOnWindows)
+		{
+			await That(Act).Throws<DirectoryNotFoundException>()
+				.WithHResult(-2147024893);
+		}
+		else
+		{
+			await That(Act).ThrowsExactly<IOException>()
+				.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(source)}'").And
+				.WithHResult(-2146232800)
+				.Because("Unix maps ENOTDIR from rename to an IOException naming the source");
+		}
+
+		await That(FileSystem.Directory.Exists(source)).IsTrue();
+	}
+
 #if FEATURE_FILESYSTEM_LINK
 	[Test]
 	[AutoArguments]
@@ -440,8 +469,10 @@ public class MoveTests(FileSystemTestData testData) : FileSystemTestBase(testDat
 
 		if (Test.RunsOnWindows)
 		{
-			await That(Act).Throws<DirectoryNotFoundException>()
-				.WithHResult(-2147024893);
+			await That(Act).ThrowsExactly<IOException>()
+				.WithMessage("The parameter is incorrect.").And
+				.WithHResult(-2147024809)
+				.Because("Windows reports ERROR_INVALID_PARAMETER for a parent that is a directory link to a file");
 		}
 		else
 		{
