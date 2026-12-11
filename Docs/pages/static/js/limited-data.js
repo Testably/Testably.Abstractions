@@ -2,12 +2,6 @@ window.BENCHMARK_DATA = {
   "Complete": {
     "commits": [
       {
-        "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
-        "message": "ci: add benchmarks for realistic file system usage (#1247)"
-      },
-      {
         "sha": "fa51e30ffcaeb114b55ee7d69bb1e452c7f0ab93",
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 20:14:54 2026 \u002B0100",
@@ -300,10 +294,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 15:31:35 2026 \u002B0100",
         "message": "fix: reject moving a directory into its own subdirectory (#1296)"
+      },
+      {
+        "sha": "62db43a3efe896aea5e6360ce8e0099abdd8de6c",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 06:45:10 2026 \u002B0100",
+        "message": "test: count the NullSafeFileHandleStrategy tests towards coverage (#1301)"
       }
     ],
     "labels": [
-      "281bf1cc",
       "fa51e30f",
       "ee20965d",
       "39a69647",
@@ -352,14 +351,14 @@ window.BENCHMARK_DATA = {
       "3ceaea1e",
       "4950b915",
       "a2f281fe",
-      "5a93af72"
+      "5a93af72",
+      "62db43a3"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          85516.76722935268,
           89415.31227463942,
           100528.51832682292,
           98216.57666015625,
@@ -408,7 +407,8 @@ window.BENCHMARK_DATA = {
           20606.818986002603,
           29473.73810686384,
           34486.658430989584,
-          19802.70149129232
+          19802.70149129232,
+          24583.1614461263
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -420,7 +420,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          113611,
           113611,
           91523,
           87050,
@@ -469,7 +468,8 @@ window.BENCHMARK_DATA = {
           40841,
           40840,
           40841,
-          40841
+          40841,
+          40840
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -484,7 +484,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          72710.16807454427,
           75305.74851888021,
           113986.93366350446,
           111561.86940354567,
@@ -533,7 +532,8 @@ window.BENCHMARK_DATA = {
           77657.44962855747,
           110483.19775390625,
           90327.78037109374,
-          70485.38848876953
+          70485.38848876953,
+          110501.52611432757
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -545,7 +545,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          170699,
           170699,
           170700,
           170700,
@@ -594,6 +593,7 @@ window.BENCHMARK_DATA = {
           168385,
           168387,
           168387,
+          168385,
           168385
         ],
         "borderColor": "#A052B0",
@@ -609,12 +609,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=10\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
-        "message": "ci: add benchmarks for realistic file system usage (#1247)"
-      },
       {
         "sha": "fa51e30ffcaeb114b55ee7d69bb1e452c7f0ab93",
         "author": "Valentin Breu\u00DF",
@@ -908,10 +902,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 15:31:35 2026 \u002B0100",
         "message": "fix: reject moving a directory into its own subdirectory (#1296)"
+      },
+      {
+        "sha": "62db43a3efe896aea5e6360ce8e0099abdd8de6c",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 06:45:10 2026 \u002B0100",
+        "message": "test: count the NullSafeFileHandleStrategy tests towards coverage (#1301)"
       }
     ],
     "labels": [
-      "281bf1cc",
       "fa51e30f",
       "ee20965d",
       "39a69647",
@@ -960,14 +959,14 @@ window.BENCHMARK_DATA = {
       "3ceaea1e",
       "4950b915",
       "a2f281fe",
-      "5a93af72"
+      "5a93af72",
+      "62db43a3"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          7125.18950007512,
           6081.637459891183,
           5886.178949991862,
           5531.493281437801,
@@ -1016,7 +1015,8 @@ window.BENCHMARK_DATA = {
           3488.3409138997395,
           5653.254552205403,
           5857.569493611653,
-          6258.286768595378
+          6258.286768595378,
+          3384.6551106770835
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1028,7 +1028,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          6072,
           6072,
           5696,
           5520,
@@ -1077,6 +1076,7 @@ window.BENCHMARK_DATA = {
           4408,
           4408,
           4408,
+          4408,
           4408
         ],
         "borderColor": "#63A2AC",
@@ -1092,7 +1092,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          6470.888131277902,
           4793.603533063616,
           4592.7413330078125,
           4630.6385826697715,
@@ -1141,7 +1140,8 @@ window.BENCHMARK_DATA = {
           2812.376779409555,
           5461.11601969401,
           5795.362520658053,
-          5741.420708289514
+          5741.420708289514,
+          3653.7922081580527
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1218,12 +1218,6 @@ window.BENCHMARK_DATA = {
   "Enumerate (N=10\u0026Pattern=*.txt)": {
     "commits": [
       {
-        "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
-        "message": "ci: add benchmarks for realistic file system usage (#1247)"
-      },
-      {
         "sha": "fa51e30ffcaeb114b55ee7d69bb1e452c7f0ab93",
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 20:14:54 2026 \u002B0100",
@@ -1516,10 +1510,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 15:31:35 2026 \u002B0100",
         "message": "fix: reject moving a directory into its own subdirectory (#1296)"
+      },
+      {
+        "sha": "62db43a3efe896aea5e6360ce8e0099abdd8de6c",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 06:45:10 2026 \u002B0100",
+        "message": "test: count the NullSafeFileHandleStrategy tests towards coverage (#1301)"
       }
     ],
     "labels": [
-      "281bf1cc",
       "fa51e30f",
       "ee20965d",
       "39a69647",
@@ -1568,14 +1567,14 @@ window.BENCHMARK_DATA = {
       "3ceaea1e",
       "4950b915",
       "a2f281fe",
-      "5a93af72"
+      "5a93af72",
+      "62db43a3"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          7151.390664236887,
           6081.5754961286275,
           6046.177844238281,
           6271.823554405799,
@@ -1624,7 +1623,8 @@ window.BENCHMARK_DATA = {
           2953.5863124302455,
           5671.913789876302,
           5489.294076772837,
-          5456.288548396184
+          5456.288548396184,
+          3260.669591267904
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1636,7 +1636,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          5752,
           5752,
           5376,
           5200,
@@ -1685,6 +1684,7 @@ window.BENCHMARK_DATA = {
           3960,
           3960,
           3960,
+          3960,
           3960
         ],
         "borderColor": "#63A2AC",
@@ -1700,7 +1700,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          10265.361335167518,
           7507.2728271484375,
           7208.8968177208535,
           7168.888080303485,
@@ -1749,7 +1748,8 @@ window.BENCHMARK_DATA = {
           3016.49562726702,
           5919.595062255859,
           6511.338660606971,
-          6524.670147235577
+          6524.670147235577,
+          3997.2198814978965
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1800,7 +1800,7 @@ window.BENCHMARK_DATA = {
           4344,
           4344,
           4344,
-          4344,
+          4136,
           4136,
           4136,
           4136,
@@ -1825,12 +1825,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
-        "message": "ci: add benchmarks for realistic file system usage (#1247)"
-      },
       {
         "sha": "fa51e30ffcaeb114b55ee7d69bb1e452c7f0ab93",
         "author": "Valentin Breu\u00DF",
@@ -2124,10 +2118,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 15:31:35 2026 \u002B0100",
         "message": "fix: reject moving a directory into its own subdirectory (#1296)"
+      },
+      {
+        "sha": "62db43a3efe896aea5e6360ce8e0099abdd8de6c",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 06:45:10 2026 \u002B0100",
+        "message": "test: count the NullSafeFileHandleStrategy tests towards coverage (#1301)"
       }
     ],
     "labels": [
-      "281bf1cc",
       "fa51e30f",
       "ee20965d",
       "39a69647",
@@ -2176,14 +2175,14 @@ window.BENCHMARK_DATA = {
       "3ceaea1e",
       "4950b915",
       "a2f281fe",
-      "5a93af72"
+      "5a93af72",
+      "62db43a3"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          680309.0935997596,
           678223.6828125,
           899941.2528645833,
           925776.1099609375,
@@ -2232,7 +2231,8 @@ window.BENCHMARK_DATA = {
           670894.5770833333,
           878884.794921875,
           455955.07882254466,
-          485031.61202566966
+          485031.61202566966,
+          857094.4959635417
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2244,7 +2244,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          326974,
           326970,
           326597,
           326421,
@@ -2293,6 +2292,7 @@ window.BENCHMARK_DATA = {
           269865,
           269865,
           269865,
+          269865,
           269865
         ],
         "borderColor": "#63A2AC",
@@ -2308,7 +2308,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          284387.58111979166,
           260463.16781850962,
           362281.27223557694,
           401410.07061298075,
@@ -2357,7 +2356,8 @@ window.BENCHMARK_DATA = {
           227538.7074497768,
           319870.0938895089,
           150179.7133091518,
-          158623.83567708332
+          158623.83567708332,
+          330495.1829427083
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2369,7 +2369,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          72114,
           72114,
           72114,
           72114,
@@ -2418,7 +2417,8 @@ window.BENCHMARK_DATA = {
           72113,
           72114,
           72104,
-          72104
+          72104,
+          72114
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2433,12 +2433,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*.txt)": {
     "commits": [
-      {
-        "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
-        "message": "ci: add benchmarks for realistic file system usage (#1247)"
-      },
       {
         "sha": "fa51e30ffcaeb114b55ee7d69bb1e452c7f0ab93",
         "author": "Valentin Breu\u00DF",
@@ -2732,10 +2726,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 15:31:35 2026 \u002B0100",
         "message": "fix: reject moving a directory into its own subdirectory (#1296)"
+      },
+      {
+        "sha": "62db43a3efe896aea5e6360ce8e0099abdd8de6c",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 06:45:10 2026 \u002B0100",
+        "message": "test: count the NullSafeFileHandleStrategy tests towards coverage (#1301)"
       }
     ],
     "labels": [
-      "281bf1cc",
       "fa51e30f",
       "ee20965d",
       "39a69647",
@@ -2784,14 +2783,14 @@ window.BENCHMARK_DATA = {
       "3ceaea1e",
       "4950b915",
       "a2f281fe",
-      "5a93af72"
+      "5a93af72",
+      "62db43a3"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          693305.6254507211,
           687372.2986653646,
           914003.3134765625,
           937458.1565755209,
@@ -2840,7 +2839,8 @@ window.BENCHMARK_DATA = {
           655751.2020833333,
           849311.9527064732,
           428540.97467447916,
-          471757.84695870534
+          471757.84695870534,
+          822189.1272321428
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2852,7 +2852,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          291382,
           291380,
           291007,
           290831,
@@ -2901,7 +2900,8 @@ window.BENCHMARK_DATA = {
           218307,
           218307,
           218306,
-          218307
+          218307,
+          218306
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2916,7 +2916,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          526275.2681790865,
           474186.4696514423,
           673524.3858173077,
           727191.0085100447,
@@ -2965,7 +2964,8 @@ window.BENCHMARK_DATA = {
           269166.40750558034,
           385430.3468191964,
           175958.27096354167,
-          186794.62176983172
+          186794.62176983172,
+          429055.1446814904
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2977,7 +2977,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          68474,
           68474,
           68474,
           68473,
@@ -3026,6 +3025,7 @@ window.BENCHMARK_DATA = {
           68266,
           68265,
           68256,
+          68266,
           68266
         ],
         "borderColor": "#A052B0",
@@ -3041,12 +3041,6 @@ window.BENCHMARK_DATA = {
   },
   "CreateMock": {
     "commits": [
-      {
-        "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
-        "message": "ci: add benchmarks for realistic file system usage (#1247)"
-      },
       {
         "sha": "fa51e30ffcaeb114b55ee7d69bb1e452c7f0ab93",
         "author": "Valentin Breu\u00DF",
@@ -3340,10 +3334,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 15:31:35 2026 \u002B0100",
         "message": "fix: reject moving a directory into its own subdirectory (#1296)"
+      },
+      {
+        "sha": "62db43a3efe896aea5e6360ce8e0099abdd8de6c",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 06:45:10 2026 \u002B0100",
+        "message": "test: count the NullSafeFileHandleStrategy tests towards coverage (#1301)"
       }
     ],
     "labels": [
-      "281bf1cc",
       "fa51e30f",
       "ee20965d",
       "39a69647",
@@ -3392,14 +3391,14 @@ window.BENCHMARK_DATA = {
       "3ceaea1e",
       "4950b915",
       "a2f281fe",
-      "5a93af72"
+      "5a93af72",
+      "62db43a3"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          4244.0099889119465,
           2984.3352040608725,
           2733.3376562935964,
           2856.0228167215982,
@@ -3448,7 +3447,8 @@ window.BENCHMARK_DATA = {
           710.3180005000188,
           789.7010521207537,
           1495.3312798817954,
-          1206.1537738213171
+          1206.1537738213171,
+          1080.2929014478411
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3460,7 +3460,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          16344,
           16344,
           7584,
           7184,
@@ -3509,6 +3508,7 @@ window.BENCHMARK_DATA = {
           5336,
           5336,
           5336,
+          5336,
           5336
         ],
         "borderColor": "#63A2AC",
@@ -3524,7 +3524,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          3957.778362819127,
           2780.3713919321694,
           3701.8034249623615,
           4100.714330546061,
@@ -3573,7 +3572,8 @@ window.BENCHMARK_DATA = {
           2815.88515625,
           3048.280794290396,
           3727.8279459817068,
-          3736.8985237121583
+          3736.8985237121583,
+          3488.7732150738057
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3624,7 +3624,7 @@ window.BENCHMARK_DATA = {
           8344,
           8344,
           8344,
-          8344,
+          8280,
           8280,
           8280,
           8280,
@@ -3649,12 +3649,6 @@ window.BENCHMARK_DATA = {
   },
   "Chunks": {
     "commits": [
-      {
-        "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
-        "message": "ci: add benchmarks for realistic file system usage (#1247)"
-      },
       {
         "sha": "fa51e30ffcaeb114b55ee7d69bb1e452c7f0ab93",
         "author": "Valentin Breu\u00DF",
@@ -3948,10 +3942,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 15:31:35 2026 \u002B0100",
         "message": "fix: reject moving a directory into its own subdirectory (#1296)"
+      },
+      {
+        "sha": "62db43a3efe896aea5e6360ce8e0099abdd8de6c",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 06:45:10 2026 \u002B0100",
+        "message": "test: count the NullSafeFileHandleStrategy tests towards coverage (#1301)"
       }
     ],
     "labels": [
-      "281bf1cc",
       "fa51e30f",
       "ee20965d",
       "39a69647",
@@ -4000,14 +3999,14 @@ window.BENCHMARK_DATA = {
       "3ceaea1e",
       "4950b915",
       "a2f281fe",
-      "5a93af72"
+      "5a93af72",
+      "62db43a3"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          49987.863525390625,
           54723.47385817308,
           65521.205826822916,
           38859.10345052083,
@@ -4056,7 +4055,8 @@ window.BENCHMARK_DATA = {
           43180.277531550484,
           48167.790226862984,
           47896.41556803385,
-          29602.154459635418
+          29602.154459635418,
+          49593.022705078125
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4068,7 +4068,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          214988,
           214991,
           214236,
           207727,
@@ -4117,6 +4116,7 @@ window.BENCHMARK_DATA = {
           206347,
           206347,
           206347,
+          206347,
           206347
         ],
         "borderColor": "#63A2AC",
@@ -4132,7 +4132,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          64492.20703125,
           95724.866015625,
           97265.32649739583,
           62156.70676832933,
@@ -4181,7 +4180,8 @@ window.BENCHMARK_DATA = {
           90399.5810922476,
           91539.30325520833,
           91198.91245814732,
-          55954.11073521205
+          55954.11073521205,
+          90046.053515625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4193,7 +4193,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          334515,
           334515,
           334515,
           334515,
@@ -4242,7 +4241,8 @@ window.BENCHMARK_DATA = {
           332915,
           332915,
           332915,
-          332914
+          332914,
+          332915
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4257,12 +4257,6 @@ window.BENCHMARK_DATA = {
   },
   "Inspect": {
     "commits": [
-      {
-        "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
-        "message": "ci: add benchmarks for realistic file system usage (#1247)"
-      },
       {
         "sha": "fa51e30ffcaeb114b55ee7d69bb1e452c7f0ab93",
         "author": "Valentin Breu\u00DF",
@@ -4556,10 +4550,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 15:31:35 2026 \u002B0100",
         "message": "fix: reject moving a directory into its own subdirectory (#1296)"
+      },
+      {
+        "sha": "62db43a3efe896aea5e6360ce8e0099abdd8de6c",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 06:45:10 2026 \u002B0100",
+        "message": "test: count the NullSafeFileHandleStrategy tests towards coverage (#1301)"
       }
     ],
     "labels": [
-      "281bf1cc",
       "fa51e30f",
       "ee20965d",
       "39a69647",
@@ -4608,14 +4607,14 @@ window.BENCHMARK_DATA = {
       "3ceaea1e",
       "4950b915",
       "a2f281fe",
-      "5a93af72"
+      "5a93af72",
+      "62db43a3"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          2239.0643524169923,
           3410.1318222045898,
           4181.82209777832,
           2297.1222381591797,
@@ -4664,7 +4663,8 @@ window.BENCHMARK_DATA = {
           1040.3575655619304,
           2015.4412256876628,
           1238.255522410075,
-          1820.3082209995814
+          1820.3082209995814,
+          1265.1053085327148
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4678,7 +4678,6 @@ window.BENCHMARK_DATA = {
         "data": [
           2856,
           2856,
-          2856,
           1800,
           1800,
           1800,
@@ -4696,6 +4695,7 @@ window.BENCHMARK_DATA = {
           1720,
           1648,
           1648,
+          1552,
           1552,
           1552,
           1552,
@@ -4740,7 +4740,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          980.2374857584635,
           1485.1717661539712,
           1790.705002339681,
           1491.504030080942,
@@ -4789,7 +4788,8 @@ window.BENCHMARK_DATA = {
           1082.6739857991536,
           1816.0638046264648,
           1325.3885258265905,
-          1857.3873373178335
+          1857.3873373178335,
+          1390.5872312273298
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4866,12 +4866,6 @@ window.BENCHMARK_DATA = {
   "RoundTrip (Size=1024)": {
     "commits": [
       {
-        "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
-        "message": "ci: add benchmarks for realistic file system usage (#1247)"
-      },
-      {
         "sha": "fa51e30ffcaeb114b55ee7d69bb1e452c7f0ab93",
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 20:14:54 2026 \u002B0100",
@@ -5164,10 +5158,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 15:31:35 2026 \u002B0100",
         "message": "fix: reject moving a directory into its own subdirectory (#1296)"
+      },
+      {
+        "sha": "62db43a3efe896aea5e6360ce8e0099abdd8de6c",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 06:45:10 2026 \u002B0100",
+        "message": "test: count the NullSafeFileHandleStrategy tests towards coverage (#1301)"
       }
     ],
     "labels": [
-      "281bf1cc",
       "fa51e30f",
       "ee20965d",
       "39a69647",
@@ -5216,14 +5215,14 @@ window.BENCHMARK_DATA = {
       "3ceaea1e",
       "4950b915",
       "a2f281fe",
-      "5a93af72"
+      "5a93af72",
+      "62db43a3"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          15043.368896484375,
           9453.661165364583,
           7858.5506591796875,
           12138.660758463542,
@@ -5272,7 +5271,8 @@ window.BENCHMARK_DATA = {
           7628.156787109375,
           11511.718418666294,
           4398.134342447916,
-          6216.826236979166
+          6216.826236979166,
+          5032.448111979166
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5284,7 +5284,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          13393,
           13393,
           12657,
           12546,
@@ -5333,6 +5332,7 @@ window.BENCHMARK_DATA = {
           4361,
           4649,
           4649,
+          4649,
           4649
         ],
         "borderColor": "#63A2AC",
@@ -5348,7 +5348,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          6427.530338541666,
           8184.676114908854,
           9751.715250651041,
           8529.359340122768,
@@ -5397,7 +5396,8 @@ window.BENCHMARK_DATA = {
           9853.027571614582,
           8000.862269810268,
           7832.701676432292,
-          8983.331461588541
+          8983.331461588541,
+          9005.658536783854
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5409,7 +5409,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          17302,
           16937,
           16937,
           17003,
@@ -5458,6 +5457,7 @@ window.BENCHMARK_DATA = {
           16937,
           16985,
           16936,
+          16937,
           16937
         ],
         "borderColor": "#A052B0",
@@ -5473,12 +5473,6 @@ window.BENCHMARK_DATA = {
   },
   "RoundTrip (Size=65536)": {
     "commits": [
-      {
-        "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
-        "message": "ci: add benchmarks for realistic file system usage (#1247)"
-      },
       {
         "sha": "fa51e30ffcaeb114b55ee7d69bb1e452c7f0ab93",
         "author": "Valentin Breu\u00DF",
@@ -5772,10 +5766,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 15:31:35 2026 \u002B0100",
         "message": "fix: reject moving a directory into its own subdirectory (#1296)"
+      },
+      {
+        "sha": "62db43a3efe896aea5e6360ce8e0099abdd8de6c",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 06:45:10 2026 \u002B0100",
+        "message": "test: count the NullSafeFileHandleStrategy tests towards coverage (#1301)"
       }
     ],
     "labels": [
-      "281bf1cc",
       "fa51e30f",
       "ee20965d",
       "39a69647",
@@ -5824,14 +5823,14 @@ window.BENCHMARK_DATA = {
       "3ceaea1e",
       "4950b915",
       "a2f281fe",
-      "5a93af72"
+      "5a93af72",
+      "62db43a3"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          164375.10815429688,
           159150.7074544271,
           165329.7353690011,
           133589.38147786458,
@@ -5880,7 +5879,8 @@ window.BENCHMARK_DATA = {
           96363.93165690104,
           119739.460546875,
           79235.97108677456,
-          77092.38025716147
+          77092.38025716147,
+          71579.77859933036
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5892,7 +5892,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          414774,
           414775,
           414023,
           413670,
@@ -5941,6 +5940,7 @@ window.BENCHMARK_DATA = {
           198029,
           198029,
           198029,
+          198029,
           198029
         ],
         "borderColor": "#63A2AC",
@@ -5956,7 +5956,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          63162.10939127604,
           74778.34749348958,
           71567.82048688616,
           47287.19982096354,
@@ -6005,7 +6004,8 @@ window.BENCHMARK_DATA = {
           68122.9150390625,
           77102.36750139509,
           48018.080875651045,
-          42898.06735026042
+          42898.06735026042,
+          57212.02053598257
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6019,7 +6019,6 @@ window.BENCHMARK_DATA = {
         "data": [
           418292,
           418292,
-          418292,
           418291,
           418292,
           418292,
@@ -6066,7 +6065,8 @@ window.BENCHMARK_DATA = {
           418292,
           418292,
           418291,
-          418291
+          418291,
+          418292
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6081,12 +6081,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=10)": {
     "commits": [
-      {
-        "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
-        "message": "ci: add benchmarks for realistic file system usage (#1247)"
-      },
       {
         "sha": "fa51e30ffcaeb114b55ee7d69bb1e452c7f0ab93",
         "author": "Valentin Breu\u00DF",
@@ -6380,10 +6374,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 15:31:35 2026 \u002B0100",
         "message": "fix: reject moving a directory into its own subdirectory (#1296)"
+      },
+      {
+        "sha": "62db43a3efe896aea5e6360ce8e0099abdd8de6c",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 06:45:10 2026 \u002B0100",
+        "message": "test: count the NullSafeFileHandleStrategy tests towards coverage (#1301)"
       }
     ],
     "labels": [
-      "281bf1cc",
       "fa51e30f",
       "ee20965d",
       "39a69647",
@@ -6432,14 +6431,14 @@ window.BENCHMARK_DATA = {
       "3ceaea1e",
       "4950b915",
       "a2f281fe",
-      "5a93af72"
+      "5a93af72",
+      "62db43a3"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          43691.93149977464,
           34759.920710637016,
           36842.825721153844,
           51558.802760532926,
@@ -6488,7 +6487,8 @@ window.BENCHMARK_DATA = {
           17138.404168265206,
           32704.61719970703,
           24115.194451904295,
-          23843.57628455529
+          23843.57628455529,
+          19547.07997639974
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6500,7 +6500,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          66753,
           66753,
           57993,
           56393,
@@ -6549,7 +6548,8 @@ window.BENCHMARK_DATA = {
           43440,
           43440,
           43440,
-          43442
+          43442,
+          43440
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6564,7 +6564,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          22490.56621500651,
           17371.19305419922,
           21312.654110717773,
           31860.229850260417,
@@ -6613,7 +6612,8 @@ window.BENCHMARK_DATA = {
           16022.354561941964,
           30694.634501139324,
           22835.746674601236,
-          22092.94051688058
+          22092.94051688058,
+          19000.60271344866
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6664,7 +6664,6 @@ window.BENCHMARK_DATA = {
           49760,
           49760,
           49760,
-          49760,
           49696,
           49696,
           49696,
@@ -6674,7 +6673,8 @@ window.BENCHMARK_DATA = {
           49696,
           49696,
           49696,
-          49697
+          49697,
+          49696
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6689,12 +6689,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=100)": {
     "commits": [
-      {
-        "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
-        "message": "ci: add benchmarks for realistic file system usage (#1247)"
-      },
       {
         "sha": "fa51e30ffcaeb114b55ee7d69bb1e452c7f0ab93",
         "author": "Valentin Breu\u00DF",
@@ -6988,10 +6982,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 15:31:35 2026 \u002B0100",
         "message": "fix: reject moving a directory into its own subdirectory (#1296)"
+      },
+      {
+        "sha": "62db43a3efe896aea5e6360ce8e0099abdd8de6c",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 06:45:10 2026 \u002B0100",
+        "message": "test: count the NullSafeFileHandleStrategy tests towards coverage (#1301)"
       }
     ],
     "labels": [
-      "281bf1cc",
       "fa51e30f",
       "ee20965d",
       "39a69647",
@@ -7040,14 +7039,14 @@ window.BENCHMARK_DATA = {
       "3ceaea1e",
       "4950b915",
       "a2f281fe",
-      "5a93af72"
+      "5a93af72",
+      "62db43a3"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          359237.49137369794,
           285589.3126046317,
           305044.9337239583,
           419537.89393833705,
@@ -7096,7 +7095,8 @@ window.BENCHMARK_DATA = {
           140685.19859212238,
           263232.48786272324,
           197780.93481445312,
-          187462.27100423176
+          187462.27100423176,
+          161616.3592122396
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7108,7 +7108,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          459535,
           459151,
           450487,
           448742,
@@ -7157,7 +7156,8 @@ window.BENCHMARK_DATA = {
           340841,
           342090,
           349265,
-          341465
+          341465,
+          341753
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7172,7 +7172,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          175199.6931966146,
           135556.71069335938,
           167745.51548258463,
           253537.17794095553,
@@ -7221,7 +7220,8 @@ window.BENCHMARK_DATA = {
           124912.12001953126,
           244977.40194266182,
           178116.7661295573,
-          177292.23642578124
+          177292.23642578124,
+          147395.9185221354
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7235,7 +7235,6 @@ window.BENCHMARK_DATA = {
         "data": [
           402209,
           402209,
-          402209,
           402210,
           402209,
           402209,
@@ -7279,6 +7278,7 @@ window.BENCHMARK_DATA = {
           402145,
           402146,
           402146,
+          402145,
           402145,
           402145,
           402145,
@@ -7297,12 +7297,6 @@ window.BENCHMARK_DATA = {
   },
   "MoveTree": {
     "commits": [
-      {
-        "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
-        "message": "ci: add benchmarks for realistic file system usage (#1247)"
-      },
       {
         "sha": "fa51e30ffcaeb114b55ee7d69bb1e452c7f0ab93",
         "author": "Valentin Breu\u00DF",
@@ -7596,10 +7590,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 15:31:35 2026 \u002B0100",
         "message": "fix: reject moving a directory into its own subdirectory (#1296)"
+      },
+      {
+        "sha": "62db43a3efe896aea5e6360ce8e0099abdd8de6c",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 06:45:10 2026 \u002B0100",
+        "message": "test: count the NullSafeFileHandleStrategy tests towards coverage (#1301)"
       }
     ],
     "labels": [
-      "281bf1cc",
       "fa51e30f",
       "ee20965d",
       "39a69647",
@@ -7648,14 +7647,14 @@ window.BENCHMARK_DATA = {
       "3ceaea1e",
       "4950b915",
       "a2f281fe",
-      "5a93af72"
+      "5a93af72",
+      "62db43a3"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          1112368.59765625,
           929283.5263671875,
           866216.9860491072,
           800747.0132161458,
@@ -7704,7 +7703,8 @@ window.BENCHMARK_DATA = {
           86264.88528645833,
           80231.91462053571,
           172792.5775669643,
-          174033.9814453125
+          174033.9814453125,
+          70827.96500651042
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7716,7 +7716,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          579548,
           579548,
           467658,
           467301,
@@ -7765,6 +7764,7 @@ window.BENCHMARK_DATA = {
           125609,
           125628,
           125656,
+          125628,
           125628
         ],
         "borderColor": "#63A2AC",
@@ -7780,7 +7780,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          59514.357682291666,
           45741.08909254808,
           45818.19231770833,
           45020.00013020833,
@@ -7829,7 +7828,8 @@ window.BENCHMARK_DATA = {
           44750.199544270836,
           60973.77036830357,
           66228.95345052083,
-          50152.639973958336
+          50152.639973958336,
+          47415.275390625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7841,7 +7841,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          109178,
           109177,
           109178,
           109177,
@@ -7884,6 +7883,7 @@ window.BENCHMARK_DATA = {
           109177,
           109177,
           109173,
+          109177,
           109177,
           109177,
           109177,
