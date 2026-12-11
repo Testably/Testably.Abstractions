@@ -44,11 +44,15 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 		IDriveInfo result =
 			FileSystem.DriveInfo.New(FileTestHelper.RootDrive(Test));
 		string previousVolumeLabel = result.VolumeLabel;
+		#pragma warning disable CA1416
+		result.VolumeLabel = "TEST";
+		#pragma warning restore CA1416
 
 		try
 		{
+			await That(result).HasVolumeLabel("TEST");
+
 			#pragma warning disable CA1416
-			result.VolumeLabel = "TEST";
 			result.VolumeLabel = null;
 			#pragma warning restore CA1416
 
