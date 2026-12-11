@@ -1,4 +1,4 @@
-name: "CI-Analysis"
+name: CI-Analysis
 
 on:
     workflow_dispatch:

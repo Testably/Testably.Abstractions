@@ -1,0 +1,52 @@
+name: Comment release
+
+on:
+    workflow_call:
+        inputs:
+            tag:
+                description: The tag of the release, e.g. v4.3.0
+                required: true
+                type: string
+    workflow_dispatch:
+        inputs:
+            tag:
+                description: The tag of the release, e.g. v4.3.0
+                required: true
+                type: string
+
+jobs:
+    comment:
+        name: "Comment relevant issues and pull requests"
+        # Pre-releases get no GitHub release, so there is nothing to link to.
+        if: ${{ !contains(inputs.tag, '-') }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+        # Two runs for the same tag would both see the items unlabelled and comment twice.
+        concurrency:
+            group: comment-release-${{ inputs.tag }}
+            cancel-in-progress: false
+        permissions:
+            contents: read
+            issues: write
+            pull-requests: write
+        steps:
+            -   uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+                with:
+                    sparse-checkout: .github/scripts
+                    persist-credentials: false
+            -   name: Comment relevant issues and pull requests
+                uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+                env:
+                    TAG: ${{ inputs.tag }}
+                with:
+                    # No retries: a retried POST whose first response was lost would post the comment twice.
+                    retries: 0
+                    script: |
+                        const run = require('./.github/scripts/comment-released-issues.js');
+                        await run({
+                            github, context, core,
+                            tag: process.env.TAG,
+                            commentTemplate: 'This is addressed in release {release_link}.',
+                            label: 'state: released',
+                            skipLabel: 'state: released',
+                        });
