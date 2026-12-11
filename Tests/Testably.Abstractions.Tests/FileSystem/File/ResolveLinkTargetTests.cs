@@ -154,6 +154,26 @@ public class ResolveLinkTargetTests(FileSystemTestData testData) : FileSystemTes
 
 	[Test]
 	[AutoArguments]
+	public async Task ResolveLinkTarget_MissingFile_ShouldReturnInfoThatCanRecreateTheTarget(
+		string path, string pathToFinalTarget, string pathToMissingFile)
+	{
+		FileSystem.File.WriteAllText(pathToFinalTarget, null);
+		FileSystem.File.WriteAllText(pathToMissingFile, null);
+		FileSystem.File.CreateSymbolicLink(path,
+			FileSystem.Path.Combine(BasePath, pathToMissingFile));
+		FileSystem.File.Delete(pathToMissingFile);
+		IFileSystemInfo target = FileSystem.File.ResolveLinkTarget(path, false)!;
+
+		target.CreateAsSymbolicLink(FileSystem.Path.Combine(BasePath, pathToFinalTarget));
+		target.Refresh();
+
+		await That(target.Exists).IsTrue();
+		await That(target.LinkTarget)
+			.IsEqualTo(FileSystem.Path.Combine(BasePath, pathToFinalTarget));
+	}
+
+	[Test]
+	[AutoArguments]
 	public async Task ResolveLinkTarget_MissingFileInLinkChain_ShouldReturnPathToMissingFile(
 		string path,
 		string pathToIntermediateTarget,

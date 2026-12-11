@@ -379,7 +379,7 @@ internal sealed class TimerScheduler
 					throw ExceptionFactory.TimerCallbackTimeout(timeout);
 				}
 
-				Fail(ExceptionFactory.StrictTimerCallbackTimeout(DueTimeOf(next),
+				throw Fail(ExceptionFactory.StrictTimerCallbackTimeout(DueTimeOf(next),
 					TimeSpan.FromMilliseconds(timeout)).Message);
 			}
 
@@ -531,7 +531,7 @@ internal sealed class TimerScheduler
 		{
 			if (!firing.Ended.Task.Wait(timeout))
 			{
-				Fail(ExceptionFactory.StrictTimerCallbackTimeout(DueTimeOf(timer), timeout).Message);
+				throw Fail(ExceptionFactory.StrictTimerCallbackTimeout(DueTimeOf(timer), timeout).Message);
 			}
 
 			return;
@@ -566,23 +566,25 @@ internal sealed class TimerScheduler
 	}
 
 	/// <summary>
-	///     Lets the scheduler fail with the <paramref name="message" />, so that the clock never moves on, and throws.
+	///     Lets the scheduler fail with the <paramref name="message" />, so that the clock never moves on.
 	/// </summary>
 	/// <remarks>
 	///     The waits for idle timers are woken, so that they report the failure instead of their own timeout.
 	/// </remarks>
-	private void Fail(string message)
+	/// <returns>The exception to throw, which reports the first failure of the scheduler.</returns>
+	private TimeoutException Fail(string message)
 	{
 		TaskCompletionSource<bool>? idle;
+		string failure;
 		lock (_lock)
 		{
-			_strictFailure ??= message;
+			failure = _strictFailure ??= message;
 			idle = _idle;
 			_idle = null;
 		}
 
 		idle?.TrySetResult(true);
-		ThrowIfFailed();
+		return new TimeoutException(failure);
 	}
 
 	/// <summary>

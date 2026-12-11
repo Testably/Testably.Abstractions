@@ -68,6 +68,31 @@ public class ReplaceTests(FileSystemTestData testData) : FileSystemTestBase(test
 
 	[Test]
 	[AutoArguments]
+	public async Task
+		Replace_DestinationDirectoryDoesNotExist_WithIgnoreMetadataErrors_ShouldThrowCorrectException(
+			string source, bool ignoreMetadataErrors)
+	{
+		FileSystem.Initialize()
+			.WithFile(source);
+		string destination = FileTestHelper.RootDrive(Test, "not-existing/path/foo.txt");
+
+		void Act()
+		{
+			FileSystem.File.Replace(source, destination, null, ignoreMetadataErrors);
+		}
+
+		if (Test.RunsOnWindows)
+		{
+			await That(Act).Throws<DirectoryNotFoundException>().WithHResult(-2147024893);
+		}
+		else
+		{
+			await That(Act).Throws<FileNotFoundException>().WithHResult(-2147024894);
+		}
+	}
+
+	[Test]
+	[AutoArguments]
 	public async Task Replace_DestinationIsDirectory_ShouldThrowUnauthorizedAccessException(
 		string sourceName,
 		string destinationName,

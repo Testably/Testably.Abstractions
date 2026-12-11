@@ -5,6 +5,9 @@
 // (src/libraries/System.IO.FileSystem.Watcher/tests) to run against the Testably file systems.
 
 #if FEATURE_FILESYSTEMWATCHER_ADVANCED
+using System.Collections;
+using System.Collections.Generic;
+
 namespace Testably.Abstractions.Tests.FileSystem.FileSystemWatcher;
 
 [FileSystemTests]
@@ -31,6 +34,22 @@ public class FiltersTests(FileSystemTestData testData) : FileSystemTestBase(test
 		sut.Filters.CopyTo(copy, 0);
 		await That(sut.Filters).IsEqualTo(["*.pdb", "*.dll"]);
 		await That(copy).IsEqualTo(["*.pdb", "*.dll"]);
+	}
+
+	[Test]
+	public async Task Filters_NonGenericEnumeration_ShouldReturnTheFilters()
+	{
+		using IFileSystemWatcher sut = FileSystem.FileSystemWatcher.New(BasePath);
+		sut.Filters.Add("*.pdb");
+		sut.Filters.Add("*.dll");
+		List<object?> result = [];
+
+		foreach (object? filter in (IEnumerable)sut.Filters)
+		{
+			result.Add(filter);
+		}
+
+		await That(result).IsEqualTo(["*.pdb", "*.dll"]);
 	}
 
 	[Test]
