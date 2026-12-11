@@ -38,6 +38,33 @@ public class OptionsTests(FileSystemTestData testData) : FileSystemTestBase(test
 		await That(FileSystem.File.Exists(path)).IsFalse();
 	}
 
+#if FEATURE_FILESYSTEM_LINK
+	[Test]
+	[AutoArguments]
+	public async Task Options_DeleteOnClose_SymbolicLink_ShouldDeleteTargetOnWindowsAndLinkOnUnix(
+		string path, string pathToTarget, string contents)
+	{
+		FileSystem.File.WriteAllText(pathToTarget, contents);
+		FileSystem.File.CreateSymbolicLink(path, pathToTarget);
+
+		FileSystem.FileStream.New(path, FileMode.Open,
+			FileAccess.ReadWrite, FileShare.None, 10, FileOptions.DeleteOnClose).Dispose();
+
+		if (Test.RunsOnWindows)
+		{
+			await That(FileSystem.File.Exists(pathToTarget)).IsFalse()
+				.Because("Windows deletes the opened file, which is the target of the link");
+			await That(FileSystem.File.Exists(path)).IsTrue();
+		}
+		else
+		{
+			await That(FileSystem.File.Exists(path)).IsFalse()
+				.Because("Unix unlinks the opened path, which is the link");
+			await That(FileSystem.File.ReadAllText(pathToTarget)).IsEqualTo(contents);
+		}
+	}
+#endif
+
 	[Test]
 	[AutoArguments]
 	[SupportedOSPlatform("windows")]

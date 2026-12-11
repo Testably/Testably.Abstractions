@@ -80,4 +80,20 @@ public class DeleteTests(FileSystemTestData testData) : FileSystemTestBase(testD
 			await That(FileSystem.File.Exists(filename)).IsFalse();
 		}
 	}
+
+#if FEATURE_FILESYSTEM_LINK
+	[Test]
+	[AutoArguments]
+	public async Task Delete_SymbolicLink_ShouldDeleteLinkButNotTarget(
+		string path, string pathToTarget, string contents)
+	{
+		FileSystem.File.WriteAllText(pathToTarget, contents);
+		FileSystem.File.CreateSymbolicLink(path, pathToTarget);
+
+		FileSystem.File.Delete(path);
+
+		await That(FileSystem.File.Exists(path)).IsFalse();
+		await That(FileSystem.File.ReadAllText(pathToTarget)).IsEqualTo(contents);
+	}
+#endif
 }

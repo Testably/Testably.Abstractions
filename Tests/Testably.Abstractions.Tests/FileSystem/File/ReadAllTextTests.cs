@@ -192,4 +192,111 @@ public class ReadAllTextTests(FileSystemTestData testData) : FileSystemTestBase(
 
 		await That(Act).Throws();
 	}
+
+#if FEATURE_FILESYSTEM_LINK
+	[Test]
+	[AutoArguments]
+	public async Task ReadAllText_SymbolicLink_ShouldReadTarget(
+		string path, string pathToTarget, string contents)
+	{
+		FileSystem.File.WriteAllText(pathToTarget, contents);
+		FileSystem.File.CreateSymbolicLink(path, pathToTarget);
+
+		string result = FileSystem.File.ReadAllText(path);
+
+		await That(result).IsEqualTo(contents);
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task ReadAllText_SymbolicLinkChain_ShouldReadFinalTarget(
+		string path, string pathToIntermediateLink, string pathToTarget, string contents)
+	{
+		FileSystem.File.WriteAllText(pathToTarget, contents);
+		FileSystem.File.CreateSymbolicLink(pathToIntermediateLink, pathToTarget);
+		FileSystem.File.CreateSymbolicLink(path, pathToIntermediateLink);
+
+		string result = FileSystem.File.ReadAllText(path);
+
+		await That(result).IsEqualTo(contents);
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task ReadAllText_SymbolicLinkCycle_ShouldThrowIOException(
+		string path1, string path2)
+	{
+		FileSystem.File.CreateSymbolicLink(path1, path2);
+		FileSystem.File.CreateSymbolicLink(path2, path1);
+		int eloop = Test.RunsOnMac ? 62 : 40;
+
+		void Act()
+		{
+			FileSystem.File.ReadAllText(path1);
+		}
+
+		await That(Act).Throws<IOException>()
+			.WithHResult(Test.RunsOnWindows ? -2147022975 : eloop);
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task ReadAllText_SymbolicLinkToMissingTarget_ShouldThrowFileNotFoundException(
+		string path, string pathToTarget)
+	{
+		FileSystem.File.CreateSymbolicLink(path, pathToTarget);
+
+		void Act()
+		{
+			FileSystem.File.ReadAllText(path);
+		}
+
+		await That(Act).Throws<FileNotFoundException>()
+			.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(path)}'").And
+			.WithHResult(-2147024894);
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task ReadAllText_SymbolicLinkToTargetInMissingDirectory_ShouldThrowNotFoundException(
+		string path, string missingDirectory, string fileName)
+	{
+		FileSystem.File.CreateSymbolicLink(path, FileSystem.Path.Combine(missingDirectory, fileName));
+		string expectedPath = FileSystem.Path.GetFullPath(path);
+
+		void Act()
+		{
+			FileSystem.File.ReadAllText(path);
+		}
+
+		if (Test.RunsOnWindows)
+		{
+			await That(Act).Throws<DirectoryNotFoundException>()
+				.WithMessage().Containing($"'{expectedPath}'").And
+				.WithHResult(-2147024893);
+		}
+		else
+		{
+			await That(Act).Throws<FileNotFoundException>()
+				.WithMessage().Containing($"'{expectedPath}'").And
+				.WithHResult(-2147024894)
+				.Because("Unix only blames the directory of the opened path, which is the directory of the link");
+		}
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task ReadAllText_SymbolicLinkWithRelativeTarget_ShouldResolveTargetFromLinkDirectory(
+		string directory, string path, string pathToTarget, string contents)
+	{
+		FileSystem.Directory.CreateDirectory(directory);
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(directory, pathToTarget), contents);
+		FileSystem.File.CreateSymbolicLink(FileSystem.Path.Combine(directory, path), pathToTarget);
+
+		string result = FileSystem.File.ReadAllText(FileSystem.Path.Combine(directory, path));
+
+		await That(result).IsEqualTo(contents)
+			.Because("a relative link target is resolved from the directory of the link");
+	}
+#endif
 }

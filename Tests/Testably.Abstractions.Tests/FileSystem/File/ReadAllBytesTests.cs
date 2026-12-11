@@ -97,4 +97,19 @@ public class ReadAllBytesTests(FileSystemTestData testData) : FileSystemTestBase
 
 		await That(result).IsEqualTo(bytes).InAnyOrder();
 	}
+
+#if FEATURE_FILESYSTEM_LINK
+	[Test]
+	[AutoArguments]
+	public async Task ReadAllBytes_SymbolicLink_ShouldReadTarget(
+		string path, string pathToTarget, byte[] bytes)
+	{
+		FileSystem.File.WriteAllBytes(pathToTarget, bytes);
+		FileSystem.File.CreateSymbolicLink(path, pathToTarget);
+
+		byte[] result = FileSystem.File.ReadAllBytes(path);
+
+		await That(result).IsEqualTo(bytes);
+	}
+#endif
 }

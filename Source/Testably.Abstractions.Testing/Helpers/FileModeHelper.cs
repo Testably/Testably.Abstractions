@@ -8,16 +8,19 @@ internal static class FileModeHelper
 {
 	/// <summary>
 	///     Returns the file container to open at <paramref name="location" /> in <paramref name="mode" />, creating it
-	///     when the mode allows, and throws what the real file system throws when it cannot be opened.
+	///     when the mode allows, and throws what the real file system throws when it cannot be opened. The
+	///     <paramref name="fileLocation" /> of the opened file is the final target when <paramref name="location" />
+	///     is a symbolic link.
 	/// </summary>
 	internal static IStorageContainer GetFileContainer(MockFileSystem fileSystem,
 		IStorageLocation location,
 		FileMode mode,
 		FileAccess access,
+		out IStorageLocation fileLocation,
 		IFileSystemExtensibility? extensibility = null)
 	{
 		location.ThrowExceptionIfNotFound(fileSystem, true);
-		IStorageContainer container = fileSystem.Storage.GetContainer(location);
+		IStorageContainer container = FollowSymbolicLinks(fileSystem, location, mode, out fileLocation);
 		if (container is NullContainer)
 		{
 			if (mode is FileMode.Open or FileMode.Truncate)
@@ -25,7 +28,7 @@ internal static class FileModeHelper
 				throw ExceptionFactory.FileNotFound(location.FullPath);
 			}
 
-			container = fileSystem.Storage.GetOrCreateContainer(location,
+			container = fileSystem.Storage.GetOrCreateContainer(fileLocation,
 				InMemoryContainer.NewFile,
 				extensibility);
 		}
@@ -48,6 +51,33 @@ internal static class FileModeHelper
 		    access.HasFlag(FileAccess.Write))
 		{
 			throw ExceptionFactory.AccessToPathDenied(location.FullPath);
+		}
+
+		return container;
+	}
+
+	/// <summary>
+	///     Returns the container of the final target when <paramref name="location" /> is a symbolic link, and throws
+	///     when the directory of a missing target is invalid.
+	/// </summary>
+	private static IStorageContainer FollowSymbolicLinks(MockFileSystem fileSystem,
+		IStorageLocation location,
+		FileMode mode,
+		out IStorageLocation fileLocation)
+	{
+		IStorageContainer container = fileSystem.Storage.GetContainer(location);
+		fileLocation = location;
+		// On Unix, `CreateNew` fails on an existing link without following it, even when its target is missing,
+		// while Windows follows the link and creates the missing target.
+		if (container.LinkTarget == null || (mode == FileMode.CreateNew && !fileSystem.Execute.IsWindows))
+		{
+			return container;
+		}
+
+		container = fileSystem.Storage.FollowSymbolicLinks(fileSystem, container, ref fileLocation);
+		if (container is NullContainer)
+		{
+			fileSystem.Storage.ThrowIfLinkTargetDirectoryIsInvalid(fileSystem, location, fileLocation);
 		}
 
 		return container;

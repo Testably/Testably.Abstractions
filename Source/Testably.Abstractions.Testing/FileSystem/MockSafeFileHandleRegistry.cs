@@ -81,7 +81,8 @@ internal sealed class MockSafeFileHandleRegistry
 		IStorageLocation location = _fileSystem.Storage.GetLocation(
 			ValidateArguments(path, mode, access, share, options, preallocationSize));
 		IStorageContainer container =
-			FileModeHelper.GetFileContainer(_fileSystem, location, mode, access);
+			FileModeHelper.GetFileContainer(_fileSystem, location, mode, access,
+				out IStorageLocation fileLocation);
 
 		// `deleteAccess` marks a delete *operation* — `FileHandle.GrantAccess` requires every other handle to have
 		// been opened with `FileShare.Delete` on Windows — so it is not what `FileOptions.DeleteOnClose` means.
@@ -105,7 +106,9 @@ internal sealed class MockSafeFileHandleRegistry
 			new WeakReference<SafeFileHandle>(handle),
 			new SafeFileHandleMock(location.FullPath, mode, share),
 			accessLock,
-			location,
+			// `DeleteOnClose` removes the opened file on Windows, which is the target of a symbolic link, but
+			// unlinks the opened path on Unix.
+			_fileSystem.Execute.IsWindows ? fileLocation : location,
 			container,
 			access,
 			options));

@@ -179,6 +179,12 @@ internal sealed class FileStreamMock : FileSystemStream, IFileSystemExtensibilit
 	private readonly bool _canSeek = true;
 	private readonly IStorageContainer _container;
 	private readonly MockFileSystem _fileSystem;
+
+	/// <summary>
+	///     The opened file, which is the final target when the stream was opened through a symbolic link.
+	/// </summary>
+	private readonly IStorageLocation _fileLocation;
+
 	private readonly long _initialPosition;
 	private bool _isContentChanged;
 	private bool _isDisposed;
@@ -248,7 +254,7 @@ internal sealed class FileStreamMock : FileSystemStream, IFileSystemExtensibilit
 
 		_location = _fileSystem.Storage.GetLocation(base.Name);
 		IStorageContainer file = FileModeHelper.GetFileContainer(_fileSystem,
-			_location, mode, access, this);
+			_location, mode, access, out _fileLocation, this);
 #if FEATURE_FILESYSTEM_UNIXFILEMODE
 		if (unixFileMode.HasValue)
 		{
@@ -306,6 +312,7 @@ internal sealed class FileStreamMock : FileSystemStream, IFileSystemExtensibilit
 		_options = isAsync ? FileOptions.Asynchronous : FileOptions.None;
 		_initialPosition = base.Position;
 		_location = location;
+		_fileLocation = location;
 		_container = container;
 		_accessLock = FileHandle.Ignore;
 		_ownedHandle = handle;
@@ -916,8 +923,10 @@ internal sealed class FileStreamMock : FileSystemStream, IFileSystemExtensibilit
 	{
 		if (_options.HasFlag(FileOptions.DeleteOnClose))
 		{
+			// Windows deletes the opened file, which is the target of a symbolic link, while Unix unlinks the
+			// opened path.
 			_fileSystem.Storage.DeleteContainer(
-				_fileSystem.Storage.GetLocation(Name),
+				_fileSystem.Execute.IsWindows ? _fileLocation : _fileSystem.Storage.GetLocation(Name),
 				FileSystemTypes.File);
 		}
 	}

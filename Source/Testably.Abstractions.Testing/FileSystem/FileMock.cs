@@ -41,11 +41,7 @@ internal sealed class FileMock : IFile
 				path, bytes);
 
 		_ = bytes ?? throw new ArgumentNullException(nameof(bytes));
-		IStorageContainer container =
-			_fileSystem.Storage.GetOrCreateContainer(
-				_fileSystem.Storage.GetLocation(
-					path.EnsureValidFormat(_fileSystem)),
-				InMemoryContainer.NewFile);
+		IStorageContainer container = GetOrCreateFileContainer(path);
 
 		if (container.Type != FileSystemTypes.File)
 		{
@@ -930,7 +926,7 @@ internal sealed class FileMock : IFile
 			.File.RegisterMethod(nameof(ReadAllBytes),
 				path);
 
-		IStorageContainer container = GetContainerFromPath(path);
+		IStorageContainer container = GetContainerToRead(path);
 		using (container.RequestAccess(
 			FileAccess.Read,
 			FileStreamFactoryMock.DefaultShare))
@@ -1026,7 +1022,7 @@ internal sealed class FileMock : IFile
 				path, encoding);
 
 		_ = encoding ?? throw new ArgumentNullException(nameof(encoding));
-		IStorageContainer container = GetContainerFromPath(path);
+		IStorageContainer container = GetContainerToRead(path);
 		using (container.RequestAccess(
 			FileAccess.Read,
 			FileStreamFactoryMock.DefaultShare))
@@ -1453,11 +1449,7 @@ internal sealed class FileMock : IFile
 				path, bytes);
 
 		_ = bytes ?? throw new ArgumentNullException(nameof(bytes));
-		IStorageContainer container =
-			_fileSystem.Storage.GetOrCreateContainer(
-				_fileSystem.Storage.GetLocation(
-					path.EnsureValidFormat(_fileSystem)),
-				InMemoryContainer.NewFile);
+		IStorageContainer container = GetOrCreateFileContainer(path);
 
 		if (container.Type != FileSystemTypes.File)
 		{
@@ -1756,6 +1748,55 @@ internal sealed class FileMock : IFile
 		return _fileSystem.Storage.GetContainer(location);
 	}
 
+	/// <summary>
+	///     Reading a symbolic link reads its final target and fails for the path of the link when the target is missing.
+	/// </summary>
+	private IStorageContainer GetContainerToRead(string path)
+	{
+		IStorageContainer container = GetContainerFromPath(path);
+		if (container.LinkTarget == null)
+		{
+			return container;
+		}
+
+		IStorageLocation link = _fileSystem.Storage.GetLocation(path);
+		IStorageLocation location = link;
+		IStorageContainer target =
+			_fileSystem.Storage.FollowSymbolicLinks(_fileSystem, container, ref location);
+		if (target is NullContainer)
+		{
+			_fileSystem.Storage.ThrowIfLinkTargetDirectoryIsInvalid(_fileSystem, link, location);
+			throw ExceptionFactory.FileNotFound(link.FullPath);
+		}
+
+		return target;
+	}
+
+	/// <summary>
+	///     Writing to a symbolic link writes to its final target and creates the target when it is missing.
+	/// </summary>
+	private IStorageContainer GetOrCreateFileContainer(string path)
+	{
+		IStorageLocation link = _fileSystem.Storage.GetLocation(
+			path.EnsureValidFormat(_fileSystem));
+		IStorageContainer container =
+			_fileSystem.Storage.GetOrCreateContainer(link, InMemoryContainer.NewFile);
+		if (container.LinkTarget == null)
+		{
+			return container;
+		}
+
+		IStorageLocation location = link;
+		container = _fileSystem.Storage.FollowSymbolicLinks(_fileSystem, container, ref location);
+		if (container is not NullContainer)
+		{
+			return container;
+		}
+
+		_fileSystem.Storage.ThrowIfLinkTargetDirectoryIsInvalid(_fileSystem, link, location);
+		return _fileSystem.Storage.GetOrCreateContainer(location, InMemoryContainer.NewFile);
+	}
+
 #if FEATURE_FILESYSTEM_SAFEFILEHANDLE
 	private IStorageContainer GetContainerFromSafeFileHandle(SafeFileHandle fileHandle)
 		=> _fileSystem.SafeFileHandleRegistry.GetContainer(fileHandle).Container;
@@ -1792,11 +1833,7 @@ internal sealed class FileMock : IFile
 
 	private void WriteText(string path, string? contents, Encoding? encoding, bool append = false)
 	{
-		IStorageContainer container =
-			_fileSystem.Storage.GetOrCreateContainer(
-				_fileSystem.Storage.GetLocation(
-					path.EnsureValidFormat(_fileSystem)),
-				InMemoryContainer.NewFile);
+		IStorageContainer container = GetOrCreateFileContainer(path);
 
 		if (container.Type != FileSystemTypes.File)
 		{
