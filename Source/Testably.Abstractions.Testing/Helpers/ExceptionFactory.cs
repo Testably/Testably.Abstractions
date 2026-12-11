@@ -236,6 +236,9 @@ internal static class ExceptionFactory
 		=> new("You cannot wrap an existing PeriodicTimer in the MockTimeSystem instance!");
 #endif
 
+	internal static IOException NotADirectory(string path)
+		=> new($"Not a directory : '{path}'", 20);
+
 	internal static NotSupportedException NotSupportedTimerWrapping()
 		=> new("You cannot wrap an existing Timer in the MockTimeSystem instance!");
 

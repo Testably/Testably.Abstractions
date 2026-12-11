@@ -583,7 +583,7 @@ internal sealed class InMemoryStorage : IStorage
 
 		if (!ReferenceEquals(resolvedLocation, location))
 		{
-			ThrowIfParentIsLinkToMissingDirectory(location);
+			ThrowIfParentIsLinkToNonDirectory(location);
 		}
 
 		return AddContainer(resolvedLocation, location, containerGenerator, fileSystemExtensibility);
@@ -591,9 +591,10 @@ internal sealed class InMemoryStorage : IStorage
 
 	/// <summary>
 	///     The real file system creates the missing directories of the given path, but cannot create one where a
-	///     symbolic link to a missing directory exists, so it never creates the target of such a link.
+	///     symbolic link to a missing directory exists, so it never creates the target of such a link. A link to a file
+	///     is not a directory either.
 	/// </summary>
-	private void ThrowIfParentIsLinkToMissingDirectory(IStorageLocation location)
+	private void ThrowIfParentIsLinkToNonDirectory(IStorageLocation location)
 	{
 		for (IStorageLocation? parent = location.GetParent(); parent != null; parent = parent.GetParent())
 		{
@@ -602,9 +603,17 @@ internal sealed class InMemoryStorage : IStorage
 			{
 				int remainingLinks = StorageExtensions.GetMaxSymbolicLinks(_fileSystem.Execute);
 				IStorageLocation? target = ResolveLinks(parent, ref remainingLinks);
-				if (target == null || !_containers.ContainsKey(target))
+				if (target == null ||
+				    !_containers.TryGetValue(target, out IStorageContainer? targetContainer))
 				{
 					throw ExceptionFactory.DirectoryNotFound(location.FullPath);
+				}
+
+				if (targetContainer.Type != FileSystemTypes.Directory)
+				{
+					throw _fileSystem.Execute.IsWindows
+						? ExceptionFactory.DirectoryNotFound(location.FullPath)
+						: ExceptionFactory.NotADirectory(location.FullPath);
 				}
 
 				return;

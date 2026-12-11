@@ -429,5 +429,34 @@ public class CreateDirectoryTests(FileSystemTestData testData) : FileSystemTestB
 		await That(FileSystem.Directory.Exists(missingDirectory)).IsFalse()
 			.Because("the missing target of a link is never created through the link");
 	}
+
+	[Test]
+	[AutoArguments]
+	public async Task CreateDirectory_BelowDirectorySymbolicLinkToFile_ShouldThrowAndNotCreateDirectory(
+		string link, string targetFile, string subdirectory)
+	{
+		FileSystem.File.WriteAllText(targetFile, "foo");
+		FileSystem.Directory.CreateSymbolicLink(link, targetFile);
+		string path = FileSystem.Path.Combine(link, subdirectory);
+
+		void Act()
+		{
+			FileSystem.Directory.CreateDirectory(path);
+		}
+
+		if (Test.RunsOnWindows)
+		{
+			await That(Act).Throws<DirectoryNotFoundException>()
+				.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(path)}'").And
+				.WithHResult(-2147024893);
+		}
+		else
+		{
+			await That(Act).Throws<IOException>().WithHResult(20);
+		}
+
+		await That(FileSystem.File.Exists(targetFile)).IsTrue();
+		await That(FileSystem.Directory.Exists(FileSystem.Path.Combine(targetFile, subdirectory))).IsFalse();
+	}
 #endif
 }

@@ -532,6 +532,34 @@ public class WriteAllTextTests(FileSystemTestData testData) : FileSystemTestBase
 
 	[Test]
 	[AutoArguments]
+	public async Task WriteAllText_BelowDirectorySymbolicLinkToFile_ShouldThrowAndNotCreateFile(
+		string link, string targetFile, string fileName)
+	{
+		FileSystem.File.WriteAllText(targetFile, "foo");
+		FileSystem.Directory.CreateSymbolicLink(link, targetFile);
+		string path = FileSystem.Path.Combine(link, fileName);
+
+		void Act()
+		{
+			FileSystem.File.WriteAllText(path, "bar");
+		}
+
+		if (Test.RunsOnWindows)
+		{
+			await That(Act).Throws<DirectoryNotFoundException>()
+				.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(path)}'").And
+				.WithHResult(-2147024893);
+		}
+		else
+		{
+			await That(Act).Throws<IOException>().WithHResult(20);
+		}
+
+		await That(FileSystem.File.ReadAllText(targetFile)).IsEqualTo("foo");
+	}
+
+	[Test]
+	[AutoArguments]
 	public async Task WriteAllText_BelowDirectorySymbolicLinkCycle_ShouldThrowIOException(
 		string link1, string link2, string fileName)
 	{
