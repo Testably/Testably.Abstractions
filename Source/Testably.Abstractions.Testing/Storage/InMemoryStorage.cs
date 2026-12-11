@@ -649,11 +649,7 @@ internal sealed class InMemoryStorage : IStorage
 	{
 		if (_fileSystem.Execute.IsWindows)
 		{
-			ThrowIfParentDoesNotExist(destination, _ => ExceptionFactory.DirectoryNotFound());
-			if (IsBelowFile(destination))
-			{
-				throw ExceptionFactory.DirectoryNotFound();
-			}
+			ThrowIfUnreachable(destination, () => ExceptionFactory.DirectoryNotFound());
 		}
 
 		if (!_containers.TryGetValue(source,
@@ -697,11 +693,7 @@ internal sealed class InMemoryStorage : IStorage
 
 		if (backup != null)
 		{
-			ThrowIfParentDoesNotExist(backup, _ => ReplaceBackupIsUnreachable(backup));
-			if (IsBelowFile(backup))
-			{
-				throw ReplaceBackupIsUnreachable(backup);
-			}
+			ThrowIfUnreachable(backup, () => ReplaceBackupIsUnreachable(backup));
 		}
 
 		using (_ = sourceContainer.RequestAccess(
@@ -1681,6 +1673,16 @@ internal sealed class InMemoryStorage : IStorage
 		=> _fileSystem.Execute.IsWindows
 			? ExceptionFactory.ReplaceUnableToRemoveReplaced()
 			: ExceptionFactory.DirectoryNotFound(backup.FullPath);
+
+	private void ThrowIfUnreachable(IStorageLocation location,
+		Func<IOException> exceptionCallback)
+	{
+		ThrowIfParentDoesNotExist(location, _ => exceptionCallback());
+		if (IsBelowFile(location))
+		{
+			throw exceptionCallback();
+		}
+	}
 
 	private void ThrowIfParentDoesNotExist(IStorageLocation location,
 		Func<IStorageLocation, IOException>
