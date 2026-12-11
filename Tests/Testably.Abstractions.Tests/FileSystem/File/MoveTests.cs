@@ -324,7 +324,7 @@ public class MoveTests(FileSystemTestData testData) : FileSystemTestBase(testDat
 
 	[Test]
 	[AutoArguments]
-	public async Task Move_DestinationBelowFile_ShouldThrowDirectoryNotFoundException(
+	public async Task Move_DestinationBelowFile_ShouldThrowAndNotMove(
 		string sourceName, string file, string destinationName)
 	{
 		FileSystem.File.WriteAllText(sourceName, "foo");
@@ -335,8 +335,19 @@ public class MoveTests(FileSystemTestData testData) : FileSystemTestBase(testDat
 			FileSystem.File.Move(sourceName, FileSystem.Path.Combine(file, destinationName));
 		}
 
-		await That(Act).Throws<DirectoryNotFoundException>()
-			.WithHResult(-2147024893);
+		if (Test.RunsOnWindows)
+		{
+			IOException exception = await That(Act).Throws<IOException>();
+			await That(exception.HResult).IsOneOf(-2147024809, -2147024893)
+				.Because("Windows reports ERROR_INVALID_PARAMETER or ERROR_PATH_NOT_FOUND depending on the system");
+		}
+		else
+		{
+			await That(Act).Throws<DirectoryNotFoundException>()
+				.WithHResult(-2147024893);
+		}
+
+
 		await That(FileSystem.File.ReadAllText(sourceName)).IsEqualTo("foo");
 		await That(FileSystem.File.ReadAllText(file)).IsEqualTo("bar");
 	}

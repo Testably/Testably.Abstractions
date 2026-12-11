@@ -438,8 +438,9 @@ public class MoveTests(FileSystemTestData testData) : FileSystemTestBase(testDat
 
 		if (Test.RunsOnWindows)
 		{
-			await That(Act).Throws<DirectoryNotFoundException>()
-				.WithHResult(-2147024893);
+			IOException exception = await That(Act).Throws<IOException>();
+			await That(exception.HResult).IsOneOf(-2147024809, -2147024893)
+				.Because("Windows reports ERROR_INVALID_PARAMETER or ERROR_PATH_NOT_FOUND depending on the system");
 		}
 		else
 		{

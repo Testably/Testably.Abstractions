@@ -208,7 +208,7 @@ internal static class ExceptionFactory
 	internal static IOException MoveSourceMustBeDifferentThanDestination()
 		=> new("Source and destination path must be different.", -2146232800);
 
-	internal static IOException MoveDestinationBelowLinkToFile()
+	internal static IOException MoveDestinationBelowFile()
 		=> new("The parameter is incorrect.", -2147024809);
 
 	internal static IOException NetworkPathNotFound(string path)
