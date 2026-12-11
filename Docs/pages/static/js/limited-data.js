@@ -2,12 +2,6 @@ window.BENCHMARK_DATA = {
   "Complete": {
     "commits": [
       {
-        "sha": "712f009c227a65864bc0e2c8e0b5a6e3614cac08",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
-        "message": "perf: register file handles without a random key and without closures (#1257)"
-      },
-      {
         "sha": "35ebff5ec0063e4a2e795e8efae83aad4162c678",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 07:02:20 2026 \u002B0100",
@@ -300,10 +294,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 15:32:42 2026 \u002B0100",
         "message": "fix: reject creating a directory or file below a regular file (#1312)"
+      },
+      {
+        "sha": "194a50643a722007e2376cf9f9de8a51e2ebdadd",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 17:15:21 2026 \u002B0100",
+        "message": "fix: match the real exceptions of File.Replace when the destination or backup lies below a file (#1313)"
       }
     ],
     "labels": [
-      "712f009c",
       "35ebff5e",
       "70cb8b3f",
       "8d5c18b4",
@@ -352,14 +351,14 @@ window.BENCHMARK_DATA = {
       "1cef27f6",
       "de2b5e04",
       "d788630f",
-      "a15525f4"
+      "a15525f4",
+      "194a5064"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          39223.326334635414,
           54432.25385742188,
           44365.912817382814,
           29079.109436035156,
@@ -408,7 +407,8 @@ window.BENCHMARK_DATA = {
           15989.534311147836,
           19766.81935773577,
           34766.111328125,
-          57336.228776041666
+          57336.228776041666,
+          20575.581909179688
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -420,7 +420,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          80266,
           59474,
           48145,
           48145,
@@ -469,6 +468,7 @@ window.BENCHMARK_DATA = {
           40841,
           40841,
           40873,
+          40873,
           40873
         ],
         "borderColor": "#63A2AC",
@@ -484,7 +484,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          75032.71643066406,
           105456.7861328125,
           110498.37377929688,
           76446.17185756138,
@@ -533,7 +532,8 @@ window.BENCHMARK_DATA = {
           54984.24664713542,
           70736.60634202223,
           103793.59193638393,
-          106458.05224609375
+          106458.05224609375,
+          74309.33272879464
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -545,7 +545,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          170699,
           170700,
           170700,
           170699,
@@ -594,7 +593,8 @@ window.BENCHMARK_DATA = {
           168385,
           168385,
           168387,
-          168387
+          168387,
+          168385
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -609,12 +609,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=10\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "712f009c227a65864bc0e2c8e0b5a6e3614cac08",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
-        "message": "perf: register file handles without a random key and without closures (#1257)"
-      },
       {
         "sha": "35ebff5ec0063e4a2e795e8efae83aad4162c678",
         "author": "Valentin Breu\u00DF",
@@ -908,10 +902,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 15:32:42 2026 \u002B0100",
         "message": "fix: reject creating a directory or file below a regular file (#1312)"
+      },
+      {
+        "sha": "194a50643a722007e2376cf9f9de8a51e2ebdadd",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 17:15:21 2026 \u002B0100",
+        "message": "fix: match the real exceptions of File.Replace when the destination or backup lies below a file (#1313)"
       }
     ],
     "labels": [
-      "712f009c",
       "35ebff5e",
       "70cb8b3f",
       "8d5c18b4",
@@ -960,14 +959,14 @@ window.BENCHMARK_DATA = {
       "1cef27f6",
       "de2b5e04",
       "d788630f",
-      "a15525f4"
+      "a15525f4",
+      "194a5064"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          4620.128873384916,
           6261.4191331129805,
           3715.5713829627402,
           6328.705202542818,
@@ -1016,7 +1015,8 @@ window.BENCHMARK_DATA = {
           5621.101858285757,
           5441.52201944987,
           5872.536660330637,
-          4557.333604079026
+          4557.333604079026,
+          4255.929624430339
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1028,7 +1028,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          5272,
           5272,
           4976,
           4976,
@@ -1077,6 +1076,7 @@ window.BENCHMARK_DATA = {
           4408,
           4408,
           4408,
+          4408,
           4408
         ],
         "borderColor": "#63A2AC",
@@ -1092,7 +1092,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          3723.534658578726,
           6504.266575404576,
           4259.844130295974,
           6912.524069649832,
@@ -1141,7 +1140,8 @@ window.BENCHMARK_DATA = {
           5902.022251674107,
           4146.309952799479,
           6032.589121500651,
-          4062.153730119978
+          4062.153730119978,
+          3615.5472646859976
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1218,12 +1218,6 @@ window.BENCHMARK_DATA = {
   "Enumerate (N=10\u0026Pattern=*.txt)": {
     "commits": [
       {
-        "sha": "712f009c227a65864bc0e2c8e0b5a6e3614cac08",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
-        "message": "perf: register file handles without a random key and without closures (#1257)"
-      },
-      {
         "sha": "35ebff5ec0063e4a2e795e8efae83aad4162c678",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 07:02:20 2026 \u002B0100",
@@ -1516,10 +1510,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 15:32:42 2026 \u002B0100",
         "message": "fix: reject creating a directory or file below a regular file (#1312)"
+      },
+      {
+        "sha": "194a50643a722007e2376cf9f9de8a51e2ebdadd",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 17:15:21 2026 \u002B0100",
+        "message": "fix: match the real exceptions of File.Replace when the destination or backup lies below a file (#1313)"
       }
     ],
     "labels": [
-      "712f009c",
       "35ebff5e",
       "70cb8b3f",
       "8d5c18b4",
@@ -1568,14 +1567,14 @@ window.BENCHMARK_DATA = {
       "1cef27f6",
       "de2b5e04",
       "d788630f",
-      "a15525f4"
+      "a15525f4",
+      "194a5064"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          3733.3077596028647,
           6318.696911621094,
           3678.067927433894,
           5902.424163818359,
@@ -1624,7 +1623,8 @@ window.BENCHMARK_DATA = {
           4975.037668863933,
           4162.699951171875,
           5558.198726109096,
-          4063.171173095703
+          4063.171173095703,
+          3210.7288208007812
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1636,7 +1636,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          4952,
           4952,
           4656,
           4656,
@@ -1685,6 +1684,7 @@ window.BENCHMARK_DATA = {
           3960,
           3960,
           3960,
+          3960,
           3960
         ],
         "borderColor": "#63A2AC",
@@ -1700,7 +1700,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          5802.101728166853,
           10179.656702677408,
           6662.042137732873,
           10297.772453894982,
@@ -1749,7 +1748,8 @@ window.BENCHMARK_DATA = {
           6632.039079938616,
           4585.984632219587,
           6812.375694861779,
-          4503.649038461538
+          4503.649038461538,
+          3981.974797566732
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1792,7 +1792,7 @@ window.BENCHMARK_DATA = {
           4344,
           4344,
           4344,
-          4344,
+          4136,
           4136,
           4136,
           4136,
@@ -1825,12 +1825,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "712f009c227a65864bc0e2c8e0b5a6e3614cac08",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
-        "message": "perf: register file handles without a random key and without closures (#1257)"
-      },
       {
         "sha": "35ebff5ec0063e4a2e795e8efae83aad4162c678",
         "author": "Valentin Breu\u00DF",
@@ -2124,10 +2118,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 15:32:42 2026 \u002B0100",
         "message": "fix: reject creating a directory or file below a regular file (#1312)"
+      },
+      {
+        "sha": "194a50643a722007e2376cf9f9de8a51e2ebdadd",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 17:15:21 2026 \u002B0100",
+        "message": "fix: match the real exceptions of File.Replace when the destination or backup lies below a file (#1313)"
       }
     ],
     "labels": [
-      "712f009c",
       "35ebff5e",
       "70cb8b3f",
       "8d5c18b4",
@@ -2176,14 +2175,14 @@ window.BENCHMARK_DATA = {
       "1cef27f6",
       "de2b5e04",
       "d788630f",
-      "a15525f4"
+      "a15525f4",
+      "194a5064"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          903652.2493990385,
           873246.5987079327,
           879934.4210379465,
           505538.66180889425,
@@ -2232,7 +2231,8 @@ window.BENCHMARK_DATA = {
           668408.616015625,
           853177.7448381697,
           676577.9979166667,
-          852286.949079241
+          852286.949079241,
+          667555.9581380208
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2244,7 +2244,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          315877,
           315877,
           315581,
           315581,
@@ -2293,6 +2292,7 @@ window.BENCHMARK_DATA = {
           269865,
           269865,
           269865,
+          269865,
           269865
         ],
         "borderColor": "#63A2AC",
@@ -2308,7 +2308,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          404676.4755108173,
           400626.43915264425,
           399269.90985576925,
           191162.18763950892,
@@ -2357,7 +2356,8 @@ window.BENCHMARK_DATA = {
           226323.6455078125,
           333672.24053485575,
           227071.54356971153,
-          323429.63470052084
+          323429.63470052084,
+          226216.53390066963
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2369,7 +2369,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          72114,
           72114,
           72114,
           72145,
@@ -2418,7 +2417,8 @@ window.BENCHMARK_DATA = {
           72114,
           72114,
           72113,
-          72114
+          72114,
+          72107
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2433,12 +2433,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*.txt)": {
     "commits": [
-      {
-        "sha": "712f009c227a65864bc0e2c8e0b5a6e3614cac08",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
-        "message": "perf: register file handles without a random key and without closures (#1257)"
-      },
       {
         "sha": "35ebff5ec0063e4a2e795e8efae83aad4162c678",
         "author": "Valentin Breu\u00DF",
@@ -2732,10 +2726,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 15:32:42 2026 \u002B0100",
         "message": "fix: reject creating a directory or file below a regular file (#1312)"
+      },
+      {
+        "sha": "194a50643a722007e2376cf9f9de8a51e2ebdadd",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 17:15:21 2026 \u002B0100",
+        "message": "fix: match the real exceptions of File.Replace when the destination or backup lies below a file (#1313)"
       }
     ],
     "labels": [
-      "712f009c",
       "35ebff5e",
       "70cb8b3f",
       "8d5c18b4",
@@ -2784,14 +2783,14 @@ window.BENCHMARK_DATA = {
       "1cef27f6",
       "de2b5e04",
       "d788630f",
-      "a15525f4"
+      "a15525f4",
+      "194a5064"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          915637.7671274039,
           891006.0291666667,
           898288.3713942308,
           509394.8982979911,
@@ -2840,7 +2839,8 @@ window.BENCHMARK_DATA = {
           651199.1063058035,
           808057.369140625,
           638564.6586538461,
-          815120.5323893229
+          815120.5323893229,
+          649460.5186197917
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2852,7 +2852,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          280287,
           280287,
           279991,
           279981,
@@ -2901,6 +2900,7 @@ window.BENCHMARK_DATA = {
           218307,
           218306,
           218307,
+          218307,
           218307
         ],
         "borderColor": "#63A2AC",
@@ -2916,7 +2916,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          756968.15859375,
           757461.1646205357,
           732352.3901041667,
           364025.6571514423,
@@ -2965,7 +2964,8 @@ window.BENCHMARK_DATA = {
           270292.82101004466,
           403754.2020089286,
           271121.33161272324,
-          393802.6665414664
+          393802.6665414664,
+          274161.54743303574
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2977,7 +2977,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          68474,
           68474,
           68474,
           68496,
@@ -3026,6 +3025,7 @@ window.BENCHMARK_DATA = {
           68265,
           68266,
           68265,
+          68266,
           68266
         ],
         "borderColor": "#A052B0",
@@ -3041,12 +3041,6 @@ window.BENCHMARK_DATA = {
   },
   "CreateMock": {
     "commits": [
-      {
-        "sha": "712f009c227a65864bc0e2c8e0b5a6e3614cac08",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
-        "message": "perf: register file handles without a random key and without closures (#1257)"
-      },
       {
         "sha": "35ebff5ec0063e4a2e795e8efae83aad4162c678",
         "author": "Valentin Breu\u00DF",
@@ -3340,10 +3334,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 15:32:42 2026 \u002B0100",
         "message": "fix: reject creating a directory or file below a regular file (#1312)"
+      },
+      {
+        "sha": "194a50643a722007e2376cf9f9de8a51e2ebdadd",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 17:15:21 2026 \u002B0100",
+        "message": "fix: match the real exceptions of File.Replace when the destination or backup lies below a file (#1313)"
       }
     ],
     "labels": [
-      "712f009c",
       "35ebff5e",
       "70cb8b3f",
       "8d5c18b4",
@@ -3392,14 +3391,14 @@ window.BENCHMARK_DATA = {
       "1cef27f6",
       "de2b5e04",
       "d788630f",
-      "a15525f4"
+      "a15525f4",
+      "194a5064"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          3700.397867475237,
           5189.448301587786,
           4876.151696886335,
           3171.143601826259,
@@ -3448,7 +3447,8 @@ window.BENCHMARK_DATA = {
           1309.6734296162924,
           1275.1335739135743,
           1065.9334608224722,
-          1026.5180165217473
+          1026.5180165217473,
+          1498.701296488444
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3461,7 +3461,6 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           7312,
-          7312,
           6800,
           6800,
           6144,
@@ -3473,6 +3472,7 @@ window.BENCHMARK_DATA = {
           6088,
           6088,
           6088,
+          5336,
           5336,
           5336,
           5336,
@@ -3524,7 +3524,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          3581.409721883138,
           4697.295085362026,
           4690.8671226501465,
           5032.942026265462,
@@ -3573,7 +3572,8 @@ window.BENCHMARK_DATA = {
           5049.283202616373,
           5125.519362313406,
           3652.047725423177,
-          3623.200796000163
+          3623.200796000163,
+          3734.03133392334
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3616,7 +3616,7 @@ window.BENCHMARK_DATA = {
           8344,
           8344,
           8344,
-          8344,
+          8280,
           8280,
           8280,
           8280,
@@ -3649,12 +3649,6 @@ window.BENCHMARK_DATA = {
   },
   "Chunks": {
     "commits": [
-      {
-        "sha": "712f009c227a65864bc0e2c8e0b5a6e3614cac08",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
-        "message": "perf: register file handles without a random key and without closures (#1257)"
-      },
       {
         "sha": "35ebff5ec0063e4a2e795e8efae83aad4162c678",
         "author": "Valentin Breu\u00DF",
@@ -3948,10 +3942,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 15:32:42 2026 \u002B0100",
         "message": "fix: reject creating a directory or file below a regular file (#1312)"
+      },
+      {
+        "sha": "194a50643a722007e2376cf9f9de8a51e2ebdadd",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 17:15:21 2026 \u002B0100",
+        "message": "fix: match the real exceptions of File.Replace when the destination or backup lies below a file (#1313)"
       }
     ],
     "labels": [
-      "712f009c",
       "35ebff5e",
       "70cb8b3f",
       "8d5c18b4",
@@ -4000,14 +3999,14 @@ window.BENCHMARK_DATA = {
       "1cef27f6",
       "de2b5e04",
       "d788630f",
-      "a15525f4"
+      "a15525f4",
+      "194a5064"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          52304.856608072914,
           36800.685546875,
           35721.57610212053,
           50904.27627328726,
@@ -4056,7 +4055,8 @@ window.BENCHMARK_DATA = {
           29431.599576822915,
           40109.6102469308,
           39139.827962239586,
-          40742.930013020836
+          40742.930013020836,
+          24917.368570963543
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4068,7 +4068,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          207102,
           207100,
           206510,
           206508,
@@ -4117,6 +4116,7 @@ window.BENCHMARK_DATA = {
           206347,
           206347,
           206363,
+          206363,
           206363
         ],
         "borderColor": "#63A2AC",
@@ -4132,7 +4132,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          111823.19934895834,
           109023.28606305804,
           71307.83897181919,
           95130.29674479166,
@@ -4181,7 +4180,8 @@ window.BENCHMARK_DATA = {
           47583.501627604164,
           74295.07836914062,
           71402.94876534598,
-          72512.42457682292
+          72512.42457682292,
+          45131.61680385045
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4197,7 +4197,6 @@ window.BENCHMARK_DATA = {
           334515,
           334515,
           334515,
-          334515,
           334513,
           334515,
           334515,
@@ -4242,6 +4241,7 @@ window.BENCHMARK_DATA = {
           332915,
           332915,
           332915,
+          332913,
           332913
         ],
         "borderColor": "#A052B0",
@@ -4257,12 +4257,6 @@ window.BENCHMARK_DATA = {
   },
   "Inspect": {
     "commits": [
-      {
-        "sha": "712f009c227a65864bc0e2c8e0b5a6e3614cac08",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
-        "message": "perf: register file handles without a random key and without closures (#1257)"
-      },
       {
         "sha": "35ebff5ec0063e4a2e795e8efae83aad4162c678",
         "author": "Valentin Breu\u00DF",
@@ -4556,10 +4550,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 15:32:42 2026 \u002B0100",
         "message": "fix: reject creating a directory or file below a regular file (#1312)"
+      },
+      {
+        "sha": "194a50643a722007e2376cf9f9de8a51e2ebdadd",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 17:15:21 2026 \u002B0100",
+        "message": "fix: match the real exceptions of File.Replace when the destination or backup lies below a file (#1313)"
       }
     ],
     "labels": [
-      "712f009c",
       "35ebff5e",
       "70cb8b3f",
       "8d5c18b4",
@@ -4608,14 +4607,14 @@ window.BENCHMARK_DATA = {
       "1cef27f6",
       "de2b5e04",
       "d788630f",
-      "a15525f4"
+      "a15525f4",
+      "194a5064"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          2425.479183959961,
           3679.6792327880858,
           3396.2389842442103,
           2059.662282307943,
@@ -4664,7 +4663,8 @@ window.BENCHMARK_DATA = {
           1039.8941802978516,
           2025.3513676961263,
           1039.5716311136882,
-          1122.709480872521
+          1122.709480872521,
+          1311.9906899588448
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4683,11 +4683,11 @@ window.BENCHMARK_DATA = {
           1800,
           1800,
           1800,
-          1800,
           1720,
           1720,
           1648,
           1648,
+          1552,
           1552,
           1552,
           1552,
@@ -4740,7 +4740,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          1307.732236735026,
           1885.4306041172572,
           1800.3996058872767,
           1437.0707041422527,
@@ -4789,7 +4788,8 @@ window.BENCHMARK_DATA = {
           1513.5820934589092,
           1913.2555095966045,
           1051.9726821899415,
-          1696.8981689453126
+          1696.8981689453126,
+          1372.3328211857722
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4866,12 +4866,6 @@ window.BENCHMARK_DATA = {
   "RoundTrip (Size=1024)": {
     "commits": [
       {
-        "sha": "712f009c227a65864bc0e2c8e0b5a6e3614cac08",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
-        "message": "perf: register file handles without a random key and without closures (#1257)"
-      },
-      {
         "sha": "35ebff5ec0063e4a2e795e8efae83aad4162c678",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 07:02:20 2026 \u002B0100",
@@ -5164,10 +5158,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 15:32:42 2026 \u002B0100",
         "message": "fix: reject creating a directory or file below a regular file (#1312)"
+      },
+      {
+        "sha": "194a50643a722007e2376cf9f9de8a51e2ebdadd",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 17:15:21 2026 \u002B0100",
+        "message": "fix: match the real exceptions of File.Replace when the destination or backup lies below a file (#1313)"
       }
     ],
     "labels": [
-      "712f009c",
       "35ebff5e",
       "70cb8b3f",
       "8d5c18b4",
@@ -5216,14 +5215,14 @@ window.BENCHMARK_DATA = {
       "1cef27f6",
       "de2b5e04",
       "d788630f",
-      "a15525f4"
+      "a15525f4",
+      "194a5064"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          9593.791878255208,
           8120.008024088542,
           8692.974772135416,
           7635.512141927084,
@@ -5272,7 +5271,8 @@ window.BENCHMARK_DATA = {
           10365.773356119791,
           8214.62529296875,
           9004.7873046875,
-          11918.086995442709
+          11918.086995442709,
+          8161.876936848958
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5284,7 +5284,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          12001,
           6465,
           5873,
           5873,
@@ -5333,6 +5332,7 @@ window.BENCHMARK_DATA = {
           4361,
           4649,
           4649,
+          4361,
           4361
         ],
         "borderColor": "#63A2AC",
@@ -5348,7 +5348,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          8599.216552734375,
           8854.608154296875,
           9169.908186848957,
           11518.332779947918,
@@ -5397,7 +5396,8 @@ window.BENCHMARK_DATA = {
           12055.922770182291,
           6769.733203125,
           7359.212109375,
-          9986.502598353794
+          9986.502598353794,
+          7928.607808430989
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5409,7 +5409,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          16936,
           16937,
           16937,
           16937,
@@ -5458,7 +5457,8 @@ window.BENCHMARK_DATA = {
           16937,
           17465,
           16937,
-          16936
+          16936,
+          16937
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5473,12 +5473,6 @@ window.BENCHMARK_DATA = {
   },
   "RoundTrip (Size=65536)": {
     "commits": [
-      {
-        "sha": "712f009c227a65864bc0e2c8e0b5a6e3614cac08",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
-        "message": "perf: register file handles without a random key and without closures (#1257)"
-      },
       {
         "sha": "35ebff5ec0063e4a2e795e8efae83aad4162c678",
         "author": "Valentin Breu\u00DF",
@@ -5772,10 +5766,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 15:32:42 2026 \u002B0100",
         "message": "fix: reject creating a directory or file below a regular file (#1312)"
+      },
+      {
+        "sha": "194a50643a722007e2376cf9f9de8a51e2ebdadd",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 17:15:21 2026 \u002B0100",
+        "message": "fix: match the real exceptions of File.Replace when the destination or backup lies below a file (#1313)"
       }
     ],
     "labels": [
-      "712f009c",
       "35ebff5e",
       "70cb8b3f",
       "8d5c18b4",
@@ -5824,14 +5823,14 @@ window.BENCHMARK_DATA = {
       "1cef27f6",
       "de2b5e04",
       "d788630f",
-      "a15525f4"
+      "a15525f4",
+      "194a5064"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          107444.09563337054,
           106581.78267996652,
           98897.78004807692,
           125755.60393880209,
@@ -5880,7 +5879,8 @@ window.BENCHMARK_DATA = {
           118763.66492513022,
           92639.89025878906,
           94774.414289202,
-          113121.27568359375
+          113121.27568359375,
+          78089.22045898438
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5892,7 +5892,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          413254,
           264590,
           263998,
           263999,
@@ -5941,7 +5940,8 @@ window.BENCHMARK_DATA = {
           198029,
           198029,
           198029,
-          198029
+          198029,
+          198028
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5956,7 +5956,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          39566.421638997395,
           67079.22284807477,
           57130.38336588542,
           73695.96166992188,
@@ -6005,7 +6004,8 @@ window.BENCHMARK_DATA = {
           84317.14664713542,
           63463.81048177083,
           79496.77995954241,
-          75468.69152018228
+          75468.69152018228,
+          44072.41466471354
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6021,7 +6021,6 @@ window.BENCHMARK_DATA = {
           418292,
           418292,
           418292,
-          418292,
           418291,
           418291,
           418291,
@@ -6059,6 +6058,7 @@ window.BENCHMARK_DATA = {
           418292,
           418291,
           418291,
+          418292,
           418292,
           418292,
           418292,
@@ -6081,12 +6081,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=10)": {
     "commits": [
-      {
-        "sha": "712f009c227a65864bc0e2c8e0b5a6e3614cac08",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
-        "message": "perf: register file handles without a random key and without closures (#1257)"
-      },
       {
         "sha": "35ebff5ec0063e4a2e795e8efae83aad4162c678",
         "author": "Valentin Breu\u00DF",
@@ -6380,10 +6374,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 15:32:42 2026 \u002B0100",
         "message": "fix: reject creating a directory or file below a regular file (#1312)"
+      },
+      {
+        "sha": "194a50643a722007e2376cf9f9de8a51e2ebdadd",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 17:15:21 2026 \u002B0100",
+        "message": "fix: match the real exceptions of File.Replace when the destination or backup lies below a file (#1313)"
       }
     ],
     "labels": [
-      "712f009c",
       "35ebff5e",
       "70cb8b3f",
       "8d5c18b4",
@@ -6432,14 +6431,14 @@ window.BENCHMARK_DATA = {
       "1cef27f6",
       "de2b5e04",
       "d788630f",
-      "a15525f4"
+      "a15525f4",
+      "194a5064"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          49662.60712541853,
           24455.56306893485,
           34317.15242513021,
           34671.40150334285,
@@ -6488,7 +6487,8 @@ window.BENCHMARK_DATA = {
           23148.669173177084,
           41076.17473958333,
           20974.886657714844,
-          27886.185056413924
+          27886.185056413924,
+          22669.393253871374
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6500,7 +6500,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          52881,
           52881,
           52369,
           52369,
@@ -6549,6 +6548,7 @@ window.BENCHMARK_DATA = {
           43440,
           43440,
           43440,
+          43440,
           43440
         ],
         "borderColor": "#63A2AC",
@@ -6564,7 +6564,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          31826.098310198104,
           17561.10549316406,
           22009.90234273275,
           21973.543763224283,
@@ -6613,7 +6612,8 @@ window.BENCHMARK_DATA = {
           21968.017959594727,
           33417.360404459636,
           26007.270152500696,
-          34927.11771937779
+          34927.11771937779,
+          21771.240546090263
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6625,7 +6625,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          49760,
           49760,
           49760,
           49760,
@@ -6674,6 +6673,7 @@ window.BENCHMARK_DATA = {
           49696,
           49696,
           49696,
+          49696,
           49696
         ],
         "borderColor": "#A052B0",
@@ -6689,12 +6689,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=100)": {
     "commits": [
-      {
-        "sha": "712f009c227a65864bc0e2c8e0b5a6e3614cac08",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
-        "message": "perf: register file handles without a random key and without closures (#1257)"
-      },
       {
         "sha": "35ebff5ec0063e4a2e795e8efae83aad4162c678",
         "author": "Valentin Breu\u00DF",
@@ -6988,10 +6982,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 15:32:42 2026 \u002B0100",
         "message": "fix: reject creating a directory or file below a regular file (#1312)"
+      },
+      {
+        "sha": "194a50643a722007e2376cf9f9de8a51e2ebdadd",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 17:15:21 2026 \u002B0100",
+        "message": "fix: match the real exceptions of File.Replace when the destination or backup lies below a file (#1313)"
       }
     ],
     "labels": [
-      "712f009c",
       "35ebff5e",
       "70cb8b3f",
       "8d5c18b4",
@@ -7040,14 +7039,14 @@ window.BENCHMARK_DATA = {
       "1cef27f6",
       "de2b5e04",
       "d788630f",
-      "a15525f4"
+      "a15525f4",
+      "194a5064"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          394537.67561848956,
           215335.28701171876,
           280603.2873372396,
           286750.1679338728,
@@ -7096,7 +7095,8 @@ window.BENCHMARK_DATA = {
           192492.14840494792,
           219679.31604003906,
           162337.96665039062,
-          228998.22685895648
+          228998.22685895648,
+          184272.980859375
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7108,7 +7108,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          415950,
           416190,
           416686,
           417406,
@@ -7157,7 +7156,8 @@ window.BENCHMARK_DATA = {
           350753,
           350369,
           341993,
-          351041
+          351041,
+          341897
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7172,7 +7172,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          252447.49169921875,
           127410.20148577009,
           170436.0555013021,
           175631.88497488838,
@@ -7221,7 +7220,8 @@ window.BENCHMARK_DATA = {
           167516.8168247768,
           273356.22324916295,
           219371.6990559896,
-          283227.7890950521
+          283227.7890950521,
+          171725.99129231772
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7233,7 +7233,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          402210,
           402209,
           402209,
           402209,
@@ -7282,7 +7281,8 @@ window.BENCHMARK_DATA = {
           402145,
           402146,
           402145,
-          402146
+          402146,
+          402145
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7297,12 +7297,6 @@ window.BENCHMARK_DATA = {
   },
   "MoveTree": {
     "commits": [
-      {
-        "sha": "712f009c227a65864bc0e2c8e0b5a6e3614cac08",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
-        "message": "perf: register file handles without a random key and without closures (#1257)"
-      },
       {
         "sha": "35ebff5ec0063e4a2e795e8efae83aad4162c678",
         "author": "Valentin Breu\u00DF",
@@ -7596,10 +7590,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 15:32:42 2026 \u002B0100",
         "message": "fix: reject creating a directory or file below a regular file (#1312)"
+      },
+      {
+        "sha": "194a50643a722007e2376cf9f9de8a51e2ebdadd",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 17:15:21 2026 \u002B0100",
+        "message": "fix: match the real exceptions of File.Replace when the destination or backup lies below a file (#1313)"
       }
     ],
     "labels": [
-      "712f009c",
       "35ebff5e",
       "70cb8b3f",
       "8d5c18b4",
@@ -7648,14 +7647,14 @@ window.BENCHMARK_DATA = {
       "1cef27f6",
       "de2b5e04",
       "d788630f",
-      "a15525f4"
+      "a15525f4",
+      "194a5064"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          350680.27734375,
           278568.939453125,
           196323.57513020834,
           253193.5171875,
@@ -7704,7 +7703,8 @@ window.BENCHMARK_DATA = {
           150134.60268930288,
           173453.25851004463,
           103030.01981026786,
-          201783.8207310268
+          201783.8207310268,
+          121665.310546875
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7716,7 +7716,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          235813,
           235796,
           170102,
           170102,
@@ -7765,7 +7764,8 @@ window.BENCHMARK_DATA = {
           125609,
           125609,
           125609,
-          125609
+          125609,
+          125628
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7780,7 +7780,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          58304.14166666667,
           44288.996256510414,
           45684.842447916664,
           46832.411946614586,
@@ -7829,7 +7828,8 @@ window.BENCHMARK_DATA = {
           47319.26134314904,
           57472.665564903844,
           47984.40872395833,
-          66185.57707331731
+          66185.57707331731,
+          46371.821875
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7841,7 +7841,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          109177,
           109177,
           109176,
           109177,
@@ -7890,7 +7889,8 @@ window.BENCHMARK_DATA = {
           109177,
           109177,
           109175,
-          109177
+          109177,
+          109176
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
