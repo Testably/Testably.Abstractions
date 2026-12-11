@@ -305,6 +305,11 @@ internal sealed class FileInfoMock
 			{
 				throw ExceptionFactory.CannotCreateFileWhenAlreadyExists(-2147024713);
 			}
+
+			if (Location.Drive != destination.Drive)
+			{
+				throw ExceptionFactory.NotSameDevice();
+			}
 		}
 
 		Location = _fileSystem.Storage.Move(Location, destination, recursive: isDirectory)
