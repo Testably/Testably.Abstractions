@@ -202,10 +202,12 @@ public sealed partial class StatisticsTests
 		bool isAcquired = sut.Registration.TryGetLock(out IDisposable release);
 		try
 		{
+			#pragma warning disable CA1835 // The test covers the array overloads.
 			await fileStream.WriteAsync(buffer, 0, buffer.Length, token);
 			fileStream.EndWrite(fileStream.BeginWrite(buffer, 0, buffer.Length, null, null));
 			fileStream.Position = 0;
 			_ = await fileStream.ReadAsync(buffer, 0, buffer.Length, token);
+			#pragma warning restore CA1835
 			_ = fileStream.EndRead(fileStream.BeginRead(buffer, 0, buffer.Length, null, null));
 #if FEATURE_SPAN
 			_ = fileStream.Read(buffer.AsSpan());
