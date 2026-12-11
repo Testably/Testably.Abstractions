@@ -29,6 +29,24 @@ public class ChangeHandlerTests
 	}
 
 	[Test]
+	public async Task MoveDirectory_WithOnlyAnInterceptCallback_ShouldMoveAllDescendants()
+	{
+		FileSystem.Initialize()
+			.WithSubdirectory("src").Initialized(s => s
+				.WithSubdirectory("a").Initialized(a => a.WithFile("a.txt"))
+				.WithSubdirectory("b").Initialized(b => b.WithFile("b.txt")));
+		List<string> intercepted = [];
+		FileSystem.Intercept.Event(c => intercepted.Add(c.Path));
+
+		FileSystem.Directory.Move("src", "dst");
+
+		await That(FileSystem.Directory.GetFiles("dst", "*", SearchOption.AllDirectories))
+			.HasCount(2);
+		await That(FileSystem.Directory.Exists("src")).IsFalse();
+		await That(intercepted).IsNotEmpty();
+	}
+
+	[Test]
 	[AutoArguments]
 	public async Task CreateDirectory_CustomException_ShouldOnlyTriggerChangeOccurring(
 		string path, Exception exceptionToThrow)
@@ -391,6 +409,26 @@ public class ChangeHandlerTests
 			onEvent.Wait(timeout: 100);
 
 		await That(Act).Throws<TimeoutException>();
+	}
+
+	[Test]
+	public async Task Watcher_WhenOnlyTheOldNameMatchesTheFilter_ShouldTrigger()
+	{
+		FileSystem.InitializeIn(".");
+		FileSystem.File.WriteAllText("foo.txt", "some-text");
+		using IFileSystemWatcher watcher = FileSystem.FileSystemWatcher.New(".", "*.txt");
+		watcher.EnableRaisingEvents = true;
+
+		using IAwaitableCallback<WatcherChangeDescription> onEvent =
+			FileSystem.Watcher.OnTriggered();
+		FileSystem.File.Move("foo.txt", "foo.bak");
+
+		void Act() =>
+			// ReSharper disable once AccessToDisposedClosure
+			onEvent.Wait(timeout: 30000);
+
+		await That(Act).DoesNotThrow()
+			.Because("the watcher reports the rename, as the old name matches its filter");
 	}
 
 	[Test]

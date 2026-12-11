@@ -6,6 +6,12 @@ namespace Testably.Abstractions.Tests.FileSystem.FileVersionInfoFactory;
 public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 {
 	[Test]
+	public async Task FileSystem_ShouldBeSet()
+	{
+		await That(FileSystem.FileVersionInfo.FileSystem).IsSameAs(FileSystem);
+	}
+
+	[Test]
 	[AutoArguments]
 	public async Task GetVersionInfo_ArbitraryFile_ShouldHaveFileNameSet(string fileName)
 	{

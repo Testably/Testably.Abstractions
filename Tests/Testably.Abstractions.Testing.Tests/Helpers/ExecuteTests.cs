@@ -5,6 +5,14 @@ namespace Testably.Abstractions.Testing.Tests.Helpers;
 public sealed partial class ExecuteTests
 {
 	[Test]
+	public async Task NativePath_FileSystem_ShouldBeMockFileSystem()
+	{
+		MockFileSystem sut = new();
+
+		await That(sut.Execute.Path.FileSystem).IsSameAs(sut);
+	}
+
+	[Test]
 	public async Task Constructor_ForLinux_ShouldInitializeAccordingly()
 	{
 		#pragma warning disable CS0618

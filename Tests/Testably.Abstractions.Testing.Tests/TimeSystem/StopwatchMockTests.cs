@@ -21,4 +21,14 @@ public class StopwatchMockTests
 		long actualStopwatchTicks = elapsedTicks * TimeSpan.TicksPerSecond / timeSystem.Stopwatch.Frequency;
 		await That(actualStopwatchTicks).IsEqualTo(delayTicks);
 	}
+
+	[Test]
+	public async Task TimeSystem_ShouldReturnMockTimeSystem()
+	{
+		MockTimeSystem timeSystem = new();
+
+		IStopwatch stopwatch = timeSystem.Stopwatch.New();
+
+		await That(stopwatch.TimeSystem).IsSameAs(timeSystem);
+	}
 }

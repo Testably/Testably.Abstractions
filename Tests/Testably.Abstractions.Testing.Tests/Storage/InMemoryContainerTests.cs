@@ -228,6 +228,29 @@ public class InMemoryContainerTests
 
 	[Test]
 	[AutoArguments]
+	public async Task RequestAccess_DisposedTwice_ShouldKeepOtherHandles(string path)
+	{
+		MockFileSystem fileSystem = new();
+		fileSystem.Initialize()
+			.WithFile(path);
+		IStorageContainer sut = fileSystem.Storage.GetContainer(fileSystem.Storage.GetLocation(path))!;
+		IStorageAccessHandle first = sut.RequestAccess(FileAccess.Read, FileShare.ReadWrite);
+		using IStorageAccessHandle second = sut.RequestAccess(FileAccess.Read, FileShare.ReadWrite);
+
+		first.Dispose();
+		first.Dispose();
+
+		void Act()
+		{
+			sut.RequestAccess(FileAccess.ReadWrite, FileShare.None).Dispose();
+		}
+
+		await That(Act).Throws<IOException>()
+			.Because("disposing a handle twice must not release the access of another handle");
+	}
+
+	[Test]
+	[AutoArguments]
 	public async Task RequestAccess_WithoutDrive_ShouldThrowDirectoryNotFoundException(
 		string path)
 	{

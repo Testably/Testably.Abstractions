@@ -77,6 +77,42 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 	}
 
 	[Test]
+	public async Task ReadArray_WhenNoItemFits_ShouldReturnZero()
+	{
+		using IMemoryMappedFile mappedFile = FileSystem.CreateMappedFile();
+		using IMemoryMappedViewAccessor accessor = mappedFile.CreateViewAccessor(0, 100);
+		int[] target = new int[1];
+
+		int read = accessor.ReadArray(98, target, 0, target.Length);
+
+		await That(read).IsEqualTo(0)
+			.Because("only 2 bytes remain from position 98, so no four-byte integer fits.");
+	}
+
+	[Test]
+	public async Task WriteArray_WithZeroCount_ShouldNotChangeTheView()
+	{
+		using IMemoryMappedFile mappedFile = FileSystem.CreateMappedFile();
+		using IMemoryMappedViewAccessor accessor = mappedFile.CreateViewAccessor(0, 100);
+
+		accessor.WriteArray(0, new[] { 42, }, 0, 0);
+
+		await That(accessor.ReadInt32(0)).IsEqualTo(0);
+	}
+
+	[Test]
+	public async Task Dispose_CalledTwice_ShouldNotThrow()
+	{
+		using IMemoryMappedFile mappedFile = FileSystem.CreateMappedFile();
+		IMemoryMappedViewAccessor accessor = mappedFile.CreateViewAccessor(0, 100);
+		accessor.Dispose();
+
+		void Act() => accessor.Dispose();
+
+		await That(Act).DoesNotThrow();
+	}
+
+	[Test]
 	public async Task WriteArray_AtCapacity_WithZeroCount_ShouldThrowArgumentOutOfRangeException()
 	{
 		using IMemoryMappedFile mappedFile = FileSystem.CreateMappedFile();
@@ -212,6 +248,17 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 
 		await That(Act).Throws<ArgumentNullException>()
 			.WithParamName("array");
+	}
+
+	[Test]
+	public async Task ReadArray_WithCountLargerThanArray_ShouldThrowArgumentException()
+	{
+		using IMemoryMappedFile mappedFile = FileSystem.CreateMappedFile();
+		using IMemoryMappedViewAccessor accessor = mappedFile.CreateViewAccessor();
+
+		void Act() => accessor.ReadArray(0, new int[4], 2, 3);
+
+		await That(Act).Throws<ArgumentException>();
 	}
 
 	[Test]

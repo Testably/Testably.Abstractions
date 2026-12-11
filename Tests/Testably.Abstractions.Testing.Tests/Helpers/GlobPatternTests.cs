@@ -90,6 +90,9 @@ public sealed class GlobPatternTests
 	[Arguments("[*]", "a", false)]
 	[Arguments("[?]", "?", true)]
 	[Arguments("[?]", "a", false)]
+	[Arguments("[]", "[]", true)]
+	[Arguments("a[", "a[", true)]
+	[Arguments("[!", "[!", true)]
 	public async Task IsMatch_CharacterClasses_ShouldMatchSingleCharacter(
 		string pattern, string text, bool expected)
 	{
@@ -103,6 +106,7 @@ public sealed class GlobPatternTests
 	[Arguments("f*O", "FoO", true)]
 	[Arguments("[A-C]x", "bX", true)]
 	[Arguments("[abc]", "B", true)]
+	[Arguments("[a-c]x", "Bx", true)]
 	[Arguments("[!A-C]x", "bx", false)]
 	public async Task IsMatch_IgnoreCase_ShouldMatchCaseInsensitive(
 		string pattern, string text, bool expected)

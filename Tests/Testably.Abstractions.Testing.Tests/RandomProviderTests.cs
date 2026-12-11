@@ -647,4 +647,63 @@ public partial class RandomProviderTests
 
 		await That(result).IsEqualTo(expectedBytes).InAnyOrder();
 	}
+
+	[Test]
+	[AutoArguments]
+	public async Task Next_WithMinAndMaxValue_WithoutGenerator_ShouldUseRealRandomValuesFromSeed(
+		int seed)
+	{
+		Random random = new(seed);
+		int expected = random.Next(10, 1000);
+		IRandomProvider sut = RandomProvider.Generate(seed);
+
+		int result = sut.GetRandom().Next(10, 1000);
+
+		await That(result).IsEqualTo(expected);
+	}
+
+#if FEATURE_RANDOM_ADVANCED
+	[Test]
+	[AutoArguments]
+	public async Task NextInt64_WithoutGenerator_ShouldUseRealRandomValuesFromSeed(int seed)
+	{
+		Random random = new(seed);
+		long expectedWithMaxValue = random.NextInt64(1000);
+		long expectedWithMinAndMaxValue = random.NextInt64(10, 1000);
+		IRandomProvider sut = RandomProvider.Generate(seed);
+		IRandom randomMock = sut.GetRandom();
+
+		long resultWithMaxValue = randomMock.NextInt64(1000);
+		long resultWithMinAndMaxValue = randomMock.NextInt64(10, 1000);
+
+		await That(resultWithMaxValue).IsEqualTo(expectedWithMaxValue);
+		await That(resultWithMinAndMaxValue).IsEqualTo(expectedWithMinAndMaxValue);
+	}
+#endif
+
+#if FEATURE_RANDOM_GENERIC
+	[Test]
+	[AutoArguments]
+	public async Task NextBinaryFloatAndNextInteger_WithoutGenerator_ShouldUseRealRandomValuesFromSeed(
+		int seed)
+	{
+		Random random = new(seed);
+		double expectedDouble = random.NextBinaryFloat<double>();
+		long expectedLong = random.NextInteger<long>();
+		long expectedLongWithMaxValue = random.NextInteger(1000L);
+		long expectedLongWithMinAndMaxValue = random.NextInteger(10L, 1000L);
+		IRandomProvider sut = RandomProvider.Generate(seed);
+		IRandom randomMock = sut.GetRandom();
+
+		double resultDouble = randomMock.NextBinaryFloat<double>();
+		long resultLong = randomMock.NextInteger<long>();
+		long resultLongWithMaxValue = randomMock.NextInteger(1000L);
+		long resultLongWithMinAndMaxValue = randomMock.NextInteger(10L, 1000L);
+
+		await That(resultDouble).IsEqualTo(expectedDouble);
+		await That(resultLong).IsEqualTo(expectedLong);
+		await That(resultLongWithMaxValue).IsEqualTo(expectedLongWithMaxValue);
+		await That(resultLongWithMinAndMaxValue).IsEqualTo(expectedLongWithMinAndMaxValue);
+	}
+#endif
 }

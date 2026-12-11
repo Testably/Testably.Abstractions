@@ -100,6 +100,62 @@ public class ValidationTests(FileSystemTestData testData) : FileSystemTestBase(t
 	}
 
 	[Test]
+	[AutoArguments]
+	public async Task Write_WithNullBuffers_ShouldThrowArgumentNullException(string path)
+	{
+		FileSystem.File.WriteAllBytes(path, [1, 2, 3,]);
+		using SafeFileHandle handle = FileSystem.File.OpenHandle(path,
+			FileMode.Open, FileAccess.Write);
+
+		void Act() => FileSystem.RandomAccess.Write(handle,
+			(IReadOnlyList<ReadOnlyMemory<byte>>)null!, 0);
+
+		await That(Act).ThrowsExactly<ArgumentNullException>().WithParamName("buffers");
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task WriteAsync_WithNullBuffers_ShouldThrowArgumentNullException(string path)
+	{
+		FileSystem.File.WriteAllBytes(path, [1, 2, 3,]);
+		using SafeFileHandle handle = FileSystem.File.OpenHandle(path,
+			FileMode.Open, FileAccess.Write);
+
+		async Task Act() => await FileSystem.RandomAccess.WriteAsync(handle,
+			(IReadOnlyList<ReadOnlyMemory<byte>>)null!, 0, CancellationToken);
+
+		await That(Act).ThrowsExactly<ArgumentNullException>().WithParamName("buffers");
+	}
+
+	[Test]
+	public async Task Read_WithInvalidHandle_ShouldThrowArgumentException()
+	{
+		using SafeFileHandle handle = new(new IntPtr(-1), false);
+
+		void Act() => FileSystem.RandomAccess.Read(handle, new byte[1], 0);
+
+		await That(Act).ThrowsExactly<ArgumentException>().WithParamName("handle");
+	}
+
+	[Test]
+	public async Task GetLength_WithNullHandle_ShouldThrowArgumentNullException()
+	{
+		void Act() => FileSystem.RandomAccess.GetLength(null!);
+
+		await That(Act).ThrowsExactly<ArgumentNullException>().WithParamName("handle");
+	}
+
+	[Test]
+	public async Task GetLength_WithInvalidHandle_ShouldThrowArgumentException()
+	{
+		using SafeFileHandle handle = new(new IntPtr(-1), false);
+
+		void Act() => FileSystem.RandomAccess.GetLength(handle);
+
+		await That(Act).ThrowsExactly<ArgumentException>().WithParamName("handle");
+	}
+
+	[Test]
 	public async Task ReadAsync_WithNullHandle_WhenCancelled_ShouldThrowArgumentNullException()
 	{
 		using CancellationTokenSource cts = new();

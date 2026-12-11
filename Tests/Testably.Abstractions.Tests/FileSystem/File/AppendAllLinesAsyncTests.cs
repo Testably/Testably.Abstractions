@@ -120,6 +120,22 @@ public class AppendAllLinesAsyncTests(FileSystemTestData testData) : FileSystemT
 
 	[Test]
 	[AutoArguments]
+	public async Task AppendAllLinesAsync_NullContent_WithEncoding_ShouldThrowArgumentNullException(
+		string path)
+	{
+		async Task Act()
+		{
+			await FileSystem.File.AppendAllLinesAsync(path, null!, Encoding.UTF8,
+				CancellationToken);
+		}
+
+		await That(Act).Throws<ArgumentNullException>()
+			.WithHResult(-2147467261).And
+			.WithParamName("contents");
+	}
+
+	[Test]
+	[AutoArguments]
 	public async Task AppendAllLinesAsync_NullEncoding_ShouldThrowArgumentNullException(
 		string path)
 	{

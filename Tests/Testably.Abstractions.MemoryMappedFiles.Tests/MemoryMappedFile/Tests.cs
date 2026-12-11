@@ -95,6 +95,22 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 	}
 
 	[Test]
+	public async Task CreateFromFile_WithForeignFileSystemStream_ShouldThrowNotSupportedException()
+	{
+		using FileSystemStream stream = new FileSystemStreamStub(new byte[100]);
+
+		void Act()
+		{
+			using IMemoryMappedFile _ = FileSystem.MemoryMappedFile.CreateFromFile(
+				stream, null, 0, MemoryMappedFileAccess.ReadWrite, HandleInheritability.None,
+				leaveOpen: true);
+		}
+
+		await That(Act).Throws<NotSupportedException>()
+			.Because("a stream that is neither from the real nor from the mock file system cannot be mapped");
+	}
+
+	[Test]
 	public async Task CreateNewAndOpenExisting_OnRealFileSystem_ShouldRoundtrip()
 	{
 		Skip.If(FileSystem is MockFileSystem);
@@ -200,6 +216,9 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 
 		await That(result.FileSystem).IsSameAs(FileSystem);
 	}
+
+	private sealed class FileSystemStreamStub(byte[] content)
+		: FileSystemStream(new MemoryStream(content), "stub", false);
 
 	[StructLayout(LayoutKind.Sequential)]
 	private record struct Point

@@ -132,6 +132,26 @@ public partial class ExtensionTests
 	}
 
 	[Test]
+	public async Task ExtractToFileAsync_ShouldExtractToNewFile()
+	{
+		FileSystem.Initialize()
+			.WithSubdirectory("foo")
+			.WithSubdirectory("bar");
+		FileSystem.File.WriteAllText("foo/foo.txt", "FooFooFoo");
+		FileSystem.ZipFile
+			.CreateFromDirectory("foo", "destination.zip", CompressionLevel.NoCompression,
+				false);
+		using FileSystemStream stream = FileSystem.File.OpenRead("destination.zip");
+		IZipArchive archive = FileSystem.ZipArchive.New(stream, ZipArchiveMode.Read);
+		IZipArchiveEntry entry = archive.Entries.Single();
+
+		await entry.ExtractToFileAsync("bar/bar.txt", CancellationToken);
+
+		await That(FileSystem).HasFile("bar/bar.txt")
+			.WithContent("FooFooFoo");
+	}
+
+	[Test]
 	public async Task ExtractToFileAsync_WithoutOverwrite_ShouldThrowIOException()
 	{
 		FileSystem.Initialize()

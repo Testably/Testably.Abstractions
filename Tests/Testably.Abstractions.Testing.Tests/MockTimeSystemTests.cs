@@ -191,6 +191,17 @@ public class MockTimeSystemTests
 	}
 
 	[Test]
+	public async Task AdvanceBy_Negative_ShouldMoveTheClockBackwards()
+	{
+		DateTime now = TimeTestHelper.GetRandomTime(DateTimeKind.Utc);
+		MockTimeSystem timeSystem = new(TimeProviderFactory.Use(now));
+
+		timeSystem.TimeProvider.AdvanceBy(TimeSpan.FromMinutes(-5));
+
+		await That(timeSystem.DateTime.UtcNow).IsEqualTo(now.AddMinutes(-5));
+	}
+
+	[Test]
 	public async Task Delay_InfiniteTimeSpan_ShouldNotMoveTheClock()
 	{
 		MockTimeSystem timeSystem = new();
@@ -408,6 +419,18 @@ public class MockTimeSystemTests
 
 		await That(timeSystem.TimeProvider).IsSameAs(created)
 			.Because("a custom provider must stay reachable through the mock time system");
+	}
+
+	[Test]
+	public async Task TimeProvider_WithObsoleteTimeProviderConstructor_ShouldUseTheProvider()
+	{
+		Testing.TimeSystem.ITimeProvider timeProvider = new MockTimeSystem().TimeProvider;
+
+		#pragma warning disable CS0618 // The test covers the obsolete constructor.
+		MockTimeSystem timeSystem = new(timeProvider);
+		#pragma warning restore CS0618
+
+		await That(timeSystem.TimeProvider).IsSameAs(timeProvider);
 	}
 
 	[Test]

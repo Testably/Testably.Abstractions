@@ -257,6 +257,23 @@ public class OpenHandleTests(FileSystemTestData testData) : FileSystemTestBase(t
 
 	[Test]
 	[AutoArguments]
+	public async Task OpenHandle_WithPreallocationSizeAndReadAccess_ShouldThrowArgumentException(
+		string path)
+	{
+		FileSystem.File.WriteAllText(path, "x");
+
+		void Act()
+		{
+			using SafeFileHandle handle = FileSystem.File.OpenHandle(path,
+				FileMode.Open, FileAccess.Read, FileShare.None, FileOptions.None, 100);
+		}
+
+		await That(Act).Throws<ArgumentException>().WithParamName("access")
+			.Because("a preallocation size can only be requested for write access, which is validated before the mode");
+	}
+
+	[Test]
+	[AutoArguments]
 	public async Task OpenHandle_OnADirectory_ShouldThrowUnauthorizedAccessException(string path)
 	{
 		Skip.IfNot(Test.RunsOnWindows);

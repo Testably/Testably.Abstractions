@@ -3,6 +3,14 @@ namespace Testably.Abstractions.Testing.Tests.TimeSystem;
 public class DateTimeOffsetMockTests
 {
 	[Test]
+	public async Task TimeSystem_ShouldReturnMockTimeSystem()
+	{
+		MockTimeSystem timeSystem = new();
+
+		await That(timeSystem.DateTimeOffset.TimeSystem).IsSameAs(timeSystem);
+	}
+
+	[Test]
 	public async Task Now_WithLocalKindInput_ShouldInterpretAgainstConfiguredZone_NotHostZone()
 	{
 		DateTime localInput = new(2024, 1, 15, 12, 0, 0, DateTimeKind.Local);

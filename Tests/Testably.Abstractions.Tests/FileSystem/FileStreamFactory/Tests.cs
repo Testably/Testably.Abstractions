@@ -23,6 +23,23 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 
 	[Test]
 	[AutoArguments]
+	public async Task New_AppendModeWithoutAccess_ShouldOnlyAllowWriting(
+		string path)
+	{
+		FileSystem.File.WriteAllText(path, "foo");
+
+		using (FileSystemStream stream = FileSystem.FileStream.New(path, FileMode.Append))
+		{
+			await That(stream.CanRead).IsFalse();
+			await That(stream.CanWrite).IsTrue();
+			stream.WriteByte((byte)'!');
+		}
+
+		await That(FileSystem.File.ReadAllText(path)).IsEqualTo("foo!");
+	}
+
+	[Test]
+	[AutoArguments]
 	public async Task New_ExistingFileWithCreateMode_ShouldIgnoreContent(
 		string path)
 	{

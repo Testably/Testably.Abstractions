@@ -87,6 +87,25 @@ public class EncryptionTests(FileSystemTestData testData) : FileSystemTestBase(t
 	}
 
 	[Test]
+	public async Task CreateFromDirectory_WithPasswordAndCompressionLevel_ShouldApplyBoth()
+	{
+		InitializeSourceDirectory("foo");
+
+		FileSystem.ZipFile.CreateFromDirectory("src", "archive.zip",
+			new ZipFileCreationOptions
+			{
+				CompressionLevel = CompressionLevel.NoCompression,
+				Password = Password.AsMemory(),
+				EncryptionMethod = ZipEncryptionMethod.Aes256,
+			});
+
+		using IZipArchive archive = FileSystem.ZipFile.OpenRead("archive.zip");
+		IZipArchiveEntry fileEntry = archive.Entries.Single(e => string.Equals(e.Name, "file.txt", StringComparison.Ordinal));
+		await That(fileEntry.EncryptionMethod).IsEqualTo(ZipEncryptionMethod.Aes256);
+		await That(ReadContent(fileEntry, Password)).IsEqualTo("foo");
+	}
+
+	[Test]
 	public async Task CreateFromDirectory_WithPassword_ToStream_ShouldEncryptFileEntries()
 	{
 		InitializeSourceDirectory("foo");

@@ -245,6 +245,21 @@ public class FileSystemInitializerExtensionsTests
 	}
 
 	[Test]
+	public async Task
+		InitializeEmbeddedResourcesFromAssembly_WhenResourceStreamIsMissing_ShouldThrowArgumentException()
+	{
+		MockFileSystem fileSystem = new();
+
+		void Act()
+			=> fileSystem.InitializeEmbeddedResourcesFromAssembly("my-path",
+				new AssemblyWithoutResourceStreams());
+
+		await That(Act).ThrowsExactly<ArgumentException>()
+			.WithParamName("embeddedResourcePath").And
+			.WithMessage("Resource 'Stub.missing.txt' not found in assembly 'Stub'*").AsWildcard();
+	}
+
+	[Test]
 	[Arguments("my-directory")]
 	public async Task InitializeFromRealDirectory_MissingDrive_ShouldCreateDrive(
 		string directoryName)
@@ -601,4 +616,15 @@ public class FileSystemInitializerExtensionsTests
 	}
 
 	#endregion
+
+	private sealed class AssemblyWithoutResourceStreams : Assembly
+	{
+		public override string FullName => "Stub";
+
+		public override string[] GetManifestResourceNames() => ["Stub.missing.txt",];
+
+		public override Stream? GetManifestResourceStream(string name) => null;
+
+		public override System.Reflection.AssemblyName GetName() => new("Stub");
+	}
 }
