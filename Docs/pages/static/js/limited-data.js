@@ -2,12 +2,6 @@ window.BENCHMARK_DATA = {
   "Complete": {
     "commits": [
       {
-        "sha": "94bde4e6449d748604f11f2e2640ac109cf2b128",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
-        "message": "perf: create the destination location of a moved entry without resolving it again (#1256)"
-      },
-      {
         "sha": "3d33235c7d2d73829e39620f10255c766f3890c4",
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 23:40:39 2026 \u002B0100",
@@ -300,10 +294,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 10:01:25 2026 \u002B0100",
         "message": "fix: reject a directory as source of File.Move and FileInfo.MoveTo (#1307)"
+      },
+      {
+        "sha": "de2b5e045fb16c99f9ccd9d74757fcb0dfa939f6",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 10:09:29 2026 \u002B0100",
+        "message": "fix: match the real behaviour of executable memory-mapped files (#1308)"
       }
     ],
     "labels": [
-      "94bde4e6",
       "3d33235c",
       "47bc74cd",
       "712f009c",
@@ -352,14 +351,14 @@ window.BENCHMARK_DATA = {
       "c938e662",
       "2af6e788",
       "fc44d27b",
-      "1cef27f6"
+      "1cef27f6",
+      "de2b5e04"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          98897.51134314903,
           47850.30677083333,
           75419.04176432292,
           39223.326334635414,
@@ -408,7 +407,8 @@ window.BENCHMARK_DATA = {
           19720.38232421875,
           30933.347981770832,
           26256.040462239584,
-          15989.534311147836
+          15989.534311147836,
+          19766.81935773577
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -420,7 +420,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          87051,
           86425,
           86490,
           80266,
@@ -469,6 +468,7 @@ window.BENCHMARK_DATA = {
           40840,
           40840,
           40840,
+          40841,
           40841
         ],
         "borderColor": "#63A2AC",
@@ -484,7 +484,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          113990.11901041666,
           80892.72030436198,
           70500.23137555804,
           75032.71643066406,
@@ -533,7 +532,8 @@ window.BENCHMARK_DATA = {
           76546.88141276041,
           105371.73775809152,
           92779.42220052083,
-          54984.24664713542
+          54984.24664713542,
+          70736.60634202223
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -545,7 +545,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          170700,
           170697,
           170699,
           170699,
@@ -594,6 +593,7 @@ window.BENCHMARK_DATA = {
           168386,
           168386,
           168386,
+          168385,
           168385
         ],
         "borderColor": "#A052B0",
@@ -609,12 +609,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=10\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "94bde4e6449d748604f11f2e2640ac109cf2b128",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
-        "message": "perf: create the destination location of a moved entry without resolving it again (#1256)"
-      },
       {
         "sha": "3d33235c7d2d73829e39620f10255c766f3890c4",
         "author": "Valentin Breu\u00DF",
@@ -908,10 +902,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 10:01:25 2026 \u002B0100",
         "message": "fix: reject a directory as source of File.Move and FileInfo.MoveTo (#1307)"
+      },
+      {
+        "sha": "de2b5e045fb16c99f9ccd9d74757fcb0dfa939f6",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 10:09:29 2026 \u002B0100",
+        "message": "fix: match the real behaviour of executable memory-mapped files (#1308)"
       }
     ],
     "labels": [
-      "94bde4e6",
       "3d33235c",
       "47bc74cd",
       "712f009c",
@@ -960,14 +959,14 @@ window.BENCHMARK_DATA = {
       "c938e662",
       "2af6e788",
       "fc44d27b",
-      "1cef27f6"
+      "1cef27f6",
+      "de2b5e04"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          7390.478306361607,
           6119.926845005581,
           5591.535451253255,
           4620.128873384916,
@@ -1016,7 +1015,8 @@ window.BENCHMARK_DATA = {
           3108.3265991210938,
           3658.267940266927,
           7202.192541503906,
-          5621.101858285757
+          5621.101858285757,
+          5441.52201944987
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1028,7 +1028,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          5520,
           5416,
           5416,
           5272,
@@ -1077,6 +1076,7 @@ window.BENCHMARK_DATA = {
           4408,
           4408,
           4408,
+          4408,
           4408
         ],
         "borderColor": "#63A2AC",
@@ -1092,7 +1092,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          6412.695861816406,
           4677.336752755301,
           4710.131998697917,
           3723.534658578726,
@@ -1141,7 +1140,8 @@ window.BENCHMARK_DATA = {
           2922.8946140834264,
           3065.065477643694,
           6024.902420043945,
-          5902.022251674107
+          5902.022251674107,
+          4146.309952799479
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1218,12 +1218,6 @@ window.BENCHMARK_DATA = {
   "Enumerate (N=10\u0026Pattern=*.txt)": {
     "commits": [
       {
-        "sha": "94bde4e6449d748604f11f2e2640ac109cf2b128",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
-        "message": "perf: create the destination location of a moved entry without resolving it again (#1256)"
-      },
-      {
         "sha": "3d33235c7d2d73829e39620f10255c766f3890c4",
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 23:40:39 2026 \u002B0100",
@@ -1516,10 +1510,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 10:01:25 2026 \u002B0100",
         "message": "fix: reject a directory as source of File.Move and FileInfo.MoveTo (#1307)"
+      },
+      {
+        "sha": "de2b5e045fb16c99f9ccd9d74757fcb0dfa939f6",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 10:09:29 2026 \u002B0100",
+        "message": "fix: match the real behaviour of executable memory-mapped files (#1308)"
       }
     ],
     "labels": [
-      "94bde4e6",
       "3d33235c",
       "47bc74cd",
       "712f009c",
@@ -1568,14 +1567,14 @@ window.BENCHMARK_DATA = {
       "c938e662",
       "2af6e788",
       "fc44d27b",
-      "1cef27f6"
+      "1cef27f6",
+      "de2b5e04"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          7556.248164585659,
           6260.452425130208,
           5972.920994059245,
           3733.3077596028647,
@@ -1624,7 +1623,8 @@ window.BENCHMARK_DATA = {
           3094.725622558594,
           2916.4918823242188,
           5445.879749004657,
-          4975.037668863933
+          4975.037668863933,
+          4162.699951171875
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1636,7 +1636,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          5200,
           5096,
           5096,
           4952,
@@ -1685,6 +1684,7 @@ window.BENCHMARK_DATA = {
           3960,
           3960,
           3960,
+          3960,
           3960
         ],
         "borderColor": "#63A2AC",
@@ -1700,7 +1700,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          9973.449632917132,
           7192.773057204026,
           7370.486301967076,
           5802.101728166853,
@@ -1749,7 +1748,8 @@ window.BENCHMARK_DATA = {
           3051.3241664341517,
           3194.9081400553387,
           6696.033604548527,
-          6632.039079938616
+          6632.039079938616,
+          4585.984632219587
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1795,7 +1795,7 @@ window.BENCHMARK_DATA = {
           4344,
           4344,
           4344,
-          4344,
+          4136,
           4136,
           4136,
           4136,
@@ -1825,12 +1825,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "94bde4e6449d748604f11f2e2640ac109cf2b128",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
-        "message": "perf: create the destination location of a moved entry without resolving it again (#1256)"
-      },
       {
         "sha": "3d33235c7d2d73829e39620f10255c766f3890c4",
         "author": "Valentin Breu\u00DF",
@@ -2124,10 +2118,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 10:01:25 2026 \u002B0100",
         "message": "fix: reject a directory as source of File.Move and FileInfo.MoveTo (#1307)"
+      },
+      {
+        "sha": "de2b5e045fb16c99f9ccd9d74757fcb0dfa939f6",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 10:09:29 2026 \u002B0100",
+        "message": "fix: match the real behaviour of executable memory-mapped files (#1308)"
       }
     ],
     "labels": [
-      "94bde4e6",
       "3d33235c",
       "47bc74cd",
       "712f009c",
@@ -2176,14 +2175,14 @@ window.BENCHMARK_DATA = {
       "c938e662",
       "2af6e788",
       "fc44d27b",
-      "1cef27f6"
+      "1cef27f6",
+      "de2b5e04"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          880612.9916015625,
           904833.0289963942,
           910590.4231770834,
           903652.2493990385,
@@ -2232,7 +2231,8 @@ window.BENCHMARK_DATA = {
           590855.8243689904,
           538060.8014787947,
           841814.5570963542,
-          668408.616015625
+          668408.616015625,
+          853177.7448381697
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2244,7 +2244,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          326420,
           316021,
           316021,
           315877,
@@ -2293,6 +2292,7 @@ window.BENCHMARK_DATA = {
           269865,
           269865,
           269865,
+          269865,
           269865
         ],
         "borderColor": "#63A2AC",
@@ -2308,7 +2308,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          335204.50646033656,
           408303.1580528846,
           422373.8875,
           404676.4755108173,
@@ -2357,7 +2356,8 @@ window.BENCHMARK_DATA = {
           188133.24330357142,
           183259.8341471354,
           332382.7431640625,
-          226323.6455078125
+          226323.6455078125,
+          333672.24053485575
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2369,7 +2369,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          72114,
           72114,
           72114,
           72114,
@@ -2418,6 +2417,7 @@ window.BENCHMARK_DATA = {
           72114,
           72112,
           72114,
+          72114,
           72114
         ],
         "borderColor": "#A052B0",
@@ -2433,12 +2433,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*.txt)": {
     "commits": [
-      {
-        "sha": "94bde4e6449d748604f11f2e2640ac109cf2b128",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
-        "message": "perf: create the destination location of a moved entry without resolving it again (#1256)"
-      },
       {
         "sha": "3d33235c7d2d73829e39620f10255c766f3890c4",
         "author": "Valentin Breu\u00DF",
@@ -2732,10 +2726,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 10:01:25 2026 \u002B0100",
         "message": "fix: reject a directory as source of File.Move and FileInfo.MoveTo (#1307)"
+      },
+      {
+        "sha": "de2b5e045fb16c99f9ccd9d74757fcb0dfa939f6",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 10:09:29 2026 \u002B0100",
+        "message": "fix: match the real behaviour of executable memory-mapped files (#1308)"
       }
     ],
     "labels": [
-      "94bde4e6",
       "3d33235c",
       "47bc74cd",
       "712f009c",
@@ -2784,14 +2783,14 @@ window.BENCHMARK_DATA = {
       "c938e662",
       "2af6e788",
       "fc44d27b",
-      "1cef27f6"
+      "1cef27f6",
+      "de2b5e04"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          907511.2972005209,
           924132.925641741,
           923515.6277901785,
           915637.7671274039,
@@ -2840,7 +2839,8 @@ window.BENCHMARK_DATA = {
           569792.7289341518,
           502943.22795758926,
           820113.7702287947,
-          651199.1063058035
+          651199.1063058035,
+          808057.369140625
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2852,7 +2852,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          290829,
           280431,
           280431,
           280287,
@@ -2901,7 +2900,8 @@ window.BENCHMARK_DATA = {
           218307,
           218297,
           218307,
-          218307
+          218307,
+          218306
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2916,7 +2916,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          652806.7996651785,
           746918.4945591518,
           758382.1411830357,
           756968.15859375,
@@ -2965,7 +2964,8 @@ window.BENCHMARK_DATA = {
           225590.45677083332,
           207704.823046875,
           410937.27392578125,
-          270292.82101004466
+          270292.82101004466,
+          403754.2020089286
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2977,7 +2977,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          68473,
           68474,
           68474,
           68474,
@@ -3026,7 +3025,8 @@ window.BENCHMARK_DATA = {
           68266,
           68265,
           68265,
-          68265
+          68265,
+          68266
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3041,12 +3041,6 @@ window.BENCHMARK_DATA = {
   },
   "CreateMock": {
     "commits": [
-      {
-        "sha": "94bde4e6449d748604f11f2e2640ac109cf2b128",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
-        "message": "perf: create the destination location of a moved entry without resolving it again (#1256)"
-      },
       {
         "sha": "3d33235c7d2d73829e39620f10255c766f3890c4",
         "author": "Valentin Breu\u00DF",
@@ -3340,10 +3334,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 10:01:25 2026 \u002B0100",
         "message": "fix: reject a directory as source of File.Move and FileInfo.MoveTo (#1307)"
+      },
+      {
+        "sha": "de2b5e045fb16c99f9ccd9d74757fcb0dfa939f6",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 10:09:29 2026 \u002B0100",
+        "message": "fix: match the real behaviour of executable memory-mapped files (#1308)"
       }
     ],
     "labels": [
-      "94bde4e6",
       "3d33235c",
       "47bc74cd",
       "712f009c",
@@ -3392,14 +3391,14 @@ window.BENCHMARK_DATA = {
       "c938e662",
       "2af6e788",
       "fc44d27b",
-      "1cef27f6"
+      "1cef27f6",
+      "de2b5e04"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          4396.538684300014,
           3385.5241322835286,
           2009.4695381164552,
           3700.397867475237,
@@ -3448,7 +3447,8 @@ window.BENCHMARK_DATA = {
           898.6668453216553,
           997.0970067342122,
           1307.8186024983725,
-          1309.6734296162924
+          1309.6734296162924,
+          1275.1335739135743
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3462,7 +3462,6 @@ window.BENCHMARK_DATA = {
         "data": [
           7184,
           7184,
-          7184,
           7312,
           7312,
           6800,
@@ -3476,6 +3475,7 @@ window.BENCHMARK_DATA = {
           6088,
           6088,
           6088,
+          5336,
           5336,
           5336,
           5336,
@@ -3524,7 +3524,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          5575.043641226633,
           5291.219116755894,
           2770.4625186920166,
           3581.409721883138,
@@ -3573,7 +3572,8 @@ window.BENCHMARK_DATA = {
           3244.0171373807466,
           3602.468344468337,
           5006.052055903843,
-          5049.283202616373
+          5049.283202616373,
+          5125.519362313406
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3619,7 +3619,7 @@ window.BENCHMARK_DATA = {
           8344,
           8344,
           8344,
-          8344,
+          8280,
           8280,
           8280,
           8280,
@@ -3649,12 +3649,6 @@ window.BENCHMARK_DATA = {
   },
   "Chunks": {
     "commits": [
-      {
-        "sha": "94bde4e6449d748604f11f2e2640ac109cf2b128",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
-        "message": "perf: create the destination location of a moved entry without resolving it again (#1256)"
-      },
       {
         "sha": "3d33235c7d2d73829e39620f10255c766f3890c4",
         "author": "Valentin Breu\u00DF",
@@ -3948,10 +3942,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 10:01:25 2026 \u002B0100",
         "message": "fix: reject a directory as source of File.Move and FileInfo.MoveTo (#1307)"
+      },
+      {
+        "sha": "de2b5e045fb16c99f9ccd9d74757fcb0dfa939f6",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 10:09:29 2026 \u002B0100",
+        "message": "fix: match the real behaviour of executable memory-mapped files (#1308)"
       }
     ],
     "labels": [
-      "94bde4e6",
       "3d33235c",
       "47bc74cd",
       "712f009c",
@@ -4000,14 +3999,14 @@ window.BENCHMARK_DATA = {
       "c938e662",
       "2af6e788",
       "fc44d27b",
-      "1cef27f6"
+      "1cef27f6",
+      "de2b5e04"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          45776.04291992188,
           26005.41336495536,
           47636.60874720982,
           52304.856608072914,
@@ -4056,7 +4055,8 @@ window.BENCHMARK_DATA = {
           39669.24162946428,
           43350.66936383928,
           62496.504720052086,
-          29431.599576822915
+          29431.599576822915,
+          40109.6102469308
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4068,7 +4068,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          207724,
           207519,
           207519,
           207102,
@@ -4117,6 +4116,7 @@ window.BENCHMARK_DATA = {
           206347,
           206347,
           206347,
+          206347,
           206347
         ],
         "borderColor": "#63A2AC",
@@ -4132,7 +4132,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          75686.53867885044,
           47839.283970424105,
           123203.29949079241,
           111823.19934895834,
@@ -4181,7 +4180,8 @@ window.BENCHMARK_DATA = {
           81485.64674479167,
           83388.02204777644,
           107421.28934733073,
-          47583.501627604164
+          47583.501627604164,
+          74295.07836914062
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4193,7 +4193,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          334515,
           334514,
           334515,
           334515,
@@ -4238,6 +4237,7 @@ window.BENCHMARK_DATA = {
           332915,
           332915,
           332914,
+          332915,
           332915,
           332915,
           332915,
@@ -4257,12 +4257,6 @@ window.BENCHMARK_DATA = {
   },
   "Inspect": {
     "commits": [
-      {
-        "sha": "94bde4e6449d748604f11f2e2640ac109cf2b128",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
-        "message": "perf: create the destination location of a moved entry without resolving it again (#1256)"
-      },
       {
         "sha": "3d33235c7d2d73829e39620f10255c766f3890c4",
         "author": "Valentin Breu\u00DF",
@@ -4556,10 +4550,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 10:01:25 2026 \u002B0100",
         "message": "fix: reject a directory as source of File.Move and FileInfo.MoveTo (#1307)"
+      },
+      {
+        "sha": "de2b5e045fb16c99f9ccd9d74757fcb0dfa939f6",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 10:09:29 2026 \u002B0100",
+        "message": "fix: match the real behaviour of executable memory-mapped files (#1308)"
       }
     ],
     "labels": [
-      "94bde4e6",
       "3d33235c",
       "47bc74cd",
       "712f009c",
@@ -4608,14 +4607,14 @@ window.BENCHMARK_DATA = {
       "c938e662",
       "2af6e788",
       "fc44d27b",
-      "1cef27f6"
+      "1cef27f6",
+      "de2b5e04"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          1778.0447194417318,
           2924.6928067888534,
           2869.5454762776694,
           2425.479183959961,
@@ -4664,7 +4663,8 @@ window.BENCHMARK_DATA = {
           1070.9632404033955,
           1359.5388651529947,
           1346.4230237688337,
-          1039.8941802978516
+          1039.8941802978516,
+          2025.3513676961263
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4686,11 +4686,11 @@ window.BENCHMARK_DATA = {
           1800,
           1800,
           1800,
-          1800,
           1720,
           1720,
           1648,
           1648,
+          1552,
           1552,
           1552,
           1552,
@@ -4740,7 +4740,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          995.8516041682317,
           1965.2507792881556,
           1928.5013682047527,
           1307.732236735026,
@@ -4789,7 +4788,8 @@ window.BENCHMARK_DATA = {
           1091.067886352539,
           1467.7901273454938,
           1973.7186737060547,
-          1513.5820934589092
+          1513.5820934589092,
+          1913.2555095966045
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4866,12 +4866,6 @@ window.BENCHMARK_DATA = {
   "RoundTrip (Size=1024)": {
     "commits": [
       {
-        "sha": "94bde4e6449d748604f11f2e2640ac109cf2b128",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
-        "message": "perf: create the destination location of a moved entry without resolving it again (#1256)"
-      },
-      {
         "sha": "3d33235c7d2d73829e39620f10255c766f3890c4",
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 23:40:39 2026 \u002B0100",
@@ -5164,10 +5158,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 10:01:25 2026 \u002B0100",
         "message": "fix: reject a directory as source of File.Move and FileInfo.MoveTo (#1307)"
+      },
+      {
+        "sha": "de2b5e045fb16c99f9ccd9d74757fcb0dfa939f6",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 10:09:29 2026 \u002B0100",
+        "message": "fix: match the real behaviour of executable memory-mapped files (#1308)"
       }
     ],
     "labels": [
-      "94bde4e6",
       "3d33235c",
       "47bc74cd",
       "712f009c",
@@ -5216,14 +5215,14 @@ window.BENCHMARK_DATA = {
       "c938e662",
       "2af6e788",
       "fc44d27b",
-      "1cef27f6"
+      "1cef27f6",
+      "de2b5e04"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          10071.533317057292,
           9147.936873372395,
           10514.22021484375,
           9593.791878255208,
@@ -5272,7 +5271,8 @@ window.BENCHMARK_DATA = {
           8724.271809895834,
           13348.068880208333,
           9056.551339285714,
-          10365.773356119791
+          10365.773356119791,
+          8214.62529296875
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5284,7 +5284,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          12289,
           12289,
           12289,
           12001,
@@ -5333,7 +5332,8 @@ window.BENCHMARK_DATA = {
           4313,
           4361,
           4649,
-          4361
+          4361,
+          4649
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5348,7 +5348,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          6185.245833333333,
           8749.516780598959,
           4364.158063616072,
           8599.216552734375,
@@ -5397,7 +5396,8 @@ window.BENCHMARK_DATA = {
           10685.820670572917,
           8270.638899739582,
           7880.33994140625,
-          12055.922770182291
+          12055.922770182291,
+          6769.733203125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5409,7 +5409,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          16936,
           16937,
           16936,
           16936,
@@ -5458,7 +5457,8 @@ window.BENCHMARK_DATA = {
           16937,
           16937,
           16937,
-          16937
+          16937,
+          17465
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5473,12 +5473,6 @@ window.BENCHMARK_DATA = {
   },
   "RoundTrip (Size=65536)": {
     "commits": [
-      {
-        "sha": "94bde4e6449d748604f11f2e2640ac109cf2b128",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
-        "message": "perf: create the destination location of a moved entry without resolving it again (#1256)"
-      },
       {
         "sha": "3d33235c7d2d73829e39620f10255c766f3890c4",
         "author": "Valentin Breu\u00DF",
@@ -5772,10 +5766,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 10:01:25 2026 \u002B0100",
         "message": "fix: reject a directory as source of File.Move and FileInfo.MoveTo (#1307)"
+      },
+      {
+        "sha": "de2b5e045fb16c99f9ccd9d74757fcb0dfa939f6",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 10:09:29 2026 \u002B0100",
+        "message": "fix: match the real behaviour of executable memory-mapped files (#1308)"
       }
     ],
     "labels": [
-      "94bde4e6",
       "3d33235c",
       "47bc74cd",
       "712f009c",
@@ -5824,14 +5823,14 @@ window.BENCHMARK_DATA = {
       "c938e662",
       "2af6e788",
       "fc44d27b",
-      "1cef27f6"
+      "1cef27f6",
+      "de2b5e04"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          102638.64903041294,
           124649.66706194196,
           109477.10708821614,
           107444.09563337054,
@@ -5880,7 +5879,8 @@ window.BENCHMARK_DATA = {
           114182.58445521763,
           105397.7748500279,
           92195.89658900669,
-          118763.66492513022
+          118763.66492513022,
+          92639.89025878906
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5892,7 +5892,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          413671,
           413671,
           413670,
           413254,
@@ -5941,6 +5940,7 @@ window.BENCHMARK_DATA = {
           198029,
           198029,
           198029,
+          198029,
           198029
         ],
         "borderColor": "#63A2AC",
@@ -5956,7 +5956,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          56105.03897530692,
           60141.30938313802,
           39658.13432617187,
           39566.421638997395,
@@ -6005,7 +6004,8 @@ window.BENCHMARK_DATA = {
           76856.03902994792,
           86970.02249348958,
           61082.67890276228,
-          84317.14664713542
+          84317.14664713542,
+          63463.81048177083
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6024,7 +6024,6 @@ window.BENCHMARK_DATA = {
           418292,
           418292,
           418292,
-          418292,
           418291,
           418291,
           418291,
@@ -6062,6 +6061,7 @@ window.BENCHMARK_DATA = {
           418292,
           418291,
           418291,
+          418292,
           418292,
           418292,
           418292,
@@ -6081,12 +6081,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=10)": {
     "commits": [
-      {
-        "sha": "94bde4e6449d748604f11f2e2640ac109cf2b128",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
-        "message": "perf: create the destination location of a moved entry without resolving it again (#1256)"
-      },
       {
         "sha": "3d33235c7d2d73829e39620f10255c766f3890c4",
         "author": "Valentin Breu\u00DF",
@@ -6380,10 +6374,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 10:01:25 2026 \u002B0100",
         "message": "fix: reject a directory as source of File.Move and FileInfo.MoveTo (#1307)"
+      },
+      {
+        "sha": "de2b5e045fb16c99f9ccd9d74757fcb0dfa939f6",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 10:09:29 2026 \u002B0100",
+        "message": "fix: match the real behaviour of executable memory-mapped files (#1308)"
       }
     ],
     "labels": [
-      "94bde4e6",
       "3d33235c",
       "47bc74cd",
       "712f009c",
@@ -6432,14 +6431,14 @@ window.BENCHMARK_DATA = {
       "c938e662",
       "2af6e788",
       "fc44d27b",
-      "1cef27f6"
+      "1cef27f6",
+      "de2b5e04"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          37550.32959798177,
           34330.7521080604,
           49819.89513346354,
           49662.60712541853,
@@ -6488,7 +6487,8 @@ window.BENCHMARK_DATA = {
           32277.197680664063,
           20652.307474772137,
           19394.23160603841,
-          23148.669173177084
+          23148.669173177084,
+          41076.17473958333
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6500,7 +6500,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          56393,
           52753,
           52753,
           52881,
@@ -6549,6 +6548,7 @@ window.BENCHMARK_DATA = {
           43440,
           43440,
           43440,
+          43440,
           43440
         ],
         "borderColor": "#63A2AC",
@@ -6564,7 +6564,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          22401.01004246303,
           21133.098497663224,
           31028.694204477164,
           31826.098310198104,
@@ -6613,7 +6612,8 @@ window.BENCHMARK_DATA = {
           33042.672825404574,
           25810.579842122395,
           19145.458035786945,
-          21968.017959594727
+          21968.017959594727,
+          33417.360404459636
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6625,7 +6625,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          49760,
           49760,
           49760,
           49760,
@@ -6674,6 +6673,7 @@ window.BENCHMARK_DATA = {
           49696,
           49696,
           49696,
+          49696,
           49696
         ],
         "borderColor": "#A052B0",
@@ -6689,12 +6689,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=100)": {
     "commits": [
-      {
-        "sha": "94bde4e6449d748604f11f2e2640ac109cf2b128",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
-        "message": "perf: create the destination location of a moved entry without resolving it again (#1256)"
-      },
       {
         "sha": "3d33235c7d2d73829e39620f10255c766f3890c4",
         "author": "Valentin Breu\u00DF",
@@ -6988,10 +6982,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 10:01:25 2026 \u002B0100",
         "message": "fix: reject a directory as source of File.Move and FileInfo.MoveTo (#1307)"
+      },
+      {
+        "sha": "de2b5e045fb16c99f9ccd9d74757fcb0dfa939f6",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 10:09:29 2026 \u002B0100",
+        "message": "fix: match the real behaviour of executable memory-mapped files (#1308)"
       }
     ],
     "labels": [
-      "94bde4e6",
       "3d33235c",
       "47bc74cd",
       "712f009c",
@@ -7040,14 +7039,14 @@ window.BENCHMARK_DATA = {
       "c938e662",
       "2af6e788",
       "fc44d27b",
-      "1cef27f6"
+      "1cef27f6",
+      "de2b5e04"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          317452.46822916664,
           284086.2998395647,
           396864.94203404017,
           394537.67561848956,
@@ -7096,7 +7095,8 @@ window.BENCHMARK_DATA = {
           256568.24000651043,
           167820.2138671875,
           157828.20567103795,
-          192492.14840494792
+          192492.14840494792,
+          219679.31604003906
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7108,7 +7108,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          449222,
           417070,
           417310,
           415950,
@@ -7157,7 +7156,8 @@ window.BENCHMARK_DATA = {
           341706,
           350417,
           341273,
-          350753
+          350753,
+          350369
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7172,7 +7172,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          178011.4560546875,
           163167.78153170072,
           244068.99142252604,
           252447.49169921875,
@@ -7221,7 +7220,8 @@ window.BENCHMARK_DATA = {
           260360.94736328124,
           214434.43650716144,
           148856.8760172526,
-          167516.8168247768
+          167516.8168247768,
+          273356.22324916295
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7235,7 +7235,6 @@ window.BENCHMARK_DATA = {
         "data": [
           402209,
           402209,
-          402209,
           402210,
           402209,
           402209,
@@ -7282,7 +7281,8 @@ window.BENCHMARK_DATA = {
           402146,
           402145,
           402145,
-          402145
+          402145,
+          402146
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7297,12 +7297,6 @@ window.BENCHMARK_DATA = {
   },
   "MoveTree": {
     "commits": [
-      {
-        "sha": "94bde4e6449d748604f11f2e2640ac109cf2b128",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
-        "message": "perf: create the destination location of a moved entry without resolving it again (#1256)"
-      },
       {
         "sha": "3d33235c7d2d73829e39620f10255c766f3890c4",
         "author": "Valentin Breu\u00DF",
@@ -7596,10 +7590,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 10:01:25 2026 \u002B0100",
         "message": "fix: reject a directory as source of File.Move and FileInfo.MoveTo (#1307)"
+      },
+      {
+        "sha": "de2b5e045fb16c99f9ccd9d74757fcb0dfa939f6",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 10:09:29 2026 \u002B0100",
+        "message": "fix: match the real behaviour of executable memory-mapped files (#1308)"
       }
     ],
     "labels": [
-      "94bde4e6",
       "3d33235c",
       "47bc74cd",
       "712f009c",
@@ -7648,14 +7647,14 @@ window.BENCHMARK_DATA = {
       "c938e662",
       "2af6e788",
       "fc44d27b",
-      "1cef27f6"
+      "1cef27f6",
+      "de2b5e04"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          483161.4356863839,
           589927.8522385817,
           462903.69991629466,
           350680.27734375,
@@ -7704,7 +7703,8 @@ window.BENCHMARK_DATA = {
           186678.5757533482,
           184343.8720703125,
           115479.86356026786,
-          150134.60268930288
+          150134.60268930288,
+          173453.25851004463
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7716,7 +7716,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          267992,
           267784,
           267781,
           235813,
@@ -7765,6 +7764,7 @@ window.BENCHMARK_DATA = {
           125609,
           125609,
           125628,
+          125609,
           125609
         ],
         "borderColor": "#63A2AC",
@@ -7780,7 +7780,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          43120.376652644234,
           59882.56849888393,
           55910.799729567305,
           58304.14166666667,
@@ -7829,7 +7828,8 @@ window.BENCHMARK_DATA = {
           62278.870442708336,
           63029.051832932695,
           57599.60826822917,
-          47319.26134314904
+          47319.26134314904,
+          57472.665564903844
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7841,7 +7841,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          109177,
           109177,
           109177,
           109177,
@@ -7890,6 +7889,7 @@ window.BENCHMARK_DATA = {
           109177,
           109177,
           109176,
+          109177,
           109177
         ],
         "borderColor": "#A052B0",
