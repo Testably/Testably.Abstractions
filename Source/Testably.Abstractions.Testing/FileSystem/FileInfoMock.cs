@@ -485,10 +485,8 @@ internal sealed class FileInfoMock
 							{
 								if (_fileSystem.Execute.IsWindows)
 								{
-									throw ExceptionFactory.DirectoryNotFound(FullName);
+									throw ExceptionFactory.DirectoryNotFound();
 								}
-
-								throw ExceptionFactory.FileNotFound(FullName);
 							}),
 					_fileSystem.Storage
 						.GetLocation(destinationBackupFileName)
@@ -496,12 +494,11 @@ internal sealed class FileInfoMock
 							() => { },
 							() =>
 							{
-								if (_fileSystem.Execute.IsWindows)
+								if (!_fileSystem.Execute.IsWindows)
 								{
-									throw ExceptionFactory.FileNotFound(FullName);
+									throw ExceptionFactory.DirectoryNotFound(
+										_fileSystem.Execute.Path.GetFullPath(destinationBackupFileName!));
 								}
-
-								throw ExceptionFactory.DirectoryNotFound(FullName);
 							}),
 					!_fileSystem.Execute.IsWindows)
 			?? throw ExceptionFactory.FileNotFound(FullName);

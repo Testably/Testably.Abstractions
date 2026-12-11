@@ -647,20 +647,22 @@ internal sealed class InMemoryStorage : IStorage
 		IStorageLocation? backup,
 		bool ignoreMetadataErrors = false)
 	{
-		ThrowIfParentDoesNotExist(destination, location =>
+		if (_fileSystem.Execute.IsWindows)
 		{
-			if (_fileSystem.Execute.IsWindows)
-			{
-				throw ExceptionFactory.DirectoryNotFound(location.FullPath);
-			}
-
-			throw ExceptionFactory.FileNotFound(location.FullPath);
-		});
+			ThrowIfUnreachable(destination, () => ExceptionFactory.DirectoryNotFound());
+		}
 
 		if (!_containers.TryGetValue(source,
 			out IStorageContainer? sourceContainer))
 		{
 			return null;
+		}
+
+		if (!_fileSystem.Execute.IsWindows &&
+		    !_containers.ContainsKey(destination))
+		{
+			ThrowIfReplaceDestinationIsUnreachableOnUnix(source, sourceContainer,
+				destination, backup);
 		}
 
 		if (!_containers.TryGetValue(destination,
@@ -687,6 +689,11 @@ internal sealed class InMemoryStorage : IStorage
 		{
 			throw ExceptionFactory.ReplaceSourceMustBeDifferentThanDestination(source.FullPath,
 				destination.FullPath);
+		}
+
+		if (backup != null)
+		{
+			ThrowIfUnreachable(backup, () => ReplaceBackupIsUnreachable(backup));
 		}
 
 		using (_ = sourceContainer.RequestAccess(
@@ -1612,6 +1619,76 @@ internal sealed class InMemoryStorage : IStorage
 		throw _containers.ContainsKey(destination)
 			? ExceptionFactory.MoveDestinationAlreadyExists(destination.FullPath)
 			: ExceptionFactory.MoveDirectoryIntoItself(_fileSystem.Execute);
+	}
+
+	/// <summary>
+	///     On Unix, .NET checks the source first, then unlinks the backup and only afterwards fails for the destination.
+	/// </summary>
+	private void ThrowIfReplaceDestinationIsUnreachableOnUnix(IStorageLocation source,
+		IStorageContainer sourceContainer,
+		IStorageLocation destination,
+		IStorageLocation? backup)
+	{
+		if (sourceContainer.Type != FileSystemTypes.File)
+		{
+			throw ExceptionFactory.AccessToPathDenied(source.FullPath);
+		}
+
+		if (backup != null && IsBelowFile(backup))
+		{
+			throw ExceptionFactory.DirectoryNotFound(backup.FullPath);
+		}
+
+		if (IsBelowFile(destination))
+		{
+			throw ExceptionFactory.DirectoryNotFound();
+		}
+
+		ThrowIfParentDoesNotExist(destination, _ =>
+		{
+			if (backup == null)
+			{
+				return ExceptionFactory.FileNotFound();
+			}
+
+			ThrowIfParentDoesNotExist(backup,
+				_ => ExceptionFactory.DirectoryNotFound(backup.FullPath));
+			return ExceptionFactory.DirectoryNotFound(destination.FullPath);
+		});
+	}
+
+	/// <summary>
+	///     The closest existing ancestor of <paramref name="location" /> is a file, so the path cannot be resolved.
+	/// </summary>
+	private bool IsBelowFile(IStorageLocation location)
+	{
+		IStorageLocation? ancestor = location.GetParent();
+		while (ancestor != null)
+		{
+			if (_containers.TryGetValue(ancestor, out IStorageContainer? container))
+			{
+				return container.Type == FileSystemTypes.File;
+			}
+
+			ancestor = ancestor.GetParent();
+		}
+
+		return false;
+	}
+
+	private IOException ReplaceBackupIsUnreachable(IStorageLocation backup)
+		=> _fileSystem.Execute.IsWindows
+			? ExceptionFactory.ReplaceUnableToRemoveReplaced()
+			: ExceptionFactory.DirectoryNotFound(backup.FullPath);
+
+	private void ThrowIfUnreachable(IStorageLocation location,
+		Func<IOException> exceptionCallback)
+	{
+		ThrowIfParentDoesNotExist(location, _ => exceptionCallback());
+		if (IsBelowFile(location))
+		{
+			throw exceptionCallback();
+		}
 	}
 
 	private void ThrowIfParentDoesNotExist(IStorageLocation location,
