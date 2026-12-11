@@ -22,7 +22,8 @@ internal sealed class MemoryMappedFileMock : IMemoryMappedFile
 	private readonly MemoryMappedViewBacking _sharedViewBacking;
 
 	public MemoryMappedFileMock(IFileSystem fileSystem, FileSystemStream stream,
-		long capacity, MemoryMappedFileAccess access, bool ownsStream)
+		long capacity, MemoryMappedFileAccess access, bool ownsStream,
+		bool openedWithExecuteRights)
 	{
 		FileSystem = fileSystem;
 		_access = access;
@@ -49,41 +50,19 @@ internal sealed class MemoryMappedFileMock : IMemoryMappedFile
 			throw new UnauthorizedAccessException(AccessToPathDeniedMessage);
 		}
 
+		// Windows creates the mapping immediately, which requires a file opened with execute
+		// rights; Unix only applies the protection to views. The separator is the only OS hint.
+		if (access is (MemoryMappedFileAccess.ReadExecute
+			    or MemoryMappedFileAccess.ReadWriteExecute) &&
+		    !openedWithExecuteRights &&
+		    fileSystem.Path.DirectorySeparatorChar == '\\')
+		{
+			throw new UnauthorizedAccessException(AccessToPathDeniedMessage);
+		}
+
 		if (capacity > stream.Length)
 		{
-			if (access is MemoryMappedFileAccess.Read)
-			{
-				#pragma warning disable MA0015 // Matches the parameter-less BCL message for this combination.
-				throw new ArgumentException(
-					"The capacity may not be larger than the file size when creating a read-only memory-mapped file.");
-				#pragma warning restore MA0015
-			}
-
-			if (access is MemoryMappedFileAccess.ReadExecute)
-			{
-				// The BCL only special-cases `Read` above; growing the file for a `ReadExecute`
-				// mapping fails later through the read-only file handle, surfacing on Windows as
-				// this UnauthorizedAccessException.
-				throw new UnauthorizedAccessException(AccessToPathDeniedMessage);
-			}
-
-			if (access is MemoryMappedFileAccess.CopyOnWrite)
-			{
-				// A copy-on-write mapping may never modify the underlying file, so it cannot be
-				// grown to the requested capacity; matches the IOException of the BCL on Windows.
-				throw new IOException(
-					"Not enough memory resources are available to process this command.");
-			}
-
-			if (capacity > int.MaxValue)
-			{
-				// The mocked file system stores the complete file content in memory, so a file
-				// cannot be grown beyond 2 GB; a deliberate exception replaces the
-				// ArgumentOutOfRangeException that would otherwise leak from the internal stream.
-				throw new NotSupportedException(
-					"The mocked file system stores the file content in memory, which limits the size of a memory-mapped file to 2 GB.");
-			}
-
+			ThrowIfFileCannotGrow(stream, capacity, access, openedWithExecuteRights);
 			stream.SetLength(capacity);
 		}
 
@@ -228,6 +207,45 @@ internal sealed class MemoryMappedFileMock : IMemoryMappedFile
 		if (viewRequiresExecute && !mappingSupportsExecute)
 		{
 			throw new UnauthorizedAccessException(AccessToPathDeniedMessage);
+		}
+	}
+
+	private static void ThrowIfFileCannotGrow(FileSystemStream stream, long capacity,
+		MemoryMappedFileAccess access, bool openedWithExecuteRights)
+	{
+		if (access is MemoryMappedFileAccess.Read)
+		{
+			#pragma warning disable MA0015 // Matches the parameter-less BCL message for this combination.
+			throw new ArgumentException(
+				"The capacity may not be larger than the file size when creating a read-only memory-mapped file.");
+			#pragma warning restore MA0015
+		}
+
+		if (access is MemoryMappedFileAccess.CopyOnWrite ||
+		    (access is MemoryMappedFileAccess.ReadExecute && openedWithExecuteRights))
+		{
+			// A copy-on-write mapping, or an executable read-only one on the .NET Framework,
+			// cannot grow the underlying file; matches the IOException
+			// (ERROR_NOT_ENOUGH_MEMORY) of the BCL on Windows.
+			throw new IOException(
+				"Not enough memory resources are available to process this command.",
+				-2147024888);
+		}
+
+		if (access is MemoryMappedFileAccess.ReadExecute && !stream.CanWrite)
+		{
+			// Only reached on Unix, as Windows already rejected the executable mapping:
+			// `ftruncate` on a read-only file handle fails with EINVAL.
+			throw new IOException("Invalid argument", 22);
+		}
+
+		if (capacity > int.MaxValue)
+		{
+			// The mocked file system stores the complete file content in memory, so a file
+			// cannot be grown beyond 2 GB; a deliberate exception replaces the
+			// ArgumentOutOfRangeException that would otherwise leak from the internal stream.
+			throw new NotSupportedException(
+				"The mocked file system stores the file content in memory, which limits the size of a memory-mapped file to 2 GB.");
 		}
 	}
 

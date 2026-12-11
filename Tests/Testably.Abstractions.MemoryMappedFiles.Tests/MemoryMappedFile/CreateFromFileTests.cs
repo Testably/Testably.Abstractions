@@ -307,10 +307,10 @@ public class CreateFromFileTests(FileSystemTestData testData)
 
 	[Test]
 	public async Task
-		CreateFromFile_WithReadExecuteAccess_AndCapacityLargerThanFile_ShouldThrowUnauthorizedAccessException()
+		CreateFromFile_WithReadExecuteAccess_AndCapacityLargerThanFile_OnWindows_ShouldThrowUnauthorizedAccessException()
 	{
-		Skip.IfNot(FileSystem is MockFileSystem || Test.RunsOnWindows,
-			"Growing a file through a read-only handle is rejected with an UnauthorizedAccessException only on Windows; the mock mirrors Windows.");
+		Skip.IfNot(Test.RunsOnWindows && !Test.IsNetFramework,
+			"Only modern .NET on Windows rejects the executable mapping before growing the file.");
 
 		FileSystem.File.WriteAllBytes("data.bin", new byte[100]);
 
@@ -321,7 +321,180 @@ public class CreateFromFileTests(FileSystemTestData testData)
 		}
 
 		await That(Act).Throws<UnauthorizedAccessException>()
-			.Because("only MemoryMappedFileAccess.Read is special-cased with an ArgumentException by the BCL");
+			.Because("the missing execute rights are detected before the file would be grown");
+	}
+
+	[Test]
+	public async Task
+		CreateFromFile_WithReadExecuteAccess_AndCapacityLargerThanFile_OnUnix_ShouldThrowIOException()
+	{
+		Skip.If(Test.RunsOnWindows,
+			"Windows rejects the executable mapping or fails differently when growing the file.");
+
+		FileSystem.File.WriteAllBytes("data.bin", new byte[100]);
+
+		void Act()
+		{
+			using IMemoryMappedFile _ = FileSystem.MemoryMappedFile.CreateFromFile(
+				"data.bin", FileMode.Open, null, 200, MemoryMappedFileAccess.ReadExecute);
+		}
+
+		await That(Act).Throws<IOException>().WithHResult(22)
+			.Because("`ftruncate` fails with EINVAL on a file opened read-only");
+		await That(FileSystem.File.ReadAllBytes("data.bin").Length).IsEqualTo(100);
+	}
+
+	[Test]
+	public async Task
+		CreateFromFile_WithWritableFileSystemStream_AndReadExecuteAccess_AndCapacityLargerThanFile_OnUnix_ShouldGrowFile()
+	{
+		Skip.If(Test.RunsOnWindows,
+			"On Windows an executable mapping requires a file opened with execute rights.");
+
+		FileSystem.File.WriteAllBytes("data.bin", new byte[100]);
+		using FileSystemStream stream =
+			FileSystem.FileStream.New("data.bin", FileMode.Open, FileAccess.ReadWrite);
+
+		using (IMemoryMappedFile _ = FileSystem.MemoryMappedFile.CreateFromFile(
+			stream, null, 200, MemoryMappedFileAccess.ReadExecute,
+			HandleInheritability.None, leaveOpen: true))
+		{
+			await That(FileSystem.FileInfo.New("data.bin").Length).IsEqualTo(200L)
+				.Because("Unix grows the file through the writable handle, whatever the mapping access");
+		}
+	}
+
+	[Test]
+	public async Task
+		CreateFromFile_WithReadExecuteAccess_AndCapacityLargerThanFile_OnNetFramework_ShouldThrowIOException()
+	{
+		Skip.IfNot(Test.IsNetFramework,
+			"Only the .NET Framework opens the file with execute rights.");
+
+		FileSystem.File.WriteAllBytes("data.bin", new byte[100]);
+
+		void Act()
+		{
+			using IMemoryMappedFile _ = FileSystem.MemoryMappedFile.CreateFromFile(
+				"data.bin", FileMode.Open, null, 200, MemoryMappedFileAccess.ReadExecute);
+		}
+
+		await That(Act).Throws<IOException>().WithHResult(-2147024888)
+			.Because("the executable read-only mapping cannot grow the file");
+		await That(FileSystem.File.ReadAllBytes("data.bin").Length).IsEqualTo(100);
+	}
+
+	[Test]
+	[Arguments(MemoryMappedFileAccess.ReadExecute)]
+	[Arguments(MemoryMappedFileAccess.ReadWriteExecute)]
+	public async Task
+		CreateFromFile_WithPath_AndExecuteAccess_OnWindows_ShouldThrowUnauthorizedAccessException(
+			MemoryMappedFileAccess access)
+	{
+		Skip.IfNot(Test.RunsOnWindows && !Test.IsNetFramework,
+			"Only Windows creates the mapping object when the memory-mapped file is created, and the .NET Framework opens the file with execute rights.");
+
+		FileSystem.File.WriteAllBytes("data.bin", new byte[100]);
+
+		void Act()
+		{
+			using IMemoryMappedFile _ = FileSystem.MemoryMappedFile.CreateFromFile(
+				"data.bin", FileMode.Open, null, 0, access);
+		}
+
+		await That(Act).Throws<UnauthorizedAccessException>().WithHResult(-2147024891)
+			.Because("modern .NET never opens the file with execute rights, which an executable mapping requires on Windows");
+	}
+
+	[Test]
+	public async Task
+		CreateFromFile_WithPath_AndReadWriteExecuteAccess_OnWindows_ShouldDeleteCreatedFile()
+	{
+		Skip.IfNot(Test.RunsOnWindows && !Test.IsNetFramework,
+			"Only Windows creates the mapping object when the memory-mapped file is created, and the .NET Framework opens the file with execute rights.");
+
+		void Act()
+		{
+			using IMemoryMappedFile _ = FileSystem.MemoryMappedFile.CreateFromFile(
+				"new.bin", FileMode.CreateNew, null, 100,
+				MemoryMappedFileAccess.ReadWriteExecute);
+		}
+
+		await That(Act).Throws<UnauthorizedAccessException>();
+		await That(FileSystem.File.Exists("new.bin")).IsFalse()
+			.Because("the file created by the failed call is deleted again");
+	}
+
+	[Test]
+	[Arguments(MemoryMappedFileAccess.ReadExecute, FileAccess.Read)]
+	[Arguments(MemoryMappedFileAccess.ReadWriteExecute, FileAccess.ReadWrite)]
+	public async Task
+		CreateFromFile_WithFileSystemStream_AndExecuteAccess_OnWindows_ShouldThrowUnauthorizedAccessException(
+			MemoryMappedFileAccess access, FileAccess fileAccess)
+	{
+		Skip.IfNot(Test.RunsOnWindows,
+			"Only Windows creates the mapping object when the memory-mapped file is created.");
+
+		FileSystem.File.WriteAllBytes("data.bin", new byte[100]);
+		using FileSystemStream stream =
+			FileSystem.FileStream.New("data.bin", FileMode.Open, fileAccess);
+
+		void Act()
+		{
+			using IMemoryMappedFile _ = FileSystem.MemoryMappedFile.CreateFromFile(
+				stream, null, 0, access, HandleInheritability.None, leaveOpen: false);
+		}
+
+		await That(Act).Throws<UnauthorizedAccessException>().WithHResult(-2147024891)
+			.Because("a file stream is never opened with execute rights, which an executable mapping requires on Windows");
+		await That(stream.CanRead).IsTrue()
+			.Because("the stream is not disposed when the creation fails, even without leaveOpen");
+	}
+
+	[Test]
+	[Arguments(MemoryMappedFileAccess.ReadExecute)]
+	[Arguments(MemoryMappedFileAccess.ReadWriteExecute)]
+	public async Task
+		CreateFromFile_WithPath_AndExecuteAccess_OnUnixOrNetFramework_ShouldAllowReadingFile(
+			MemoryMappedFileAccess access)
+	{
+		Skip.If(Test.RunsOnWindows && !Test.IsNetFramework,
+			"On Windows modern .NET opens the file without the execute rights an executable mapping requires.");
+
+		FileSystem.File.WriteAllBytes("data.bin", [1, 2, 3]);
+
+		using IMemoryMappedFile mappedFile = FileSystem.MemoryMappedFile.CreateFromFile(
+			"data.bin", FileMode.Open, null, 0, access);
+		using IMemoryMappedViewAccessor accessor =
+			mappedFile.CreateViewAccessor(0, 0, MemoryMappedFileAccess.Read);
+
+		await That(accessor.ReadByte(2)).IsEqualTo((byte)3)
+			.Because("Unix only applies the protection when a view is mapped, and the .NET Framework opens the file with execute rights");
+	}
+
+	[Test]
+	public async Task
+		CreateFromFile_WithFileSystemStream_AndReadWriteExecuteAccess_OnUnix_ShouldAllowWritingFile()
+	{
+		Skip.If(Test.RunsOnWindows,
+			"On Windows an executable mapping requires a file opened with execute rights.");
+
+		FileSystem.File.WriteAllBytes("data.bin", new byte[100]);
+		using FileSystemStream stream =
+			FileSystem.FileStream.New("data.bin", FileMode.Open, FileAccess.ReadWrite);
+
+		using (IMemoryMappedFile mappedFile = FileSystem.MemoryMappedFile.CreateFromFile(
+			stream, null, 0, MemoryMappedFileAccess.ReadWriteExecute,
+			HandleInheritability.None, leaveOpen: true))
+		{
+			using IMemoryMappedViewAccessor accessor =
+				mappedFile.CreateViewAccessor(0, 0, MemoryMappedFileAccess.ReadWrite);
+			accessor.Write(50, (byte)42);
+		}
+
+		stream.Position = 50;
+		await That(stream.ReadByte()).IsEqualTo(42)
+			.Because("on Unix the protection is only applied when a view is mapped");
 	}
 
 	[Test]

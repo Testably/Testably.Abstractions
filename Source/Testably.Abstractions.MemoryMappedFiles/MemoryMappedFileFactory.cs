@@ -56,6 +56,20 @@ internal sealed class MemoryMappedFileFactory(IFileSystem fileSystem) : IMemoryM
 		}
 
 		ThrowIfWriteAccess(access);
+#if NETSTANDARD2_0
+		bool openWithExecuteRights = IsNetFramework &&
+		                             access is (MemoryMappedFileAccess.ReadExecute
+			                             or MemoryMappedFileAccess.ReadWriteExecute);
+		if (openWithExecuteRights && FileSystem.IsRealFileSystem())
+		{
+			// Only the BCL can open the file with the execute rights it requests on .NET Framework.
+			return new MemoryMappedFileWrapper(FileSystem,
+				MemoryMappedFile.CreateFromFile(path, mode, mapName, capacity, access),
+				backingStream: null);
+		}
+#else
+		const bool openWithExecuteRights = false;
+#endif
 
 		bool fileExisted = mode == FileMode.Open || FileSystem.File.Exists(path);
 		FileSystemStream stream =
@@ -73,7 +87,7 @@ internal sealed class MemoryMappedFileFactory(IFileSystem fileSystem) : IMemoryM
 
 			ThrowIfMapNamed(mapName);
 			return new MemoryMappedFileMock(FileSystem, stream, capacity, access,
-				ownsStream: true);
+				ownsStream: true, openedWithExecuteRights: openWithExecuteRights);
 		}
 		catch
 		{
@@ -117,7 +131,7 @@ internal sealed class MemoryMappedFileFactory(IFileSystem fileSystem) : IMemoryM
 
 		ThrowIfMapNamed(mapName);
 		return new MemoryMappedFileMock(FileSystem, fileStream, capacity, access,
-			ownsStream: !leaveOpen);
+			ownsStream: !leaveOpen, openedWithExecuteRights: false);
 	}
 
 	/// <inheritdoc cref="IMemoryMappedFileFactory.CreateNew(string, long)" />
