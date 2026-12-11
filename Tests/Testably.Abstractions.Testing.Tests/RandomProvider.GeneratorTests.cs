@@ -27,6 +27,16 @@ public partial class RandomProviderTests
 		}
 
 		[Test]
+		public async Task FromCallback_Dispose_ShouldThrowObjectDisposedExceptionOnGetNext()
+		{
+			RandomProvider.Generator<int> sut = RandomProvider.Generator.FromCallback(() => 42);
+
+			sut.Dispose();
+
+			await That(() => sut.GetNext()).Throws<ObjectDisposedException>();
+		}
+
+		[Test]
 		[AutoArguments]
 		public async Task FromArray_Overflow_ShouldStartAgain(Guid[] values)
 		{

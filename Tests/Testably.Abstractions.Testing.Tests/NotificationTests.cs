@@ -400,6 +400,25 @@ public partial class NotificationTests
 	}
 
 	[Test]
+	[Obsolete("TODO: Remove once the obsolete ExecuteWhileWaiting method is removed from the public API.")]
+	public async Task ExecuteWhileWaiting_WaitWithFilter_ShouldExecuteCallback()
+	{
+		MockTimeSystem timeSystem = new();
+		bool isExecuted = false;
+
+		IAwaitableCallback<TimeSpan> callback = timeSystem.On
+			.ThreadSleep()
+			.ExecuteWhileWaiting(() =>
+			{
+				isExecuted = true;
+				timeSystem.Thread.Sleep(10);
+			});
+		callback.Wait(filter: _ => true);
+
+		await That(isExecuted).IsTrue();
+	}
+
+	[Test]
 	[AutoArguments]
 	[Obsolete("TODO: Remove once the obsolete ExecuteWhileWaiting method is removed from the public API.")]
 	public async Task ExecuteWhileWaiting_WithReturnValue_ShouldExecuteCallback(int result)

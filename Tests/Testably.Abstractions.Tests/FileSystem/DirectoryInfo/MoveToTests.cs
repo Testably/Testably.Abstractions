@@ -8,6 +8,22 @@ public class MoveToTests(FileSystemTestData testData) : FileSystemTestBase(testD
 {
 	[Test]
 	[AutoArguments]
+	public async Task MoveTo_SourceDoesNotExist_ShouldThrowDirectoryNotFoundException(
+		string source, string destination)
+	{
+		IDirectoryInfo sut = FileSystem.DirectoryInfo.New(source);
+
+		void Act()
+		{
+			sut.MoveTo(destination);
+		}
+
+		await That(Act).Throws<DirectoryNotFoundException>().WithHResult(-2147024893);
+		await That(FileSystem.Directory.Exists(destination)).IsFalse();
+	}
+
+	[Test]
+	[AutoArguments]
 	public async Task MoveTo_ShouldMoveDirectoryWithContent(string source, string destination)
 	{
 		IFileSystemDirectoryInitializer<IFileSystem> initialized =

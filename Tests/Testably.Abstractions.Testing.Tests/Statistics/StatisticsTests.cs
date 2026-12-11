@@ -192,6 +192,36 @@ public sealed partial class StatisticsTests
 	}
 
 	[Test]
+	public async Task Statistics_WhenGateIsHeld_ShouldNotRegisterFileStreamMethods()
+	{
+		MockFileSystem sut = new();
+		CancellationToken token = TestContext.Current!.Execution.CancellationToken;
+		using FileSystemStream fileStream = sut.FileStream.New("foo", FileMode.OpenOrCreate);
+		byte[] buffer = Encoding.UTF8.GetBytes("foo");
+
+		bool isAcquired = sut.Registration.TryGetLock(out IDisposable release);
+		try
+		{
+			await fileStream.WriteAsync(buffer, 0, buffer.Length, token);
+			fileStream.EndWrite(fileStream.BeginWrite(buffer, 0, buffer.Length, null, null));
+			fileStream.Position = 0;
+			_ = await fileStream.ReadAsync(buffer, 0, buffer.Length, token);
+			_ = fileStream.EndRead(fileStream.BeginRead(buffer, 0, buffer.Length, null, null));
+#if FEATURE_SPAN
+			_ = fileStream.Read(buffer.AsSpan());
+#endif
+		}
+		finally
+		{
+			release.Dispose();
+		}
+
+		await That(isAcquired).IsTrue();
+		await That(sut.Statistics.FileStream["foo"].Methods).IsEmpty()
+			.Because("calls while the gate is held are not registered");
+	}
+
+	[Test]
 	public async Task Statistics_ShouldUseGlobalIncrement()
 	{
 		MockFileSystem sut = new();

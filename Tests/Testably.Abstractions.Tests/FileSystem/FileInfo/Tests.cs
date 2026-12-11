@@ -55,6 +55,16 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 	}
 
 	[Test]
+	public async Task DirectoryName_OfRoot_ShouldBeNull()
+	{
+		string root = FileSystem.Path.GetPathRoot(FileSystem.Directory.GetCurrentDirectory())!;
+		IFileInfo sut = FileSystem.FileInfo.New(root);
+
+		await That(sut.DirectoryName).IsNull();
+		await That(sut.Directory).IsNull();
+	}
+
+	[Test]
 	[Arguments("foo/bar.txt")]
 	[Arguments("foo/bar/baz.txt")]
 	[Arguments("../bar.txt")]

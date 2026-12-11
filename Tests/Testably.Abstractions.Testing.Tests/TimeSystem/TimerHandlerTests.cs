@@ -235,6 +235,38 @@ public class TimerHandlerTests
 	}
 
 	[Test]
+	public async Task WaitUntilIdle_WithABlockedCallback_ShouldNotCountTimersThatAreNotDue()
+	{
+		MockTimeSystem timeSystem = new();
+		using ManualResetEventSlim started = new();
+		using ManualResetEventSlim release = new();
+		using ITimer blocked = timeSystem.Timer.New(_ =>
+		{
+			started.Set();
+			release.Wait();
+		}, null, 1.Seconds(), Timeout.InfiniteTimeSpan);
+		using ITimer later = timeSystem.Timer.New(_ => { }, null, 10.Seconds(), Timeout.InfiniteTimeSpan);
+		Task advance = Task.Run(() => timeSystem.TimeProvider.AdvanceBy(1.Seconds()));
+		await That(started.Wait(30000, TestContext.Current!.Execution.CancellationToken)).IsTrue();
+
+		try
+		{
+			void Act() => timeSystem.TimerHandler.WaitUntilIdle(100);
+
+			await That(Act).ThrowsExactly<TimeoutException>()
+				.WithMessage(
+					"The timers did not become idle in 100ms: 1 running callback(s), 0 due timer(s) and * timer(s) that advance the clock.")
+				.AsWildcard()
+				.Because("the timer due in 10 seconds is not due while the first callback blocks");
+		}
+		finally
+		{
+			release.Set();
+			await advance;
+		}
+	}
+
+	[Test]
 	public async Task WaitUntilIdle_WithInvalidTimeout_ShouldThrowArgumentOutOfRangeException()
 	{
 		MockTimeSystem timeSystem = new();

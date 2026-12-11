@@ -725,6 +725,21 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 	}
 
 	[Test]
+	public async Task Site_WithDesignMode_DuringInitialization_ShouldStayEnabledAfterEndInit()
+	{
+		ISite site = new MockSite();
+		FileSystem.Initialize();
+		using IFileSystemWatcher fileSystemWatcher =
+			FileSystem.FileSystemWatcher.New(BasePath);
+
+		fileSystemWatcher.BeginInit();
+		fileSystemWatcher.Site = site;
+		fileSystemWatcher.EndInit();
+
+		await That(fileSystemWatcher.EnableRaisingEvents).IsTrue();
+	}
+
+	[Test]
 	public async Task SynchronizingObject_ShouldBeInitializedWithNull()
 	{
 		FileSystem.Initialize();
