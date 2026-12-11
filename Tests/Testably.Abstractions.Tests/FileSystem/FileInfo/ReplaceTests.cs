@@ -27,6 +27,104 @@ public class ReplaceTests(FileSystemTestData testData) : FileSystemTestBase(test
 
 	[Test]
 	[AutoArguments]
+	public async Task Replace_BackupBelowFile_ShouldThrowDirectoryNotFoundException(
+		string sourceName,
+		string destinationName,
+		string fileName,
+		string backupName)
+	{
+		FileSystem.File.WriteAllText(sourceName, "source");
+		FileSystem.File.WriteAllText(destinationName, "destination");
+		FileSystem.File.WriteAllText(fileName, "file");
+		string backupPath = FileSystem.Path.Combine(fileName, backupName);
+		IFileInfo sut = FileSystem.FileInfo.New(sourceName);
+
+		void Act()
+		{
+			sut.Replace(destinationName, backupPath);
+		}
+
+		if (Test.RunsOnWindows)
+		{
+			await That(Act).Throws<IOException>().WithHResult(-2147023721)
+				.Because("on Windows, ReplaceFile fails with ERROR_UNABLE_TO_REMOVE_REPLACED, whose localized system message .NET uses without a path");
+		}
+		else
+		{
+			await That(Act).Throws<DirectoryNotFoundException>().WithHResult(-2147024893).And
+				.WithMessage(
+					$"Could not find a part of the path '{FileSystem.Path.GetFullPath(backupPath)}'.")
+				.Because("on Unix, .NET unlinks the backup first, which fails with ENOTDIR for the backup path");
+		}
+
+		await That(FileSystem.File.ReadAllText(sourceName)).IsEqualTo("source");
+		await That(FileSystem.File.ReadAllText(destinationName)).IsEqualTo("destination");
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task
+		Replace_DestinationAndBackupDirectoryMissing_ShouldThrowDirectoryNotFoundException(
+			string sourceName,
+			string missingDirectory,
+			string destinationName,
+			string missingBackupDirectory,
+			string backupName)
+	{
+		FileSystem.File.WriteAllText(sourceName, "source");
+		string destinationPath = FileSystem.Path.Combine(missingDirectory, destinationName);
+		string backupPath = FileSystem.Path.Combine(missingBackupDirectory, backupName);
+		IFileInfo sut = FileSystem.FileInfo.New(sourceName);
+
+		void Act()
+		{
+			sut.Replace(destinationPath, backupPath);
+		}
+
+		if (Test.RunsOnWindows)
+		{
+			await That(Act).Throws<DirectoryNotFoundException>().WithHResult(-2147024893).And
+				.WithMessage("Could not find a part of the path.")
+				.Because(".NET does not pass a path when it maps the error of ReplaceFile");
+		}
+		else
+		{
+			await That(Act).Throws<DirectoryNotFoundException>().WithHResult(-2147024893).And
+				.WithMessage(
+					$"Could not find a part of the path '{FileSystem.Path.GetFullPath(backupPath)}'.")
+				.Because(
+					"on Unix, linking the destination to the backup fails with ENOENT and .NET names the backup when its parent is missing");
+		}
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task Replace_DestinationBelowFile_ShouldThrowDirectoryNotFoundException(
+		string sourceName,
+		string fileName,
+		string destinationName,
+		string backupName)
+	{
+		FileSystem.File.WriteAllText(sourceName, "source");
+		FileSystem.File.WriteAllText(fileName, "file");
+		string destinationPath = FileSystem.Path.Combine(fileName, destinationName);
+		IFileInfo sut = FileSystem.FileInfo.New(sourceName);
+
+		void Act()
+		{
+			sut.Replace(destinationPath, backupName);
+		}
+
+		await That(Act).Throws<DirectoryNotFoundException>().WithHResult(-2147024893).And
+			.WithMessage("Could not find a part of the path.")
+			.Because(
+				"on Windows, .NET does not pass a path when it maps the error of ReplaceFile, and on Unix linking the destination to the backup fails with ENOTDIR and is mapped without a path");
+		await That(FileSystem.File.ReadAllText(sourceName)).IsEqualTo("source");
+		await That(FileSystem.File.Exists(backupName)).IsFalse();
+	}
+
+	[Test]
+	[AutoArguments]
 	public async Task Replace_DestinationDirectoryMissing_ShouldThrowDirectoryNotFoundException(
 		string sourceName,
 		string missingDirectory,
@@ -43,7 +141,22 @@ public class ReplaceTests(FileSystemTestData testData) : FileSystemTestBase(test
 			sut.Replace(destinationPath, backupName);
 		}
 
-		await That(Act).ThrowsAFileOrDirectoryNotFoundException();
+		if (Test.RunsOnWindows)
+		{
+			await That(Act).Throws<DirectoryNotFoundException>().WithHResult(-2147024893).And
+				.WithMessage("Could not find a part of the path.")
+				.Because(".NET does not pass a path when it maps the error of ReplaceFile");
+		}
+		else
+		{
+			await That(Act).Throws<DirectoryNotFoundException>().WithHResult(-2147024893).And
+				.WithMessage(
+					$"Could not find a part of the path '{FileSystem.Path.GetFullPath(destinationPath)}'.")
+				.Because(
+					"with a backup, .NET links the destination to the backup, which fails with ENOENT for the destination whose parent is missing");
+		}
+
+		await That(FileSystem.File.Exists(backupName)).IsFalse();
 	}
 
 	[Test]

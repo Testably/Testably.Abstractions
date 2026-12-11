@@ -115,8 +115,10 @@ internal static class ExceptionFactory
 		=> new($"The name of the file cannot be resolved by the system. : '{path}'",
 			hResult);
 
-	internal static FileNotFoundException FileNotFound(string path)
-		=> new($"Could not find file '{path}'.")
+	internal static FileNotFoundException FileNotFound(string? path = null)
+		=> new(path == null
+			? "Unable to find the specified file."
+			: $"Could not find file '{path}'.")
 		{
 #if FEATURE_EXCEPTION_HRESULT
 			HResult = -2147024894,
@@ -332,6 +334,9 @@ internal static class ExceptionFactory
 		string sourcePath, string destinationPath)
 		=> new($"The source '{sourcePath}' and destination '{destinationPath}' are the same file.",
 			-2146232800);
+
+	internal static IOException ReplaceUnableToRemoveReplaced()
+		=> new("Unable to remove the file to be replaced.", -2147023721);
 
 	#pragma warning disable MA0015 // Specify the parameter name
 	internal static ArgumentException SearchPatternCannotContainTwoDots()

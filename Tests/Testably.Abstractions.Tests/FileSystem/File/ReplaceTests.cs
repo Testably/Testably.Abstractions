@@ -7,6 +7,42 @@ public class ReplaceTests(FileSystemTestData testData) : FileSystemTestBase(test
 {
 	[Test]
 	[AutoArguments]
+	public async Task Replace_BackupBelowFile_ShouldThrowDirectoryNotFoundException(
+		string sourceName,
+		string destinationName,
+		string fileName,
+		string backupName,
+		bool ignoreMetadataErrors)
+	{
+		FileSystem.File.WriteAllText(sourceName, "source");
+		FileSystem.File.WriteAllText(destinationName, "destination");
+		FileSystem.File.WriteAllText(fileName, "file");
+		string backupPath = FileSystem.Path.Combine(fileName, backupName);
+
+		void Act()
+		{
+			FileSystem.File.Replace(sourceName, destinationName, backupPath, ignoreMetadataErrors);
+		}
+
+		if (Test.RunsOnWindows)
+		{
+			await That(Act).Throws<IOException>().WithHResult(-2147023721)
+				.Because("on Windows, ReplaceFile fails with ERROR_UNABLE_TO_REMOVE_REPLACED, whose localized system message .NET uses without a path");
+		}
+		else
+		{
+			await That(Act).Throws<DirectoryNotFoundException>().WithHResult(-2147024893).And
+				.WithMessage(
+					$"Could not find a part of the path '{FileSystem.Path.GetFullPath(backupPath)}'.")
+				.Because("on Unix, .NET unlinks the backup first, which fails with ENOTDIR for the backup path");
+		}
+
+		await That(FileSystem.File.ReadAllText(sourceName)).IsEqualTo("source");
+		await That(FileSystem.File.ReadAllText(destinationName)).IsEqualTo("destination");
+	}
+
+	[Test]
+	[AutoArguments]
 	public async Task Replace_CaseOnlyChange_ShouldThrowIOException(
 		string name, string contents)
 	{
@@ -44,6 +80,101 @@ public class ReplaceTests(FileSystemTestData testData) : FileSystemTestBase(test
 
 	[Test]
 	[AutoArguments]
+	public async Task Replace_DestinationAndBackupBelowFile_ShouldThrowDirectoryNotFoundException(
+		string sourceName,
+		string fileName,
+		string destinationName,
+		string backupName,
+		bool ignoreMetadataErrors)
+	{
+		FileSystem.File.WriteAllText(sourceName, "source");
+		FileSystem.File.WriteAllText(fileName, "file");
+		string destinationPath = FileSystem.Path.Combine(fileName, destinationName);
+		string backupPath = FileSystem.Path.Combine(fileName, backupName);
+
+		void Act()
+		{
+			FileSystem.File.Replace(sourceName, destinationPath, backupPath, ignoreMetadataErrors);
+		}
+
+		if (Test.RunsOnWindows)
+		{
+			await That(Act).Throws<DirectoryNotFoundException>().WithHResult(-2147024893).And
+				.WithMessage("Could not find a part of the path.")
+				.Because("on Windows, .NET does not pass a path when it maps the error of ReplaceFile");
+		}
+		else
+		{
+			await That(Act).Throws<DirectoryNotFoundException>().WithHResult(-2147024893).And
+				.WithMessage(
+					$"Could not find a part of the path '{FileSystem.Path.GetFullPath(backupPath)}'.")
+				.Because("on Unix, .NET unlinks the backup before it touches the destination");
+		}
+
+		await That(FileSystem.File.ReadAllText(sourceName)).IsEqualTo("source");
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task
+		Replace_DestinationAndBackupDirectoryMissing_WithIgnoreMetadataErrors_ShouldThrowDirectoryNotFoundException(
+			string sourceName,
+			string missingDirectory,
+			string destinationName,
+			string missingBackupDirectory,
+			string backupName,
+			bool ignoreMetadataErrors)
+	{
+		FileSystem.File.WriteAllText(sourceName, "source");
+		string destinationPath = FileSystem.Path.Combine(missingDirectory, destinationName);
+		string backupPath = FileSystem.Path.Combine(missingBackupDirectory, backupName);
+
+		void Act()
+		{
+			FileSystem.File.Replace(sourceName, destinationPath, backupPath, ignoreMetadataErrors);
+		}
+
+		if (Test.RunsOnWindows)
+		{
+			await That(Act).Throws<DirectoryNotFoundException>().WithHResult(-2147024893).And
+				.WithMessage("Could not find a part of the path.")
+				.Because(".NET does not pass a path when it maps the error of ReplaceFile");
+		}
+		else
+		{
+			await That(Act).Throws<DirectoryNotFoundException>().WithHResult(-2147024893).And
+				.WithMessage(
+					$"Could not find a part of the path '{FileSystem.Path.GetFullPath(backupPath)}'.")
+				.Because(
+					"on Unix, linking the destination to the backup fails with ENOENT and .NET names the backup when its parent is missing");
+		}
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task Replace_DestinationBelowFile_ShouldThrowDirectoryNotFoundException(
+		string sourceName,
+		string fileName,
+		string destinationName)
+	{
+		FileSystem.File.WriteAllText(sourceName, "source");
+		FileSystem.File.WriteAllText(fileName, "file");
+		string destinationPath = FileSystem.Path.Combine(fileName, destinationName);
+
+		void Act()
+		{
+			FileSystem.File.Replace(sourceName, destinationPath, null);
+		}
+
+		await That(Act).Throws<DirectoryNotFoundException>().WithHResult(-2147024893).And
+			.WithMessage("Could not find a part of the path.")
+			.Because(
+				"on Windows, .NET does not pass a path when it maps the error of ReplaceFile, and on Unix the final rename fails with ENOTDIR and is mapped without a path");
+		await That(FileSystem.File.ReadAllText(sourceName)).IsEqualTo("source");
+	}
+
+	[Test]
+	[AutoArguments]
 	public async Task Replace_DestinationDirectoryDoesNotExist_ShouldThrowCorrectException(
 		string source)
 	{
@@ -58,11 +189,15 @@ public class ReplaceTests(FileSystemTestData testData) : FileSystemTestBase(test
 
 		if (Test.RunsOnWindows)
 		{
-			await That(Act).Throws<DirectoryNotFoundException>().WithHResult(-2147024893);
+			await That(Act).Throws<DirectoryNotFoundException>().WithHResult(-2147024893).And
+				.WithMessage("Could not find a part of the path.")
+				.Because(".NET does not pass a path when it maps the error of ReplaceFile");
 		}
 		else
 		{
-			await That(Act).Throws<FileNotFoundException>().WithHResult(-2147024894);
+			await That(Act).Throws<FileNotFoundException>().WithHResult(-2147024894).And
+				.WithMessage("Unable to find the specified file.")
+				.Because("without a backup, .NET maps ENOENT from the stat of the destination with the backup path, which is null");
 		}
 	}
 
@@ -83,11 +218,15 @@ public class ReplaceTests(FileSystemTestData testData) : FileSystemTestBase(test
 
 		if (Test.RunsOnWindows)
 		{
-			await That(Act).Throws<DirectoryNotFoundException>().WithHResult(-2147024893);
+			await That(Act).Throws<DirectoryNotFoundException>().WithHResult(-2147024893).And
+				.WithMessage("Could not find a part of the path.")
+				.Because(".NET does not pass a path when it maps the error of ReplaceFile");
 		}
 		else
 		{
-			await That(Act).Throws<FileNotFoundException>().WithHResult(-2147024894);
+			await That(Act).Throws<FileNotFoundException>().WithHResult(-2147024894).And
+				.WithMessage("Unable to find the specified file.")
+				.Because("without a backup, .NET maps ENOENT from the stat of the destination with the backup path, which is null");
 		}
 	}
 
@@ -222,6 +361,65 @@ public class ReplaceTests(FileSystemTestData testData) : FileSystemTestBase(test
 		FileSystem.File.Replace(file3.FullName, file1.FullName, null);
 
 		await That(file1).HasContent("def");
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task Replace_SourceIsDirectoryAndDestinationBelowFile_ShouldThrowCorrectException(
+		string sourceName,
+		string fileName,
+		string destinationName)
+	{
+		FileSystem.Directory.CreateDirectory(sourceName);
+		FileSystem.File.WriteAllText(fileName, "file");
+		string destinationPath = FileSystem.Path.Combine(fileName, destinationName);
+
+		void Act()
+		{
+			FileSystem.File.Replace(sourceName, destinationPath, null);
+		}
+
+		if (Test.RunsOnWindows)
+		{
+			await That(Act).Throws<DirectoryNotFoundException>().WithHResult(-2147024893).And
+				.WithMessage("Could not find a part of the path.")
+				.Because("on Windows, ReplaceFile fails for the destination before it checks the source");
+		}
+		else
+		{
+			await That(Act).Throws<UnauthorizedAccessException>().WithHResult(-2147024891)
+				.Because("on Unix, .NET rejects a directory as source before it checks the destination");
+		}
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task Replace_SourceMissingAndDestinationBelowFile_ShouldThrowCorrectException(
+		string sourceName,
+		string fileName,
+		string destinationName)
+	{
+		FileSystem.File.WriteAllText(fileName, "file");
+		string destinationPath = FileSystem.Path.Combine(fileName, destinationName);
+
+		void Act()
+		{
+			FileSystem.File.Replace(sourceName, destinationPath, null);
+		}
+
+		if (Test.RunsOnWindows)
+		{
+			await That(Act).Throws<DirectoryNotFoundException>().WithHResult(-2147024893).And
+				.WithMessage("Could not find a part of the path.")
+				.Because("on Windows, ReplaceFile fails for the destination before the missing source");
+		}
+		else
+		{
+			await That(Act).Throws<FileNotFoundException>().WithHResult(-2147024894).And
+				.WithMessage(
+					$"Could not find file '{FileSystem.Path.GetFullPath(sourceName)}'.")
+				.Because("on Unix, .NET checks the source before the destination");
+		}
 	}
 
 	[Test]

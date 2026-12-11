@@ -647,20 +647,26 @@ internal sealed class InMemoryStorage : IStorage
 		IStorageLocation? backup,
 		bool ignoreMetadataErrors = false)
 	{
-		ThrowIfParentDoesNotExist(destination, location =>
+		if (_fileSystem.Execute.IsWindows)
 		{
-			if (_fileSystem.Execute.IsWindows)
+			ThrowIfParentDoesNotExist(destination, _ => ExceptionFactory.DirectoryNotFound());
+			if (IsParentFile(destination))
 			{
-				throw ExceptionFactory.DirectoryNotFound(location.FullPath);
+				throw ExceptionFactory.DirectoryNotFound();
 			}
-
-			throw ExceptionFactory.FileNotFound(location.FullPath);
-		});
+		}
 
 		if (!_containers.TryGetValue(source,
 			out IStorageContainer? sourceContainer))
 		{
 			return null;
+		}
+
+		if (!_fileSystem.Execute.IsWindows &&
+		    !_containers.ContainsKey(destination))
+		{
+			ThrowIfReplaceDestinationIsUnreachableOnUnix(source, sourceContainer,
+				destination, backup);
 		}
 
 		if (!_containers.TryGetValue(destination,
@@ -687,6 +693,13 @@ internal sealed class InMemoryStorage : IStorage
 		{
 			throw ExceptionFactory.ReplaceSourceMustBeDifferentThanDestination(source.FullPath,
 				destination.FullPath);
+		}
+
+		if (backup != null && IsParentFile(backup))
+		{
+			throw _fileSystem.Execute.IsWindows
+				? ExceptionFactory.ReplaceUnableToRemoveReplaced()
+				: ExceptionFactory.DirectoryNotFound(backup.FullPath);
 		}
 
 		using (_ = sourceContainer.RequestAccess(
@@ -1606,6 +1619,47 @@ internal sealed class InMemoryStorage : IStorage
 			? ExceptionFactory.MoveDestinationAlreadyExists(destination.FullPath)
 			: ExceptionFactory.MoveDirectoryIntoItself(_fileSystem.Execute);
 	}
+
+	/// <summary>
+	///     On Unix, .NET checks the source first, then unlinks the backup and only afterwards fails for the destination.
+	/// </summary>
+	private void ThrowIfReplaceDestinationIsUnreachableOnUnix(IStorageLocation source,
+		IStorageContainer sourceContainer,
+		IStorageLocation destination,
+		IStorageLocation? backup)
+	{
+		if (sourceContainer.Type != FileSystemTypes.File)
+		{
+			throw ExceptionFactory.AccessToPathDenied(source.FullPath);
+		}
+
+		if (backup != null && IsParentFile(backup))
+		{
+			throw ExceptionFactory.DirectoryNotFound(backup.FullPath);
+		}
+
+		if (IsParentFile(destination))
+		{
+			throw ExceptionFactory.DirectoryNotFound();
+		}
+
+		ThrowIfParentDoesNotExist(destination, _ =>
+		{
+			if (backup == null)
+			{
+				return ExceptionFactory.FileNotFound();
+			}
+
+			ThrowIfParentDoesNotExist(backup,
+				_ => ExceptionFactory.DirectoryNotFound(backup.FullPath));
+			return ExceptionFactory.DirectoryNotFound(destination.FullPath);
+		});
+	}
+
+	private bool IsParentFile(IStorageLocation location)
+		=> location.GetParent() is { } parentLocation &&
+		   _containers.TryGetValue(parentLocation, out IStorageContainer? parentContainer) &&
+		   parentContainer.Type == FileSystemTypes.File;
 
 	private void ThrowIfParentDoesNotExist(IStorageLocation location,
 		Func<IStorageLocation, IOException>
