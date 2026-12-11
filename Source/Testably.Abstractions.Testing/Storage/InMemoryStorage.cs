@@ -393,15 +393,23 @@ internal sealed class InMemoryStorage : IStorage
 				    MatchesSearchPattern(item.Key.FullPath, enumerationOptions,
 					    preparedSearchPattern, searchPattern))
 				{
-					yield return ReferenceEquals(location, directory)
-						? item.Key
-						: GetLocation(_fileSystem.Execute.Path.Combine(location.FullPath,
-							item.Key.FullPath.Substring(directory.FullPath.Length)
-								.TrimStart(_fileSystem.Execute.Path.DirectorySeparatorChar)));
+					yield return GetEnumeratedLocation(location, directory, item.Key);
 				}
 			}
 		}
 	}
+
+	/// <summary>
+	///     An <paramref name="entry" /> of the resolved <paramref name="directory" /> is returned below the given
+	///     <paramref name="location" />.
+	/// </summary>
+	private IStorageLocation GetEnumeratedLocation(IStorageLocation location, IStorageLocation directory,
+		IStorageLocation entry)
+		=> ReferenceEquals(location, directory)
+			? entry
+			: GetLocation(_fileSystem.Execute.Path.Combine(location.FullPath,
+				entry.FullPath.Substring(directory.FullPath.Length)
+					.TrimStart(_fileSystem.Execute.Path.DirectorySeparatorChar)));
 
 	private IEnumerable<IStorageLocation> EnumerateSpecialDirectories(
 		IStorageLocation location,
