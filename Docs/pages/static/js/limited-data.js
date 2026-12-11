@@ -2,12 +2,6 @@ window.BENCHMARK_DATA = {
   "Complete": {
     "commits": [
       {
-        "sha": "79fcd07d53c8ab4a1aa85c5507aad69de6612ce3",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:30:03 2026 \u002B0100",
-        "message": "perf: find only the direct children of a moved directory (#1254)"
-      },
-      {
         "sha": "94bde4e6449d748604f11f2e2640ac109cf2b128",
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
@@ -300,10 +294,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 10:01:03 2026 \u002B0100",
         "message": "test: cover reachable gaps reported by Sonar and resolve open Sonar findings (#1303)"
+      },
+      {
+        "sha": "1cef27f6c85d73e4f128daffa13cb21f05c0d7cb",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 10:01:25 2026 \u002B0100",
+        "message": "fix: reject a directory as source of File.Move and FileInfo.MoveTo (#1307)"
       }
     ],
     "labels": [
-      "79fcd07d",
       "94bde4e6",
       "3d33235c",
       "47bc74cd",
@@ -352,14 +351,14 @@ window.BENCHMARK_DATA = {
       "62db43a3",
       "c938e662",
       "2af6e788",
-      "fc44d27b"
+      "fc44d27b",
+      "1cef27f6"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          78199.28155048077,
           98897.51134314903,
           47850.30677083333,
           75419.04176432292,
@@ -408,7 +407,8 @@ window.BENCHMARK_DATA = {
           24583.1614461263,
           19720.38232421875,
           30933.347981770832,
-          26256.040462239584
+          26256.040462239584,
+          15989.534311147836
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -420,7 +420,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          87050,
           87051,
           86425,
           86490,
@@ -469,7 +468,8 @@ window.BENCHMARK_DATA = {
           40840,
           40840,
           40840,
-          40840
+          40840,
+          40841
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -484,7 +484,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          77819.41668294271,
           113990.11901041666,
           80892.72030436198,
           70500.23137555804,
@@ -533,7 +532,8 @@ window.BENCHMARK_DATA = {
           110501.52611432757,
           76546.88141276041,
           105371.73775809152,
-          92779.42220052083
+          92779.42220052083,
+          54984.24664713542
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -545,7 +545,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          170699,
           170700,
           170697,
           170699,
@@ -594,7 +593,8 @@ window.BENCHMARK_DATA = {
           168385,
           168386,
           168386,
-          168386
+          168386,
+          168385
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -609,12 +609,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=10\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "79fcd07d53c8ab4a1aa85c5507aad69de6612ce3",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:30:03 2026 \u002B0100",
-        "message": "perf: find only the direct children of a moved directory (#1254)"
-      },
       {
         "sha": "94bde4e6449d748604f11f2e2640ac109cf2b128",
         "author": "Valentin Breu\u00DF",
@@ -908,10 +902,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 10:01:03 2026 \u002B0100",
         "message": "test: cover reachable gaps reported by Sonar and resolve open Sonar findings (#1303)"
+      },
+      {
+        "sha": "1cef27f6c85d73e4f128daffa13cb21f05c0d7cb",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 10:01:25 2026 \u002B0100",
+        "message": "fix: reject a directory as source of File.Move and FileInfo.MoveTo (#1307)"
       }
     ],
     "labels": [
-      "79fcd07d",
       "94bde4e6",
       "3d33235c",
       "47bc74cd",
@@ -960,14 +959,14 @@ window.BENCHMARK_DATA = {
       "62db43a3",
       "c938e662",
       "2af6e788",
-      "fc44d27b"
+      "fc44d27b",
+      "1cef27f6"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          4142.117671086238,
           7390.478306361607,
           6119.926845005581,
           5591.535451253255,
@@ -1016,7 +1015,8 @@ window.BENCHMARK_DATA = {
           3384.6551106770835,
           3108.3265991210938,
           3658.267940266927,
-          7202.192541503906
+          7202.192541503906,
+          5621.101858285757
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1028,7 +1028,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          5520,
           5520,
           5416,
           5416,
@@ -1077,6 +1076,7 @@ window.BENCHMARK_DATA = {
           4408,
           4408,
           4408,
+          4408,
           4408
         ],
         "borderColor": "#63A2AC",
@@ -1092,7 +1092,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          3296.930733235677,
           6412.695861816406,
           4677.336752755301,
           4710.131998697917,
@@ -1141,7 +1140,8 @@ window.BENCHMARK_DATA = {
           3653.7922081580527,
           2922.8946140834264,
           3065.065477643694,
-          6024.902420043945
+          6024.902420043945,
+          5902.022251674107
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1218,12 +1218,6 @@ window.BENCHMARK_DATA = {
   "Enumerate (N=10\u0026Pattern=*.txt)": {
     "commits": [
       {
-        "sha": "79fcd07d53c8ab4a1aa85c5507aad69de6612ce3",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:30:03 2026 \u002B0100",
-        "message": "perf: find only the direct children of a moved directory (#1254)"
-      },
-      {
         "sha": "94bde4e6449d748604f11f2e2640ac109cf2b128",
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
@@ -1516,10 +1510,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 10:01:03 2026 \u002B0100",
         "message": "test: cover reachable gaps reported by Sonar and resolve open Sonar findings (#1303)"
+      },
+      {
+        "sha": "1cef27f6c85d73e4f128daffa13cb21f05c0d7cb",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 10:01:25 2026 \u002B0100",
+        "message": "fix: reject a directory as source of File.Move and FileInfo.MoveTo (#1307)"
       }
     ],
     "labels": [
-      "79fcd07d",
       "94bde4e6",
       "3d33235c",
       "47bc74cd",
@@ -1568,14 +1567,14 @@ window.BENCHMARK_DATA = {
       "62db43a3",
       "c938e662",
       "2af6e788",
-      "fc44d27b"
+      "fc44d27b",
+      "1cef27f6"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          4518.323451450893,
           7556.248164585659,
           6260.452425130208,
           5972.920994059245,
@@ -1624,7 +1623,8 @@ window.BENCHMARK_DATA = {
           3260.669591267904,
           3094.725622558594,
           2916.4918823242188,
-          5445.879749004657
+          5445.879749004657,
+          4975.037668863933
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1636,7 +1636,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          5200,
           5200,
           5096,
           5096,
@@ -1685,6 +1684,7 @@ window.BENCHMARK_DATA = {
           3960,
           3960,
           3960,
+          3960,
           3960
         ],
         "borderColor": "#63A2AC",
@@ -1700,7 +1700,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          5186.792851374699,
           9973.449632917132,
           7192.773057204026,
           7370.486301967076,
@@ -1749,7 +1748,8 @@ window.BENCHMARK_DATA = {
           3997.2198814978965,
           3051.3241664341517,
           3194.9081400553387,
-          6696.033604548527
+          6696.033604548527,
+          6632.039079938616
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1796,7 +1796,7 @@ window.BENCHMARK_DATA = {
           4344,
           4344,
           4344,
-          4344,
+          4136,
           4136,
           4136,
           4136,
@@ -1825,12 +1825,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "79fcd07d53c8ab4a1aa85c5507aad69de6612ce3",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:30:03 2026 \u002B0100",
-        "message": "perf: find only the direct children of a moved directory (#1254)"
-      },
       {
         "sha": "94bde4e6449d748604f11f2e2640ac109cf2b128",
         "author": "Valentin Breu\u00DF",
@@ -2124,10 +2118,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 10:01:03 2026 \u002B0100",
         "message": "test: cover reachable gaps reported by Sonar and resolve open Sonar findings (#1303)"
+      },
+      {
+        "sha": "1cef27f6c85d73e4f128daffa13cb21f05c0d7cb",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 10:01:25 2026 \u002B0100",
+        "message": "fix: reject a directory as source of File.Move and FileInfo.MoveTo (#1307)"
       }
     ],
     "labels": [
-      "79fcd07d",
       "94bde4e6",
       "3d33235c",
       "47bc74cd",
@@ -2176,14 +2175,14 @@ window.BENCHMARK_DATA = {
       "62db43a3",
       "c938e662",
       "2af6e788",
-      "fc44d27b"
+      "fc44d27b",
+      "1cef27f6"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          898133.9924479167,
           880612.9916015625,
           904833.0289963942,
           910590.4231770834,
@@ -2232,7 +2231,8 @@ window.BENCHMARK_DATA = {
           857094.4959635417,
           590855.8243689904,
           538060.8014787947,
-          841814.5570963542
+          841814.5570963542,
+          668408.616015625
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2244,7 +2244,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          326421,
           326420,
           316021,
           316021,
@@ -2293,6 +2292,7 @@ window.BENCHMARK_DATA = {
           269865,
           269865,
           269865,
+          269865,
           269865
         ],
         "borderColor": "#63A2AC",
@@ -2308,7 +2308,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          391391.71695963544,
           335204.50646033656,
           408303.1580528846,
           422373.8875,
@@ -2357,7 +2356,8 @@ window.BENCHMARK_DATA = {
           330495.1829427083,
           188133.24330357142,
           183259.8341471354,
-          332382.7431640625
+          332382.7431640625,
+          226323.6455078125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2369,7 +2369,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          72113,
           72114,
           72114,
           72114,
@@ -2418,6 +2417,7 @@ window.BENCHMARK_DATA = {
           72114,
           72114,
           72112,
+          72114,
           72114
         ],
         "borderColor": "#A052B0",
@@ -2433,12 +2433,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*.txt)": {
     "commits": [
-      {
-        "sha": "79fcd07d53c8ab4a1aa85c5507aad69de6612ce3",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:30:03 2026 \u002B0100",
-        "message": "perf: find only the direct children of a moved directory (#1254)"
-      },
       {
         "sha": "94bde4e6449d748604f11f2e2640ac109cf2b128",
         "author": "Valentin Breu\u00DF",
@@ -2732,10 +2726,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 10:01:03 2026 \u002B0100",
         "message": "test: cover reachable gaps reported by Sonar and resolve open Sonar findings (#1303)"
+      },
+      {
+        "sha": "1cef27f6c85d73e4f128daffa13cb21f05c0d7cb",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 10:01:25 2026 \u002B0100",
+        "message": "fix: reject a directory as source of File.Move and FileInfo.MoveTo (#1307)"
       }
     ],
     "labels": [
-      "79fcd07d",
       "94bde4e6",
       "3d33235c",
       "47bc74cd",
@@ -2784,14 +2783,14 @@ window.BENCHMARK_DATA = {
       "62db43a3",
       "c938e662",
       "2af6e788",
-      "fc44d27b"
+      "fc44d27b",
+      "1cef27f6"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          906170.2257254465,
           907511.2972005209,
           924132.925641741,
           923515.6277901785,
@@ -2840,7 +2839,8 @@ window.BENCHMARK_DATA = {
           822189.1272321428,
           569792.7289341518,
           502943.22795758926,
-          820113.7702287947
+          820113.7702287947,
+          651199.1063058035
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2852,7 +2852,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          290831,
           290829,
           280431,
           280431,
@@ -2901,6 +2900,7 @@ window.BENCHMARK_DATA = {
           218306,
           218307,
           218297,
+          218307,
           218307
         ],
         "borderColor": "#63A2AC",
@@ -2916,7 +2916,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          723485.5883413461,
           652806.7996651785,
           746918.4945591518,
           758382.1411830357,
@@ -2965,7 +2964,8 @@ window.BENCHMARK_DATA = {
           429055.1446814904,
           225590.45677083332,
           207704.823046875,
-          410937.27392578125
+          410937.27392578125,
+          270292.82101004466
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2977,7 +2977,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          68474,
           68473,
           68474,
           68474,
@@ -3026,6 +3025,7 @@ window.BENCHMARK_DATA = {
           68266,
           68266,
           68265,
+          68265,
           68265
         ],
         "borderColor": "#A052B0",
@@ -3041,12 +3041,6 @@ window.BENCHMARK_DATA = {
   },
   "CreateMock": {
     "commits": [
-      {
-        "sha": "79fcd07d53c8ab4a1aa85c5507aad69de6612ce3",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:30:03 2026 \u002B0100",
-        "message": "perf: find only the direct children of a moved directory (#1254)"
-      },
       {
         "sha": "94bde4e6449d748604f11f2e2640ac109cf2b128",
         "author": "Valentin Breu\u00DF",
@@ -3340,10 +3334,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 10:01:03 2026 \u002B0100",
         "message": "test: cover reachable gaps reported by Sonar and resolve open Sonar findings (#1303)"
+      },
+      {
+        "sha": "1cef27f6c85d73e4f128daffa13cb21f05c0d7cb",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 10:01:25 2026 \u002B0100",
+        "message": "fix: reject a directory as source of File.Move and FileInfo.MoveTo (#1307)"
       }
     ],
     "labels": [
-      "79fcd07d",
       "94bde4e6",
       "3d33235c",
       "47bc74cd",
@@ -3392,14 +3391,14 @@ window.BENCHMARK_DATA = {
       "62db43a3",
       "c938e662",
       "2af6e788",
-      "fc44d27b"
+      "fc44d27b",
+      "1cef27f6"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          4767.010438537598,
           4396.538684300014,
           3385.5241322835286,
           2009.4695381164552,
@@ -3448,7 +3447,8 @@ window.BENCHMARK_DATA = {
           1080.2929014478411,
           898.6668453216553,
           997.0970067342122,
-          1307.8186024983725
+          1307.8186024983725,
+          1309.6734296162924
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3463,7 +3463,6 @@ window.BENCHMARK_DATA = {
           7184,
           7184,
           7184,
-          7184,
           7312,
           7312,
           6800,
@@ -3477,6 +3476,7 @@ window.BENCHMARK_DATA = {
           6088,
           6088,
           6088,
+          5336,
           5336,
           5336,
           5336,
@@ -3524,7 +3524,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          3609.845932006836,
           5575.043641226633,
           5291.219116755894,
           2770.4625186920166,
@@ -3573,7 +3572,8 @@ window.BENCHMARK_DATA = {
           3488.7732150738057,
           3244.0171373807466,
           3602.468344468337,
-          5006.052055903843
+          5006.052055903843,
+          5049.283202616373
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3620,7 +3620,7 @@ window.BENCHMARK_DATA = {
           8344,
           8344,
           8344,
-          8344,
+          8280,
           8280,
           8280,
           8280,
@@ -3649,12 +3649,6 @@ window.BENCHMARK_DATA = {
   },
   "Chunks": {
     "commits": [
-      {
-        "sha": "79fcd07d53c8ab4a1aa85c5507aad69de6612ce3",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:30:03 2026 \u002B0100",
-        "message": "perf: find only the direct children of a moved directory (#1254)"
-      },
       {
         "sha": "94bde4e6449d748604f11f2e2640ac109cf2b128",
         "author": "Valentin Breu\u00DF",
@@ -3948,10 +3942,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 10:01:03 2026 \u002B0100",
         "message": "test: cover reachable gaps reported by Sonar and resolve open Sonar findings (#1303)"
+      },
+      {
+        "sha": "1cef27f6c85d73e4f128daffa13cb21f05c0d7cb",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 10:01:25 2026 \u002B0100",
+        "message": "fix: reject a directory as source of File.Move and FileInfo.MoveTo (#1307)"
       }
     ],
     "labels": [
-      "79fcd07d",
       "94bde4e6",
       "3d33235c",
       "47bc74cd",
@@ -4000,14 +3999,14 @@ window.BENCHMARK_DATA = {
       "62db43a3",
       "c938e662",
       "2af6e788",
-      "fc44d27b"
+      "fc44d27b",
+      "1cef27f6"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          48243.63002232143,
           45776.04291992188,
           26005.41336495536,
           47636.60874720982,
@@ -4056,7 +4055,8 @@ window.BENCHMARK_DATA = {
           49593.022705078125,
           39669.24162946428,
           43350.66936383928,
-          62496.504720052086
+          62496.504720052086,
+          29431.599576822915
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4068,7 +4068,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          207727,
           207724,
           207519,
           207519,
@@ -4117,6 +4116,7 @@ window.BENCHMARK_DATA = {
           206347,
           206347,
           206347,
+          206347,
           206347
         ],
         "borderColor": "#63A2AC",
@@ -4132,7 +4132,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          117805.47160993304,
           75686.53867885044,
           47839.283970424105,
           123203.29949079241,
@@ -4181,7 +4180,8 @@ window.BENCHMARK_DATA = {
           90046.053515625,
           81485.64674479167,
           83388.02204777644,
-          107421.28934733073
+          107421.28934733073,
+          47583.501627604164
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4194,7 +4194,6 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           334515,
-          334515,
           334514,
           334515,
           334515,
@@ -4239,6 +4238,7 @@ window.BENCHMARK_DATA = {
           332915,
           332915,
           332914,
+          332915,
           332915,
           332915,
           332915,
@@ -4257,12 +4257,6 @@ window.BENCHMARK_DATA = {
   },
   "Inspect": {
     "commits": [
-      {
-        "sha": "79fcd07d53c8ab4a1aa85c5507aad69de6612ce3",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:30:03 2026 \u002B0100",
-        "message": "perf: find only the direct children of a moved directory (#1254)"
-      },
       {
         "sha": "94bde4e6449d748604f11f2e2640ac109cf2b128",
         "author": "Valentin Breu\u00DF",
@@ -4556,10 +4550,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 10:01:03 2026 \u002B0100",
         "message": "test: cover reachable gaps reported by Sonar and resolve open Sonar findings (#1303)"
+      },
+      {
+        "sha": "1cef27f6c85d73e4f128daffa13cb21f05c0d7cb",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 10:01:25 2026 \u002B0100",
+        "message": "fix: reject a directory as source of File.Move and FileInfo.MoveTo (#1307)"
       }
     ],
     "labels": [
-      "79fcd07d",
       "94bde4e6",
       "3d33235c",
       "47bc74cd",
@@ -4608,14 +4607,14 @@ window.BENCHMARK_DATA = {
       "62db43a3",
       "c938e662",
       "2af6e788",
-      "fc44d27b"
+      "fc44d27b",
+      "1cef27f6"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          2472.8761352539063,
           1778.0447194417318,
           2924.6928067888534,
           2869.5454762776694,
@@ -4664,7 +4663,8 @@ window.BENCHMARK_DATA = {
           1265.1053085327148,
           1070.9632404033955,
           1359.5388651529947,
-          1346.4230237688337
+          1346.4230237688337,
+          1039.8941802978516
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4687,11 +4687,11 @@ window.BENCHMARK_DATA = {
           1800,
           1800,
           1800,
-          1800,
           1720,
           1720,
           1648,
           1648,
+          1552,
           1552,
           1552,
           1552,
@@ -4740,7 +4740,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          1328.1156992594401,
           995.8516041682317,
           1965.2507792881556,
           1928.5013682047527,
@@ -4789,7 +4788,8 @@ window.BENCHMARK_DATA = {
           1390.5872312273298,
           1091.067886352539,
           1467.7901273454938,
-          1973.7186737060547
+          1973.7186737060547,
+          1513.5820934589092
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4866,12 +4866,6 @@ window.BENCHMARK_DATA = {
   "RoundTrip (Size=1024)": {
     "commits": [
       {
-        "sha": "79fcd07d53c8ab4a1aa85c5507aad69de6612ce3",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:30:03 2026 \u002B0100",
-        "message": "perf: find only the direct children of a moved directory (#1254)"
-      },
-      {
         "sha": "94bde4e6449d748604f11f2e2640ac109cf2b128",
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 23:40:20 2026 \u002B0100",
@@ -5164,10 +5158,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 10:01:03 2026 \u002B0100",
         "message": "test: cover reachable gaps reported by Sonar and resolve open Sonar findings (#1303)"
+      },
+      {
+        "sha": "1cef27f6c85d73e4f128daffa13cb21f05c0d7cb",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 10:01:25 2026 \u002B0100",
+        "message": "fix: reject a directory as source of File.Move and FileInfo.MoveTo (#1307)"
       }
     ],
     "labels": [
-      "79fcd07d",
       "94bde4e6",
       "3d33235c",
       "47bc74cd",
@@ -5216,14 +5215,14 @@ window.BENCHMARK_DATA = {
       "62db43a3",
       "c938e662",
       "2af6e788",
-      "fc44d27b"
+      "fc44d27b",
+      "1cef27f6"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          9477.219140625,
           10071.533317057292,
           9147.936873372395,
           10514.22021484375,
@@ -5272,7 +5271,8 @@ window.BENCHMARK_DATA = {
           5032.448111979166,
           8724.271809895834,
           13348.068880208333,
-          9056.551339285714
+          9056.551339285714,
+          10365.773356119791
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5284,7 +5284,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          12305,
           12289,
           12289,
           12289,
@@ -5333,7 +5332,8 @@ window.BENCHMARK_DATA = {
           4649,
           4313,
           4361,
-          4649
+          4649,
+          4361
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5348,7 +5348,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          8566.941845703124,
           6185.245833333333,
           8749.516780598959,
           4364.158063616072,
@@ -5397,7 +5396,8 @@ window.BENCHMARK_DATA = {
           9005.658536783854,
           10685.820670572917,
           8270.638899739582,
-          7880.33994140625
+          7880.33994140625,
+          12055.922770182291
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5409,7 +5409,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          16937,
           16936,
           16937,
           16936,
@@ -5458,6 +5457,7 @@ window.BENCHMARK_DATA = {
           16937,
           16937,
           16937,
+          16937,
           16937
         ],
         "borderColor": "#A052B0",
@@ -5473,12 +5473,6 @@ window.BENCHMARK_DATA = {
   },
   "RoundTrip (Size=65536)": {
     "commits": [
-      {
-        "sha": "79fcd07d53c8ab4a1aa85c5507aad69de6612ce3",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:30:03 2026 \u002B0100",
-        "message": "perf: find only the direct children of a moved directory (#1254)"
-      },
       {
         "sha": "94bde4e6449d748604f11f2e2640ac109cf2b128",
         "author": "Valentin Breu\u00DF",
@@ -5772,10 +5766,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 10:01:03 2026 \u002B0100",
         "message": "test: cover reachable gaps reported by Sonar and resolve open Sonar findings (#1303)"
+      },
+      {
+        "sha": "1cef27f6c85d73e4f128daffa13cb21f05c0d7cb",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 10:01:25 2026 \u002B0100",
+        "message": "fix: reject a directory as source of File.Move and FileInfo.MoveTo (#1307)"
       }
     ],
     "labels": [
-      "79fcd07d",
       "94bde4e6",
       "3d33235c",
       "47bc74cd",
@@ -5824,14 +5823,14 @@ window.BENCHMARK_DATA = {
       "62db43a3",
       "c938e662",
       "2af6e788",
-      "fc44d27b"
+      "fc44d27b",
+      "1cef27f6"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          173742.4031982422,
           102638.64903041294,
           124649.66706194196,
           109477.10708821614,
@@ -5880,7 +5879,8 @@ window.BENCHMARK_DATA = {
           71579.77859933036,
           114182.58445521763,
           105397.7748500279,
-          92195.89658900669
+          92195.89658900669,
+          118763.66492513022
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5892,7 +5892,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          413671,
           413671,
           413671,
           413670,
@@ -5941,6 +5940,7 @@ window.BENCHMARK_DATA = {
           198029,
           198029,
           198029,
+          198029,
           198029
         ],
         "borderColor": "#63A2AC",
@@ -5956,7 +5956,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          71641.94657389323,
           56105.03897530692,
           60141.30938313802,
           39658.13432617187,
@@ -6005,7 +6004,8 @@ window.BENCHMARK_DATA = {
           57212.02053598257,
           76856.03902994792,
           86970.02249348958,
-          61082.67890276228
+          61082.67890276228,
+          84317.14664713542
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6025,7 +6025,6 @@ window.BENCHMARK_DATA = {
           418292,
           418292,
           418292,
-          418292,
           418291,
           418291,
           418291,
@@ -6063,6 +6062,7 @@ window.BENCHMARK_DATA = {
           418292,
           418291,
           418291,
+          418292,
           418292,
           418292,
           418292,
@@ -6081,12 +6081,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=10)": {
     "commits": [
-      {
-        "sha": "79fcd07d53c8ab4a1aa85c5507aad69de6612ce3",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:30:03 2026 \u002B0100",
-        "message": "perf: find only the direct children of a moved directory (#1254)"
-      },
       {
         "sha": "94bde4e6449d748604f11f2e2640ac109cf2b128",
         "author": "Valentin Breu\u00DF",
@@ -6380,10 +6374,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 10:01:03 2026 \u002B0100",
         "message": "test: cover reachable gaps reported by Sonar and resolve open Sonar findings (#1303)"
+      },
+      {
+        "sha": "1cef27f6c85d73e4f128daffa13cb21f05c0d7cb",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 10:01:25 2026 \u002B0100",
+        "message": "fix: reject a directory as source of File.Move and FileInfo.MoveTo (#1307)"
       }
     ],
     "labels": [
-      "79fcd07d",
       "94bde4e6",
       "3d33235c",
       "47bc74cd",
@@ -6432,14 +6431,14 @@ window.BENCHMARK_DATA = {
       "62db43a3",
       "c938e662",
       "2af6e788",
-      "fc44d27b"
+      "fc44d27b",
+      "1cef27f6"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          38431.94948323568,
           37550.32959798177,
           34330.7521080604,
           49819.89513346354,
@@ -6488,7 +6487,8 @@ window.BENCHMARK_DATA = {
           19547.07997639974,
           32277.197680664063,
           20652.307474772137,
-          19394.23160603841
+          19394.23160603841,
+          23148.669173177084
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6500,7 +6500,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          56393,
           56393,
           52753,
           52753,
@@ -6549,6 +6548,7 @@ window.BENCHMARK_DATA = {
           43440,
           43440,
           43440,
+          43440,
           43440
         ],
         "borderColor": "#63A2AC",
@@ -6564,7 +6564,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          22550.016768391928,
           22401.01004246303,
           21133.098497663224,
           31028.694204477164,
@@ -6613,7 +6612,8 @@ window.BENCHMARK_DATA = {
           19000.60271344866,
           33042.672825404574,
           25810.579842122395,
-          19145.458035786945
+          19145.458035786945,
+          21968.017959594727
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6625,7 +6625,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          49760,
           49760,
           49760,
           49760,
@@ -6674,6 +6673,7 @@ window.BENCHMARK_DATA = {
           49696,
           49696,
           49696,
+          49696,
           49696
         ],
         "borderColor": "#A052B0",
@@ -6689,12 +6689,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=100)": {
     "commits": [
-      {
-        "sha": "79fcd07d53c8ab4a1aa85c5507aad69de6612ce3",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:30:03 2026 \u002B0100",
-        "message": "perf: find only the direct children of a moved directory (#1254)"
-      },
       {
         "sha": "94bde4e6449d748604f11f2e2640ac109cf2b128",
         "author": "Valentin Breu\u00DF",
@@ -6988,10 +6982,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 10:01:03 2026 \u002B0100",
         "message": "test: cover reachable gaps reported by Sonar and resolve open Sonar findings (#1303)"
+      },
+      {
+        "sha": "1cef27f6c85d73e4f128daffa13cb21f05c0d7cb",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 10:01:25 2026 \u002B0100",
+        "message": "fix: reject a directory as source of File.Move and FileInfo.MoveTo (#1307)"
       }
     ],
     "labels": [
-      "79fcd07d",
       "94bde4e6",
       "3d33235c",
       "47bc74cd",
@@ -7040,14 +7039,14 @@ window.BENCHMARK_DATA = {
       "62db43a3",
       "c938e662",
       "2af6e788",
-      "fc44d27b"
+      "fc44d27b",
+      "1cef27f6"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          314701.4044015067,
           317452.46822916664,
           284086.2998395647,
           396864.94203404017,
@@ -7096,7 +7095,8 @@ window.BENCHMARK_DATA = {
           161616.3592122396,
           256568.24000651043,
           167820.2138671875,
-          157828.20567103795
+          157828.20567103795,
+          192492.14840494792
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7108,7 +7108,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          448310,
           449222,
           417070,
           417310,
@@ -7157,7 +7156,8 @@ window.BENCHMARK_DATA = {
           341753,
           341706,
           350417,
-          341273
+          341273,
+          350753
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7172,7 +7172,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          176661.02118791852,
           178011.4560546875,
           163167.78153170072,
           244068.99142252604,
@@ -7221,7 +7220,8 @@ window.BENCHMARK_DATA = {
           147395.9185221354,
           260360.94736328124,
           214434.43650716144,
-          148856.8760172526
+          148856.8760172526,
+          167516.8168247768
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7236,7 +7236,6 @@ window.BENCHMARK_DATA = {
           402209,
           402209,
           402209,
-          402209,
           402210,
           402209,
           402209,
@@ -7281,6 +7280,7 @@ window.BENCHMARK_DATA = {
           402145,
           402145,
           402146,
+          402145,
           402145,
           402145
         ],
@@ -7297,12 +7297,6 @@ window.BENCHMARK_DATA = {
   },
   "MoveTree": {
     "commits": [
-      {
-        "sha": "79fcd07d53c8ab4a1aa85c5507aad69de6612ce3",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:30:03 2026 \u002B0100",
-        "message": "perf: find only the direct children of a moved directory (#1254)"
-      },
       {
         "sha": "94bde4e6449d748604f11f2e2640ac109cf2b128",
         "author": "Valentin Breu\u00DF",
@@ -7596,10 +7590,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 10:01:03 2026 \u002B0100",
         "message": "test: cover reachable gaps reported by Sonar and resolve open Sonar findings (#1303)"
+      },
+      {
+        "sha": "1cef27f6c85d73e4f128daffa13cb21f05c0d7cb",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 10:01:25 2026 \u002B0100",
+        "message": "fix: reject a directory as source of File.Move and FileInfo.MoveTo (#1307)"
       }
     ],
     "labels": [
-      "79fcd07d",
       "94bde4e6",
       "3d33235c",
       "47bc74cd",
@@ -7648,14 +7647,14 @@ window.BENCHMARK_DATA = {
       "62db43a3",
       "c938e662",
       "2af6e788",
-      "fc44d27b"
+      "fc44d27b",
+      "1cef27f6"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          456628.99834735575,
           483161.4356863839,
           589927.8522385817,
           462903.69991629466,
@@ -7704,7 +7703,8 @@ window.BENCHMARK_DATA = {
           70827.96500651042,
           186678.5757533482,
           184343.8720703125,
-          115479.86356026786
+          115479.86356026786,
+          150134.60268930288
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7716,7 +7716,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          303189,
           267992,
           267784,
           267781,
@@ -7765,7 +7764,8 @@ window.BENCHMARK_DATA = {
           125628,
           125609,
           125609,
-          125628
+          125628,
+          125609
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7780,7 +7780,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          53490.95452008928,
           43120.376652644234,
           59882.56849888393,
           55910.799729567305,
@@ -7829,7 +7828,8 @@ window.BENCHMARK_DATA = {
           47415.275390625,
           62278.870442708336,
           63029.051832932695,
-          57599.60826822917
+          57599.60826822917,
+          47319.26134314904
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7841,7 +7841,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          109177,
           109177,
           109177,
           109177,
@@ -7890,7 +7889,8 @@ window.BENCHMARK_DATA = {
           109177,
           109177,
           109177,
-          109176
+          109176,
+          109177
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
