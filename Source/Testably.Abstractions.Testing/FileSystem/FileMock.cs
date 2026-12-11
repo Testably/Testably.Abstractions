@@ -757,10 +757,17 @@ internal sealed class FileMock : IFile
 			.File.RegisterMethod(nameof(Move),
 				sourceFileName, destFileName);
 
-		_fileSystem.FileInfo.New(sourceFileName
-				.EnsureValidFormat(_fileSystem, nameof(sourceFileName)))
-			.MoveTo(destFileName
-				.EnsureValidFormat(_fileSystem, nameof(destFileName)));
+		string source = sourceFileName
+			.EnsureValidFormat(_fileSystem, nameof(sourceFileName));
+		string destination = destFileName
+			.EnsureValidFormat(_fileSystem, nameof(destFileName));
+		IStorageLocation sourceLocation = _fileSystem.Storage.GetLocation(source);
+		if (_fileSystem.Storage.GetContainer(sourceLocation).Type == FileSystemTypes.Directory)
+		{
+			throw ExceptionFactory.FileNotFound(sourceLocation.FullPath);
+		}
+
+		_fileSystem.FileInfo.New(source).MoveTo(destination);
 	}
 
 #if FEATURE_FILE_MOVETO_OVERWRITE

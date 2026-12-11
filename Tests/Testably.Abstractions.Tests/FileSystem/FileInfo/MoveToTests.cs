@@ -238,6 +238,145 @@ public class MoveToTests(FileSystemTestData testData) : FileSystemTestBase(testD
 	}
 
 	[Test]
+	[AutoArguments]
+	public async Task MoveTo_SourceIsDirectory_DestinationExists_ShouldThrow(
+		string sourceName,
+		string destinationName,
+		string destinationContents)
+	{
+		FileSystem.Directory.CreateDirectory(sourceName);
+		FileSystem.File.WriteAllText(destinationName, destinationContents);
+		IFileInfo sut = FileSystem.FileInfo.New(sourceName);
+
+		void Act()
+		{
+			sut.MoveTo(destinationName);
+		}
+
+		if (Test.IsNetFramework)
+		{
+			await That(Act).Throws<IOException>().WithHResult(-2147024713);
+		}
+		else
+		{
+			await That(Act).Throws<FileNotFoundException>().WithHResult(-2147024894);
+		}
+
+		await That(FileSystem.Directory.Exists(sourceName)).IsTrue();
+		await That(FileSystem).HasFile(destinationName).WithContent(destinationContents);
+	}
+
+#if FEATURE_FILE_MOVETO_OVERWRITE
+	[Test]
+	[AutoArguments]
+	public async Task
+		MoveTo_SourceIsDirectory_DestinationExists_WithOverwrite_ShouldThrowFileNotFoundException(
+			string sourceName,
+			string destinationName,
+			string destinationContents)
+	{
+		FileSystem.Directory.CreateDirectory(sourceName);
+		FileSystem.File.WriteAllText(destinationName, destinationContents);
+		IFileInfo sut = FileSystem.FileInfo.New(sourceName);
+
+		void Act()
+		{
+			sut.MoveTo(destinationName, true);
+		}
+
+		await That(Act).Throws<FileNotFoundException>().WithHResult(-2147024894);
+		await That(FileSystem.Directory.Exists(sourceName)).IsTrue();
+		await That(FileSystem).HasFile(destinationName).WithContent(destinationContents);
+	}
+#endif
+
+	[Test]
+	[AutoArguments]
+	public async Task MoveTo_SourceIsDirectory_Itself_ShouldDoNothing_OnNetFramework(
+		string sourceName)
+	{
+		Skip.IfNot(Test.IsNetFramework,
+			"On .NET Core, FileInfo.MoveTo checks that the source is a file");
+
+		FileSystem.Directory.CreateDirectory(sourceName);
+		IFileInfo sut = FileSystem.FileInfo.New(sourceName);
+
+		void Act()
+		{
+			sut.MoveTo(sourceName);
+		}
+
+		await That(Act).DoesNotThrow();
+		await That(FileSystem.Directory.Exists(sourceName)).IsTrue();
+	}
+
+	[Test]
+	[AutoArguments(false)]
+	[AutoArguments(true)]
+	public async Task MoveTo_SourceIsDirectory_ShouldMoveDirectory_OnNetFramework(
+		bool withFileInSource,
+		string sourceName,
+		string destinationName,
+		string fileName)
+	{
+		Skip.IfNot(Test.IsNetFramework,
+			"On .NET Core, FileInfo.MoveTo checks that the source is a file");
+
+		FileSystem.Directory.CreateDirectory(sourceName);
+		if (withFileInSource)
+		{
+			FileSystem.File.WriteAllText(FileSystem.Path.Combine(sourceName, fileName), "foo");
+		}
+
+		IFileInfo sut = FileSystem.FileInfo.New(sourceName);
+
+		sut.MoveTo(destinationName);
+
+		await That(sut.FullName).IsEqualTo(FileSystem.Path.GetFullPath(destinationName));
+		await That(sut.Exists).IsFalse().Because("the moved entry is a directory, not a file");
+		await That(FileSystem.Directory.Exists(sourceName)).IsFalse();
+		await That(FileSystem.Directory.Exists(destinationName)).IsTrue();
+		await That(FileSystem.File.Exists(FileSystem.Path.Combine(destinationName, fileName)))
+			.IsEqualTo(withFileInSource);
+	}
+
+	[Test]
+	[AutoArguments(false)]
+	[AutoArguments(true)]
+	public async Task MoveTo_SourceIsDirectory_ShouldThrowFileNotFoundException(
+		bool withFileInSource,
+		string sourceName,
+		string destinationName,
+		string fileName)
+	{
+		Skip.If(Test.IsNetFramework,
+			"On .NET Framework, FileInfo.MoveTo does not check that the source is a file");
+
+		FileSystem.Directory.CreateDirectory(sourceName);
+		string filePath = FileSystem.Path.Combine(sourceName, fileName);
+		if (withFileInSource)
+		{
+			FileSystem.File.WriteAllText(filePath, "foo");
+		}
+
+		IFileInfo sut = FileSystem.FileInfo.New(sourceName);
+
+		void Act()
+		{
+			sut.MoveTo(destinationName);
+		}
+
+		await That(Act).Throws<FileNotFoundException>()
+			.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(sourceName)}'").And
+			.WithHResult(-2147024894);
+		await That(sut.FullName).IsEqualTo(FileSystem.Path.GetFullPath(sourceName));
+		await That(FileSystem.Directory.Exists(sourceName)).IsTrue();
+		await That(FileSystem.File.Exists(filePath)).IsEqualTo(withFileInSource);
+		await That(FileSystem.Directory.Exists(destinationName)).IsFalse();
+		await That(FileSystem.File.Exists(destinationName)).IsFalse();
+	}
+
+	[Test]
 	[AutoArguments(FileAccess.Read, FileShare.None)]
 	[AutoArguments(FileAccess.Read, FileShare.Read)]
 	[AutoArguments(FileAccess.Read, FileShare.ReadWrite)]

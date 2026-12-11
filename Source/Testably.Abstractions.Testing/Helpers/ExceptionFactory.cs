@@ -210,6 +210,9 @@ internal static class ExceptionFactory
 	internal static IOException NotEnoughDiskSpace(string name)
 		=> new($"There is not enough space on the disk: '{name}'");
 
+	internal static IOException NotSameDevice()
+		=> new("The system cannot move the file to a different disk drive.", -2147024879);
+
 	internal static IOException NotSameDevice(string path)
 		=> new($"The system cannot move the file to a different disk drive. : '{path}'",
 			-2147024879);
