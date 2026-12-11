@@ -2,12 +2,6 @@ window.BENCHMARK_DATA = {
   "Complete": {
     "commits": [
       {
-        "sha": "47bc74cdfc30ee397e0170b2f3a2c4c86ea595da",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:51:36 2026 \u002B0100",
-        "message": "perf: look up path statistics before creating them (#1252)"
-      },
-      {
         "sha": "712f009c227a65864bc0e2c8e0b5a6e3614cac08",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
@@ -300,10 +294,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 14:33:04 2026 \u002B0100",
         "message": "fix: follow symbolic links when opening a file in the mock (#1309)"
+      },
+      {
+        "sha": "a15525f44a95aed360d0275d5836c08b1e0f570b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 15:32:42 2026 \u002B0100",
+        "message": "fix: reject creating a directory or file below a regular file (#1312)"
       }
     ],
     "labels": [
-      "47bc74cd",
       "712f009c",
       "35ebff5e",
       "70cb8b3f",
@@ -352,14 +351,14 @@ window.BENCHMARK_DATA = {
       "fc44d27b",
       "1cef27f6",
       "de2b5e04",
-      "d788630f"
+      "d788630f",
+      "a15525f4"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          75419.04176432292,
           39223.326334635414,
           54432.25385742188,
           44365.912817382814,
@@ -408,7 +407,8 @@ window.BENCHMARK_DATA = {
           26256.040462239584,
           15989.534311147836,
           19766.81935773577,
-          34766.111328125
+          34766.111328125,
+          57336.228776041666
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -420,7 +420,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          86490,
           80266,
           59474,
           48145,
@@ -469,6 +468,7 @@ window.BENCHMARK_DATA = {
           40840,
           40841,
           40841,
+          40873,
           40873
         ],
         "borderColor": "#63A2AC",
@@ -484,7 +484,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          70500.23137555804,
           75032.71643066406,
           105456.7861328125,
           110498.37377929688,
@@ -533,7 +532,8 @@ window.BENCHMARK_DATA = {
           92779.42220052083,
           54984.24664713542,
           70736.60634202223,
-          103793.59193638393
+          103793.59193638393,
+          106458.05224609375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -546,7 +546,6 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           170699,
-          170699,
           170700,
           170700,
           170699,
@@ -594,6 +593,7 @@ window.BENCHMARK_DATA = {
           168386,
           168385,
           168385,
+          168387,
           168387
         ],
         "borderColor": "#A052B0",
@@ -609,12 +609,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=10\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "47bc74cdfc30ee397e0170b2f3a2c4c86ea595da",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:51:36 2026 \u002B0100",
-        "message": "perf: look up path statistics before creating them (#1252)"
-      },
       {
         "sha": "712f009c227a65864bc0e2c8e0b5a6e3614cac08",
         "author": "Valentin Breu\u00DF",
@@ -908,10 +902,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 14:33:04 2026 \u002B0100",
         "message": "fix: follow symbolic links when opening a file in the mock (#1309)"
+      },
+      {
+        "sha": "a15525f44a95aed360d0275d5836c08b1e0f570b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 15:32:42 2026 \u002B0100",
+        "message": "fix: reject creating a directory or file below a regular file (#1312)"
       }
     ],
     "labels": [
-      "47bc74cd",
       "712f009c",
       "35ebff5e",
       "70cb8b3f",
@@ -960,14 +959,14 @@ window.BENCHMARK_DATA = {
       "fc44d27b",
       "1cef27f6",
       "de2b5e04",
-      "d788630f"
+      "d788630f",
+      "a15525f4"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          5591.535451253255,
           4620.128873384916,
           6261.4191331129805,
           3715.5713829627402,
@@ -1016,7 +1015,8 @@ window.BENCHMARK_DATA = {
           7202.192541503906,
           5621.101858285757,
           5441.52201944987,
-          5872.536660330637
+          5872.536660330637,
+          4557.333604079026
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1028,7 +1028,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          5416,
           5272,
           5272,
           4976,
@@ -1077,6 +1076,7 @@ window.BENCHMARK_DATA = {
           4408,
           4408,
           4408,
+          4408,
           4408
         ],
         "borderColor": "#63A2AC",
@@ -1092,7 +1092,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          4710.131998697917,
           3723.534658578726,
           6504.266575404576,
           4259.844130295974,
@@ -1141,7 +1140,8 @@ window.BENCHMARK_DATA = {
           6024.902420043945,
           5902.022251674107,
           4146.309952799479,
-          6032.589121500651
+          6032.589121500651,
+          4062.153730119978
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1218,12 +1218,6 @@ window.BENCHMARK_DATA = {
   "Enumerate (N=10\u0026Pattern=*.txt)": {
     "commits": [
       {
-        "sha": "47bc74cdfc30ee397e0170b2f3a2c4c86ea595da",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:51:36 2026 \u002B0100",
-        "message": "perf: look up path statistics before creating them (#1252)"
-      },
-      {
         "sha": "712f009c227a65864bc0e2c8e0b5a6e3614cac08",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
@@ -1516,10 +1510,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 14:33:04 2026 \u002B0100",
         "message": "fix: follow symbolic links when opening a file in the mock (#1309)"
+      },
+      {
+        "sha": "a15525f44a95aed360d0275d5836c08b1e0f570b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 15:32:42 2026 \u002B0100",
+        "message": "fix: reject creating a directory or file below a regular file (#1312)"
       }
     ],
     "labels": [
-      "47bc74cd",
       "712f009c",
       "35ebff5e",
       "70cb8b3f",
@@ -1568,14 +1567,14 @@ window.BENCHMARK_DATA = {
       "fc44d27b",
       "1cef27f6",
       "de2b5e04",
-      "d788630f"
+      "d788630f",
+      "a15525f4"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          5972.920994059245,
           3733.3077596028647,
           6318.696911621094,
           3678.067927433894,
@@ -1624,7 +1623,8 @@ window.BENCHMARK_DATA = {
           5445.879749004657,
           4975.037668863933,
           4162.699951171875,
-          5558.198726109096
+          5558.198726109096,
+          4063.171173095703
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1636,7 +1636,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          5096,
           4952,
           4952,
           4656,
@@ -1685,6 +1684,7 @@ window.BENCHMARK_DATA = {
           3960,
           3960,
           3960,
+          3960,
           3960
         ],
         "borderColor": "#63A2AC",
@@ -1700,7 +1700,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          7370.486301967076,
           5802.101728166853,
           10179.656702677408,
           6662.042137732873,
@@ -1749,7 +1748,8 @@ window.BENCHMARK_DATA = {
           6696.033604548527,
           6632.039079938616,
           4585.984632219587,
-          6812.375694861779
+          6812.375694861779,
+          4503.649038461538
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1793,7 +1793,7 @@ window.BENCHMARK_DATA = {
           4344,
           4344,
           4344,
-          4344,
+          4136,
           4136,
           4136,
           4136,
@@ -1825,12 +1825,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "47bc74cdfc30ee397e0170b2f3a2c4c86ea595da",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:51:36 2026 \u002B0100",
-        "message": "perf: look up path statistics before creating them (#1252)"
-      },
       {
         "sha": "712f009c227a65864bc0e2c8e0b5a6e3614cac08",
         "author": "Valentin Breu\u00DF",
@@ -2124,10 +2118,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 14:33:04 2026 \u002B0100",
         "message": "fix: follow symbolic links when opening a file in the mock (#1309)"
+      },
+      {
+        "sha": "a15525f44a95aed360d0275d5836c08b1e0f570b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 15:32:42 2026 \u002B0100",
+        "message": "fix: reject creating a directory or file below a regular file (#1312)"
       }
     ],
     "labels": [
-      "47bc74cd",
       "712f009c",
       "35ebff5e",
       "70cb8b3f",
@@ -2176,14 +2175,14 @@ window.BENCHMARK_DATA = {
       "fc44d27b",
       "1cef27f6",
       "de2b5e04",
-      "d788630f"
+      "d788630f",
+      "a15525f4"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          910590.4231770834,
           903652.2493990385,
           873246.5987079327,
           879934.4210379465,
@@ -2232,7 +2231,8 @@ window.BENCHMARK_DATA = {
           841814.5570963542,
           668408.616015625,
           853177.7448381697,
-          676577.9979166667
+          676577.9979166667,
+          852286.949079241
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2244,7 +2244,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          316021,
           315877,
           315877,
           315581,
@@ -2293,6 +2292,7 @@ window.BENCHMARK_DATA = {
           269865,
           269865,
           269865,
+          269865,
           269865
         ],
         "borderColor": "#63A2AC",
@@ -2308,7 +2308,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          422373.8875,
           404676.4755108173,
           400626.43915264425,
           399269.90985576925,
@@ -2357,7 +2356,8 @@ window.BENCHMARK_DATA = {
           332382.7431640625,
           226323.6455078125,
           333672.24053485575,
-          227071.54356971153
+          227071.54356971153,
+          323429.63470052084
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2369,7 +2369,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          72114,
           72114,
           72114,
           72114,
@@ -2418,7 +2417,8 @@ window.BENCHMARK_DATA = {
           72114,
           72114,
           72114,
-          72113
+          72113,
+          72114
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2433,12 +2433,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*.txt)": {
     "commits": [
-      {
-        "sha": "47bc74cdfc30ee397e0170b2f3a2c4c86ea595da",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:51:36 2026 \u002B0100",
-        "message": "perf: look up path statistics before creating them (#1252)"
-      },
       {
         "sha": "712f009c227a65864bc0e2c8e0b5a6e3614cac08",
         "author": "Valentin Breu\u00DF",
@@ -2732,10 +2726,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 14:33:04 2026 \u002B0100",
         "message": "fix: follow symbolic links when opening a file in the mock (#1309)"
+      },
+      {
+        "sha": "a15525f44a95aed360d0275d5836c08b1e0f570b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 15:32:42 2026 \u002B0100",
+        "message": "fix: reject creating a directory or file below a regular file (#1312)"
       }
     ],
     "labels": [
-      "47bc74cd",
       "712f009c",
       "35ebff5e",
       "70cb8b3f",
@@ -2784,14 +2783,14 @@ window.BENCHMARK_DATA = {
       "fc44d27b",
       "1cef27f6",
       "de2b5e04",
-      "d788630f"
+      "d788630f",
+      "a15525f4"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          923515.6277901785,
           915637.7671274039,
           891006.0291666667,
           898288.3713942308,
@@ -2840,7 +2839,8 @@ window.BENCHMARK_DATA = {
           820113.7702287947,
           651199.1063058035,
           808057.369140625,
-          638564.6586538461
+          638564.6586538461,
+          815120.5323893229
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2852,7 +2852,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          280431,
           280287,
           280287,
           279991,
@@ -2901,6 +2900,7 @@ window.BENCHMARK_DATA = {
           218307,
           218307,
           218306,
+          218307,
           218307
         ],
         "borderColor": "#63A2AC",
@@ -2916,7 +2916,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          758382.1411830357,
           756968.15859375,
           757461.1646205357,
           732352.3901041667,
@@ -2965,7 +2964,8 @@ window.BENCHMARK_DATA = {
           410937.27392578125,
           270292.82101004466,
           403754.2020089286,
-          271121.33161272324
+          271121.33161272324,
+          393802.6665414664
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2977,7 +2977,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          68474,
           68474,
           68474,
           68474,
@@ -3026,7 +3025,8 @@ window.BENCHMARK_DATA = {
           68265,
           68265,
           68266,
-          68265
+          68265,
+          68266
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3041,12 +3041,6 @@ window.BENCHMARK_DATA = {
   },
   "CreateMock": {
     "commits": [
-      {
-        "sha": "47bc74cdfc30ee397e0170b2f3a2c4c86ea595da",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:51:36 2026 \u002B0100",
-        "message": "perf: look up path statistics before creating them (#1252)"
-      },
       {
         "sha": "712f009c227a65864bc0e2c8e0b5a6e3614cac08",
         "author": "Valentin Breu\u00DF",
@@ -3340,10 +3334,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 14:33:04 2026 \u002B0100",
         "message": "fix: follow symbolic links when opening a file in the mock (#1309)"
+      },
+      {
+        "sha": "a15525f44a95aed360d0275d5836c08b1e0f570b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 15:32:42 2026 \u002B0100",
+        "message": "fix: reject creating a directory or file below a regular file (#1312)"
       }
     ],
     "labels": [
-      "47bc74cd",
       "712f009c",
       "35ebff5e",
       "70cb8b3f",
@@ -3392,14 +3391,14 @@ window.BENCHMARK_DATA = {
       "fc44d27b",
       "1cef27f6",
       "de2b5e04",
-      "d788630f"
+      "d788630f",
+      "a15525f4"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          2009.4695381164552,
           3700.397867475237,
           5189.448301587786,
           4876.151696886335,
@@ -3448,7 +3447,8 @@ window.BENCHMARK_DATA = {
           1307.8186024983725,
           1309.6734296162924,
           1275.1335739135743,
-          1065.9334608224722
+          1065.9334608224722,
+          1026.5180165217473
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3460,7 +3460,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          7184,
           7312,
           7312,
           6800,
@@ -3474,6 +3473,7 @@ window.BENCHMARK_DATA = {
           6088,
           6088,
           6088,
+          5336,
           5336,
           5336,
           5336,
@@ -3524,7 +3524,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          2770.4625186920166,
           3581.409721883138,
           4697.295085362026,
           4690.8671226501465,
@@ -3573,7 +3572,8 @@ window.BENCHMARK_DATA = {
           5006.052055903843,
           5049.283202616373,
           5125.519362313406,
-          3652.047725423177
+          3652.047725423177,
+          3623.200796000163
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3617,7 +3617,7 @@ window.BENCHMARK_DATA = {
           8344,
           8344,
           8344,
-          8344,
+          8280,
           8280,
           8280,
           8280,
@@ -3649,12 +3649,6 @@ window.BENCHMARK_DATA = {
   },
   "Chunks": {
     "commits": [
-      {
-        "sha": "47bc74cdfc30ee397e0170b2f3a2c4c86ea595da",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:51:36 2026 \u002B0100",
-        "message": "perf: look up path statistics before creating them (#1252)"
-      },
       {
         "sha": "712f009c227a65864bc0e2c8e0b5a6e3614cac08",
         "author": "Valentin Breu\u00DF",
@@ -3948,10 +3942,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 14:33:04 2026 \u002B0100",
         "message": "fix: follow symbolic links when opening a file in the mock (#1309)"
+      },
+      {
+        "sha": "a15525f44a95aed360d0275d5836c08b1e0f570b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 15:32:42 2026 \u002B0100",
+        "message": "fix: reject creating a directory or file below a regular file (#1312)"
       }
     ],
     "labels": [
-      "47bc74cd",
       "712f009c",
       "35ebff5e",
       "70cb8b3f",
@@ -4000,14 +3999,14 @@ window.BENCHMARK_DATA = {
       "fc44d27b",
       "1cef27f6",
       "de2b5e04",
-      "d788630f"
+      "d788630f",
+      "a15525f4"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          47636.60874720982,
           52304.856608072914,
           36800.685546875,
           35721.57610212053,
@@ -4056,7 +4055,8 @@ window.BENCHMARK_DATA = {
           62496.504720052086,
           29431.599576822915,
           40109.6102469308,
-          39139.827962239586
+          39139.827962239586,
+          40742.930013020836
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4068,7 +4068,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          207519,
           207102,
           207100,
           206510,
@@ -4117,6 +4116,7 @@ window.BENCHMARK_DATA = {
           206347,
           206347,
           206347,
+          206363,
           206363
         ],
         "borderColor": "#63A2AC",
@@ -4132,7 +4132,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          123203.29949079241,
           111823.19934895834,
           109023.28606305804,
           71307.83897181919,
@@ -4181,7 +4180,8 @@ window.BENCHMARK_DATA = {
           107421.28934733073,
           47583.501627604164,
           74295.07836914062,
-          71402.94876534598
+          71402.94876534598,
+          72512.42457682292
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4198,7 +4198,6 @@ window.BENCHMARK_DATA = {
           334515,
           334515,
           334515,
-          334515,
           334513,
           334515,
           334515,
@@ -4242,7 +4241,8 @@ window.BENCHMARK_DATA = {
           332915,
           332915,
           332915,
-          332915
+          332915,
+          332913
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4257,12 +4257,6 @@ window.BENCHMARK_DATA = {
   },
   "Inspect": {
     "commits": [
-      {
-        "sha": "47bc74cdfc30ee397e0170b2f3a2c4c86ea595da",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:51:36 2026 \u002B0100",
-        "message": "perf: look up path statistics before creating them (#1252)"
-      },
       {
         "sha": "712f009c227a65864bc0e2c8e0b5a6e3614cac08",
         "author": "Valentin Breu\u00DF",
@@ -4556,10 +4550,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 14:33:04 2026 \u002B0100",
         "message": "fix: follow symbolic links when opening a file in the mock (#1309)"
+      },
+      {
+        "sha": "a15525f44a95aed360d0275d5836c08b1e0f570b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 15:32:42 2026 \u002B0100",
+        "message": "fix: reject creating a directory or file below a regular file (#1312)"
       }
     ],
     "labels": [
-      "47bc74cd",
       "712f009c",
       "35ebff5e",
       "70cb8b3f",
@@ -4608,14 +4607,14 @@ window.BENCHMARK_DATA = {
       "fc44d27b",
       "1cef27f6",
       "de2b5e04",
-      "d788630f"
+      "d788630f",
+      "a15525f4"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          2869.5454762776694,
           2425.479183959961,
           3679.6792327880858,
           3396.2389842442103,
@@ -4664,7 +4663,8 @@ window.BENCHMARK_DATA = {
           1346.4230237688337,
           1039.8941802978516,
           2025.3513676961263,
-          1039.5716311136882
+          1039.5716311136882,
+          1122.709480872521
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4684,11 +4684,11 @@ window.BENCHMARK_DATA = {
           1800,
           1800,
           1800,
-          1800,
           1720,
           1720,
           1648,
           1648,
+          1552,
           1552,
           1552,
           1552,
@@ -4740,7 +4740,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          1928.5013682047527,
           1307.732236735026,
           1885.4306041172572,
           1800.3996058872767,
@@ -4789,7 +4788,8 @@ window.BENCHMARK_DATA = {
           1973.7186737060547,
           1513.5820934589092,
           1913.2555095966045,
-          1051.9726821899415
+          1051.9726821899415,
+          1696.8981689453126
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4866,12 +4866,6 @@ window.BENCHMARK_DATA = {
   "RoundTrip (Size=1024)": {
     "commits": [
       {
-        "sha": "47bc74cdfc30ee397e0170b2f3a2c4c86ea595da",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:51:36 2026 \u002B0100",
-        "message": "perf: look up path statistics before creating them (#1252)"
-      },
-      {
         "sha": "712f009c227a65864bc0e2c8e0b5a6e3614cac08",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 03:56:33 2026 \u002B0100",
@@ -5164,10 +5158,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 14:33:04 2026 \u002B0100",
         "message": "fix: follow symbolic links when opening a file in the mock (#1309)"
+      },
+      {
+        "sha": "a15525f44a95aed360d0275d5836c08b1e0f570b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 15:32:42 2026 \u002B0100",
+        "message": "fix: reject creating a directory or file below a regular file (#1312)"
       }
     ],
     "labels": [
-      "47bc74cd",
       "712f009c",
       "35ebff5e",
       "70cb8b3f",
@@ -5216,14 +5215,14 @@ window.BENCHMARK_DATA = {
       "fc44d27b",
       "1cef27f6",
       "de2b5e04",
-      "d788630f"
+      "d788630f",
+      "a15525f4"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          10514.22021484375,
           9593.791878255208,
           8120.008024088542,
           8692.974772135416,
@@ -5272,7 +5271,8 @@ window.BENCHMARK_DATA = {
           9056.551339285714,
           10365.773356119791,
           8214.62529296875,
-          9004.7873046875
+          9004.7873046875,
+          11918.086995442709
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5284,7 +5284,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          12289,
           12001,
           6465,
           5873,
@@ -5333,7 +5332,8 @@ window.BENCHMARK_DATA = {
           4649,
           4361,
           4649,
-          4649
+          4649,
+          4361
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5348,7 +5348,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          4364.158063616072,
           8599.216552734375,
           8854.608154296875,
           9169.908186848957,
@@ -5397,7 +5396,8 @@ window.BENCHMARK_DATA = {
           7880.33994140625,
           12055.922770182291,
           6769.733203125,
-          7359.212109375
+          7359.212109375,
+          9986.502598353794
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5409,7 +5409,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          16936,
           16936,
           16937,
           16937,
@@ -5458,7 +5457,8 @@ window.BENCHMARK_DATA = {
           16937,
           16937,
           17465,
-          16937
+          16937,
+          16936
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5473,12 +5473,6 @@ window.BENCHMARK_DATA = {
   },
   "RoundTrip (Size=65536)": {
     "commits": [
-      {
-        "sha": "47bc74cdfc30ee397e0170b2f3a2c4c86ea595da",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:51:36 2026 \u002B0100",
-        "message": "perf: look up path statistics before creating them (#1252)"
-      },
       {
         "sha": "712f009c227a65864bc0e2c8e0b5a6e3614cac08",
         "author": "Valentin Breu\u00DF",
@@ -5772,10 +5766,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 14:33:04 2026 \u002B0100",
         "message": "fix: follow symbolic links when opening a file in the mock (#1309)"
+      },
+      {
+        "sha": "a15525f44a95aed360d0275d5836c08b1e0f570b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 15:32:42 2026 \u002B0100",
+        "message": "fix: reject creating a directory or file below a regular file (#1312)"
       }
     ],
     "labels": [
-      "47bc74cd",
       "712f009c",
       "35ebff5e",
       "70cb8b3f",
@@ -5824,14 +5823,14 @@ window.BENCHMARK_DATA = {
       "fc44d27b",
       "1cef27f6",
       "de2b5e04",
-      "d788630f"
+      "d788630f",
+      "a15525f4"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          109477.10708821614,
           107444.09563337054,
           106581.78267996652,
           98897.78004807692,
@@ -5880,7 +5879,8 @@ window.BENCHMARK_DATA = {
           92195.89658900669,
           118763.66492513022,
           92639.89025878906,
-          94774.414289202
+          94774.414289202,
+          113121.27568359375
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5892,7 +5892,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          413670,
           413254,
           264590,
           263998,
@@ -5941,6 +5940,7 @@ window.BENCHMARK_DATA = {
           198029,
           198029,
           198029,
+          198029,
           198029
         ],
         "borderColor": "#63A2AC",
@@ -5956,7 +5956,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          39658.13432617187,
           39566.421638997395,
           67079.22284807477,
           57130.38336588542,
@@ -6005,7 +6004,8 @@ window.BENCHMARK_DATA = {
           61082.67890276228,
           84317.14664713542,
           63463.81048177083,
-          79496.77995954241
+          79496.77995954241,
+          75468.69152018228
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6022,7 +6022,6 @@ window.BENCHMARK_DATA = {
           418292,
           418292,
           418292,
-          418292,
           418291,
           418291,
           418291,
@@ -6060,6 +6059,7 @@ window.BENCHMARK_DATA = {
           418292,
           418291,
           418291,
+          418292,
           418292,
           418292,
           418292,
@@ -6081,12 +6081,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=10)": {
     "commits": [
-      {
-        "sha": "47bc74cdfc30ee397e0170b2f3a2c4c86ea595da",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:51:36 2026 \u002B0100",
-        "message": "perf: look up path statistics before creating them (#1252)"
-      },
       {
         "sha": "712f009c227a65864bc0e2c8e0b5a6e3614cac08",
         "author": "Valentin Breu\u00DF",
@@ -6380,10 +6374,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 14:33:04 2026 \u002B0100",
         "message": "fix: follow symbolic links when opening a file in the mock (#1309)"
+      },
+      {
+        "sha": "a15525f44a95aed360d0275d5836c08b1e0f570b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 15:32:42 2026 \u002B0100",
+        "message": "fix: reject creating a directory or file below a regular file (#1312)"
       }
     ],
     "labels": [
-      "47bc74cd",
       "712f009c",
       "35ebff5e",
       "70cb8b3f",
@@ -6432,14 +6431,14 @@ window.BENCHMARK_DATA = {
       "fc44d27b",
       "1cef27f6",
       "de2b5e04",
-      "d788630f"
+      "d788630f",
+      "a15525f4"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          49819.89513346354,
           49662.60712541853,
           24455.56306893485,
           34317.15242513021,
@@ -6488,7 +6487,8 @@ window.BENCHMARK_DATA = {
           19394.23160603841,
           23148.669173177084,
           41076.17473958333,
-          20974.886657714844
+          20974.886657714844,
+          27886.185056413924
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6500,7 +6500,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          52753,
           52881,
           52881,
           52369,
@@ -6549,6 +6548,7 @@ window.BENCHMARK_DATA = {
           43440,
           43440,
           43440,
+          43440,
           43440
         ],
         "borderColor": "#63A2AC",
@@ -6564,7 +6564,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          31028.694204477164,
           31826.098310198104,
           17561.10549316406,
           22009.90234273275,
@@ -6613,7 +6612,8 @@ window.BENCHMARK_DATA = {
           19145.458035786945,
           21968.017959594727,
           33417.360404459636,
-          26007.270152500696
+          26007.270152500696,
+          34927.11771937779
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6625,7 +6625,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          49760,
           49760,
           49760,
           49760,
@@ -6674,6 +6673,7 @@ window.BENCHMARK_DATA = {
           49696,
           49696,
           49696,
+          49696,
           49696
         ],
         "borderColor": "#A052B0",
@@ -6689,12 +6689,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=100)": {
     "commits": [
-      {
-        "sha": "47bc74cdfc30ee397e0170b2f3a2c4c86ea595da",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:51:36 2026 \u002B0100",
-        "message": "perf: look up path statistics before creating them (#1252)"
-      },
       {
         "sha": "712f009c227a65864bc0e2c8e0b5a6e3614cac08",
         "author": "Valentin Breu\u00DF",
@@ -6988,10 +6982,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 14:33:04 2026 \u002B0100",
         "message": "fix: follow symbolic links when opening a file in the mock (#1309)"
+      },
+      {
+        "sha": "a15525f44a95aed360d0275d5836c08b1e0f570b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 15:32:42 2026 \u002B0100",
+        "message": "fix: reject creating a directory or file below a regular file (#1312)"
       }
     ],
     "labels": [
-      "47bc74cd",
       "712f009c",
       "35ebff5e",
       "70cb8b3f",
@@ -7040,14 +7039,14 @@ window.BENCHMARK_DATA = {
       "fc44d27b",
       "1cef27f6",
       "de2b5e04",
-      "d788630f"
+      "d788630f",
+      "a15525f4"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          396864.94203404017,
           394537.67561848956,
           215335.28701171876,
           280603.2873372396,
@@ -7096,7 +7095,8 @@ window.BENCHMARK_DATA = {
           157828.20567103795,
           192492.14840494792,
           219679.31604003906,
-          162337.96665039062
+          162337.96665039062,
+          228998.22685895648
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7108,7 +7108,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          417310,
           415950,
           416190,
           416686,
@@ -7157,7 +7156,8 @@ window.BENCHMARK_DATA = {
           341273,
           350753,
           350369,
-          341993
+          341993,
+          351041
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7172,7 +7172,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          244068.99142252604,
           252447.49169921875,
           127410.20148577009,
           170436.0555013021,
@@ -7221,7 +7220,8 @@ window.BENCHMARK_DATA = {
           148856.8760172526,
           167516.8168247768,
           273356.22324916295,
-          219371.6990559896
+          219371.6990559896,
+          283227.7890950521
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7233,7 +7233,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          402209,
           402210,
           402209,
           402209,
@@ -7282,7 +7281,8 @@ window.BENCHMARK_DATA = {
           402145,
           402145,
           402146,
-          402145
+          402145,
+          402146
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7297,12 +7297,6 @@ window.BENCHMARK_DATA = {
   },
   "MoveTree": {
     "commits": [
-      {
-        "sha": "47bc74cdfc30ee397e0170b2f3a2c4c86ea595da",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 23:51:36 2026 \u002B0100",
-        "message": "perf: look up path statistics before creating them (#1252)"
-      },
       {
         "sha": "712f009c227a65864bc0e2c8e0b5a6e3614cac08",
         "author": "Valentin Breu\u00DF",
@@ -7596,10 +7590,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 14:33:04 2026 \u002B0100",
         "message": "fix: follow symbolic links when opening a file in the mock (#1309)"
+      },
+      {
+        "sha": "a15525f44a95aed360d0275d5836c08b1e0f570b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 11 15:32:42 2026 \u002B0100",
+        "message": "fix: reject creating a directory or file below a regular file (#1312)"
       }
     ],
     "labels": [
-      "47bc74cd",
       "712f009c",
       "35ebff5e",
       "70cb8b3f",
@@ -7648,14 +7647,14 @@ window.BENCHMARK_DATA = {
       "fc44d27b",
       "1cef27f6",
       "de2b5e04",
-      "d788630f"
+      "d788630f",
+      "a15525f4"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          462903.69991629466,
           350680.27734375,
           278568.939453125,
           196323.57513020834,
@@ -7704,7 +7703,8 @@ window.BENCHMARK_DATA = {
           115479.86356026786,
           150134.60268930288,
           173453.25851004463,
-          103030.01981026786
+          103030.01981026786,
+          201783.8207310268
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7716,7 +7716,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          267781,
           235813,
           235796,
           170102,
@@ -7765,6 +7764,7 @@ window.BENCHMARK_DATA = {
           125628,
           125609,
           125609,
+          125609,
           125609
         ],
         "borderColor": "#63A2AC",
@@ -7780,7 +7780,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          55910.799729567305,
           58304.14166666667,
           44288.996256510414,
           45684.842447916664,
@@ -7829,7 +7828,8 @@ window.BENCHMARK_DATA = {
           57599.60826822917,
           47319.26134314904,
           57472.665564903844,
-          47984.40872395833
+          47984.40872395833,
+          66185.57707331731
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7841,7 +7841,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          109177,
           109177,
           109177,
           109176,
@@ -7890,7 +7889,8 @@ window.BENCHMARK_DATA = {
           109176,
           109177,
           109177,
-          109175
+          109175,
+          109177
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
