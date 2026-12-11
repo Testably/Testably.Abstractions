@@ -185,12 +185,12 @@ internal sealed class DriveInfoMock : IStorageDrive
 			using IDisposable registration = _fileSystem.StatisticsRegistration
 				.DriveInfo.RegisterPathProperty(_name, nameof(VolumeLabel), PropertyAccess.Set);
 
-			// ReSharper disable once ConstantNullCoalescingCondition
-			field = value ?? field;
 			if (!_fileSystem.Execute.IsWindows)
 			{
 				throw ExceptionFactory.OperationNotSupportedOnThisPlatform();
 			}
+
+			field = value ?? string.Empty;
 		}
 	} = nameof(MockFileSystem);
 
