@@ -116,30 +116,6 @@ internal sealed class FileStreamFactoryMock : IFileStreamFactory
 			options);
 	}
 
-#if FEATURE_FILESYSTEM_UNIXFILEMODE
-	private FileStreamMock New(string path,
-		FileMode mode,
-		FileAccess access,
-		FileShare share,
-		int bufferSize,
-		FileOptions options,
-		UnixFileMode? unixFileMode)
-	{
-		using IDisposable registration = _fileSystem.StatisticsRegistration
-			.FileStream.RegisterMethod(nameof(New),
-				path, mode, access, share, bufferSize, options, unixFileMode);
-
-		return new FileStreamMock(_fileSystem,
-			path,
-			mode,
-			access,
-			share,
-			bufferSize,
-			options,
-			unixFileMode);
-	}
-#endif
-
 	/// <inheritdoc cref="IFileStreamFactory.New(SafeFileHandle, FileAccess)" />
 	public FileSystemStream New(SafeFileHandle handle, FileAccess access)
 	{
@@ -179,7 +155,8 @@ internal sealed class FileStreamFactoryMock : IFileStreamFactory
 			.FileStream.RegisterMethod(nameof(New),
 				path, options);
 
-		return New(path,
+		return new FileStreamMock(_fileSystem,
+			path,
 			options.Mode,
 			options.Access,
 			options.Share,

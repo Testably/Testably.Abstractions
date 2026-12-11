@@ -592,17 +592,6 @@ internal abstract class FileSystemWatcherMockBase : Component, ISupportInitializ
 
 	private void CheckPathValidity(string path)
 	{
-		if (path == null)
-		{
-			throw new ArgumentNullException(nameof(path));
-		}
-
-		// Early check for directory parameter so that an exception can be thrown as early as possible.
-		if (path.Length == 0)
-		{
-			throw ExceptionFactory.DirectoryNameIsInvalid(path, nameof(path));
-		}
-
 		if (!IsWatchableDirectory(path))
 		{
 			throw ExceptionFactory.DirectoryNameDoesNotExist(path, nameof(path));
