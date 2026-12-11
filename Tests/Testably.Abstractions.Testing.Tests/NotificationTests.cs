@@ -226,6 +226,26 @@ public partial class NotificationTests
 	}
 
 	[Test]
+	[Obsolete("TODO: Remove once the obsolete Wait overload with a filter is removed from the public API.")]
+	public async Task
+		AwaitableCallback_Wait_WithFilter_AfterDispose_ShouldThrowObjectDisposedException()
+	{
+		MockTimeSystem timeSystem = new();
+		IAwaitableCallback<TimeSpan> onThreadSleep =
+			timeSystem.On.ThreadSleep();
+
+		onThreadSleep.Dispose();
+
+		void Act()
+		{
+			onThreadSleep.Wait(filter: _ => true);
+		}
+
+		await That(Act).ThrowsExactly<ObjectDisposedException>()
+			.WithMessage("The awaitable callback is already disposed.");
+	}
+
+	[Test]
 	public async Task
 		AwaitableCallback_Wait_WithCount_AfterDispose_ShouldThrowObjectDisposedException()
 	{
@@ -398,6 +418,27 @@ public partial class NotificationTests
 			.Wait(null);
 
 		await That(actualResult).IsEqualTo(result);
+		await That(isExecuted).IsTrue();
+	}
+
+	[Test]
+	[Obsolete("TODO: Remove once the obsolete ExecuteWhileWaiting method is removed from the public API.")]
+	public async Task ExecuteWhileWaiting_WithReturnValue_WaitAsync_ShouldExecuteCallback()
+	{
+		MockTimeSystem timeSystem = new();
+		bool isExecuted = false;
+
+		using Notification.IAwaitableCallback<TimeSpan, int> callback = timeSystem.On
+			.ThreadSleep()
+			.ExecuteWhileWaiting(() =>
+			{
+				isExecuted = true;
+				timeSystem.Thread.Sleep(10);
+				return 1;
+			});
+		TimeSpan[] result = await callback.WaitAsync(timeout: TimeSpan.FromSeconds(30));
+
+		await That(result).HasCount(1);
 		await That(isExecuted).IsTrue();
 	}
 }

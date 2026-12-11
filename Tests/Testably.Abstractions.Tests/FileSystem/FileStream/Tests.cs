@@ -24,6 +24,25 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 
 	[Test]
 	[AutoArguments]
+	public async Task ExplicitCastToFileStream_ShouldOnlySucceedOnRealFileSystem(string path)
+	{
+		using FileSystemStream stream = FileSystem.File.Create(path);
+
+		void Act() => _ = (System.IO.FileStream)stream;
+
+		if (FileSystem is RealFileSystem)
+		{
+			await That(Act).DoesNotThrow();
+		}
+		else
+		{
+			await That(Act).Throws<InvalidCastException>()
+				.Because("the mock does not wrap a real `FileStream`");
+		}
+	}
+
+	[Test]
+	[AutoArguments]
 	public async Task CanTimeout_ShouldReturnFalse(
 		string path, string contents)
 	{

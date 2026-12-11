@@ -10,6 +10,16 @@ namespace Testably.Abstractions.Testing.Tests.TimeSystem;
 public class PeriodicTimerMockTests
 {
 	[Test]
+	public async Task TimeSystem_ShouldReturnMockTimeSystem()
+	{
+		MockTimeSystem timeSystem = new();
+
+		using IPeriodicTimer timer = timeSystem.PeriodicTimer.New(TimeSpan.FromSeconds(1));
+
+		await That(timer.TimeSystem).IsSameAs(timeSystem);
+	}
+
+	[Test]
 	public async Task ShouldNotBeAffectedByTimeChange()
 	{
 		int timerCount = 0;

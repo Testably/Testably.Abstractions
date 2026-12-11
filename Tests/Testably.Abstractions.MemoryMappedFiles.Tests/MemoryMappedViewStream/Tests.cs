@@ -158,6 +158,28 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 	}
 
 	[Test]
+	public async Task Write_WithNegativeCount_ShouldThrowArgumentOutOfRangeException()
+	{
+		using IMemoryMappedFile mappedFile = FileSystem.CreateMappedFile();
+		using Stream stream = mappedFile.CreateViewStream(0, 50);
+
+		void Act() => stream.Write(new byte[10], 0, -1);
+
+		await That(Act).Throws<ArgumentOutOfRangeException>();
+	}
+
+	[Test]
+	public async Task Seek_WithInvalidOrigin_ShouldThrowArgumentException()
+	{
+		using IMemoryMappedFile mappedFile = FileSystem.CreateMappedFile();
+		using Stream stream = mappedFile.CreateViewStream(0, 50);
+
+		void Act() => stream.Seek(0, (SeekOrigin)42);
+
+		await That(Act).Throws<ArgumentException>();
+	}
+
+	[Test]
 	public async Task ReadOnlyViewStream_ShouldNotSupportWriting()
 	{
 		FileSystem.File.WriteAllBytes("data.bin", new byte[100]);
@@ -331,10 +353,12 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 		byte[] payload = [1, 2, 3, 4, 5,];
 		byte[] result = new byte[payload.Length];
 
+		#pragma warning disable CA1835 // The test covers the array overloads.
 		await stream.WriteAsync(payload, 0, payload.Length, CancellationToken);
 		await stream.FlushAsync(CancellationToken);
 		stream.Position = 0;
 		int read = await stream.ReadAsync(result, 0, result.Length, CancellationToken);
+		#pragma warning restore CA1835
 
 		await That(read).IsEqualTo(payload.Length);
 		await That(result).IsEqualTo(payload);

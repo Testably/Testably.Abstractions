@@ -5,6 +5,14 @@ namespace Testably.Abstractions.Testing.Tests.TimeSystem;
 public class StopwatchFactoryMockTests
 {
 	[Test]
+	public async Task TimeSystem_ShouldReturnMockTimeSystem()
+	{
+		MockTimeSystem timeSystem = new();
+
+		await That(timeSystem.Stopwatch.TimeSystem).IsSameAs(timeSystem);
+	}
+
+	[Test]
 	public async Task Wrap_ShouldThrowNotSupportedException()
 	{
 		MockTimeSystem timeSystem = new();

@@ -296,6 +296,26 @@ public class SafeFileHandleTests(FileSystemTestData testData) : FileSystemTestBa
 
 		await That(FileSystem.File.GetUnixFileMode(path)).IsEqualTo(mode);
 	}
+
+	[Test]
+	[AutoArguments]
+	public async Task SetUnixFileMode_OnWindows_ShouldThrowPlatformNotSupportedException(
+		string path, string contents)
+	{
+		Skip.IfNot(Test.RunsOnWindows);
+
+		FileSystem.File.WriteAllText(path, contents);
+		using SafeFileHandle handle = OpenReadWrite(path);
+
+		void Act()
+		{
+			#pragma warning disable CA1416
+			FileSystem.File.SetUnixFileMode(handle, UnixFileMode.UserRead);
+			#pragma warning restore CA1416
+		}
+
+		await That(Act).Throws<PlatformNotSupportedException>();
+	}
 #endif
 
 }

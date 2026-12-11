@@ -61,6 +61,33 @@ public class CopyOnWriteTests(FileSystemTestData testData)
 	}
 
 	[Test]
+	public async Task CopyOnWriteView_ReadAcrossPrivatizedAndSharedPages_ShouldReturnAllBytes()
+	{
+		const int pageSize = 4096;
+		byte[] content = new byte[3 * pageSize];
+		for (int i = 0; i < content.Length; i++)
+		{
+			content[i] = (byte)(i % 251);
+		}
+
+		FileSystem.File.WriteAllBytes("data.bin", content);
+		using IMemoryMappedFile mappedFile =
+			FileSystem.MemoryMappedFile.CreateFromFile("data.bin");
+		using IMemoryMappedViewAccessor copyOnWrite = mappedFile.CreateViewAccessor(
+			0, content.Length, MemoryMappedFileAccess.CopyOnWrite);
+		copyOnWrite.Write(0, (byte)255);
+		byte[] expected = (byte[])content.Clone();
+		expected[0] = 255;
+		byte[] result = new byte[content.Length];
+
+		int read = copyOnWrite.ReadArray(0, result, 0, result.Length);
+
+		await That(read).IsEqualTo(content.Length);
+		await That(result).IsEqualTo(expected)
+			.Because("the first page is privatized by the own write, while the following shared pages still read the file content");
+	}
+
+	[Test]
 	public async Task CopyOnWriteView_BeforeOwnWrite_ShouldSeeWritesFromOtherViews()
 	{
 		Skip.If(FileSystem is not MockFileSystem && Test.RunsOnMac,

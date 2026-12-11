@@ -51,7 +51,9 @@ public class TaskTests(TimeSystemTestData testData) : TimeSystemTestBase(testDat
 		int millisecondsTimeout = 100;
 
 		DateTime before = TimeSystem.DateTime.UtcNow;
+		#pragma warning disable MA0040 // The test covers the overload without a cancellation token.
 		await TimeSystem.Task.Delay(millisecondsTimeout);
+		#pragma warning restore MA0040
 		DateTime after = TimeSystem.DateTime.UtcNow;
 
 		await That(after)
@@ -103,7 +105,9 @@ public class TaskTests(TimeSystemTestData testData) : TimeSystemTestBase(testDat
 		TimeSpan timeout = TimeSpan.FromMilliseconds(100);
 
 		DateTime before = TimeSystem.DateTime.UtcNow;
+		#pragma warning disable MA0040 // The test covers the overload without a cancellation token.
 		await TimeSystem.Task.Delay(timeout);
+		#pragma warning restore MA0040
 		DateTime after = TimeSystem.DateTime.UtcNow;
 
 		await That(after).IsOnOrAfter(before.Add(timeout).ApplySystemClockTolerance());

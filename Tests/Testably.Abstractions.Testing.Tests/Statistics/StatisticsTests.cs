@@ -69,6 +69,14 @@ public sealed partial class StatisticsTests
 	}
 
 	[Test]
+	public async Task Properties_WithoutPropertyAccess_ShouldBeEmpty()
+	{
+		MockFileSystem sut = new();
+
+		await That(sut.Statistics.Directory.Properties).IsEmpty();
+	}
+
+	[Test]
 	public async Task Statistics_ShouldIncrementCallOrder()
 	{
 		MockFileSystem sut = new();

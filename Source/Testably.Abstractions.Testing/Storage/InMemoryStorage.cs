@@ -1289,7 +1289,7 @@ internal sealed class InMemoryStorage : IStorage
 					end--;
 				}
 
-				string parentPath = path.Substring(0, path.LastIndexOf(separator, end - 1));
+				string parentPath = path.Substring(0, path.AsSpan(0, end).LastIndexOf(separator));
 				if (!descendantsByParent.TryGetValue(parentPath, out List<IStorageLocation>? children))
 				{
 					children = [];

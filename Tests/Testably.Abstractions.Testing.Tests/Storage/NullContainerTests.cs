@@ -139,6 +139,19 @@ public class NullContainerTests
 
 	[Test]
 	[AutoArguments]
+	public async Task UpdateLocation_ShouldReturnSameInstance(string path)
+	{
+		MockFileSystem fileSystem = new();
+		IStorageContainer sut = NullContainer.New(fileSystem);
+		IStorageLocation location = fileSystem.Storage.GetLocation(path);
+
+		IStorageContainer result = sut.UpdateLocation(location);
+
+		await That(result).IsSameAs(sut);
+	}
+
+	[Test]
+	[AutoArguments]
 	public async Task WriteBytes_ShouldReturnEmptyArray(byte[] bytes)
 	{
 		MockFileSystem fileSystem = new();

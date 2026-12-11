@@ -98,4 +98,19 @@ public class TimeZoneInfoMockTests
 		await That(timeSystem.TimeZoneInfo.FindSystemTimeZoneById("Custom/Plus04"))
 			.IsEqualTo(timeZone);
 	}
+
+	[Test]
+	public async Task SettingLocalTimeZone_AfterRegistryWasUsed_ShouldRegisterItForLookup()
+	{
+		TimeZoneInfo timeZone = TimeZoneInfo.CreateCustomTimeZone(
+			"Custom/Plus06", TimeSpan.FromHours(6), "Custom +06", "Custom +06");
+		MockTimeSystem timeSystem = new();
+		_ = timeSystem.TimeZoneInfo.GetSystemTimeZones();
+
+		timeSystem.TimeProvider.LocalTimeZone = timeZone;
+
+		await That(timeSystem.TimeZoneInfo.FindSystemTimeZoneById("Custom/Plus06"))
+			.IsEqualTo(timeZone);
+		await That(timeSystem.TimeZoneInfo.GetSystemTimeZones()).Contains(timeZone);
+	}
 }
