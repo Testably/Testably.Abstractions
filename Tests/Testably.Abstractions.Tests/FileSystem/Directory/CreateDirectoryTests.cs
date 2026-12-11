@@ -79,6 +79,43 @@ public class CreateDirectoryTests(FileSystemTestData testData) : FileSystemTestB
 	}
 
 	[Test]
+	[AutoArguments("sub")]
+	[AutoArguments("sub/deeper")]
+	public async Task CreateDirectory_FileInPath_ShouldThrow(string subdirectory, string fileName)
+	{
+		FileSystem.File.WriteAllText(fileName, "");
+		string path = FileSystem.Path.Combine(fileName, subdirectory);
+
+		void Act()
+		{
+			FileSystem.Directory.CreateDirectory(path);
+		}
+
+		if (Test.RunsOnWindows)
+		{
+			string filePath = FileSystem.Path.GetFullPath(fileName);
+			await That(Act).ThrowsExactly<IOException>()
+				.WithHResult(-2147024713).And
+				.WithMessage(Test.IsNetFramework
+					? $"Cannot create \"{filePath}\" because a file or directory with the same name already exists."
+					: $"Cannot create '{filePath}' because a file or directory with the same name already exists.")
+				.Because(
+					"Windows tries to create the path of the file as a directory and reports the file that already exists there, which .NET Framework quotes with double quotes");
+		}
+		else
+		{
+			await That(Act).ThrowsExactly<DirectoryNotFoundException>()
+				.WithHResult(-2147024893).And
+				.WithMessage($"Could not find a part of the path '{FileSystem.Path.GetFullPath(path)}'.")
+				.Because("mkdir of the requested path fails with ENOTDIR");
+		}
+
+		await That(FileSystem.File.Exists(fileName)).IsTrue();
+		await That(FileSystem.Directory.GetFileSystemEntries(".", "*", SearchOption.AllDirectories))
+			.HasCount(1).Because("no directory is created below the file");
+	}
+
+	[Test]
 	public async Task CreateDirectory_Root_ShouldNotThrowException()
 	{
 		string path = FileTestHelper.RootDrive(Test);

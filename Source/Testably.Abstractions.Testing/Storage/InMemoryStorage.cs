@@ -574,7 +574,8 @@ internal sealed class InMemoryStorage : IStorage
 				{
 					IStorageLocation? parentLocation = loc.GetParent();
 					if (parentLocation is { IsRooted: false } &&
-					    !_containers.ContainsKey(parentLocation))
+					    (!_containers.TryGetValue(parentLocation, out IStorageContainer? parentContainer) ||
+					     parentContainer is { Type: FileSystemTypes.File, LinkTarget: null, }))
 					{
 						throw ExceptionFactory.DirectoryNotFound(loc.FullPath);
 					}
@@ -1037,7 +1038,7 @@ internal sealed class InMemoryStorage : IStorage
 				ChangeDescription? fileSystemChange = null;
 				IStorageLocation parentLocation =
 					_fileSystem.Storage.GetLocation(parentPath);
-				_ = _containers.AddOrUpdate(
+				IStorageContainer parentContainer = _containers.AddOrUpdate(
 					parentLocation,
 					loc =>
 					{
@@ -1056,6 +1057,13 @@ internal sealed class InMemoryStorage : IStorage
 					},
 					(_, f) => f);
 				fileSystem.ChangeHandler.NotifyCompletedChange(fileSystemChange);
+				if (parentContainer is { Type: FileSystemTypes.File, LinkTarget: null, })
+				{
+					throw fileSystem.Execute.IsWindows
+						? ExceptionFactory.CannotCreateFileAsAlreadyExists(fileSystem.Execute,
+							parentLocation.FullPath)
+						: ExceptionFactory.DirectoryNotFound(location.FullPath);
+				}
 			}
 		}
 		finally

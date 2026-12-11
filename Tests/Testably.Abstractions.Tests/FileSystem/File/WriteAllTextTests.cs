@@ -26,6 +26,26 @@ public class WriteAllTextTests(FileSystemTestData testData) : FileSystemTestBase
 
 	[Test]
 	[AutoArguments]
+	public async Task WriteAllText_ParentIsFile_ShouldThrowDirectoryNotFoundException(
+		string fileName, string path)
+	{
+		FileSystem.File.WriteAllText(fileName, "");
+		string fullPath = FileSystem.Path.Combine(fileName, path);
+
+		void Act()
+		{
+			FileSystem.File.WriteAllText(fullPath, "foo");
+		}
+
+		await That(Act).ThrowsExactly<DirectoryNotFoundException>()
+			.WithHResult(-2147024893).And
+			.WithMessage($"Could not find a part of the path '{FileSystem.Path.GetFullPath(fullPath)}'.")
+			.Because("Windows fails with ERROR_PATH_NOT_FOUND and Unix with ENOTDIR for the path to create");
+		await That(FileSystem.File.ReadAllText(fileName)).IsEmpty();
+	}
+
+	[Test]
+	[AutoArguments]
 	public async Task WriteAllText_PreviousFile_ShouldOverwriteFileWithText(
 		string path, string contents)
 	{

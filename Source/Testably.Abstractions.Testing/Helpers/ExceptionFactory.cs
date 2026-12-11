@@ -41,7 +41,9 @@ internal static class ExceptionFactory
 
 	internal static IOException CannotCreateFileAsAlreadyExists(Execute execute, string path)
 		=> new(
-			$"Cannot create '{path}' because a file or directory with the same name already exists.",
+			execute.IsNetFramework
+				? $"Cannot create \"{path}\" because a file or directory with the same name already exists."
+				: $"Cannot create '{path}' because a file or directory with the same name already exists.",
 			execute.IsWindows ? -2147024713 : 17);
 
 	internal static IOException CannotCreateFileWhenAlreadyExists(int hResult)
