@@ -22,8 +22,9 @@ internal static class FileModeHelper
 		location.ThrowExceptionIfNotFound(fileSystem, true);
 		IStorageContainer container = fileSystem.Storage.GetContainer(location);
 		fileLocation = location;
-		// `CreateNew` fails on an existing link without following it, even when its target is missing.
-		if (mode != FileMode.CreateNew && container.LinkTarget != null)
+		// On Unix, `CreateNew` fails on an existing link without following it, even when its target is missing,
+		// while Windows follows the link and creates the missing target.
+		if ((mode != FileMode.CreateNew || fileSystem.Execute.IsWindows) && container.LinkTarget != null)
 		{
 			container = fileSystem.Storage.FollowSymbolicLinks(fileSystem, container, ref fileLocation);
 		}
