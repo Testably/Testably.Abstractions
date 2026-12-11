@@ -419,13 +419,16 @@ public class CreateDirectoryTests(FileSystemTestData testData) : FileSystemTestB
 		string link, string missingDirectory, string subdirectory)
 	{
 		FileSystem.Directory.CreateSymbolicLink(link, missingDirectory);
+		string path = FileSystem.Path.Combine(link, subdirectory);
 
 		void Act()
 		{
-			FileSystem.Directory.CreateDirectory(FileSystem.Path.Combine(link, subdirectory));
+			FileSystem.Directory.CreateDirectory(path);
 		}
 
-		await That(Act).Throws<IOException>();
+		await That(Act).Throws<DirectoryNotFoundException>()
+			.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(path)}'").And
+			.WithHResult(-2147024893);
 		await That(FileSystem.Directory.Exists(missingDirectory)).IsFalse()
 			.Because("the missing target of a link is never created through the link");
 	}
@@ -444,17 +447,10 @@ public class CreateDirectoryTests(FileSystemTestData testData) : FileSystemTestB
 			FileSystem.Directory.CreateDirectory(path);
 		}
 
-		if (Test.RunsOnWindows)
-		{
-			await That(Act).Throws<DirectoryNotFoundException>()
-				.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(path)}'").And
-				.WithHResult(-2147024893);
-		}
-		else
-		{
-			await That(Act).Throws<IOException>().WithHResult(20);
-		}
-
+		await That(Act).Throws<DirectoryNotFoundException>()
+			.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(path)}'").And
+			.WithHResult(-2147024893)
+			.Because("Unix maps ENOTDIR to a DirectoryNotFoundException as Windows does with ERROR_PATH_NOT_FOUND");
 		await That(FileSystem.File.Exists(targetFile)).IsTrue();
 		await That(FileSystem.Directory.Exists(FileSystem.Path.Combine(targetFile, subdirectory))).IsFalse();
 	}

@@ -414,7 +414,49 @@ public class CopyTests(FileSystemTestData testData) : FileSystemTestBase(testDat
 		await That(FileSystem.File.Exists(destinationName)).IsFalse();
 	}
 
+	[Test]
+	[AutoArguments]
+	public async Task Copy_DestinationBelowFile_ShouldThrowDirectoryNotFoundException(
+		string sourceName, string file, string destinationName)
+	{
+		FileSystem.File.WriteAllText(sourceName, "foo");
+		FileSystem.File.WriteAllText(file, "bar");
+		string destination = FileSystem.Path.Combine(file, destinationName);
+
+		void Act()
+		{
+			FileSystem.File.Copy(sourceName, destination);
+		}
+
+		await That(Act).Throws<DirectoryNotFoundException>()
+			.WithHResult(-2147024893)
+			.AndIf(!Test.IsNetFramework,
+				x => x.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(destination)}'"));
+		await That(FileSystem.File.ReadAllText(file)).IsEqualTo("bar");
+	}
+
 #if FEATURE_FILESYSTEM_LINK
+	[Test]
+	[AutoArguments]
+	public async Task Copy_DestinationBelowDirectorySymbolicLinkToFile_ShouldThrowDirectoryNotFoundException(
+		string sourceName, string link, string targetFile, string destinationName)
+	{
+		FileSystem.File.WriteAllText(sourceName, "foo");
+		FileSystem.File.WriteAllText(targetFile, "bar");
+		FileSystem.Directory.CreateSymbolicLink(link, targetFile);
+		string destination = FileSystem.Path.Combine(link, destinationName);
+
+		void Act()
+		{
+			FileSystem.File.Copy(sourceName, destination);
+		}
+
+		await That(Act).Throws<DirectoryNotFoundException>()
+			.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(destination)}'").And
+			.WithHResult(-2147024893);
+		await That(FileSystem.File.ReadAllText(targetFile)).IsEqualTo("bar");
+	}
+
 	[Test]
 	[AutoArguments]
 	public async Task Copy_SymbolicLink_ShouldCopyContentOfTarget(

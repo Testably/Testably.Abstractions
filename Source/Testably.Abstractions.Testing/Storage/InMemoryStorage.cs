@@ -80,6 +80,10 @@ internal sealed class InMemoryStorage : IStorage
 		IStorageLocation givenDestination = destination;
 		destination = ResolveDirectoryLinksOrThrow(destination);
 		ThrowIfParentDoesNotExist(destination, _ => ExceptionFactory.DirectoryNotFound());
+		if (IsParentFile(destination))
+		{
+			throw ExceptionFactory.DirectoryNotFound(givenDestination.FullPath);
+		}
 
 		if (!TryGetCopySource(source, out IStorageContainer? sourceContainer))
 		{
@@ -619,9 +623,7 @@ internal sealed class InMemoryStorage : IStorage
 
 				if (targetContainer.Type != FileSystemTypes.Directory)
 				{
-					throw _fileSystem.Execute.IsWindows
-						? ExceptionFactory.DirectoryNotFound(location.FullPath)
-						: ExceptionFactory.NotADirectory(location.FullPath);
+					throw ExceptionFactory.DirectoryNotFound(location.FullPath);
 				}
 
 				return;
@@ -702,10 +704,12 @@ internal sealed class InMemoryStorage : IStorage
 		bool overwrite = false,
 		bool recursive = false)
 	{
+		IStorageLocation givenSource = source;
 		IStorageLocation givenDestination = destination;
 		source = ResolveDirectoryLinksOrThrow(source);
 		destination = ResolveDirectoryLinksOrThrow(destination);
 		ThrowIfParentDoesNotExist(destination, _ => ExceptionFactory.DirectoryNotFound());
+		ThrowIfMoveDestinationIsBelowFile(givenSource, source, destination, givenDestination, overwrite);
 		ThrowIfDirectoryIsMovedIntoItself(source, destination);
 
 		List<Rollback> rollbacks = [];
@@ -938,6 +942,11 @@ internal sealed class InMemoryStorage : IStorage
 		    !_containers.ContainsKey(parentLocation))
 		{
 			throw ExceptionFactory.DirectoryNotFound(givenLocation.FullPath);
+		}
+
+		if (IsParentFile(location))
+		{
+			throw ExceptionFactory.DirectoryNotFound(givenLocation.FriendlyName);
 		}
 
 		ChangeDescription? fileSystemChange = null;
@@ -1862,6 +1871,44 @@ internal sealed class InMemoryStorage : IStorage
 	private IStorageLocation GetLinkTargetLocation(IStorageLocation link, string linkTarget)
 		=> GetLocation(_fileSystem.Execute.Path.Combine(link.GetParent()?.FullPath ?? link.FullPath,
 			linkTarget));
+
+	/// <summary>
+	///     A parent reached through a directory symbolic link to a file is a file, which the real file system rejects as
+	///     a missing directory (<c>ERROR_PATH_NOT_FOUND</c> on Windows, <c>ENOTDIR</c> on Unix).
+	/// </summary>
+	private bool IsParentFile(IStorageLocation location)
+		=> location.GetParent() is { } parent &&
+		   _containers.TryGetValue(parent, out IStorageContainer? container) &&
+		   container.Type == FileSystemTypes.File;
+
+	/// <summary>
+	///     The real system reports a destination below a file without a path, except that a file moved with
+	///     <paramref name="overwrite" /> on Unix names the destination, and a directory moved on Unix fails with an
+	///     <see cref="IOException" /> naming the source.
+	/// </summary>
+	private void ThrowIfMoveDestinationIsBelowFile(IStorageLocation givenSource, IStorageLocation source,
+		IStorageLocation destination, IStorageLocation givenDestination, bool overwrite)
+	{
+		if (!IsParentFile(destination))
+		{
+			return;
+		}
+
+		if (_fileSystem.Execute.IsWindows)
+		{
+			throw ExceptionFactory.DirectoryNotFound();
+		}
+
+		if (_containers.TryGetValue(source, out IStorageContainer? sourceContainer) &&
+		    sourceContainer.Type == FileSystemTypes.Directory)
+		{
+			throw ExceptionFactory.MoveDirectoryBelowFile(givenSource.FullPath);
+		}
+
+		throw overwrite
+			? ExceptionFactory.DirectoryNotFound(givenDestination.FullPath)
+			: ExceptionFactory.DirectoryNotFound();
+	}
 
 	private void ThrowIfParentDoesNotExist(IStorageLocation location,
 		Func<IStorageLocation, IOException>

@@ -426,6 +426,36 @@ public class MoveTests(FileSystemTestData testData) : FileSystemTestBase(testDat
 #if FEATURE_FILESYSTEM_LINK
 	[Test]
 	[AutoArguments]
+	public async Task Move_DestinationBelowDirectorySymbolicLinkToFile_ShouldThrowAndNotMove(
+		string source, string link, string targetFile, string destinationName)
+	{
+		FileSystem.Directory.CreateDirectory(source);
+		FileSystem.File.WriteAllText(targetFile, "foo");
+		FileSystem.Directory.CreateSymbolicLink(link, targetFile);
+
+		void Act()
+		{
+			FileSystem.Directory.Move(source, FileSystem.Path.Combine(link, destinationName));
+		}
+
+		if (Test.RunsOnWindows)
+		{
+			await That(Act).Throws<DirectoryNotFoundException>()
+				.WithHResult(-2147024893);
+		}
+		else
+		{
+			await That(Act).ThrowsExactly<IOException>()
+				.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(source)}'").And
+				.WithHResult(-2146232800)
+				.Because("Unix maps ENOTDIR from rename to an IOException naming the source");
+		}
+
+		await That(FileSystem.Directory.Exists(source)).IsTrue();
+	}
+
+	[Test]
+	[AutoArguments]
 	public async Task Move_DirectorySymbolicLink_ShouldMoveLinkItself(
 		string link, string destination, string targetDirectory, string fileName)
 	{

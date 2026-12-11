@@ -544,17 +544,10 @@ public class WriteAllTextTests(FileSystemTestData testData) : FileSystemTestBase
 			FileSystem.File.WriteAllText(path, "bar");
 		}
 
-		if (Test.RunsOnWindows)
-		{
-			await That(Act).Throws<DirectoryNotFoundException>()
-				.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(path)}'").And
-				.WithHResult(-2147024893);
-		}
-		else
-		{
-			await That(Act).Throws<IOException>().WithHResult(20);
-		}
-
+		await That(Act).Throws<DirectoryNotFoundException>()
+			.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(path)}'").And
+			.WithHResult(-2147024893)
+			.Because("Unix maps ENOTDIR to a DirectoryNotFoundException as Windows does with ERROR_PATH_NOT_FOUND");
 		await That(FileSystem.File.ReadAllText(targetFile)).IsEqualTo("foo");
 	}
 

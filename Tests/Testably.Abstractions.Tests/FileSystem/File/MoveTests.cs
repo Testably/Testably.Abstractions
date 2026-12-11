@@ -325,6 +325,27 @@ public class MoveTests(FileSystemTestData testData) : FileSystemTestBase(testDat
 #if FEATURE_FILESYSTEM_LINK
 	[Test]
 	[AutoArguments]
+	public async Task Move_DestinationBelowDirectorySymbolicLinkToFile_ShouldThrowDirectoryNotFoundException(
+		string sourceName, string link, string targetFile, string destinationName)
+	{
+		FileSystem.File.WriteAllText(sourceName, "foo");
+		FileSystem.File.WriteAllText(targetFile, "bar");
+		FileSystem.Directory.CreateSymbolicLink(link, targetFile);
+		string destination = FileSystem.Path.Combine(link, destinationName);
+
+		void Act()
+		{
+			FileSystem.File.Move(sourceName, destination);
+		}
+
+		await That(Act).Throws<DirectoryNotFoundException>()
+			.WithHResult(-2147024893);
+		await That(FileSystem.File.ReadAllText(sourceName)).IsEqualTo("foo");
+		await That(FileSystem.File.ReadAllText(targetFile)).IsEqualTo("bar");
+	}
+
+	[Test]
+	[AutoArguments]
 	public async Task Move_FromAndToDirectorySymbolicLink_ShouldMoveFileInTarget(
 		string link, string targetDirectory, string sourceName, string destinationName)
 	{

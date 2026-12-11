@@ -197,6 +197,9 @@ internal static class ExceptionFactory
 		=> new($"Cannot create '{path}' because a file or directory with the same name already exists.",
 			-2146232800);
 
+	internal static IOException MoveDirectoryBelowFile(string sourcePath)
+		=> new($"Could not find a part of the path '{sourcePath}'.", -2146232800);
+
 	internal static IOException MoveDirectoryIntoItself(Execute execute)
 		=> execute.IsWindows
 			? new IOException("The parameter is incorrect.", -2147024809)
@@ -235,9 +238,6 @@ internal static class ExceptionFactory
 	internal static NotSupportedException NotSupportedPeriodicTimerWrapping()
 		=> new("You cannot wrap an existing PeriodicTimer in the MockTimeSystem instance!");
 #endif
-
-	internal static IOException NotADirectory(string path)
-		=> new($"Not a directory : '{path}'", 20);
 
 	internal static NotSupportedException NotSupportedTimerWrapping()
 		=> new("You cannot wrap an existing Timer in the MockTimeSystem instance!");
