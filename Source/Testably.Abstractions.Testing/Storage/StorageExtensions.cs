@@ -63,6 +63,76 @@ internal static class StorageExtensions
 		return new AdjustedLocation(location, searchPattern, givenPath);
 	}
 
+	/// <summary>
+	///     Follows the symbolic links from the <paramref name="container" /> at the <paramref name="location" /> to the
+	///     final target, as the real file system does when it opens a file, and updates the
+	///     <paramref name="location" /> to the target.
+	/// </summary>
+	/// <returns>
+	///     The container of the final target, or a <see cref="NullContainer" /> when the target is missing.
+	/// </returns>
+	public static IStorageContainer FollowSymbolicLinks(this IStorage storage,
+		MockFileSystem fileSystem, IStorageContainer container, ref IStorageLocation location)
+	{
+		IStorageLocation link = location;
+		for (int i = 0; container.LinkTarget != null; i++)
+		{
+			if (i == GetMaxSymbolicLinks(fileSystem.Execute))
+			{
+				if (fileSystem.Execute.IsWindows)
+				{
+					throw ExceptionFactory.FileNameCannotBeResolved(link.FullPath);
+				}
+
+				throw ExceptionFactory.TooManyLevelsOfSymbolicLinks(link.FullPath,
+					fileSystem.Execute.IsMac ? 62 : 40);
+			}
+
+			string linkDirectory = fileSystem.Execute.Path.GetDirectoryName(location.FullPath)
+			                       ?? location.FullPath;
+			location = storage.GetLocation(
+				fileSystem.Execute.Path.Combine(linkDirectory, container.LinkTarget));
+			container = storage.GetContainer(location);
+		}
+
+		return container;
+	}
+
+	/// <summary>
+	///     Opening the <paramref name="link" /> fails when the directory of its missing <paramref name="target" /> is a
+	///     file. When the directory is missing, Windows fails as well, while Unix only checks the directory of the
+	///     link and reports the file as missing.
+	/// </summary>
+	public static void ThrowIfLinkTargetDirectoryIsInvalid(this IStorage storage,
+		MockFileSystem fileSystem, IStorageLocation link, IStorageLocation target)
+	{
+		IStorageContainer? directory = storage.GetContainer(target.GetParent());
+		if (directory?.Type == FileSystemTypes.File ||
+		    (directory is NullContainer && fileSystem.Execute.IsWindows))
+		{
+			throw ExceptionFactory.DirectoryNotFound(link.FullPath);
+		}
+
+		if (directory is NullContainer)
+		{
+			throw ExceptionFactory.FileNotFound(link.FullPath);
+		}
+	}
+
+	/// <summary>
+	///     The kernel limits of symbolic links followed when a path is opened: 63 reparse points on Windows,
+	///     <c>MAXSYMLINKS</c> on Linux (40) and macOS (32).
+	/// </summary>
+	private static int GetMaxSymbolicLinks(Execute execute)
+	{
+		if (execute.IsWindows)
+		{
+			return 63;
+		}
+
+		return execute.IsMac ? 32 : 40;
+	}
+
 	internal sealed class AdjustedLocation
 	{
 		public string GivenPath { get; }

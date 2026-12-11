@@ -85,6 +85,17 @@ internal sealed class InMemoryStorage : IStorage
 			return null;
 		}
 
+		if (sourceContainer.LinkTarget != null)
+		{
+			IStorageLocation targetLocation = source;
+			sourceContainer = this.FollowSymbolicLinks(_fileSystem, sourceContainer, ref targetLocation);
+			if (sourceContainer is NullContainer)
+			{
+				this.ThrowIfLinkTargetDirectoryIsInvalid(_fileSystem, source, targetLocation);
+				return null;
+			}
+		}
+
 		if (sourceContainer.Type != FileSystemTypes.File)
 		{
 			throw ExceptionFactory.AccessToPathDenied(source.FullPath);

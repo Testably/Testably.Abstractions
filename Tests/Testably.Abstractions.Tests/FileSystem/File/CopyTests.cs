@@ -413,4 +413,67 @@ public class CopyTests(FileSystemTestData testData) : FileSystemTestBase(testDat
 				x => x.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(sourceName)}'"));
 		await That(FileSystem.File.Exists(destinationName)).IsFalse();
 	}
+
+#if FEATURE_FILESYSTEM_LINK
+	[Test]
+	[AutoArguments]
+	public async Task Copy_SymbolicLink_ShouldCopyContentOfTarget(
+		string sourceName, string pathToTarget, string destinationName, string contents)
+	{
+		FileSystem.File.WriteAllText(pathToTarget, contents);
+		FileSystem.File.CreateSymbolicLink(sourceName, pathToTarget);
+
+		FileSystem.File.Copy(sourceName, destinationName);
+
+		await That(FileSystem.File.ReadAllText(destinationName)).IsEqualTo(contents);
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task Copy_SymbolicLinkToMissingTarget_ShouldThrowFileNotFoundException(
+		string sourceName, string pathToTarget, string destinationName)
+	{
+		FileSystem.File.CreateSymbolicLink(sourceName, pathToTarget);
+
+		void Act()
+		{
+			FileSystem.File.Copy(sourceName, destinationName);
+		}
+
+		await That(Act).Throws<FileNotFoundException>()
+			.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(sourceName)}'").And
+			.WithHResult(-2147024894);
+		await That(FileSystem.File.Exists(destinationName)).IsFalse();
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task Copy_SymbolicLinkToTargetInMissingDirectory_ShouldThrowNotFoundException(
+		string sourceName, string missingDirectory, string fileName, string destinationName)
+	{
+		FileSystem.File.CreateSymbolicLink(sourceName,
+			FileSystem.Path.Combine(missingDirectory, fileName));
+		string expectedPath = FileSystem.Path.GetFullPath(sourceName);
+
+		void Act()
+		{
+			FileSystem.File.Copy(sourceName, destinationName);
+		}
+
+		if (Test.RunsOnWindows)
+		{
+			await That(Act).Throws<DirectoryNotFoundException>()
+				.WithMessage().Containing($"'{expectedPath}'").And
+				.WithHResult(-2147024893);
+		}
+		else
+		{
+			await That(Act).Throws<FileNotFoundException>()
+				.WithMessage().Containing($"'{expectedPath}'").And
+				.WithHResult(-2147024894);
+		}
+
+		await That(FileSystem.File.Exists(destinationName)).IsFalse();
+	}
+#endif
 }

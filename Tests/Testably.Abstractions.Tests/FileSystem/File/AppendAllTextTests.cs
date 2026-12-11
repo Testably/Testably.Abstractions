@@ -332,4 +332,19 @@ public class AppendAllTextTests(FileSystemTestData testData) : FileSystemTestBas
 		await That(bytes.Length).IsEqualTo(6);
 	}
 #endif
+
+#if FEATURE_FILESYSTEM_LINK
+	[Test]
+	[AutoArguments]
+	public async Task AppendAllText_SymbolicLink_ShouldAppendToTarget(
+		string path, string pathToTarget, string previousContents, string contents)
+	{
+		FileSystem.File.WriteAllText(pathToTarget, previousContents);
+		FileSystem.File.CreateSymbolicLink(path, pathToTarget);
+
+		FileSystem.File.AppendAllText(path, contents);
+
+		await That(FileSystem.File.ReadAllText(pathToTarget)).IsEqualTo(previousContents + contents);
+	}
+#endif
 }

@@ -433,5 +433,45 @@ public class OpenHandleTests(FileSystemTestData testData) : FileSystemTestBase(t
 		await That(Act).Throws<ArgumentOutOfRangeException>().WithParamName("options");
 	}
 #endif
+
+#if FEATURE_FILESYSTEM_LINK
+	[Test]
+	[AutoArguments]
+	public async Task OpenHandle_SymbolicLink_ShouldOpenTarget(
+		string path, string pathToTarget, byte[] bytes)
+	{
+		FileSystem.File.WriteAllBytes(pathToTarget, bytes);
+		FileSystem.File.CreateSymbolicLink(path, pathToTarget);
+
+		using SafeFileHandle handle = FileSystem.File.OpenHandle(path);
+
+		await That(FileSystem.RandomAccess.GetLength(handle)).IsEqualTo(bytes.Length);
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task OpenHandle_SymbolicLinkWithDeleteOnClose_ShouldDeleteTargetOnWindowsAndLinkOnUnix(
+		string path, string pathToTarget, byte[] bytes)
+	{
+		FileSystem.File.WriteAllBytes(pathToTarget, bytes);
+		FileSystem.File.CreateSymbolicLink(path, pathToTarget);
+
+		FileSystem.File.OpenHandle(path, FileMode.Open, FileAccess.ReadWrite, FileShare.None,
+			FileOptions.DeleteOnClose).Dispose();
+
+		if (Test.RunsOnWindows)
+		{
+			await That(FileSystem.File.Exists(pathToTarget)).IsFalse()
+				.Because("Windows deletes the opened file, which is the target of the link");
+			await That(FileSystem.File.Exists(path)).IsTrue();
+		}
+		else
+		{
+			await That(FileSystem.File.Exists(path)).IsFalse()
+				.Because("Unix unlinks the opened path, which is the link");
+			await That(FileSystem.File.ReadAllBytes(pathToTarget)).IsEqualTo(bytes);
+		}
+	}
+#endif
 }
 #endif

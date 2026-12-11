@@ -8,24 +8,39 @@ internal static class FileModeHelper
 {
 	/// <summary>
 	///     Returns the file container to open at <paramref name="location" /> in <paramref name="mode" />, creating it
-	///     when the mode allows, and throws what the real file system throws when it cannot be opened.
+	///     when the mode allows, and throws what the real file system throws when it cannot be opened. The
+	///     <paramref name="fileLocation" /> of the opened file is the final target when <paramref name="location" />
+	///     is a symbolic link.
 	/// </summary>
 	internal static IStorageContainer GetFileContainer(MockFileSystem fileSystem,
 		IStorageLocation location,
 		FileMode mode,
 		FileAccess access,
+		out IStorageLocation fileLocation,
 		IFileSystemExtensibility? extensibility = null)
 	{
 		location.ThrowExceptionIfNotFound(fileSystem, true);
 		IStorageContainer container = fileSystem.Storage.GetContainer(location);
+		fileLocation = location;
+		// `CreateNew` fails on an existing link without following it, even when its target is missing.
+		if (mode != FileMode.CreateNew && container.LinkTarget != null)
+		{
+			container = fileSystem.Storage.FollowSymbolicLinks(fileSystem, container, ref fileLocation);
+		}
+
 		if (container is NullContainer)
 		{
+			if (!ReferenceEquals(fileLocation, location))
+			{
+				fileSystem.Storage.ThrowIfLinkTargetDirectoryIsInvalid(fileSystem, location, fileLocation);
+			}
+
 			if (mode is FileMode.Open or FileMode.Truncate)
 			{
 				throw ExceptionFactory.FileNotFound(location.FullPath);
 			}
 
-			container = fileSystem.Storage.GetOrCreateContainer(location,
+			container = fileSystem.Storage.GetOrCreateContainer(fileLocation,
 				InMemoryContainer.NewFile,
 				extensibility);
 		}

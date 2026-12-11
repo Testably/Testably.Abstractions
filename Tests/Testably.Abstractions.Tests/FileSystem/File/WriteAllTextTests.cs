@@ -419,4 +419,79 @@ public class WriteAllTextTests(FileSystemTestData testData) : FileSystemTestBase
 		await That(bytes.Length).IsEqualTo(6);
 	}
 #endif
+
+#if FEATURE_FILESYSTEM_LINK
+	[Test]
+	[AutoArguments]
+	public async Task WriteAllText_SymbolicLink_ShouldWriteToTargetAndKeepLink(
+		string path, string pathToTarget, string contents)
+	{
+		FileSystem.File.WriteAllText(pathToTarget, "foo");
+		FileSystem.File.CreateSymbolicLink(path, pathToTarget);
+
+		FileSystem.File.WriteAllText(path, contents);
+
+		await That(FileSystem.File.ReadAllText(pathToTarget)).IsEqualTo(contents);
+		await That(FileSystem.File.GetAttributes(path)).HasFlag(FileAttributes.ReparsePoint)
+			.Because("writing through a link does not replace the link with a regular file");
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task WriteAllText_SymbolicLinkToMissingTarget_ShouldCreateTarget(
+		string path, string pathToTarget, string contents)
+	{
+		FileSystem.File.CreateSymbolicLink(path, pathToTarget);
+
+		FileSystem.File.WriteAllText(path, contents);
+
+		await That(FileSystem.File.ReadAllText(pathToTarget)).IsEqualTo(contents);
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task WriteAllText_SymbolicLinkToTargetInMissingDirectory_ShouldThrowNotFoundException(
+		string path, string missingDirectory, string fileName)
+	{
+		FileSystem.File.CreateSymbolicLink(path, FileSystem.Path.Combine(missingDirectory, fileName));
+		string expectedPath = FileSystem.Path.GetFullPath(path);
+
+		void Act()
+		{
+			FileSystem.File.WriteAllText(path, "foo");
+		}
+
+		if (Test.RunsOnWindows)
+		{
+			await That(Act).Throws<DirectoryNotFoundException>()
+				.WithMessage().Containing($"'{expectedPath}'").And
+				.WithHResult(-2147024893);
+		}
+		else
+		{
+			await That(Act).Throws<FileNotFoundException>()
+				.WithMessage().Containing($"'{expectedPath}'").And
+				.WithHResult(-2147024894)
+				.Because("Unix only blames the directory of the opened path, which is the directory of the link");
+		}
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task WriteAllText_SymbolicLinkToTargetBelowFile_ShouldThrowDirectoryNotFoundException(
+		string path, string existingFile, string fileName)
+	{
+		FileSystem.File.WriteAllText(existingFile, "foo");
+		FileSystem.File.CreateSymbolicLink(path, FileSystem.Path.Combine(existingFile, fileName));
+
+		void Act()
+		{
+			FileSystem.File.WriteAllText(path, "bar");
+		}
+
+		await That(Act).Throws<DirectoryNotFoundException>()
+			.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(path)}'").And
+			.WithHResult(-2147024893);
+	}
+#endif
 }

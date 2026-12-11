@@ -457,6 +457,13 @@ internal static class ExceptionFactory
 	internal static InternalBufferOverflowException TooManyChangesAtOnce(string path)
 		=> new($"Too many changes at once in directory:{path}.");
 
+	/// <summary>
+	///     On Unix, opening a file through too many symbolic links fails with <c>ELOOP</c>, whose raw error number
+	///     becomes the HResult.
+	/// </summary>
+	internal static IOException TooManyLevelsOfSymbolicLinks(string path, int hResult)
+		=> new($"Too many levels of symbolic links : '{path}'", hResult);
+
 	internal static DirectoryNotFoundException WatchedDirectoryDeletedOrMoved(string path)
 		=> new($"The directory being watched '{path}' was deleted or moved.");
 
