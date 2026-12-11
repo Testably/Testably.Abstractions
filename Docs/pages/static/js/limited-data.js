@@ -2,12 +2,6 @@ window.BENCHMARK_DATA = {
   "Complete": {
     "commits": [
       {
-        "sha": "d6001d7dae9e10e63509c7f2171f8656c9a6949c",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 19:41:09 2026 \u002B0100",
-        "message": "perf: create the parent directory of an initialized file only when it is missing (#1250)"
-      },
-      {
         "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
@@ -300,10 +294,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 18:24:11 2026 \u002B0100",
         "message": "test: avoid race with in-flight watcher events in replay test (#1302)"
+      },
+      {
+        "sha": "5a93af720cb10acc60e0e5fd66afb02ea9bdd0d2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 15:31:35 2026 \u002B0100",
+        "message": "fix: reject moving a directory into its own subdirectory (#1296)"
       }
     ],
     "labels": [
-      "d6001d7d",
       "281bf1cc",
       "fa51e30f",
       "ee20965d",
@@ -352,14 +351,14 @@ window.BENCHMARK_DATA = {
       "d4efd64b",
       "3ceaea1e",
       "4950b915",
-      "a2f281fe"
+      "a2f281fe",
+      "5a93af72"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          112291.30416666667,
           85516.76722935268,
           89415.31227463942,
           100528.51832682292,
@@ -408,7 +407,8 @@ window.BENCHMARK_DATA = {
           20495.604583740234,
           20606.818986002603,
           29473.73810686384,
-          34486.658430989584
+          34486.658430989584,
+          19802.70149129232
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -420,7 +420,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          113611,
           113611,
           113611,
           91523,
@@ -469,6 +468,7 @@ window.BENCHMARK_DATA = {
           40841,
           40841,
           40840,
+          40841,
           40841
         ],
         "borderColor": "#63A2AC",
@@ -484,7 +484,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          107761.44315592448,
           72710.16807454427,
           75305.74851888021,
           113986.93366350446,
@@ -533,7 +532,8 @@ window.BENCHMARK_DATA = {
           76105.31447753907,
           77657.44962855747,
           110483.19775390625,
-          90327.78037109374
+          90327.78037109374,
+          70485.38848876953
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -545,7 +545,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          170699,
           170699,
           170699,
           170700,
@@ -594,7 +593,8 @@ window.BENCHMARK_DATA = {
           168385,
           168385,
           168387,
-          168387
+          168387,
+          168385
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -609,12 +609,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=10\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "d6001d7dae9e10e63509c7f2171f8656c9a6949c",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 19:41:09 2026 \u002B0100",
-        "message": "perf: create the parent directory of an initialized file only when it is missing (#1250)"
-      },
       {
         "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
         "author": "Valentin Breu\u00DF",
@@ -908,10 +902,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 18:24:11 2026 \u002B0100",
         "message": "test: avoid race with in-flight watcher events in replay test (#1302)"
+      },
+      {
+        "sha": "5a93af720cb10acc60e0e5fd66afb02ea9bdd0d2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 15:31:35 2026 \u002B0100",
+        "message": "fix: reject moving a directory into its own subdirectory (#1296)"
       }
     ],
     "labels": [
-      "d6001d7d",
       "281bf1cc",
       "fa51e30f",
       "ee20965d",
@@ -960,14 +959,14 @@ window.BENCHMARK_DATA = {
       "d4efd64b",
       "3ceaea1e",
       "4950b915",
-      "a2f281fe"
+      "a2f281fe",
+      "5a93af72"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          7990.957745143345,
           7125.18950007512,
           6081.637459891183,
           5886.178949991862,
@@ -1016,7 +1015,8 @@ window.BENCHMARK_DATA = {
           3720.430607386998,
           3488.3409138997395,
           5653.254552205403,
-          5857.569493611653
+          5857.569493611653,
+          6258.286768595378
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1028,7 +1028,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          6040,
           6072,
           6072,
           5696,
@@ -1077,6 +1076,7 @@ window.BENCHMARK_DATA = {
           4408,
           4408,
           4408,
+          4408,
           4408
         ],
         "borderColor": "#63A2AC",
@@ -1092,7 +1092,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          6850.7497767130535,
           6470.888131277902,
           4793.603533063616,
           4592.7413330078125,
@@ -1141,7 +1140,8 @@ window.BENCHMARK_DATA = {
           4103.216748918806,
           2812.376779409555,
           5461.11601969401,
-          5795.362520658053
+          5795.362520658053,
+          5741.420708289514
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1218,12 +1218,6 @@ window.BENCHMARK_DATA = {
   "Enumerate (N=10\u0026Pattern=*.txt)": {
     "commits": [
       {
-        "sha": "d6001d7dae9e10e63509c7f2171f8656c9a6949c",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 19:41:09 2026 \u002B0100",
-        "message": "perf: create the parent directory of an initialized file only when it is missing (#1250)"
-      },
-      {
         "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 19:49:36 2026 \u002B0100",
@@ -1516,10 +1510,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 18:24:11 2026 \u002B0100",
         "message": "test: avoid race with in-flight watcher events in replay test (#1302)"
+      },
+      {
+        "sha": "5a93af720cb10acc60e0e5fd66afb02ea9bdd0d2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 15:31:35 2026 \u002B0100",
+        "message": "fix: reject moving a directory into its own subdirectory (#1296)"
       }
     ],
     "labels": [
-      "d6001d7d",
       "281bf1cc",
       "fa51e30f",
       "ee20965d",
@@ -1568,14 +1567,14 @@ window.BENCHMARK_DATA = {
       "d4efd64b",
       "3ceaea1e",
       "4950b915",
-      "a2f281fe"
+      "a2f281fe",
+      "5a93af72"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          8761.940542093913,
           7151.390664236887,
           6081.5754961286275,
           6046.177844238281,
@@ -1624,7 +1623,8 @@ window.BENCHMARK_DATA = {
           3570.6282399495444,
           2953.5863124302455,
           5671.913789876302,
-          5489.294076772837
+          5489.294076772837,
+          5456.288548396184
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1636,7 +1636,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          5720,
           5752,
           5752,
           5376,
@@ -1685,6 +1684,7 @@ window.BENCHMARK_DATA = {
           3960,
           3960,
           3960,
+          3960,
           3960
         ],
         "borderColor": "#63A2AC",
@@ -1700,7 +1700,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          11557.201964823405,
           10265.361335167518,
           7507.2728271484375,
           7208.8968177208535,
@@ -1749,7 +1748,8 @@ window.BENCHMARK_DATA = {
           4543.0625,
           3016.49562726702,
           5919.595062255859,
-          6511.338660606971
+          6511.338660606971,
+          6524.670147235577
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1801,7 +1801,7 @@ window.BENCHMARK_DATA = {
           4344,
           4344,
           4344,
-          4344,
+          4136,
           4136,
           4136,
           4136,
@@ -1825,12 +1825,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "d6001d7dae9e10e63509c7f2171f8656c9a6949c",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 19:41:09 2026 \u002B0100",
-        "message": "perf: create the parent directory of an initialized file only when it is missing (#1250)"
-      },
       {
         "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
         "author": "Valentin Breu\u00DF",
@@ -2124,10 +2118,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 18:24:11 2026 \u002B0100",
         "message": "test: avoid race with in-flight watcher events in replay test (#1302)"
+      },
+      {
+        "sha": "5a93af720cb10acc60e0e5fd66afb02ea9bdd0d2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 15:31:35 2026 \u002B0100",
+        "message": "fix: reject moving a directory into its own subdirectory (#1296)"
       }
     ],
     "labels": [
-      "d6001d7d",
       "281bf1cc",
       "fa51e30f",
       "ee20965d",
@@ -2176,14 +2175,14 @@ window.BENCHMARK_DATA = {
       "d4efd64b",
       "3ceaea1e",
       "4950b915",
-      "a2f281fe"
+      "a2f281fe",
+      "5a93af72"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          969562.2145647322,
           680309.0935997596,
           678223.6828125,
           899941.2528645833,
@@ -2232,7 +2231,8 @@ window.BENCHMARK_DATA = {
           625118.8762770433,
           670894.5770833333,
           878884.794921875,
-          455955.07882254466
+          455955.07882254466,
+          485031.61202566966
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2244,7 +2244,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          326958,
           326974,
           326970,
           326597,
@@ -2293,6 +2292,7 @@ window.BENCHMARK_DATA = {
           269865,
           269865,
           269865,
+          269865,
           269865
         ],
         "borderColor": "#63A2AC",
@@ -2308,7 +2308,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          435919.858586238,
           284387.58111979166,
           260463.16781850962,
           362281.27223557694,
@@ -2357,7 +2356,8 @@ window.BENCHMARK_DATA = {
           191960.02134486608,
           227538.7074497768,
           319870.0938895089,
-          150179.7133091518
+          150179.7133091518,
+          158623.83567708332
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2369,7 +2369,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          72138,
           72114,
           72114,
           72114,
@@ -2418,6 +2417,7 @@ window.BENCHMARK_DATA = {
           72114,
           72113,
           72114,
+          72104,
           72104
         ],
         "borderColor": "#A052B0",
@@ -2433,12 +2433,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*.txt)": {
     "commits": [
-      {
-        "sha": "d6001d7dae9e10e63509c7f2171f8656c9a6949c",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 19:41:09 2026 \u002B0100",
-        "message": "perf: create the parent directory of an initialized file only when it is missing (#1250)"
-      },
       {
         "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
         "author": "Valentin Breu\u00DF",
@@ -2732,10 +2726,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 18:24:11 2026 \u002B0100",
         "message": "test: avoid race with in-flight watcher events in replay test (#1302)"
+      },
+      {
+        "sha": "5a93af720cb10acc60e0e5fd66afb02ea9bdd0d2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 15:31:35 2026 \u002B0100",
+        "message": "fix: reject moving a directory into its own subdirectory (#1296)"
       }
     ],
     "labels": [
-      "d6001d7d",
       "281bf1cc",
       "fa51e30f",
       "ee20965d",
@@ -2784,14 +2783,14 @@ window.BENCHMARK_DATA = {
       "d4efd64b",
       "3ceaea1e",
       "4950b915",
-      "a2f281fe"
+      "a2f281fe",
+      "5a93af72"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          1004090.7448381697,
           693305.6254507211,
           687372.2986653646,
           914003.3134765625,
@@ -2840,7 +2839,8 @@ window.BENCHMARK_DATA = {
           617120.6946149553,
           655751.2020833333,
           849311.9527064732,
-          428540.97467447916
+          428540.97467447916,
+          471757.84695870534
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2852,7 +2852,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          291356,
           291382,
           291380,
           291007,
@@ -2901,7 +2900,8 @@ window.BENCHMARK_DATA = {
           218307,
           218307,
           218307,
-          218306
+          218306,
+          218307
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2916,7 +2916,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          861299.5257161459,
           526275.2681790865,
           474186.4696514423,
           673524.3858173077,
@@ -2965,7 +2964,8 @@ window.BENCHMARK_DATA = {
           224014.779296875,
           269166.40750558034,
           385430.3468191964,
-          175958.27096354167
+          175958.27096354167,
+          186794.62176983172
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2977,7 +2977,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          68501,
           68474,
           68474,
           68474,
@@ -3026,7 +3025,8 @@ window.BENCHMARK_DATA = {
           68266,
           68266,
           68265,
-          68256
+          68256,
+          68266
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3041,12 +3041,6 @@ window.BENCHMARK_DATA = {
   },
   "CreateMock": {
     "commits": [
-      {
-        "sha": "d6001d7dae9e10e63509c7f2171f8656c9a6949c",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 19:41:09 2026 \u002B0100",
-        "message": "perf: create the parent directory of an initialized file only when it is missing (#1250)"
-      },
       {
         "sha": "281bf1ccf550f9dab022d2c862eb4fe19c508bbf",
         "author": "Valentin Breu\u00DF",
@@ -3340,10 +3334,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 18:24:11 2026 \u002B0100",
         "message": "test: avoid race with in-flight watcher events in replay test (#1302)"
+      },
+      {
+        "sha": "5a93af720cb10acc60e0e5fd66afb02ea9bdd0d2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 15:31:35 2026 \u002B0100",
+        "message": "fix: reject moving a directory into its own subdirectory (#1296)"
       }
     ],
     "labels": [
-      "d6001d7d",
       "281bf1cc",
       "fa51e30f",
       "ee20965d",
@@ -3392,14 +3391,14 @@ window.BENCHMARK_DATA = {
       "d4efd64b",
       "3ceaea1e",
       "4950b915",
-      "a2f281fe"
+      "a2f281fe",
+      "5a93af72"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          5329.926654052734,
           4244.0099889119465,
           2984.3352040608725,
           2733.3376562935964,
@@ -3448,7 +3447,8 @@ window.BENCHMARK_DATA = {
           855.6126091820853,
           710.3180005000188,
           789.7010521207537,
-          1495.3312798817954
+          1495.3312798817954,
+          1206.1537738213171
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3460,7 +3460,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          16344,
           16344,
           16344,
           7584,
@@ -3509,6 +3508,7 @@ window.BENCHMARK_DATA = {
           5336,
           5336,
           5336,
+          5336,
           5336
         ],
         "borderColor": "#63A2AC",
@@ -3524,7 +3524,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          5079.625560215542,
           3957.778362819127,
           2780.3713919321694,
           3701.8034249623615,
@@ -3573,7 +3572,8 @@ window.BENCHMARK_DATA = {
           3082.9309251149493,
           2815.88515625,
           3048.280794290396,
-          3727.8279459817068
+          3727.8279459817068,
+          3736.8985237121583
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3625,7 +3625,7 @@ window.BENCHMARK_DATA = {
           8344,
           8344,
           8344,
-          8344,
+          8280,
           8280,
           8280,
           8280,
@@ -3942,6 +3942,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 18:24:11 2026 \u002B0100",
         "message": "test: avoid race with in-flight watcher events in replay test (#1302)"
+      },
+      {
+        "sha": "5a93af720cb10acc60e0e5fd66afb02ea9bdd0d2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 15:31:35 2026 \u002B0100",
+        "message": "fix: reject moving a directory into its own subdirectory (#1296)"
       }
     ],
     "labels": [
@@ -3993,7 +3999,8 @@ window.BENCHMARK_DATA = {
       "d4efd64b",
       "3ceaea1e",
       "4950b915",
-      "a2f281fe"
+      "a2f281fe",
+      "5a93af72"
     ],
     "datasets": [
       {
@@ -4048,7 +4055,8 @@ window.BENCHMARK_DATA = {
           38588.21292550223,
           43180.277531550484,
           48167.790226862984,
-          47896.41556803385
+          47896.41556803385,
+          29602.154459635418
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4083,6 +4091,7 @@ window.BENCHMARK_DATA = {
           206395,
           206395,
           206395,
+          206347,
           206347,
           206347,
           206347,
@@ -4171,7 +4180,8 @@ window.BENCHMARK_DATA = {
           76994.412109375,
           90399.5810922476,
           91539.30325520833,
-          91198.91245814732
+          91198.91245814732,
+          55954.11073521205
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4231,7 +4241,8 @@ window.BENCHMARK_DATA = {
           332915,
           332915,
           332915,
-          332915
+          332915,
+          332914
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4539,6 +4550,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 18:24:11 2026 \u002B0100",
         "message": "test: avoid race with in-flight watcher events in replay test (#1302)"
+      },
+      {
+        "sha": "5a93af720cb10acc60e0e5fd66afb02ea9bdd0d2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 15:31:35 2026 \u002B0100",
+        "message": "fix: reject moving a directory into its own subdirectory (#1296)"
       }
     ],
     "labels": [
@@ -4590,7 +4607,8 @@ window.BENCHMARK_DATA = {
       "d4efd64b",
       "3ceaea1e",
       "4950b915",
-      "a2f281fe"
+      "a2f281fe",
+      "5a93af72"
     ],
     "datasets": [
       {
@@ -4645,7 +4663,8 @@ window.BENCHMARK_DATA = {
           938.6248888288226,
           1040.3575655619304,
           2015.4412256876628,
-          1238.255522410075
+          1238.255522410075,
+          1820.3082209995814
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4677,6 +4696,7 @@ window.BENCHMARK_DATA = {
           1720,
           1648,
           1648,
+          1552,
           1552,
           1552,
           1552,
@@ -4768,7 +4788,8 @@ window.BENCHMARK_DATA = {
           1493.4314127604166,
           1082.6739857991536,
           1816.0638046264648,
-          1325.3885258265905
+          1325.3885258265905,
+          1857.3873373178335
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4780,6 +4801,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          2616,
           2616,
           2616,
           2616,
@@ -5136,6 +5158,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 18:24:11 2026 \u002B0100",
         "message": "test: avoid race with in-flight watcher events in replay test (#1302)"
+      },
+      {
+        "sha": "5a93af720cb10acc60e0e5fd66afb02ea9bdd0d2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 15:31:35 2026 \u002B0100",
+        "message": "fix: reject moving a directory into its own subdirectory (#1296)"
       }
     ],
     "labels": [
@@ -5187,7 +5215,8 @@ window.BENCHMARK_DATA = {
       "d4efd64b",
       "3ceaea1e",
       "4950b915",
-      "a2f281fe"
+      "a2f281fe",
+      "5a93af72"
     ],
     "datasets": [
       {
@@ -5242,7 +5271,8 @@ window.BENCHMARK_DATA = {
           7347.194222005209,
           7628.156787109375,
           11511.718418666294,
-          4398.134342447916
+          4398.134342447916,
+          6216.826236979166
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5301,6 +5331,7 @@ window.BENCHMARK_DATA = {
           4362,
           4361,
           4361,
+          4649,
           4649,
           4649
         ],
@@ -5365,7 +5396,8 @@ window.BENCHMARK_DATA = {
           9277.037386067708,
           9853.027571614582,
           8000.862269810268,
-          7832.701676432292
+          7832.701676432292,
+          8983.331461588541
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5425,7 +5457,8 @@ window.BENCHMARK_DATA = {
           16936,
           16937,
           16985,
-          16936
+          16936,
+          16937
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5733,6 +5766,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 18:24:11 2026 \u002B0100",
         "message": "test: avoid race with in-flight watcher events in replay test (#1302)"
+      },
+      {
+        "sha": "5a93af720cb10acc60e0e5fd66afb02ea9bdd0d2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 15:31:35 2026 \u002B0100",
+        "message": "fix: reject moving a directory into its own subdirectory (#1296)"
       }
     ],
     "labels": [
@@ -5784,7 +5823,8 @@ window.BENCHMARK_DATA = {
       "d4efd64b",
       "3ceaea1e",
       "4950b915",
-      "a2f281fe"
+      "a2f281fe",
+      "5a93af72"
     ],
     "datasets": [
       {
@@ -5839,7 +5879,8 @@ window.BENCHMARK_DATA = {
           91906.85869140625,
           96363.93165690104,
           119739.460546875,
-          79235.97108677456
+          79235.97108677456,
+          77092.38025716147
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5878,6 +5919,7 @@ window.BENCHMARK_DATA = {
           198029,
           198028,
           198028,
+          198029,
           198029,
           198029,
           198029,
@@ -5962,7 +6004,8 @@ window.BENCHMARK_DATA = {
           60544.847115652905,
           68122.9150390625,
           77102.36750139509,
-          48018.080875651045
+          48018.080875651045,
+          42898.06735026042
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6022,6 +6065,7 @@ window.BENCHMARK_DATA = {
           418292,
           418292,
           418292,
+          418291,
           418291
         ],
         "borderColor": "#A052B0",
@@ -6330,6 +6374,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 18:24:11 2026 \u002B0100",
         "message": "test: avoid race with in-flight watcher events in replay test (#1302)"
+      },
+      {
+        "sha": "5a93af720cb10acc60e0e5fd66afb02ea9bdd0d2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 15:31:35 2026 \u002B0100",
+        "message": "fix: reject moving a directory into its own subdirectory (#1296)"
       }
     ],
     "labels": [
@@ -6381,7 +6431,8 @@ window.BENCHMARK_DATA = {
       "d4efd64b",
       "3ceaea1e",
       "4950b915",
-      "a2f281fe"
+      "a2f281fe",
+      "5a93af72"
     ],
     "datasets": [
       {
@@ -6436,7 +6487,8 @@ window.BENCHMARK_DATA = {
           33066.259868915266,
           17138.404168265206,
           32704.61719970703,
-          24115.194451904295
+          24115.194451904295,
+          23843.57628455529
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6496,7 +6548,8 @@ window.BENCHMARK_DATA = {
           43440,
           43440,
           43440,
-          43440
+          43440,
+          43442
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6559,7 +6612,8 @@ window.BENCHMARK_DATA = {
           31126.14396885463,
           16022.354561941964,
           30694.634501139324,
-          22835.746674601236
+          22835.746674601236,
+          22092.94051688058
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6619,7 +6673,8 @@ window.BENCHMARK_DATA = {
           49696,
           49696,
           49696,
-          49696
+          49696,
+          49697
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6927,6 +6982,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 18:24:11 2026 \u002B0100",
         "message": "test: avoid race with in-flight watcher events in replay test (#1302)"
+      },
+      {
+        "sha": "5a93af720cb10acc60e0e5fd66afb02ea9bdd0d2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 15:31:35 2026 \u002B0100",
+        "message": "fix: reject moving a directory into its own subdirectory (#1296)"
       }
     ],
     "labels": [
@@ -6978,7 +7039,8 @@ window.BENCHMARK_DATA = {
       "d4efd64b",
       "3ceaea1e",
       "4950b915",
-      "a2f281fe"
+      "a2f281fe",
+      "5a93af72"
     ],
     "datasets": [
       {
@@ -7033,7 +7095,8 @@ window.BENCHMARK_DATA = {
           264485.56747671275,
           140685.19859212238,
           263232.48786272324,
-          197780.93481445312
+          197780.93481445312,
+          187462.27100423176
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7093,7 +7156,8 @@ window.BENCHMARK_DATA = {
           341418,
           340841,
           342090,
-          349265
+          349265,
+          341465
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7156,7 +7220,8 @@ window.BENCHMARK_DATA = {
           247187.649937221,
           124912.12001953126,
           244977.40194266182,
-          178116.7661295573
+          178116.7661295573,
+          177292.23642578124
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7214,6 +7279,7 @@ window.BENCHMARK_DATA = {
           402145,
           402146,
           402146,
+          402145,
           402145,
           402145,
           402145
@@ -7524,6 +7590,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 18:24:11 2026 \u002B0100",
         "message": "test: avoid race with in-flight watcher events in replay test (#1302)"
+      },
+      {
+        "sha": "5a93af720cb10acc60e0e5fd66afb02ea9bdd0d2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 15:31:35 2026 \u002B0100",
+        "message": "fix: reject moving a directory into its own subdirectory (#1296)"
       }
     ],
     "labels": [
@@ -7575,7 +7647,8 @@ window.BENCHMARK_DATA = {
       "d4efd64b",
       "3ceaea1e",
       "4950b915",
-      "a2f281fe"
+      "a2f281fe",
+      "5a93af72"
     ],
     "datasets": [
       {
@@ -7630,7 +7703,8 @@ window.BENCHMARK_DATA = {
           161374.16848958333,
           86264.88528645833,
           80231.91462053571,
-          172792.5775669643
+          172792.5775669643,
+          174033.9814453125
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7690,7 +7764,8 @@ window.BENCHMARK_DATA = {
           125628,
           125609,
           125628,
-          125656
+          125656,
+          125628
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7753,7 +7828,8 @@ window.BENCHMARK_DATA = {
           49008.33849158654,
           44750.199544270836,
           60973.77036830357,
-          66228.95345052083
+          66228.95345052083,
+          50152.639973958336
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7808,6 +7884,7 @@ window.BENCHMARK_DATA = {
           109177,
           109177,
           109173,
+          109177,
           109177,
           109177,
           109177,
