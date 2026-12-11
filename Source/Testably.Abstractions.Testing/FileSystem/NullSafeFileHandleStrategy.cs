@@ -1,8 +1,5 @@
 ﻿using Microsoft.Win32.SafeHandles;
 using Testably.Abstractions.Testing.Helpers;
-#if NET6_0_OR_GREATER
-using System.Diagnostics.CodeAnalysis;
-#endif
 
 namespace Testably.Abstractions.Testing.FileSystem;
 
@@ -12,9 +9,6 @@ namespace Testably.Abstractions.Testing.FileSystem;
 public class NullSafeFileHandleStrategy : SafeFileHandleStrategy
 {
 	/// <inheritdoc cref="SafeFileHandleStrategy.MapSafeFileHandle(SafeFileHandle)" />
-#if NET6_0_OR_GREATER
-	[ExcludeFromCodeCoverage(Justification = "SafeFileHandle cannot be unit tested.")]
-#endif
 	public override SafeFileHandleMock MapSafeFileHandle(SafeFileHandle fileHandle)
 	{
 		if (fileHandle.IsInvalid)
