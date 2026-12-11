@@ -650,7 +650,7 @@ internal sealed class InMemoryStorage : IStorage
 		if (_fileSystem.Execute.IsWindows)
 		{
 			ThrowIfParentDoesNotExist(destination, _ => ExceptionFactory.DirectoryNotFound());
-			if (IsParentFile(destination))
+			if (IsBelowFile(destination))
 			{
 				throw ExceptionFactory.DirectoryNotFound();
 			}
@@ -695,11 +695,13 @@ internal sealed class InMemoryStorage : IStorage
 				destination.FullPath);
 		}
 
-		if (backup != null && IsParentFile(backup))
+		if (backup != null)
 		{
-			throw _fileSystem.Execute.IsWindows
-				? ExceptionFactory.ReplaceUnableToRemoveReplaced()
-				: ExceptionFactory.DirectoryNotFound(backup.FullPath);
+			ThrowIfParentDoesNotExist(backup, _ => ReplaceBackupIsUnreachable(backup));
+			if (IsBelowFile(backup))
+			{
+				throw ReplaceBackupIsUnreachable(backup);
+			}
 		}
 
 		using (_ = sourceContainer.RequestAccess(
@@ -1633,12 +1635,12 @@ internal sealed class InMemoryStorage : IStorage
 			throw ExceptionFactory.AccessToPathDenied(source.FullPath);
 		}
 
-		if (backup != null && IsParentFile(backup))
+		if (backup != null && IsBelowFile(backup))
 		{
 			throw ExceptionFactory.DirectoryNotFound(backup.FullPath);
 		}
 
-		if (IsParentFile(destination))
+		if (IsBelowFile(destination))
 		{
 			throw ExceptionFactory.DirectoryNotFound();
 		}
@@ -1656,10 +1658,29 @@ internal sealed class InMemoryStorage : IStorage
 		});
 	}
 
-	private bool IsParentFile(IStorageLocation location)
-		=> location.GetParent() is { } parentLocation &&
-		   _containers.TryGetValue(parentLocation, out IStorageContainer? parentContainer) &&
-		   parentContainer.Type == FileSystemTypes.File;
+	/// <summary>
+	///     The closest existing ancestor of <paramref name="location" /> is a file, so the path cannot be resolved.
+	/// </summary>
+	private bool IsBelowFile(IStorageLocation location)
+	{
+		IStorageLocation? ancestor = location.GetParent();
+		while (ancestor != null)
+		{
+			if (_containers.TryGetValue(ancestor, out IStorageContainer? container))
+			{
+				return container.Type == FileSystemTypes.File;
+			}
+
+			ancestor = ancestor.GetParent();
+		}
+
+		return false;
+	}
+
+	private IOException ReplaceBackupIsUnreachable(IStorageLocation backup)
+		=> _fileSystem.Execute.IsWindows
+			? ExceptionFactory.ReplaceUnableToRemoveReplaced()
+			: ExceptionFactory.DirectoryNotFound(backup.FullPath);
 
 	private void ThrowIfParentDoesNotExist(IStorageLocation location,
 		Func<IStorageLocation, IOException>

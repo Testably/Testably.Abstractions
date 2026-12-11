@@ -27,6 +27,42 @@ public class ReplaceTests(FileSystemTestData testData) : FileSystemTestBase(test
 
 	[Test]
 	[AutoArguments]
+	public async Task Replace_BackupDirectoryMissing_WithExistingDestination_ShouldThrowCorrectException(
+		string sourceName,
+		string destinationName,
+		string missingDirectory,
+		string backupName)
+	{
+		FileSystem.File.WriteAllText(sourceName, "source");
+		FileSystem.File.WriteAllText(destinationName, "destination");
+		string backupPath = FileSystem.Path.Combine(missingDirectory, backupName);
+		IFileInfo sut = FileSystem.FileInfo.New(sourceName);
+
+		void Act()
+		{
+			sut.Replace(destinationName, backupPath);
+		}
+
+		if (Test.RunsOnWindows)
+		{
+			await That(Act).Throws<IOException>().WithHResult(-2147023721)
+				.Because("on Windows, ReplaceFile fails with ERROR_UNABLE_TO_REMOVE_REPLACED, whose localized system message .NET uses without a path");
+		}
+		else
+		{
+			await That(Act).Throws<DirectoryNotFoundException>().WithHResult(-2147024893).And
+				.WithMessage(
+					$"Could not find a part of the path '{FileSystem.Path.GetFullPath(backupPath)}'.")
+				.Because(
+					"on Unix, linking the destination to the backup fails with ENOENT and .NET names the backup when its parent is missing");
+		}
+
+		await That(FileSystem.File.ReadAllText(sourceName)).IsEqualTo("source");
+		await That(FileSystem.File.ReadAllText(destinationName)).IsEqualTo("destination");
+	}
+
+	[Test]
+	[AutoArguments]
 	public async Task Replace_BackupBelowFile_ShouldThrowDirectoryNotFoundException(
 		string sourceName,
 		string destinationName,
