@@ -102,7 +102,14 @@ internal sealed class InMemoryContainer : IStorageContainer
 	public string? LinkTarget
 	{
 		get => _data.LinkTarget;
-		set => _data.LinkTarget = value;
+		set
+		{
+			_data.LinkTarget = value;
+			if (value != null)
+			{
+				_fileSystem.HasSymbolicLinks = true;
+			}
+		}
 	}
 
 	/// <inheritdoc cref="ITimeSystemEntity.TimeSystem" />

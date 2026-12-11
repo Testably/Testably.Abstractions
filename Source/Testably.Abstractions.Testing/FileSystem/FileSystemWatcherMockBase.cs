@@ -1028,13 +1028,15 @@ internal abstract class FileSystemWatcherMockBase : Component, ISupportInitializ
 				return false;
 			}
 
-			string linkDirectory = location.GetParent()?.FullPath ?? string.Empty;
+			string linkDirectory = (_fileSystem.Storage.ResolveDirectoryLinks(location) ?? location)
+				.GetParent()?.FullPath ?? string.Empty;
 			location = _fileSystem.Storage.GetLocation(
 				_fileSystem.Execute.Path.Combine(linkDirectory, container.LinkTarget));
 			container = _fileSystem.Storage.GetContainer(location);
 		}
 
-		target = location;
+		// Changes are reported at the stored location, below the targets of directory links in the path.
+		target = _fileSystem.Storage.ResolveDirectoryLinks(location) ?? location;
 		return container.Type == FileSystemTypes.Directory;
 	}
 

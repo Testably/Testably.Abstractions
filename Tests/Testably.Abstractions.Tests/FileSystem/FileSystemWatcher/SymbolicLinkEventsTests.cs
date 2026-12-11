@@ -108,6 +108,47 @@ public class SymbolicLinkEventsTests(FileSystemTestData testData) : FileSystemTe
 	}
 
 	[Test]
+	[AutoArguments]
+	public async Task Events_OfChangeThroughDirectorySymbolicLink_ShouldBeReportedForTheTarget(
+		string target, string link, string fileName)
+	{
+		FileSystem.Directory.CreateDirectory(target);
+		FileSystem.Directory.CreateSymbolicLink(link, target);
+		using IFileSystemWatcher sut = FileSystem.FileSystemWatcher.New(target);
+		using FileSystemWatcherRecorder recorder = new(sut);
+		sut.EnableRaisingEvents = true;
+
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(link, fileName), "foo");
+
+		bool created = await recorder.WaitUntil(
+			events => events.Contains((WatcherChangeTypes.Created, fileName)),
+			ExpectSuccess, CancellationToken);
+		await That(created).IsTrue()
+			.Because("the file is created in the target directory");
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task Events_OfSubdirectoryBelowDirectorySymbolicLink_ShouldBeReported(
+		string target, string link, string subdirectory, string fileName)
+	{
+		FileSystem.Directory.CreateDirectory(FileSystem.Path.Combine(target, subdirectory));
+		FileSystem.Directory.CreateSymbolicLink(link, target);
+		using IFileSystemWatcher sut =
+			FileSystem.FileSystemWatcher.New(FileSystem.Path.Combine(link, subdirectory));
+		using FileSystemWatcherRecorder recorder = new(sut);
+		sut.EnableRaisingEvents = true;
+
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(target, subdirectory, fileName), "foo");
+
+		bool created = await recorder.WaitUntil(
+			events => events.Contains((WatcherChangeTypes.Created, fileName)),
+			ExpectSuccess, CancellationToken);
+		await That(created).IsTrue()
+			.Because("the watched path resolves to the subdirectory of the target");
+	}
+
+	[Test]
 	[Arguments(true)]
 	[Arguments(false)]
 	public async Task IncludeSubdirectories_DirectorySymbolicLink_ShouldReportNestedChangesOnlyWhenEnabled(

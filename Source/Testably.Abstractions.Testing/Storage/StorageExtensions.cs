@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using Testably.Abstractions.Testing.Helpers;
@@ -79,17 +80,12 @@ internal static class StorageExtensions
 		{
 			if (i == GetMaxSymbolicLinks(fileSystem.Execute))
 			{
-				if (fileSystem.Execute.IsWindows)
-				{
-					throw ExceptionFactory.FileNameCannotBeResolved(link.FullPath);
-				}
-
-				throw ExceptionFactory.TooManyLevelsOfSymbolicLinks(link.FullPath,
-					fileSystem.Execute.IsMac ? 62 : 40);
+				throw TooManySymbolicLinks(fileSystem.Execute, link.FullPath);
 			}
 
-			string linkDirectory = fileSystem.Execute.Path.GetDirectoryName(location.FullPath)
-			                       ?? location.FullPath;
+			// A relative target is resolved from the directory the link is stored in, not from the given path.
+			IStorageLocation storedLink = storage.ResolveDirectoryLinks(location) ?? location;
+			string linkDirectory = storedLink.GetParent()?.FullPath ?? storedLink.FullPath;
 			location = storage.GetLocation(
 				fileSystem.Execute.Path.Combine(linkDirectory, container.LinkTarget));
 			container = storage.GetContainer(location);
@@ -123,7 +119,7 @@ internal static class StorageExtensions
 	///     The kernel limits of symbolic links followed when a path is opened: 63 reparse points on Windows,
 	///     <c>MAXSYMLINKS</c> on Linux (40) and macOS (32).
 	/// </summary>
-	private static int GetMaxSymbolicLinks(Execute execute)
+	internal static int GetMaxSymbolicLinks(Execute execute)
 	{
 		if (execute.IsWindows)
 		{
@@ -131,6 +127,20 @@ internal static class StorageExtensions
 		}
 
 		return execute.IsMac ? 32 : 40;
+	}
+
+	/// <summary>
+	///     Beyond the <see cref="GetMaxSymbolicLinks" />, Windows fails with <c>ERROR_CANT_RESOLVE_FILENAME</c> and Unix
+	///     with <c>ELOOP</c>.
+	/// </summary>
+	internal static IOException TooManySymbolicLinks(Execute execute, string path)
+	{
+		if (execute.IsWindows)
+		{
+			return ExceptionFactory.FileNameCannotBeResolved(path);
+		}
+
+		return ExceptionFactory.TooManyLevelsOfSymbolicLinks(path, execute.IsMac ? 62 : 40);
 	}
 
 	internal sealed class AdjustedLocation

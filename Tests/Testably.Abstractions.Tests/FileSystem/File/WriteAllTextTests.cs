@@ -513,5 +513,39 @@ public class WriteAllTextTests(FileSystemTestData testData) : FileSystemTestBase
 			.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(path)}'").And
 			.WithHResult(-2147024893);
 	}
+
+	[Test]
+	[AutoArguments]
+	public async Task WriteAllText_BelowDirectorySymbolicLink_ShouldCreateFileInTarget(
+		string link, string targetDirectory, string fileName, string contents)
+	{
+		FileSystem.Directory.CreateDirectory(targetDirectory);
+		FileSystem.Directory.CreateSymbolicLink(link, targetDirectory);
+
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(link, fileName), contents);
+
+		await That(FileSystem.File.ReadAllText(FileSystem.Path.Combine(targetDirectory, fileName)))
+			.IsEqualTo(contents);
+		await That(FileSystem.Directory.GetFiles(targetDirectory))
+			.IsEqualTo([FileSystem.Path.Combine(targetDirectory, fileName)]);
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task WriteAllText_BelowDirectorySymbolicLinkCycle_ShouldThrowIOException(
+		string link1, string link2, string fileName)
+	{
+		FileSystem.Directory.CreateSymbolicLink(link1, link2);
+		FileSystem.Directory.CreateSymbolicLink(link2, link1);
+		int eloop = Test.RunsOnMac ? 62 : 40;
+
+		void Act()
+		{
+			FileSystem.File.WriteAllText(FileSystem.Path.Combine(link1, fileName), "foo");
+		}
+
+		await That(Act).Throws<IOException>()
+			.WithHResult(Test.RunsOnWindows ? -2147022975 : eloop);
+	}
 #endif
 }

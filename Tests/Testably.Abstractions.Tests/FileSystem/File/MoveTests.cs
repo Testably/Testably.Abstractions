@@ -321,4 +321,25 @@ public class MoveTests(FileSystemTestData testData) : FileSystemTestBase(testDat
 			.WithHResult(-2147024894);
 		await That(FileSystem.File.Exists(destinationName)).IsFalse();
 	}
+
+#if FEATURE_FILESYSTEM_LINK
+	[Test]
+	[AutoArguments]
+	public async Task Move_FromAndToDirectorySymbolicLink_ShouldMoveFileInTarget(
+		string link, string targetDirectory, string sourceName, string destinationName)
+	{
+		FileSystem.Directory.CreateDirectory(targetDirectory);
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(targetDirectory, sourceName), "foo");
+		FileSystem.Directory.CreateSymbolicLink(link, targetDirectory);
+		IFileInfo sut = FileSystem.FileInfo.New(FileSystem.Path.Combine(link, sourceName));
+
+		sut.MoveTo(FileSystem.Path.Combine(link, destinationName));
+
+		await That(sut.FullName).IsEqualTo(
+			FileSystem.Path.GetFullPath(FileSystem.Path.Combine(link, destinationName)));
+		await That(FileSystem.File.Exists(FileSystem.Path.Combine(targetDirectory, sourceName))).IsFalse();
+		await That(FileSystem.File.ReadAllText(FileSystem.Path.Combine(targetDirectory, destinationName)))
+			.IsEqualTo("foo");
+	}
+#endif
 }

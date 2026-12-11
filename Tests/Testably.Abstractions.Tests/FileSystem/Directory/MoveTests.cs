@@ -422,4 +422,40 @@ public class MoveTests(FileSystemTestData testData) : FileSystemTestBase(testDat
 		await That(FileSystem.Directory.Exists(directory)).IsFalse();
 		await That(FileSystem.Directory.Exists(nextTo)).IsTrue();
 	}
+
+#if FEATURE_FILESYSTEM_LINK
+	[Test]
+	[AutoArguments]
+	public async Task Move_DirectorySymbolicLink_ShouldMoveLinkItself(
+		string link, string destination, string targetDirectory, string fileName)
+	{
+		FileSystem.Directory.CreateDirectory(targetDirectory);
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(targetDirectory, fileName), "foo");
+		FileSystem.Directory.CreateSymbolicLink(link, targetDirectory);
+
+		FileSystem.Directory.Move(link, destination);
+
+		await That(FileSystem.Directory.Exists(link)).IsFalse();
+		await That(FileSystem.DirectoryInfo.New(destination).LinkTarget).IsEqualTo(targetDirectory);
+		await That(FileSystem.File.Exists(FileSystem.Path.Combine(targetDirectory, fileName))).IsTrue();
+		await That(FileSystem.File.Exists(FileSystem.Path.Combine(destination, fileName))).IsTrue();
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task Move_SubdirectoryBelowDirectorySymbolicLink_ShouldMoveInTarget(
+		string link, string targetDirectory, string source, string destination, string fileName)
+	{
+		FileSystem.Directory.CreateDirectory(FileSystem.Path.Combine(targetDirectory, source));
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(targetDirectory, source, fileName), "foo");
+		FileSystem.Directory.CreateSymbolicLink(link, targetDirectory);
+
+		FileSystem.Directory.Move(FileSystem.Path.Combine(link, source),
+			FileSystem.Path.Combine(link, destination));
+
+		await That(FileSystem.Directory.Exists(FileSystem.Path.Combine(targetDirectory, source))).IsFalse();
+		await That(FileSystem.File.Exists(
+			FileSystem.Path.Combine(targetDirectory, destination, fileName))).IsTrue();
+	}
+#endif
 }

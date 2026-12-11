@@ -197,4 +197,30 @@ public class Tests(FileSystemTestData testData) : FileSystemTestBase(testData)
 
 		await That(result).IsEqualTo(path);
 	}
+
+#if FEATURE_FILESYSTEM_LINK
+	[Test]
+	[AutoArguments]
+	public async Task New_BelowDirectorySymbolicLink_ShouldReportPathBelowLinkAndStateOfTarget(
+		string link, string targetDirectory, string fileName)
+	{
+		DateTime lastWriteTime = new(2020, 1, 2, 3, 4, 5, DateTimeKind.Local);
+		FileSystem.Directory.CreateDirectory(targetDirectory);
+		string targetFile = FileSystem.Path.Combine(targetDirectory, fileName);
+		FileSystem.File.WriteAllText(targetFile, "foo");
+		FileSystem.Directory.CreateSymbolicLink(link, targetDirectory);
+		string path = FileSystem.Path.Combine(link, fileName);
+
+		IFileInfo result = FileSystem.FileInfo.New(path);
+		result.LastWriteTime = lastWriteTime;
+		result.Refresh();
+
+		await That(result.Exists).IsTrue();
+		await That(result.FullName).IsEqualTo(FileSystem.Path.GetFullPath(path));
+		await That(result.DirectoryName).IsEqualTo(FileSystem.Path.GetFullPath(link));
+		await That(result.Length).IsEqualTo(3);
+		await That(result.LinkTarget).IsNull();
+		await That(FileSystem.File.GetLastWriteTime(targetFile)).IsEqualTo(lastWriteTime);
+	}
+#endif
 }

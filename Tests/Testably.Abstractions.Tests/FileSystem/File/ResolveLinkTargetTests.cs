@@ -36,6 +36,52 @@ public class ResolveLinkTargetTests(FileSystemTestData testData) : FileSystemTes
 
 	[Test]
 	[AutoArguments]
+	public async Task ResolveLinkTarget_BelowDirectorySymbolicLinkWithRelativeTarget_ShouldJoinTargetToGivenDirectory(
+		string link, string targetDirectory, string path, string pathToTarget)
+	{
+		FileSystem.Directory.CreateDirectory(targetDirectory);
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(targetDirectory, pathToTarget), null);
+		FileSystem.File.CreateSymbolicLink(FileSystem.Path.Combine(targetDirectory, path), pathToTarget);
+		FileSystem.Directory.CreateSymbolicLink(link, targetDirectory);
+
+		IFileSystemInfo? target =
+			FileSystem.File.ResolveLinkTarget(FileSystem.Path.Combine(link, path), false);
+
+		await That(target!.FullName)
+			.IsEqualTo(FileSystem.Path.GetFullPath(FileSystem.Path.Combine(link, pathToTarget)))
+			.Because(".NET joins a relative target to the directory of the given link path");
+		await That(target.Exists).IsTrue();
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task ResolveLinkTarget_FinalTargetBelowDirectorySymbolicLink_ShouldDependOnPlatform(
+		string link, string targetDirectory, string path, string pathToTarget)
+	{
+		FileSystem.Directory.CreateDirectory(targetDirectory);
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(targetDirectory, pathToTarget), null);
+		FileSystem.File.CreateSymbolicLink(FileSystem.Path.Combine(targetDirectory, path), pathToTarget);
+		FileSystem.Directory.CreateSymbolicLink(link, targetDirectory);
+
+		IFileSystemInfo? target =
+			FileSystem.File.ResolveLinkTarget(FileSystem.Path.Combine(link, path), true);
+
+		if (Test.RunsOnWindows)
+		{
+			await That(target!.FullName)
+				.IsEqualTo(FileSystem.Path.GetFullPath(FileSystem.Path.Combine(targetDirectory, pathToTarget)))
+				.Because("Windows returns the final path of the opened target, in which every link is resolved");
+		}
+		else
+		{
+			await That(target!.FullName)
+				.IsEqualTo(FileSystem.Path.GetFullPath(FileSystem.Path.Combine(link, pathToTarget)))
+				.Because("Unix joins each relative target to the directory of the given link path");
+		}
+	}
+
+	[Test]
+	[AutoArguments]
 	public async Task ResolveLinkTarget_FileWithDifferentCase_ShouldReturnPathToMissingFile(
 		string path, string pathToTarget, string contents)
 	{
