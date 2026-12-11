@@ -10,10 +10,6 @@ namespace Testably.Abstractions.Testing.FileSystem;
 /// </summary>
 internal sealed class FileVersionInfoMock : IFileVersionInfo
 {
-	/// <inheritdoc cref="IFileSystemEntity.FileSystem" />
-	public IFileSystem FileSystem
-		=> _fileSystem;
-
 	private readonly FileVersionInfoContainer _container;
 	private readonly MockFileSystem _fileSystem;
 	private readonly string _path;

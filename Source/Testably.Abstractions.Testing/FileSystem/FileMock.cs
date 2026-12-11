@@ -1452,11 +1452,6 @@ internal sealed class FileMock : IFile
 					path.EnsureValidFormat(_fileSystem)),
 				InMemoryContainer.NewFile);
 
-		if (container is NullContainer)
-		{
-			return;
-		}
-
 		if (container.Type != FileSystemTypes.File)
 		{
 			throw ExceptionFactory.AccessToPathDenied(path);
@@ -1795,10 +1790,6 @@ internal sealed class FileMock : IFile
 				_fileSystem.Storage.GetLocation(
 					path.EnsureValidFormat(_fileSystem)),
 				InMemoryContainer.NewFile);
-		if (container is NullContainer && !append)
-		{
-			return;
-		}
 
 		if (container.Type != FileSystemTypes.File)
 		{
