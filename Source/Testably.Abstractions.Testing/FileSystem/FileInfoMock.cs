@@ -286,10 +286,28 @@ internal sealed class FileInfoMock
 			.FileInfo.RegisterPathMethod(Location.FullPath, nameof(MoveTo),
 				destFileName);
 
-		Location = _fileSystem.Storage.Move(
-			           Location,
-			           _fileSystem.Storage.GetLocation(destFileName
-				           .EnsureValidArgument(_fileSystem, nameof(destFileName))))
+		IStorageLocation destination = _fileSystem.Storage.GetLocation(destFileName
+			.EnsureValidArgument(_fileSystem, nameof(destFileName)));
+		bool isDirectory = IsDirectory();
+		if (isDirectory)
+		{
+			if (!_fileSystem.Execute.IsNetFramework)
+			{
+				throw ExceptionFactory.FileNotFound(FullName);
+			}
+
+			if (destination.FullPath.Equals(Location.FullPath, StringComparison.Ordinal))
+			{
+				return;
+			}
+
+			if (_fileSystem.Storage.GetContainer(destination) is not NullContainer)
+			{
+				throw ExceptionFactory.CannotCreateFileWhenAlreadyExists(-2147024713);
+			}
+		}
+
+		Location = _fileSystem.Storage.Move(Location, destination, recursive: isDirectory)
 		           ?? throw ExceptionFactory.FileNotFound(FullName);
 		ResetCache(true);
 	}
@@ -302,15 +320,21 @@ internal sealed class FileInfoMock
 			.FileInfo.RegisterPathMethod(Location.FullPath, nameof(MoveTo),
 				destFileName, overwrite);
 
-		Location = _fileSystem.Storage.Move(
-			           Location,
-			           _fileSystem.Storage.GetLocation(destFileName
-				           .EnsureValidArgument(_fileSystem, nameof(destFileName))),
-			           overwrite)
+		IStorageLocation destination = _fileSystem.Storage.GetLocation(destFileName
+			.EnsureValidArgument(_fileSystem, nameof(destFileName)));
+		if (IsDirectory())
+		{
+			throw ExceptionFactory.FileNotFound(FullName);
+		}
+
+		Location = _fileSystem.Storage.Move(Location, destination, overwrite)
 		           ?? throw ExceptionFactory.FileNotFound(FullName);
 		ResetCache(true);
 	}
 #endif
+
+	private bool IsDirectory()
+		=> _fileSystem.Storage.GetContainer(Location).Type == FileSystemTypes.Directory;
 
 	/// <inheritdoc cref="IFileInfo.Open(FileMode)" />
 	public FileSystemStream Open(FileMode mode)

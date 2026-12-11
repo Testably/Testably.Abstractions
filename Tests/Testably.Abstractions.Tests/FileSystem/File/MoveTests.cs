@@ -175,6 +175,79 @@ public class MoveTests(FileSystemTestData testData) : FileSystemTestBase(testDat
 	}
 
 	[Test]
+	[AutoArguments]
+	public async Task Move_SourceIsDirectory_DestinationExists_ShouldThrowFileNotFoundException(
+		string sourceName,
+		string destinationName,
+		string destinationContents)
+	{
+		FileSystem.Directory.CreateDirectory(sourceName);
+		FileSystem.File.WriteAllText(destinationName, destinationContents);
+
+		void Act()
+		{
+			FileSystem.File.Move(sourceName, destinationName);
+		}
+
+		await That(Act).Throws<FileNotFoundException>().WithHResult(-2147024894);
+		await That(FileSystem.Directory.Exists(sourceName)).IsTrue();
+		await That(FileSystem).HasFile(destinationName).WithContent(destinationContents);
+	}
+
+#if FEATURE_FILE_MOVETO_OVERWRITE
+	[Test]
+	[AutoArguments]
+	public async Task
+		Move_SourceIsDirectory_DestinationExists_WithOverwrite_ShouldThrowFileNotFoundException(
+			string sourceName,
+			string destinationName,
+			string destinationContents)
+	{
+		FileSystem.Directory.CreateDirectory(sourceName);
+		FileSystem.File.WriteAllText(destinationName, destinationContents);
+
+		void Act()
+		{
+			FileSystem.File.Move(sourceName, destinationName, true);
+		}
+
+		await That(Act).Throws<FileNotFoundException>().WithHResult(-2147024894);
+		await That(FileSystem.Directory.Exists(sourceName)).IsTrue();
+		await That(FileSystem).HasFile(destinationName).WithContent(destinationContents);
+	}
+#endif
+
+	[Test]
+	[AutoArguments(false)]
+	[AutoArguments(true)]
+	public async Task Move_SourceIsDirectory_ShouldThrowFileNotFoundException(
+		bool withFileInSource,
+		string sourceName,
+		string destinationName,
+		string fileName)
+	{
+		FileSystem.Directory.CreateDirectory(sourceName);
+		string filePath = FileSystem.Path.Combine(sourceName, fileName);
+		if (withFileInSource)
+		{
+			FileSystem.File.WriteAllText(filePath, "foo");
+		}
+
+		void Act()
+		{
+			FileSystem.File.Move(sourceName, destinationName);
+		}
+
+		await That(Act).Throws<FileNotFoundException>()
+			.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(sourceName)}'").And
+			.WithHResult(-2147024894);
+		await That(FileSystem.Directory.Exists(sourceName)).IsTrue();
+		await That(FileSystem.File.Exists(filePath)).IsEqualTo(withFileInSource);
+		await That(FileSystem.Directory.Exists(destinationName)).IsFalse();
+		await That(FileSystem.File.Exists(destinationName)).IsFalse();
+	}
+
+	[Test]
 	[AutoArguments(FileAccess.Read, FileShare.None)]
 	[AutoArguments(FileAccess.Read, FileShare.Read)]
 	[AutoArguments(FileAccess.Read, FileShare.ReadWrite)]
