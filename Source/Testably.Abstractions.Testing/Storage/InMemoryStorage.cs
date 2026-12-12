@@ -771,19 +771,7 @@ internal sealed class InMemoryStorage : IStorage
 			throw ExceptionFactory.AccessToPathDenied(source.FullPath);
 		}
 
-		if (_fileSystem.Execute.IsMac &&
-		    source.FullPath.Equals(destination.FullPath, StringComparison.OrdinalIgnoreCase))
-		{
-			throw ExceptionFactory.ReplaceSourceMustBeDifferentThanDestination(source.FullPath,
-				destination.FullPath);
-		}
-
-		if (!_fileSystem.Execute.IsWindows &&
-		    ReferenceEquals(GetAccessKey(sourceContainer), GetAccessKey(destinationContainer)))
-		{
-			throw ExceptionFactory.ReplaceSourceMustBeDifferentThanDestination(source.FullPath,
-				destination.FullPath);
-		}
+		ThrowIfReplaceSourceIsDestination(source, sourceContainer, destination, destinationContainer);
 
 		if (backup != null)
 		{
@@ -824,6 +812,30 @@ internal sealed class InMemoryStorage : IStorage
 
 				return null;
 			}
+		}
+	}
+
+	/// <summary>
+	///     Unix refuses to replace a file with itself, also through a hard link. macOS also compares the paths
+	///     case-insensitively.
+	/// </summary>
+	private void ThrowIfReplaceSourceIsDestination(IStorageLocation source,
+		IStorageContainer sourceContainer,
+		IStorageLocation destination,
+		IStorageContainer destinationContainer)
+	{
+		if (_fileSystem.Execute.IsMac &&
+		    source.FullPath.Equals(destination.FullPath, StringComparison.OrdinalIgnoreCase))
+		{
+			throw ExceptionFactory.ReplaceSourceMustBeDifferentThanDestination(source.FullPath,
+				destination.FullPath);
+		}
+
+		if (!_fileSystem.Execute.IsWindows &&
+		    ReferenceEquals(GetAccessKey(sourceContainer), GetAccessKey(destinationContainer)))
+		{
+			throw ExceptionFactory.ReplaceSourceMustBeDifferentThanDestination(source.FullPath,
+				destination.FullPath);
 		}
 	}
 
