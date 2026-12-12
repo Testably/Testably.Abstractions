@@ -48,9 +48,10 @@ partial class Build
 	{
 		string root = RootDirectory + Path.DirectorySeparatorChar;
 		CoverageExportDirectory.CreateOrCleanDirectory();
-		foreach (string file in Directory.GetFiles(TestResultsDirectory, "*.cobertura.xml"))
+		foreach (string file in Directory.GetFiles(TestResultsDirectory, "*.cobertura.xml",
+			         SearchOption.AllDirectories))
 		{
-			RewriteSourcePaths(file, CoverageExportDirectory / Path.GetFileName(file), path
+			RewriteSourcePaths(file, CoverageExportDirectory / FlatFileName(TestResultsDirectory, file), path
 				=> path.StartsWith(root, StringComparison.OrdinalIgnoreCase)
 					? path.Substring(root.Length).Replace('\\', '/')
 					: path);
@@ -69,7 +70,7 @@ partial class Build
 		foreach (string file in Directory.GetFiles(CoverageImportDirectory, "*.cobertura.xml",
 			         SearchOption.AllDirectories))
 		{
-			RewriteSourcePaths(file, target / Path.GetFileName(file), path
+			RewriteSourcePaths(file, target / FlatFileName(CoverageImportDirectory, file), path
 				=> IsRepositoryPath(path) ? RootDirectory / path : path);
 		}
 
@@ -78,6 +79,13 @@ partial class Build
 			File.Copy(file, TestResultsDirectory / Path.GetFileName(file), true);
 		}
 	}
+
+	/// <summary>
+	///     The path of the <paramref name="file" /> relative to the <paramref name="directory" /> as a single file name,
+	///     because the runs and the operating systems write reports with the same name into different directories.
+	/// </summary>
+	static string FlatFileName(AbsolutePath directory, string file)
+		=> Path.GetRelativePath(directory, file).Replace(Path.DirectorySeparatorChar, '_');
 
 	/// <summary>
 	///     Whether the <paramref name="path" /> is relative to the repository. A path that was absolute on another
