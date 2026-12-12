@@ -595,7 +595,7 @@ internal sealed class InMemoryStorage : IStorage
 
 		if (!ReferenceEquals(resolvedLocation, location))
 		{
-			ThrowIfParentIsLinkToNonDirectory(location);
+			ThrowIfParentIsLinkToNonDirectory(location, containerGenerator);
 		}
 
 		return AddContainer(resolvedLocation, location, containerGenerator, fileSystemExtensibility);
@@ -606,19 +606,28 @@ internal sealed class InMemoryStorage : IStorage
 	///     symbolic link to a missing directory exists, so it never creates the target of such a link. A link to a file
 	///     is not a directory either.
 	/// </summary>
-	private void ThrowIfParentIsLinkToNonDirectory(IStorageLocation location)
+	private void ThrowIfParentIsLinkToNonDirectory(IStorageLocation location,
+		Func<IStorageLocation, MockFileSystem, IStorageContainer> containerGenerator)
 	{
-		for (IStorageLocation? parent = location.GetParent(); parent != null; parent = parent.GetParent())
+		IStorageLocation child = location;
+		for (IStorageLocation? parent = location.GetParent();
+		     parent != null;
+		     child = parent, parent = parent.GetParent())
 		{
 			IStorageContainer container = GetContainer(parent);
 			if (container.LinkTarget != null)
 			{
 				int remainingLinks = StorageExtensions.GetMaxSymbolicLinks(_fileSystem.Execute);
 				IStorageLocation? target = ResolveLinks(parent, ref remainingLinks);
-				if (target == null ||
-				    !_containers.TryGetValue(target, out IStorageContainer? targetContainer))
+				if (target == null)
 				{
 					throw ExceptionFactory.DirectoryNotFound(location.FullPath);
+				}
+
+				if (!_containers.TryGetValue(target, out IStorageContainer? targetContainer))
+				{
+					throw ExceptionFactory.DirectoryNotFound(
+						GetFailingPathBelowMissingLinkTarget(location, child, target, containerGenerator));
 				}
 
 				if (targetContainer.Type != FileSystemTypes.Directory)
@@ -635,6 +644,21 @@ internal sealed class InMemoryStorage : IStorage
 			}
 		}
 	}
+
+	/// <summary>
+	///     Unix creates the missing directories top-down and names the first one that fails, which is the directory
+	///     below the link. Windows, file creation and a link target below a file (<c>ENOTDIR</c> before any directory
+	///     is created) name the requested path.
+	/// </summary>
+	private string GetFailingPathBelowMissingLinkTarget(IStorageLocation location,
+		IStorageLocation locationBelowLink, IStorageLocation target,
+		Func<IStorageLocation, MockFileSystem, IStorageContainer> containerGenerator)
+		=> !_fileSystem.Execute.IsWindows &&
+		   containerGenerator == (Func<IStorageLocation, MockFileSystem, IStorageContainer>)
+		   InMemoryContainer.NewDirectory &&
+		   !IsBelowFile(target)
+			? locationBelowLink.FullPath
+			: location.FullPath;
 
 	private IStorageContainer AddContainer(
 		IStorageLocation location,

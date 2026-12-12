@@ -435,6 +435,81 @@ public class CreateDirectoryTests(FileSystemTestData testData) : FileSystemTestB
 
 	[Test]
 	[AutoArguments]
+	public async Task CreateDirectory_NestedBelowDirectorySymbolicLinkToMissingTarget_ShouldThrowDirectoryNotFoundException(
+		string link, string missingDirectory, string subdirectory)
+	{
+		FileSystem.Directory.CreateSymbolicLink(link, missingDirectory);
+		string firstMissingDirectory = FileSystem.Path.Combine(link, subdirectory);
+		string path = FileSystem.Path.Combine(firstMissingDirectory, "nested");
+
+		void Act()
+		{
+			FileSystem.Directory.CreateDirectory(path);
+		}
+
+		if (Test.RunsOnWindows)
+		{
+			await That(Act).Throws<DirectoryNotFoundException>()
+				.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(path)}'").And
+				.WithHResult(-2147024893)
+				.Because("Windows names the requested path");
+		}
+		else
+		{
+			await That(Act).Throws<DirectoryNotFoundException>()
+				.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(firstMissingDirectory)}'").And
+				.WithHResult(-2147024893)
+				.Because("Unix creates the missing directories top-down and names the first one that fails");
+		}
+
+		await That(FileSystem.Directory.Exists(missingDirectory)).IsFalse()
+			.Because("the missing target of a link is never created through the link");
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task CreateDirectory_NestedBelowDirectorySymbolicLinkToMissingTargetBelowFile_ShouldThrowForFullPath(
+		string link, string targetFile, string subdirectory)
+	{
+		FileSystem.File.WriteAllText(targetFile, "foo");
+		FileSystem.Directory.CreateSymbolicLink(link, FileSystem.Path.Combine(targetFile, "missing"));
+		string path = FileSystem.Path.Combine(link, subdirectory, "nested");
+
+		void Act()
+		{
+			FileSystem.Directory.CreateDirectory(path);
+		}
+
+		await That(Act).Throws<DirectoryNotFoundException>()
+			.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(path)}'").And
+			.WithHResult(-2147024893)
+			.Because("the path through the link is below a file, so it fails for the requested path before any directory is created");
+		await That(FileSystem.File.Exists(targetFile)).IsTrue();
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task WriteAllText_NestedBelowDirectorySymbolicLinkToMissingTarget_ShouldThrowForFullPath(
+		string link, string missingDirectory, string subdirectory, string fileName)
+	{
+		FileSystem.Directory.CreateSymbolicLink(link, missingDirectory);
+		string path = FileSystem.Path.Combine(link, subdirectory, fileName);
+
+		void Act()
+		{
+			FileSystem.File.WriteAllText(path, "foo");
+		}
+
+		await That(Act).Throws<DirectoryNotFoundException>()
+			.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(path)}'").And
+			.WithHResult(-2147024893)
+			.Because("creating a file does not create missing directories, so the requested path is named");
+		await That(FileSystem.Directory.Exists(missingDirectory)).IsFalse()
+			.Because("the missing target of a link is never created through the link");
+	}
+
+	[Test]
+	[AutoArguments]
 	public async Task CreateDirectory_BelowDirectorySymbolicLinkToFile_ShouldThrowAndNotCreateDirectory(
 		string link, string targetFile, string subdirectory)
 	{
