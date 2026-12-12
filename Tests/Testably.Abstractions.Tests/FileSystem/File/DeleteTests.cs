@@ -95,5 +95,20 @@ public class DeleteTests(FileSystemTestData testData) : FileSystemTestBase(testD
 		await That(FileSystem.File.Exists(path)).IsFalse();
 		await That(FileSystem.File.ReadAllText(pathToTarget)).IsEqualTo(contents);
 	}
+
+	[Test]
+	[AutoArguments]
+	public async Task Delete_FileBelowDirectorySymbolicLink_ShouldDeleteFileInTarget(
+		string link, string targetDirectory, string fileName)
+	{
+		FileSystem.Directory.CreateDirectory(targetDirectory);
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(targetDirectory, fileName), "foo");
+		FileSystem.Directory.CreateSymbolicLink(link, targetDirectory);
+
+		FileSystem.File.Delete(FileSystem.Path.Combine(link, fileName));
+
+		await That(FileSystem.File.Exists(FileSystem.Path.Combine(targetDirectory, fileName))).IsFalse();
+		await That(FileSystem.Directory.Exists(link)).IsTrue();
+	}
 #endif
 }

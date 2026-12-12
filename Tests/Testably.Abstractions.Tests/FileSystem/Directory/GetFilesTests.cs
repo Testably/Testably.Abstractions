@@ -322,4 +322,66 @@ public class GetFilesTests(FileSystemTestData testData) : FileSystemTestBase(tes
 		await That(result).Contains(initialized[1].ToString());
 		await That(result).Contains(initialized[3].ToString());
 	}
+
+#if FEATURE_FILESYSTEM_LINK
+	[Test]
+	[AutoArguments]
+	public async Task GetFiles_BelowDirectorySymbolicLink_ShouldReturnPathsBelowLink(
+		string link, string targetDirectory, string subdirectory, string fileName)
+	{
+		FileSystem.Directory.CreateDirectory(FileSystem.Path.Combine(targetDirectory, subdirectory));
+		FileSystem.File.WriteAllText(
+			FileSystem.Path.Combine(targetDirectory, subdirectory, fileName), "foo");
+		FileSystem.Directory.CreateSymbolicLink(link, targetDirectory);
+
+		string[] result = FileSystem.Directory.GetFiles(FileSystem.Path.Combine(link, subdirectory));
+
+		await That(result).IsEqualTo([FileSystem.Path.Combine(link, subdirectory, fileName)])
+			.Because("the entries are built from the given path, not from the target");
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task GetFiles_DirectorySymbolicLink_ShouldReturnFullPathsBelowLink(
+		string link, string targetDirectory, string fileName)
+	{
+		FileSystem.Directory.CreateDirectory(targetDirectory);
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(targetDirectory, fileName), "foo");
+		FileSystem.Directory.CreateSymbolicLink(link, targetDirectory);
+
+		IFileInfo[] result = FileSystem.DirectoryInfo.New(link).GetFiles();
+
+		await That(result.Select(x => x.FullName))
+			.IsEqualTo([FileSystem.Path.GetFullPath(FileSystem.Path.Combine(link, fileName))]);
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task GetFiles_DirectorySymbolicLinkWithTrailingSeparator_ShouldReturnPathsBelowLink(
+		string link, string targetDirectory, string fileName)
+	{
+		FileSystem.Directory.CreateDirectory(targetDirectory);
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(targetDirectory, fileName), "foo");
+		FileSystem.Directory.CreateSymbolicLink(link, targetDirectory);
+
+		string[] result = FileSystem.Directory.GetFiles(link + FileSystem.Path.DirectorySeparatorChar);
+
+		await That(result).IsEqualTo([FileSystem.Path.Combine(link, fileName)]);
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task GetFiles_DirectorySymbolicLinkWithSubdirectoryInSearchPattern_ShouldReturnPathsBelowLink(
+		string link, string targetDirectory, string subdirectory, string fileName)
+	{
+		FileSystem.Directory.CreateDirectory(FileSystem.Path.Combine(targetDirectory, subdirectory));
+		FileSystem.File.WriteAllText(
+			FileSystem.Path.Combine(targetDirectory, subdirectory, fileName), "foo");
+		FileSystem.Directory.CreateSymbolicLink(link, targetDirectory);
+
+		string[] result = FileSystem.Directory.GetFiles(link, FileSystem.Path.Combine(subdirectory, "*"));
+
+		await That(result).IsEqualTo([FileSystem.Path.Combine(link, subdirectory, fileName)]);
+	}
+#endif
 }

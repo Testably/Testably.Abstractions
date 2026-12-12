@@ -321,4 +321,87 @@ public class MoveTests(FileSystemTestData testData) : FileSystemTestBase(testDat
 			.WithHResult(-2147024894);
 		await That(FileSystem.File.Exists(destinationName)).IsFalse();
 	}
+
+	[Test]
+	[AutoArguments]
+	public async Task Move_DestinationBelowFile_ShouldThrowAndNotMove(
+		string sourceName, string file, string destinationName)
+	{
+		FileSystem.File.WriteAllText(sourceName, "foo");
+		FileSystem.File.WriteAllText(file, "bar");
+
+		void Act()
+		{
+			FileSystem.File.Move(sourceName, FileSystem.Path.Combine(file, destinationName));
+		}
+
+		if (Test.RunsOnWindows)
+		{
+			IOException exception = await That(Act).Throws<IOException>();
+			await That(exception.HResult).IsOneOf(-2147024809, -2147024893)
+				.Because("Windows reports ERROR_INVALID_PARAMETER or ERROR_PATH_NOT_FOUND depending on the system");
+		}
+		else
+		{
+			await That(Act).Throws<DirectoryNotFoundException>()
+				.WithHResult(-2147024893);
+		}
+
+
+		await That(FileSystem.File.ReadAllText(sourceName)).IsEqualTo("foo");
+		await That(FileSystem.File.ReadAllText(file)).IsEqualTo("bar");
+	}
+
+#if FEATURE_FILESYSTEM_LINK
+	[Test]
+	[AutoArguments]
+	public async Task Move_DestinationBelowDirectorySymbolicLinkToFile_ShouldThrowAndNotMove(
+		string sourceName, string link, string targetFile, string destinationName)
+	{
+		FileSystem.File.WriteAllText(sourceName, "foo");
+		FileSystem.File.WriteAllText(targetFile, "bar");
+		FileSystem.Directory.CreateSymbolicLink(link, targetFile);
+		string destination = FileSystem.Path.Combine(link, destinationName);
+
+		void Act()
+		{
+			FileSystem.File.Move(sourceName, destination);
+		}
+
+		if (Test.RunsOnWindows)
+		{
+			await That(Act).ThrowsExactly<IOException>()
+				.WithMessage("The parameter is incorrect.").And
+				.WithHResult(-2147024809)
+				.Because("Windows reports ERROR_INVALID_PARAMETER for a parent that is a directory link to a file");
+		}
+		else
+		{
+			await That(Act).Throws<DirectoryNotFoundException>()
+				.WithHResult(-2147024893);
+		}
+
+		await That(FileSystem.File.ReadAllText(sourceName)).IsEqualTo("foo");
+		await That(FileSystem.File.ReadAllText(targetFile)).IsEqualTo("bar");
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task Move_FromAndToDirectorySymbolicLink_ShouldMoveFileInTarget(
+		string link, string targetDirectory, string sourceName, string destinationName)
+	{
+		FileSystem.Directory.CreateDirectory(targetDirectory);
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(targetDirectory, sourceName), "foo");
+		FileSystem.Directory.CreateSymbolicLink(link, targetDirectory);
+		IFileInfo sut = FileSystem.FileInfo.New(FileSystem.Path.Combine(link, sourceName));
+
+		sut.MoveTo(FileSystem.Path.Combine(link, destinationName));
+
+		await That(sut.FullName).IsEqualTo(
+			FileSystem.Path.GetFullPath(FileSystem.Path.Combine(link, destinationName)));
+		await That(FileSystem.File.Exists(FileSystem.Path.Combine(targetDirectory, sourceName))).IsFalse();
+		await That(FileSystem.File.ReadAllText(FileSystem.Path.Combine(targetDirectory, destinationName)))
+			.IsEqualTo("foo");
+	}
+#endif
 }

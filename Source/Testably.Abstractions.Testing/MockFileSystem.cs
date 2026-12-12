@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Threading;
 using Testably.Abstractions.Testing.FileSystem;
 using Testably.Abstractions.Testing.Helpers;
 using Testably.Abstractions.Testing.Initializer;
@@ -97,6 +98,16 @@ public sealed class MockFileSystem : IFileSystem
 	internal FileSystemStatistics StatisticsRegistration { get; }
 
 	/// <summary>
+	///     Set when the first symbolic link is created, so that paths are only searched for links in a file system
+	///     that contains any.
+	/// </summary>
+	internal bool HasSymbolicLinks
+	{
+		get => Volatile.Read(ref _hasSymbolicLinks);
+		set => Volatile.Write(ref _hasSymbolicLinks, value);
+	}
+
+	/// <summary>
 	///     The underlying storage of directories and files.
 	/// </summary>
 	internal IStorage Storage => _storage;
@@ -122,6 +133,7 @@ public sealed class MockFileSystem : IFileSystem
 	private readonly RandomAccessMock _randomAccessMock;
 #endif
 	private readonly InMemoryStorage _storage;
+	private bool _hasSymbolicLinks;
 
 	/// <summary>
 	///     Initializes the <see cref="MockFileSystem" />.

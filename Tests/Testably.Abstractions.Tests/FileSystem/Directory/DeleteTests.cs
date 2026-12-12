@@ -372,4 +372,87 @@ public class DeleteTests(FileSystemTestData testData) : FileSystemTestBase(testD
 		await That(FileSystem.Directory.Exists(directory)).IsFalse();
 		await That(FileSystem.Directory.Exists(nextTo)).IsTrue();
 	}
+
+#if FEATURE_FILESYSTEM_LINK
+	[Test]
+	[AutoArguments(true)]
+	[AutoArguments(false)]
+	public async Task Delete_DirectorySymbolicLink_ShouldOnlyDeleteLink(
+		bool recursive, string link, string targetDirectory, string fileName)
+	{
+		FileSystem.Directory.CreateDirectory(targetDirectory);
+		FileSystem.File.WriteAllText(FileSystem.Path.Combine(targetDirectory, fileName), "foo");
+		FileSystem.Directory.CreateSymbolicLink(link, targetDirectory);
+
+		FileSystem.Directory.Delete(link, recursive);
+
+		await That(FileSystem.Directory.Exists(link)).IsFalse();
+		await That(FileSystem.File.Exists(FileSystem.Path.Combine(targetDirectory, fileName))).IsTrue()
+			.Because("deleting a directory link removes the link without recursing into its target");
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task Delete_SubdirectoryBelowDirectorySymbolicLink_ShouldDeleteSubdirectoryInTarget(
+		string link, string targetDirectory, string subdirectory, string fileName)
+	{
+		FileSystem.Directory.CreateDirectory(FileSystem.Path.Combine(targetDirectory, subdirectory));
+		FileSystem.File.WriteAllText(
+			FileSystem.Path.Combine(targetDirectory, subdirectory, fileName), "foo");
+		FileSystem.Directory.CreateSymbolicLink(link, targetDirectory);
+
+		FileSystem.Directory.Delete(FileSystem.Path.Combine(link, subdirectory), true);
+
+		await That(FileSystem.Directory.Exists(FileSystem.Path.Combine(targetDirectory, subdirectory)))
+			.IsFalse();
+		await That(FileSystem.Directory.Exists(link)).IsTrue();
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task Delete_CurrentDirectoryBelowDirectorySymbolicLink_ShouldThrowIOException_OnWindows(
+		string link, string targetDirectory, string subdirectory)
+	{
+		FileSystem.Directory.CreateDirectory(FileSystem.Path.Combine(targetDirectory, subdirectory));
+		FileSystem.Directory.CreateSymbolicLink(link, targetDirectory);
+		string path = FileSystem.Path.GetFullPath(FileSystem.Path.Combine(link, subdirectory));
+		FileSystem.Directory.SetCurrentDirectory(path);
+
+		try
+		{
+			void Act()
+			{
+				FileSystem.Directory.Delete(path);
+			}
+
+			await That(Act).ThrowsExactly<IOException>().OnlyIf(Test.RunsOnWindows)
+				.Because("Windows holds the current directory open, also when it was set through a link");
+		}
+		finally
+		{
+			FileSystem.Directory.SetCurrentDirectory(BasePath);
+		}
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task Delete_NotEmptySubdirectoryBelowDirectorySymbolicLink_ShouldThrowIOExceptionWithGivenPath(
+		string link, string targetDirectory, string subdirectory, string fileName)
+	{
+		FileSystem.Directory.CreateDirectory(FileSystem.Path.Combine(targetDirectory, subdirectory));
+		FileSystem.File.WriteAllText(
+			FileSystem.Path.Combine(targetDirectory, subdirectory, fileName), "foo");
+		FileSystem.Directory.CreateSymbolicLink(link, targetDirectory);
+		string path = FileSystem.Path.Combine(link, subdirectory);
+
+		void Act()
+		{
+			FileSystem.Directory.Delete(path);
+		}
+
+		await That(Act).Throws<IOException>()
+			.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(path)}'")
+			.Because("the message names the given path, not the target of the link");
+	}
+#endif
 }

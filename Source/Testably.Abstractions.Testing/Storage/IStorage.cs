@@ -210,6 +210,18 @@ internal interface IStorage
 #endif
 
 	/// <summary>
+	///     Resolves the symbolic links in the directories of the <paramref name="location" />, as the real file system
+	///     follows links in every component of a path. The last component is not followed, as operations like deleting a
+	///     link act on the link itself.
+	/// </summary>
+	/// <param name="location">The location whose directories are resolved.</param>
+	/// <returns>
+	///     The location below the resolved directories, which is where its container is stored, or
+	///     <see langword="null" /> when the path contains more than the maximum number of symbolic links.
+	/// </returns>
+	IStorageLocation? ResolveDirectoryLinks(IStorageLocation location);
+
+	/// <summary>
 	///     Tries to add a new container at <paramref name="location" /> using the <paramref name="containerGenerator" />.
 	/// </summary>
 	/// <param name="location">The location at which to add a new container.</param>

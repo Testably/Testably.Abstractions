@@ -393,4 +393,66 @@ public class CreateDirectoryTests(FileSystemTestData testData) : FileSystemTestB
 		await That(FileSystem.Directory.Exists(nameWithSuffix)).IsTrue();
 	}
 #endif
+
+#if FEATURE_FILESYSTEM_LINK
+	[Test]
+	[AutoArguments]
+	public async Task CreateDirectory_BelowDirectorySymbolicLink_ShouldCreateDirectoryInTarget(
+		string link, string targetDirectory, string subdirectory)
+	{
+		FileSystem.Directory.CreateDirectory(targetDirectory);
+		FileSystem.Directory.CreateSymbolicLink(link, targetDirectory);
+		string path = FileSystem.Path.Combine(link, subdirectory, "nested");
+
+		IDirectoryInfo result = FileSystem.Directory.CreateDirectory(path);
+
+		await That(result.FullName).IsEqualTo(FileSystem.Path.GetFullPath(path));
+		await That(FileSystem.Directory.Exists(
+			FileSystem.Path.Combine(targetDirectory, subdirectory, "nested"))).IsTrue();
+		await That(FileSystem.Directory.GetDirectories(link))
+			.IsEqualTo([FileSystem.Path.Combine(link, subdirectory)]);
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task CreateDirectory_BelowDirectorySymbolicLinkToMissingTarget_ShouldThrowAndNotCreateTarget(
+		string link, string missingDirectory, string subdirectory)
+	{
+		FileSystem.Directory.CreateSymbolicLink(link, missingDirectory);
+		string path = FileSystem.Path.Combine(link, subdirectory);
+
+		void Act()
+		{
+			FileSystem.Directory.CreateDirectory(path);
+		}
+
+		await That(Act).Throws<DirectoryNotFoundException>()
+			.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(path)}'").And
+			.WithHResult(-2147024893);
+		await That(FileSystem.Directory.Exists(missingDirectory)).IsFalse()
+			.Because("the missing target of a link is never created through the link");
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task CreateDirectory_BelowDirectorySymbolicLinkToFile_ShouldThrowAndNotCreateDirectory(
+		string link, string targetFile, string subdirectory)
+	{
+		FileSystem.File.WriteAllText(targetFile, "foo");
+		FileSystem.Directory.CreateSymbolicLink(link, targetFile);
+		string path = FileSystem.Path.Combine(link, subdirectory);
+
+		void Act()
+		{
+			FileSystem.Directory.CreateDirectory(path);
+		}
+
+		await That(Act).Throws<DirectoryNotFoundException>()
+			.WithMessage().Containing($"'{FileSystem.Path.GetFullPath(path)}'").And
+			.WithHResult(-2147024893)
+			.Because("Unix maps ENOTDIR to a DirectoryNotFoundException as Windows does with ERROR_PATH_NOT_FOUND");
+		await That(FileSystem.File.Exists(targetFile)).IsTrue();
+		await That(FileSystem.Directory.Exists(FileSystem.Path.Combine(targetFile, subdirectory))).IsFalse();
+	}
+#endif
 }

@@ -21,6 +21,26 @@ public class CreateSymbolicLinkTests(FileSystemTestData testData) : FileSystemTe
 
 	[Test]
 	[AutoArguments]
+	public async Task CreateSymbolicLink_BelowDirectorySymbolicLinkToFile_ShouldThrowDirectoryNotFoundException(
+		string link, string targetFile, string fileName, string pathToTarget)
+	{
+		FileSystem.File.WriteAllText(targetFile, "foo");
+		FileSystem.Directory.CreateSymbolicLink(link, targetFile);
+		string path = FileSystem.Path.Combine(link, fileName);
+
+		void Act()
+		{
+			FileSystem.File.CreateSymbolicLink(path, pathToTarget);
+		}
+
+		await That(Act).Throws<DirectoryNotFoundException>()
+			.WithMessage().Containing($"'{path}'").And
+			.WithHResult(-2147024893);
+		await That(FileSystem.File.ReadAllText(targetFile)).IsEqualTo("foo");
+	}
+
+	[Test]
+	[AutoArguments]
 	public async Task CreateSymbolicLink_SourceFileAlreadyExists_ShouldThrowIOException(
 		string path, string pathToTarget)
 	{

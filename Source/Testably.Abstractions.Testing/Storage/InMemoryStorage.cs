@@ -77,7 +77,13 @@ internal sealed class InMemoryStorage : IStorage
 		IStorageLocation destination,
 		bool overwrite = false)
 	{
+		IStorageLocation givenDestination = destination;
+		destination = ResolveDirectoryLinksOrThrow(destination);
 		ThrowIfParentDoesNotExist(destination, _ => ExceptionFactory.DirectoryNotFound());
+		if (IsParentFile(destination))
+		{
+			throw ExceptionFactory.DirectoryNotFound(givenDestination.FullPath);
+		}
 
 		if (!TryGetCopySource(source, out IStorageContainer? sourceContainer))
 		{
@@ -129,7 +135,7 @@ internal sealed class InMemoryStorage : IStorage
 				copiedContainer.LastWriteTime.Set(
 					sourceContainer.LastWriteTime.Get(DateTimeKind.Local),
 					DateTimeKind.Local);
-				return destination;
+				return givenDestination;
 			}
 
 			throw ExceptionFactory.CannotCreateFileWhenAlreadyExists(_fileSystem.Execute.IsWindows
@@ -142,6 +148,8 @@ internal sealed class InMemoryStorage : IStorage
 	/// <inheritdoc cref="IStorage.CreateHardLink(IStorageLocation, IStorageLocation)" />
 	public IStorageContainer CreateHardLink(IStorageLocation location, IStorageLocation target)
 	{
+		location = ResolveDirectoryLinksOrThrow(location);
+		target = ResolveDirectoryLinksOrThrow(target);
 		IStorageLocation? parentLocation = location.GetParent();
 		if (parentLocation is { IsRooted: false } &&
 		    !_containers.ContainsKey(parentLocation))
@@ -221,22 +229,26 @@ internal sealed class InMemoryStorage : IStorage
 		FileSystemTypes expectedType,
 		bool recursive = false)
 	{
+		IStorageLocation givenLocation = location;
+		location = ResolveDirectoryLinksOrThrow(location);
 		if (!_containers.TryGetValue(location, out IStorageContainer? container))
 		{
 			IStorageLocation? parentLocation = location.GetParent();
 			if (parentLocation != null && !_containers.ContainsKey(parentLocation))
 			{
-				throw ExceptionFactory.DirectoryNotFound(parentLocation.FullPath);
+				throw ExceptionFactory.DirectoryNotFound(
+					givenLocation.GetParent()?.FullPath ?? parentLocation.FullPath);
 			}
 
 			return false;
 		}
 
-		ValidateContainerType(container.Type, expectedType, _fileSystem.Execute, location);
+		ValidateContainerType(container.Type, expectedType, _fileSystem.Execute, givenLocation);
 		
 		ValidateDeleteHandle(container, location.FullPath);
 		
-		if (container.Type == FileSystemTypes.Directory)
+		// Deleting a directory link removes only the link, also when deleting recursively.
+		if (container is { Type: FileSystemTypes.Directory, LinkTarget: null })
 		{
 			IEnumerable<IStorageLocation> children =
 				EnumerateLocations(location, FileSystemTypes.DirectoryOrFile, false);
@@ -249,7 +261,7 @@ internal sealed class InMemoryStorage : IStorage
 			}
 			else if (children.Any())
 			{
-				throw ExceptionFactory.DirectoryNotEmpty(_fileSystem.Execute, location.FullPath);
+				throw ExceptionFactory.DirectoryNotEmpty(_fileSystem.Execute, givenLocation.FullPath);
 			}
 		}
 
@@ -288,7 +300,15 @@ internal sealed class InMemoryStorage : IStorage
 #if FEATURE_FILESYSTEM_RANDOMACCESS
 		_fileSystem.SafeFileHandleRegistry.ReleaseClosedHandles();
 #endif
-		if (!_containers.TryGetValue(location, out IStorageContainer? parentContainer))
+		IStorageLocation directory = location;
+		if (_fileSystem.HasSymbolicLinks)
+		{
+			int remainingLinks = StorageExtensions.GetMaxSymbolicLinks(_fileSystem.Execute);
+			directory = ResolveLinks(location, ref remainingLinks) ??
+			            throw StorageExtensions.TooManySymbolicLinks(_fileSystem.Execute, location.FullPath);
+		}
+
+		if (!_containers.TryGetValue(directory, out IStorageContainer? parentContainer))
 		{
 			throw ExceptionFactory.DirectoryNotFound(location.FullPath);
 		}
@@ -299,16 +319,19 @@ internal sealed class InMemoryStorage : IStorage
 			parentAccess = parentContainer.RequestAccess(FileAccess.Read, FileShare.ReadWrite);
 		}
 
-		return EnumerateLocationsImpl(location, type, searchPattern,
+		return EnumerateLocationsImpl(location, directory, type, searchPattern,
 			enumerationOptions, parentAccess);
 	}
 
 	/// <summary>
 	///     Internal implementation of location enumeration that uses yield return.
 	///     This method contains the actual enumeration logic and is only called after validation passes.
+	///     The entries of the resolved <paramref name="directory" /> are returned below the given
+	///     <paramref name="location" />, as the real file system builds them from the given path.
 	/// </summary>
 	private IEnumerable<IStorageLocation> EnumerateLocationsImpl(
 		IStorageLocation location,
+		IStorageLocation directory,
 		FileSystemTypes type,
 		string searchPattern,
 		EnumerationOptions? enumerationOptions,
@@ -318,7 +341,7 @@ internal sealed class InMemoryStorage : IStorage
 		{
 			enumerationOptions ??= EnumerationOptionsHelper.Compatible;
 
-			string fullPath = location.FullPath;
+			string fullPath = directory.FullPath;
 
 			if (enumerationOptions.MatchType == MatchType.Win32)
 			{
@@ -344,7 +367,12 @@ internal sealed class InMemoryStorage : IStorage
 			if (enumerationOptions.ReturnSpecialDirectories &&
 			    type == FileSystemTypes.Directory)
 			{
-				foreach (IStorageLocation specialDirectory in EnumerateSpecialDirectories(location, fullPath))
+				string specialDirectoriesPath = ReferenceEquals(location, directory)
+					? fullPath
+					: location.FullPath.TrimEnd(_fileSystem.Execute.Path.DirectorySeparatorChar) +
+					  _fileSystem.Execute.Path.DirectorySeparatorChar;
+				foreach (IStorageLocation specialDirectory in EnumerateSpecialDirectories(location,
+					specialDirectoriesPath))
 				{
 					yield return specialDirectory;
 				}
@@ -359,7 +387,7 @@ internal sealed class InMemoryStorage : IStorage
 			foreach (KeyValuePair<IStorageLocation, IStorageContainer> item in _containers
 				.Where(x => x.Key.FullPath.StartsWith(fullPath,
 					            _fileSystem.Execute.StringComparisonMode) &&
-				            !x.Key.Equals(location))
+				            !x.Key.Equals(directory))
 				.OrderBy(x => x.Key.FullPath))
 			{
 				// Directories must be checked even when only files are enumerated, as they are recursed into.
@@ -369,11 +397,23 @@ internal sealed class InMemoryStorage : IStorage
 				    MatchesSearchPattern(item.Key.FullPath, enumerationOptions,
 					    preparedSearchPattern, searchPattern))
 				{
-					yield return item.Key;
+					yield return GetEnumeratedLocation(location, directory, item.Key);
 				}
 			}
 		}
 	}
+
+	/// <summary>
+	///     An <paramref name="entry" /> of the resolved <paramref name="directory" /> is returned below the given
+	///     <paramref name="location" />.
+	/// </summary>
+	private IStorageLocation GetEnumeratedLocation(IStorageLocation location, IStorageLocation directory,
+		IStorageLocation entry)
+		=> ReferenceEquals(location, directory)
+			? entry
+			: GetLocation(_fileSystem.Execute.Path.Combine(location.FullPath,
+				entry.FullPath.Substring(directory.FullPath.Length)
+					.TrimStart(_fileSystem.Execute.Path.DirectorySeparatorChar)));
 
 	private IEnumerable<IStorageLocation> EnumerateSpecialDirectories(
 		IStorageLocation location,
@@ -439,7 +479,9 @@ internal sealed class InMemoryStorage : IStorage
 #if FEATURE_FILESYSTEM_RANDOMACCESS
 		_fileSystem.SafeFileHandleRegistry.ReleaseClosedHandles();
 #endif
-		if (_containers.TryGetValue(location, out IStorageContainer? container))
+		IStorageLocation? resolvedLocation = ResolveDirectoryLinks(location);
+		if (resolvedLocation != null &&
+		    _containers.TryGetValue(resolvedLocation, out IStorageContainer? container))
 		{
 			return container;
 		}
@@ -543,18 +585,60 @@ internal sealed class InMemoryStorage : IStorage
 		Func<IStorageLocation, MockFileSystem, IStorageContainer> containerGenerator,
 		IFileSystemExtensibility? fileSystemExtensibility = null)
 	{
+		IStorageLocation resolvedLocation = ResolveDirectoryLinksOrThrow(location);
 		// The closure of `GetOrAdd` is allocated when the method is entered, so an existing container is looked up
 		// before.
-		if (_containers.TryGetValue(location, out IStorageContainer? existingContainer))
+		if (_containers.TryGetValue(resolvedLocation, out IStorageContainer? existingContainer))
 		{
 			return existingContainer;
 		}
 
-		return AddContainer(location, containerGenerator, fileSystemExtensibility);
+		if (!ReferenceEquals(resolvedLocation, location))
+		{
+			ThrowIfParentIsLinkToNonDirectory(location);
+		}
+
+		return AddContainer(resolvedLocation, location, containerGenerator, fileSystemExtensibility);
+	}
+
+	/// <summary>
+	///     The real file system creates the missing directories of the given path, but cannot create one where a
+	///     symbolic link to a missing directory exists, so it never creates the target of such a link. A link to a file
+	///     is not a directory either.
+	/// </summary>
+	private void ThrowIfParentIsLinkToNonDirectory(IStorageLocation location)
+	{
+		for (IStorageLocation? parent = location.GetParent(); parent != null; parent = parent.GetParent())
+		{
+			IStorageContainer container = GetContainer(parent);
+			if (container.LinkTarget != null)
+			{
+				int remainingLinks = StorageExtensions.GetMaxSymbolicLinks(_fileSystem.Execute);
+				IStorageLocation? target = ResolveLinks(parent, ref remainingLinks);
+				if (target == null ||
+				    !_containers.TryGetValue(target, out IStorageContainer? targetContainer))
+				{
+					throw ExceptionFactory.DirectoryNotFound(location.FullPath);
+				}
+
+				if (targetContainer.Type != FileSystemTypes.Directory)
+				{
+					throw ExceptionFactory.DirectoryNotFound(location.FullPath);
+				}
+
+				return;
+			}
+
+			if (container is not NullContainer)
+			{
+				return;
+			}
+		}
 	}
 
 	private IStorageContainer AddContainer(
 		IStorageLocation location,
+		IStorageLocation givenLocation,
 		Func<IStorageLocation, MockFileSystem, IStorageContainer> containerGenerator,
 		IFileSystemExtensibility? fileSystemExtensibility)
 	{
@@ -577,7 +661,7 @@ internal sealed class InMemoryStorage : IStorage
 					    (!_containers.TryGetValue(parentLocation, out IStorageContainer? parentContainer) ||
 					     parentContainer is { Type: FileSystemTypes.File, LinkTarget: null, }))
 					{
-						throw ExceptionFactory.DirectoryNotFound(loc.FullPath);
+						throw ExceptionFactory.DirectoryNotFound(givenLocation.FullPath);
 					}
 				}
 
@@ -620,14 +704,20 @@ internal sealed class InMemoryStorage : IStorage
 		bool overwrite = false,
 		bool recursive = false)
 	{
+		IStorageLocation givenSource = source;
+		IStorageLocation givenDestination = destination;
+		source = ResolveDirectoryLinksOrThrow(source);
+		destination = ResolveDirectoryLinksOrThrow(destination);
 		ThrowIfParentDoesNotExist(destination, _ => ExceptionFactory.DirectoryNotFound());
+		ThrowIfMoveDestinationIsBelowFile(givenSource, source, destination, givenDestination, overwrite);
 		ThrowIfDirectoryIsMovedIntoItself(source, destination);
 
 		List<Rollback> rollbacks = [];
 		try
 		{
-			return MoveInternal(source, destination, overwrite, recursive, null,
+			IStorageLocation? movedLocation = MoveInternal(source, destination, overwrite, recursive, null,
 				rollbacks);
+			return ReferenceEquals(movedLocation, destination) ? givenDestination : movedLocation;
 		}
 		catch (Exception)
 		{
@@ -647,6 +737,10 @@ internal sealed class InMemoryStorage : IStorage
 		IStorageLocation? backup,
 		bool ignoreMetadataErrors = false)
 	{
+		IStorageLocation givenDestination = destination;
+		source = ResolveDirectoryLinksOrThrow(source);
+		destination = ResolveDirectoryLinksOrThrow(destination);
+		backup = backup == null ? null : ResolveDirectoryLinksOrThrow(backup);
 		if (_fileSystem.Execute.IsWindows)
 		{
 			ThrowIfUnreachable(destination, () => ExceptionFactory.DirectoryNotFound());
@@ -677,19 +771,7 @@ internal sealed class InMemoryStorage : IStorage
 			throw ExceptionFactory.AccessToPathDenied(source.FullPath);
 		}
 
-		if (_fileSystem.Execute.IsMac &&
-		    source.FullPath.Equals(destination.FullPath, StringComparison.OrdinalIgnoreCase))
-		{
-			throw ExceptionFactory.ReplaceSourceMustBeDifferentThanDestination(source.FullPath,
-				destination.FullPath);
-		}
-
-		if (!_fileSystem.Execute.IsWindows &&
-		    ReferenceEquals(GetAccessKey(sourceContainer), GetAccessKey(destinationContainer)))
-		{
-			throw ExceptionFactory.ReplaceSourceMustBeDifferentThanDestination(source.FullPath,
-				destination.FullPath);
-		}
+		ThrowIfReplaceSourceIsDestination(source, sourceContainer, destination, destinationContainer);
 
 		if (backup != null)
 		{
@@ -724,12 +806,36 @@ internal sealed class InMemoryStorage : IStorage
 							existingSourceContainer, existingDestinationContainer);
 
 						_containers.TryAdd(destination, existingSourceContainer.UpdateLocation(destination));
-						return destination;
+						return givenDestination;
 					}
 				}
 
 				return null;
 			}
+		}
+	}
+
+	/// <summary>
+	///     Unix refuses to replace a file with itself, also through a hard link. macOS also compares the paths
+	///     case-insensitively.
+	/// </summary>
+	private void ThrowIfReplaceSourceIsDestination(IStorageLocation source,
+		IStorageContainer sourceContainer,
+		IStorageLocation destination,
+		IStorageContainer destinationContainer)
+	{
+		if (_fileSystem.Execute.IsMac &&
+		    source.FullPath.Equals(destination.FullPath, StringComparison.OrdinalIgnoreCase))
+		{
+			throw ExceptionFactory.ReplaceSourceMustBeDifferentThanDestination(source.FullPath,
+				destination.FullPath);
+		}
+
+		if (!_fileSystem.Execute.IsWindows &&
+		    ReferenceEquals(GetAccessKey(sourceContainer), GetAccessKey(destinationContainer)))
+		{
+			throw ExceptionFactory.ReplaceSourceMustBeDifferentThanDestination(source.FullPath,
+				destination.FullPath);
 		}
 	}
 
@@ -790,16 +896,16 @@ internal sealed class InMemoryStorage : IStorage
 		bool returnFinalTarget = false
 	)
 	{
-		if (!_containers.TryGetValue(location, out IStorageContainer? initialContainer)
+		if (!_containers.TryGetValue(ResolveDirectoryLinksOrThrow(location),
+			    out IStorageContainer? initialContainer)
 		    || initialContainer.LinkTarget == null)
 		{
 			return null;
 		}
 
-		IStorageLocation? nextLocation
-			= _fileSystem.Storage.GetLocation(initialContainer.LinkTarget);
-
-		if (!_containers.TryGetValue(nextLocation, out IStorageContainer? container))
+		IStorageLocation? nextLocation = GetLinkTargetLocation(location, initialContainer.LinkTarget);
+		IStorageContainer container = GetContainer(nextLocation);
+		if (container is NullContainer)
 		{
 			return nextLocation;
 		}
@@ -808,12 +914,31 @@ internal sealed class InMemoryStorage : IStorage
 
 		if (returnFinalTarget && container.LinkTarget != null)
 		{
-			nextLocation = ResolveFinalLinkTarget(container, location);
+			nextLocation = ResolveFinalLinkTarget(container, nextLocation, location);
+		}
+
+		// Windows returns the path of the opened final target, in which every link is resolved.
+		if (returnFinalTarget && _fileSystem.Execute.IsWindows && nextLocation != null &&
+		    GetContainer(nextLocation) is not NullContainer)
+		{
+			nextLocation = ResolveDirectoryLinks(nextLocation) ?? nextLocation;
 		}
 
 		return nextLocation;
 	}
 #endif
+
+	/// <inheritdoc cref="IStorage.ResolveDirectoryLinks(IStorageLocation)" />
+	public IStorageLocation? ResolveDirectoryLinks(IStorageLocation location)
+	{
+		if (!_fileSystem.HasSymbolicLinks)
+		{
+			return location;
+		}
+
+		int remainingLinks = StorageExtensions.GetMaxSymbolicLinks(_fileSystem.Execute);
+		return ResolveParentLinks(location, ref remainingLinks);
+	}
 
 	/// <inheritdoc
 	///     cref="IStorage.TryAddContainer(IStorageLocation, Func{IStorageLocation, MockFileSystem, IStorageContainer}, out IStorageContainer?)" />
@@ -822,11 +947,18 @@ internal sealed class InMemoryStorage : IStorage
 		Func<IStorageLocation, MockFileSystem, IStorageContainer> containerGenerator,
 		[NotNullWhen(true)] out IStorageContainer? container)
 	{
+		IStorageLocation givenLocation = location;
+		location = ResolveDirectoryLinksOrThrow(location);
 		IStorageLocation? parentLocation = location.GetParent();
 		if (parentLocation is { IsRooted: false } &&
 		    !_containers.ContainsKey(parentLocation))
 		{
-			throw ExceptionFactory.DirectoryNotFound(location.FullPath);
+			throw ExceptionFactory.DirectoryNotFound(givenLocation.FullPath);
+		}
+
+		if (IsParentFile(location))
+		{
+			throw ExceptionFactory.DirectoryNotFound(givenLocation.FriendlyName);
 		}
 
 		ChangeDescription? fileSystemChange = null;
@@ -1489,11 +1621,12 @@ internal sealed class InMemoryStorage : IStorage
 #if FEATURE_FILESYSTEM_LINK
 	private IStorageLocation? ResolveFinalLinkTarget(
 		IStorageContainer container,
+		IStorageLocation containerLocation,
 		IStorageLocation originalLocation
 	)
 	{
 		int maxResolveLinks = _fileSystem.Execute.IsWindows ? 63 : 40;
-		IStorageLocation? nextLocation = null;
+		IStorageLocation nextLocation = containerLocation;
 
 		for (int i = 1; i < maxResolveLinks; i++)
 		{
@@ -1502,9 +1635,9 @@ internal sealed class InMemoryStorage : IStorage
 				break;
 			}
 
-			nextLocation = _fileSystem.Storage.GetLocation(container.LinkTarget);
-
-			if (!_containers.TryGetValue(nextLocation, out IStorageContainer? nextContainer))
+			nextLocation = GetLinkTargetLocation(nextLocation, container.LinkTarget);
+			IStorageContainer nextContainer = GetContainer(nextLocation);
+			if (nextContainer is NullContainer)
 			{
 				return nextLocation;
 			}
@@ -1691,6 +1824,104 @@ internal sealed class InMemoryStorage : IStorage
 		}
 	}
 
+	private IStorageLocation ResolveDirectoryLinksOrThrow(IStorageLocation location)
+		=> ResolveDirectoryLinks(location) ??
+		   throw StorageExtensions.TooManySymbolicLinks(_fileSystem.Execute, location.FullPath);
+
+	private IStorageLocation? ResolveParentLinks(IStorageLocation location, ref int remainingLinks)
+	{
+		IStorageLocation? parent = location.GetParent();
+		if (parent == null)
+		{
+			return location;
+		}
+
+		IStorageLocation? resolvedParent = ResolveLinks(parent, ref remainingLinks);
+		if (resolvedParent == null)
+		{
+			return null;
+		}
+
+		if (ReferenceEquals(resolvedParent, parent))
+		{
+			return location;
+		}
+
+		string name = _fileSystem.Execute.Path.GetFileName(
+			location.FullPath.TrimEnd(_fileSystem.Execute.Path.DirectorySeparatorChar));
+		return InMemoryLocation.New(_fileSystem, resolvedParent.Drive,
+			_fileSystem.Execute.Path.Combine(resolvedParent.FullPath, name),
+			location.FriendlyName);
+	}
+
+	/// <summary>
+	///     Resolves the symbolic links in all components of the <paramref name="location" />, including the last one.
+	///     Relative link targets are resolved from the directory of the link.
+	/// </summary>
+	private IStorageLocation? ResolveLinks(IStorageLocation location, ref int remainingLinks)
+	{
+		IStorageLocation? resolved = ResolveParentLinks(location, ref remainingLinks);
+		while (resolved != null &&
+		       _containers.TryGetValue(resolved, out IStorageContainer? container) &&
+		       container.LinkTarget != null)
+		{
+			if (remainingLinks-- == 0)
+			{
+				return null;
+			}
+
+			resolved = ResolveParentLinks(GetLinkTargetLocation(resolved, container.LinkTarget),
+				ref remainingLinks);
+		}
+
+		return resolved;
+	}
+
+	/// <summary>
+	///     A relative link target is joined to the directory of the link.
+	/// </summary>
+	private IStorageLocation GetLinkTargetLocation(IStorageLocation link, string linkTarget)
+		=> GetLocation(_fileSystem.Execute.Path.Combine(link.GetParent()?.FullPath ?? link.FullPath,
+			linkTarget));
+
+	/// <summary>
+	///     A parent reached through a directory symbolic link to a file is a file, which the real file system rejects as
+	///     a missing directory (<c>ERROR_PATH_NOT_FOUND</c> on Windows, <c>ENOTDIR</c> on Unix).
+	/// </summary>
+	private bool IsParentFile(IStorageLocation location)
+		=> location.GetParent() is { } parent &&
+		   _containers.TryGetValue(parent, out IStorageContainer? container) &&
+		   container.Type == FileSystemTypes.File;
+
+	/// <summary>
+	///     Windows rejects a destination below a file with <c>ERROR_INVALID_PARAMETER</c>. Unix reports it without a
+	///     path, except that a file moved with <paramref name="overwrite" /> names the destination, and a directory
+	///     fails with an <see cref="IOException" /> naming the source.
+	/// </summary>
+	private void ThrowIfMoveDestinationIsBelowFile(IStorageLocation givenSource, IStorageLocation source,
+		IStorageLocation destination, IStorageLocation givenDestination, bool overwrite)
+	{
+		if (!IsParentFile(destination))
+		{
+			return;
+		}
+
+		if (_fileSystem.Execute.IsWindows)
+		{
+			throw ExceptionFactory.MoveDestinationBelowFile();
+		}
+
+		if (_containers.TryGetValue(source, out IStorageContainer? sourceContainer) &&
+		    sourceContainer.Type == FileSystemTypes.Directory)
+		{
+			throw ExceptionFactory.MoveDirectoryBelowFile(givenSource.FullPath);
+		}
+
+		throw overwrite
+			? ExceptionFactory.DirectoryNotFound(givenDestination.FullPath)
+			: ExceptionFactory.DirectoryNotFound();
+	}
+
 	private void ThrowIfParentDoesNotExist(IStorageLocation location,
 		Func<IStorageLocation, IOException>
 			exceptionCallback)
@@ -1713,7 +1944,7 @@ internal sealed class InMemoryStorage : IStorage
 	private bool TryGetCopySource(IStorageLocation source,
 		[NotNullWhen(true)] out IStorageContainer? container)
 	{
-		if (!_containers.TryGetValue(source, out container))
+		if (!_containers.TryGetValue(ResolveDirectoryLinksOrThrow(source), out container))
 		{
 			return false;
 		}
@@ -1816,7 +2047,7 @@ internal sealed class InMemoryStorage : IStorage
 			= _fileSystem.Directory.GetCurrentDirectory().NormalizePath(_fileSystem);
 
 		string currentDirectoryWithSeparator
-			= currentDirectory + _fileSystem.Path.DirectorySeparatorChar;
+			= ResolveCurrentDirectory(currentDirectory) + _fileSystem.Path.DirectorySeparatorChar;
 
 		string fullPathWithSeparator = fullPath + _fileSystem.Path.DirectorySeparatorChar;
 
@@ -1828,6 +2059,25 @@ internal sealed class InMemoryStorage : IStorage
 		}
 	}
 
+	/// <summary>
+	///     Windows holds the current directory open as the directory it resolves to, which is compared with the
+	///     resolved path of a deleted or moved directory.
+	/// </summary>
+	private string ResolveCurrentDirectory(string currentDirectory)
+	{
+		if (!_fileSystem.HasSymbolicLinks)
+		{
+			return currentDirectory;
+		}
+
+		int remainingLinks = StorageExtensions.GetMaxSymbolicLinks(_fileSystem.Execute);
+		IStorageLocation location = GetLocation(currentDirectory);
+		IStorageLocation? resolved = ResolveLinks(location, ref remainingLinks);
+		return resolved == null || ReferenceEquals(resolved, location)
+			? currentDirectory
+			: resolved.FullPath;
+	}
+
 	private void ValidateMoveHandle(IStorageContainer container, string fullPath)
 	{
 		if (!_fileSystem.Execute.IsWindows || container.Type != FileSystemTypes.Directory)
@@ -1836,7 +2086,7 @@ internal sealed class InMemoryStorage : IStorage
 		}
 
 		// Runs for every moved directory, so the paths are compared without appending a separator to them.
-		string currentDirectory = CurrentDirectory.NormalizePath(_fileSystem);
+		string currentDirectory = ResolveCurrentDirectory(CurrentDirectory.NormalizePath(_fileSystem));
 		if (currentDirectory.Equals(fullPath, _fileSystem.Execute.StringComparisonMode))
 		{
 			throw ExceptionFactory.FileSharingViolation();
