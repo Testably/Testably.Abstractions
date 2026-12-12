@@ -2,12 +2,6 @@ window.BENCHMARK_DATA = {
   "Complete": {
     "commits": [
       {
-        "sha": "8d5c18b466d819898ff8e2c1c73e65f1f98dfd89",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 07:25:26 2026 \u002B0100",
-        "message": "fix: refuse an exclusive stream on Linux and macOS while the file is open (#1262)"
-      },
-      {
         "sha": "3079559aebf326e0c0d226a2d6a37b97c0d45c92",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:16 2026 \u002B0100",
@@ -300,10 +294,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 12:32:23 2026 \u002B0100",
         "message": "fix: name the first missing directory when creating directories below a dangling link on Unix (#1314)"
+      },
+      {
+        "sha": "3d94e89c9e6e90a327a40b8443f2b0448a378a57",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 12 16:28:09 2026 \u002B0100",
+        "message": "ci: exclude .github from code coverage (#1317)"
       }
     ],
     "labels": [
-      "8d5c18b4",
       "3079559a",
       "122b203f",
       "31962d6b",
@@ -352,14 +351,14 @@ window.BENCHMARK_DATA = {
       "a15525f4",
       "194a5064",
       "83d97c67",
-      "3dace894"
+      "3dace894",
+      "3d94e89c"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          29079.109436035156,
           40260.059309895834,
           19645.400597205527,
           37193.49668666295,
@@ -408,7 +407,8 @@ window.BENCHMARK_DATA = {
           57336.228776041666,
           20575.581909179688,
           19352.62936604818,
-          20317.406005859375
+          20317.406005859375,
+          28991.087630208334
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -420,7 +420,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          48145,
           47488,
           47425,
           47489,
@@ -469,7 +468,8 @@ window.BENCHMARK_DATA = {
           40873,
           40873,
           40872,
-          40977
+          40977,
+          40976
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -484,7 +484,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          76446.17185756138,
           114734.18225911459,
           50714.55106608073,
           108562.04222005208,
@@ -533,7 +532,8 @@ window.BENCHMARK_DATA = {
           106458.05224609375,
           74309.33272879464,
           85250.59596604567,
-          72622.21468098958
+          72622.21468098958,
+          113439.01220703125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -546,7 +546,6 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           170699,
-          170699,
           170698,
           170699,
           170699,
@@ -594,7 +593,8 @@ window.BENCHMARK_DATA = {
           168387,
           168385,
           168385,
-          168386
+          168386,
+          168387
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -609,12 +609,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=10\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "8d5c18b466d819898ff8e2c1c73e65f1f98dfd89",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 07:25:26 2026 \u002B0100",
-        "message": "fix: refuse an exclusive stream on Linux and macOS while the file is open (#1262)"
-      },
       {
         "sha": "3079559aebf326e0c0d226a2d6a37b97c0d45c92",
         "author": "Valentin Breu\u00DF",
@@ -908,10 +902,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 12:32:23 2026 \u002B0100",
         "message": "fix: name the first missing directory when creating directories below a dangling link on Unix (#1314)"
+      },
+      {
+        "sha": "3d94e89c9e6e90a327a40b8443f2b0448a378a57",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 12 16:28:09 2026 \u002B0100",
+        "message": "ci: exclude .github from code coverage (#1317)"
       }
     ],
     "labels": [
-      "8d5c18b4",
       "3079559a",
       "122b203f",
       "31962d6b",
@@ -960,14 +959,14 @@ window.BENCHMARK_DATA = {
       "a15525f4",
       "194a5064",
       "83d97c67",
-      "3dace894"
+      "3dace894",
+      "3d94e89c"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          6328.705202542818,
           3931.3827689034597,
           3850.0262189592636,
           4027.8762868245444,
@@ -1016,7 +1015,8 @@ window.BENCHMARK_DATA = {
           4557.333604079026,
           4255.929624430339,
           5776.8996988932295,
-          3667.955801827567
+          3667.955801827567,
+          4273.469710129958
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1028,7 +1028,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          4976,
           4976,
           4976,
           4976,
@@ -1077,6 +1076,7 @@ window.BENCHMARK_DATA = {
           4408,
           4408,
           4408,
+          4424,
           4424
         ],
         "borderColor": "#63A2AC",
@@ -1092,7 +1092,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          6912.524069649832,
           4351.248570033482,
           4229.158559945913,
           4145.700256347656,
@@ -1141,7 +1140,8 @@ window.BENCHMARK_DATA = {
           4062.153730119978,
           3615.5472646859976,
           5981.517272949219,
-          3580.518123081752
+          3580.518123081752,
+          4030.9192810058594
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1218,12 +1218,6 @@ window.BENCHMARK_DATA = {
   "Enumerate (N=10\u0026Pattern=*.txt)": {
     "commits": [
       {
-        "sha": "8d5c18b466d819898ff8e2c1c73e65f1f98dfd89",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 07:25:26 2026 \u002B0100",
-        "message": "fix: refuse an exclusive stream on Linux and macOS while the file is open (#1262)"
-      },
-      {
         "sha": "3079559aebf326e0c0d226a2d6a37b97c0d45c92",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:16 2026 \u002B0100",
@@ -1516,10 +1510,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 12:32:23 2026 \u002B0100",
         "message": "fix: name the first missing directory when creating directories below a dangling link on Unix (#1314)"
+      },
+      {
+        "sha": "3d94e89c9e6e90a327a40b8443f2b0448a378a57",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 12 16:28:09 2026 \u002B0100",
+        "message": "ci: exclude .github from code coverage (#1317)"
       }
     ],
     "labels": [
-      "8d5c18b4",
       "3079559a",
       "122b203f",
       "31962d6b",
@@ -1568,14 +1567,14 @@ window.BENCHMARK_DATA = {
       "a15525f4",
       "194a5064",
       "83d97c67",
-      "3dace894"
+      "3dace894",
+      "3d94e89c"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          5902.424163818359,
           3915.55411202567,
           3808.3729945591517,
           4218.34368460519,
@@ -1624,7 +1623,8 @@ window.BENCHMARK_DATA = {
           4063.171173095703,
           3210.7288208007812,
           5182.086517333984,
-          3326.5349477132163
+          3326.5349477132163,
+          3863.8281766451323
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1636,7 +1636,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          4656,
           4656,
           4656,
           4656,
@@ -1685,6 +1684,7 @@ window.BENCHMARK_DATA = {
           3960,
           3960,
           3960,
+          3976,
           3976
         ],
         "borderColor": "#63A2AC",
@@ -1700,7 +1700,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          10297.772453894982,
           6670.365616861979,
           6494.2589765276225,
           6526.3597462972,
@@ -1749,7 +1748,8 @@ window.BENCHMARK_DATA = {
           4503.649038461538,
           3981.974797566732,
           6713.098055013021,
-          3886.532937186105
+          3886.532937186105,
+          4481.718043736049
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1789,7 +1789,7 @@ window.BENCHMARK_DATA = {
           4344,
           4344,
           4344,
-          4344,
+          4136,
           4136,
           4136,
           4136,
@@ -1825,12 +1825,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "8d5c18b466d819898ff8e2c1c73e65f1f98dfd89",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 07:25:26 2026 \u002B0100",
-        "message": "fix: refuse an exclusive stream on Linux and macOS while the file is open (#1262)"
-      },
       {
         "sha": "3079559aebf326e0c0d226a2d6a37b97c0d45c92",
         "author": "Valentin Breu\u00DF",
@@ -2124,10 +2118,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 12:32:23 2026 \u002B0100",
         "message": "fix: name the first missing directory when creating directories below a dangling link on Unix (#1314)"
+      },
+      {
+        "sha": "3d94e89c9e6e90a327a40b8443f2b0448a378a57",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 12 16:28:09 2026 \u002B0100",
+        "message": "ci: exclude .github from code coverage (#1317)"
       }
     ],
     "labels": [
-      "8d5c18b4",
       "3079559a",
       "122b203f",
       "31962d6b",
@@ -2176,14 +2175,14 @@ window.BENCHMARK_DATA = {
       "a15525f4",
       "194a5064",
       "83d97c67",
-      "3dace894"
+      "3dace894",
+      "3d94e89c"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          505538.66180889425,
           713929.7262834822,
           888916.5775240385,
           634275.990234375,
@@ -2232,7 +2231,8 @@ window.BENCHMARK_DATA = {
           852286.949079241,
           667555.9581380208,
           668223.1201822917,
-          618446.5921875
+          618446.5921875,
+          660155.5366586539
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2244,7 +2244,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          315581,
           315581,
           315581,
           315577,
@@ -2293,6 +2292,7 @@ window.BENCHMARK_DATA = {
           269865,
           269865,
           269865,
+          269881,
           269881
         ],
         "borderColor": "#63A2AC",
@@ -2308,7 +2308,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          191162.18763950892,
           291894.67893629806,
           428196.55572916666,
           187606.4418247768,
@@ -2357,7 +2356,8 @@ window.BENCHMARK_DATA = {
           323429.63470052084,
           226216.53390066963,
           194507.4677734375,
-          190430.47611177884
+          190430.47611177884,
+          228276.89280348556
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2369,7 +2369,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          72145,
           72105,
           72114,
           72114,
@@ -2418,7 +2417,8 @@ window.BENCHMARK_DATA = {
           72114,
           72107,
           72114,
-          72111
+          72111,
+          72114
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2433,12 +2433,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*.txt)": {
     "commits": [
-      {
-        "sha": "8d5c18b466d819898ff8e2c1c73e65f1f98dfd89",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 07:25:26 2026 \u002B0100",
-        "message": "fix: refuse an exclusive stream on Linux and macOS while the file is open (#1262)"
-      },
       {
         "sha": "3079559aebf326e0c0d226a2d6a37b97c0d45c92",
         "author": "Valentin Breu\u00DF",
@@ -2732,10 +2726,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 12:32:23 2026 \u002B0100",
         "message": "fix: name the first missing directory when creating directories below a dangling link on Unix (#1314)"
+      },
+      {
+        "sha": "3d94e89c9e6e90a327a40b8443f2b0448a378a57",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 12 16:28:09 2026 \u002B0100",
+        "message": "ci: exclude .github from code coverage (#1317)"
       }
     ],
     "labels": [
-      "8d5c18b4",
       "3079559a",
       "122b203f",
       "31962d6b",
@@ -2784,14 +2783,14 @@ window.BENCHMARK_DATA = {
       "a15525f4",
       "194a5064",
       "83d97c67",
-      "3dace894"
+      "3dace894",
+      "3d94e89c"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          509394.8982979911,
           717082.735952524,
           888275.3220402644,
           645510.9989483173,
@@ -2840,7 +2839,8 @@ window.BENCHMARK_DATA = {
           815120.5323893229,
           649460.5186197917,
           660596.2940104167,
-          607914.7326822917
+          607914.7326822917,
+          636666.4713541666
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2852,7 +2852,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          279981,
           279989,
           279991,
           279987,
@@ -2901,6 +2900,7 @@ window.BENCHMARK_DATA = {
           218307,
           218307,
           218307,
+          218323,
           218323
         ],
         "borderColor": "#63A2AC",
@@ -2916,7 +2916,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          364025.6571514423,
           530192.6920572916,
           738012.4827473959,
           388603.2978515625,
@@ -2965,7 +2964,8 @@ window.BENCHMARK_DATA = {
           393802.6665414664,
           274161.54743303574,
           228313.34915865384,
-          224846.79702524038
+          224846.79702524038,
+          270009.2089092548
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2977,7 +2977,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          68496,
           68464,
           68474,
           68474,
@@ -3026,6 +3025,7 @@ window.BENCHMARK_DATA = {
           68266,
           68266,
           68266,
+          68266,
           68266
         ],
         "borderColor": "#A052B0",
@@ -3041,12 +3041,6 @@ window.BENCHMARK_DATA = {
   },
   "CreateMock": {
     "commits": [
-      {
-        "sha": "8d5c18b466d819898ff8e2c1c73e65f1f98dfd89",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 07:25:26 2026 \u002B0100",
-        "message": "fix: refuse an exclusive stream on Linux and macOS while the file is open (#1262)"
-      },
       {
         "sha": "3079559aebf326e0c0d226a2d6a37b97c0d45c92",
         "author": "Valentin Breu\u00DF",
@@ -3340,10 +3334,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 12:32:23 2026 \u002B0100",
         "message": "fix: name the first missing directory when creating directories below a dangling link on Unix (#1314)"
+      },
+      {
+        "sha": "3d94e89c9e6e90a327a40b8443f2b0448a378a57",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 12 16:28:09 2026 \u002B0100",
+        "message": "ci: exclude .github from code coverage (#1317)"
       }
     ],
     "labels": [
-      "8d5c18b4",
       "3079559a",
       "122b203f",
       "31962d6b",
@@ -3392,14 +3391,14 @@ window.BENCHMARK_DATA = {
       "a15525f4",
       "194a5064",
       "83d97c67",
-      "3dace894"
+      "3dace894",
+      "3d94e89c"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          3171.143601826259,
           1233.0625038146973,
           1606.9934069315593,
           1488.1727155049641,
@@ -3448,7 +3447,8 @@ window.BENCHMARK_DATA = {
           1026.5180165217473,
           1498.701296488444,
           1274.2838307698569,
-          1068.1743861607142
+          1068.1743861607142,
+          1128.8575822194418
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3460,7 +3460,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          6800,
           6144,
           6144,
           6144,
@@ -3470,6 +3469,7 @@ window.BENCHMARK_DATA = {
           6088,
           6088,
           6088,
+          5336,
           5336,
           5336,
           5336,
@@ -3524,7 +3524,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          5032.942026265462,
           3944.5932174682616,
           5804.513086591448,
           5057.932474772136,
@@ -3573,7 +3572,8 @@ window.BENCHMARK_DATA = {
           3623.200796000163,
           3734.03133392334,
           4577.994430796305,
-          3836.82390158517
+          3836.82390158517,
+          3996.5444788251602
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3613,7 +3613,7 @@ window.BENCHMARK_DATA = {
           8344,
           8344,
           8344,
-          8344,
+          8280,
           8280,
           8280,
           8280,
@@ -3649,12 +3649,6 @@ window.BENCHMARK_DATA = {
   },
   "Chunks": {
     "commits": [
-      {
-        "sha": "8d5c18b466d819898ff8e2c1c73e65f1f98dfd89",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 07:25:26 2026 \u002B0100",
-        "message": "fix: refuse an exclusive stream on Linux and macOS while the file is open (#1262)"
-      },
       {
         "sha": "3079559aebf326e0c0d226a2d6a37b97c0d45c92",
         "author": "Valentin Breu\u00DF",
@@ -3948,10 +3942,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 12:32:23 2026 \u002B0100",
         "message": "fix: name the first missing directory when creating directories below a dangling link on Unix (#1314)"
+      },
+      {
+        "sha": "3d94e89c9e6e90a327a40b8443f2b0448a378a57",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 12 16:28:09 2026 \u002B0100",
+        "message": "ci: exclude .github from code coverage (#1317)"
       }
     ],
     "labels": [
-      "8d5c18b4",
       "3079559a",
       "122b203f",
       "31962d6b",
@@ -4000,14 +3999,14 @@ window.BENCHMARK_DATA = {
       "a15525f4",
       "194a5064",
       "83d97c67",
-      "3dace894"
+      "3dace894",
+      "3d94e89c"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          50904.27627328726,
           36596.77765764509,
           29993.291080729166,
           32967.83802083333,
@@ -4056,7 +4055,8 @@ window.BENCHMARK_DATA = {
           40742.930013020836,
           24917.368570963543,
           37330.98646763393,
-          34241.275146484375
+          34241.275146484375,
+          37198.129638671875
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4068,7 +4068,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          206508,
           206510,
           206510,
           206507,
@@ -4113,6 +4112,7 @@ window.BENCHMARK_DATA = {
           206347,
           206347,
           206347,
+          206363,
           206363,
           206363,
           206363,
@@ -4132,7 +4132,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          95130.29674479166,
           71991.53932542067,
           49877.96009114583,
           54008.2578125,
@@ -4181,7 +4180,8 @@ window.BENCHMARK_DATA = {
           72512.42457682292,
           45131.61680385045,
           53451.3849609375,
-          70341.29938151041
+          70341.29938151041,
+          59869.26946614583
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4194,7 +4194,6 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           334515,
-          334515,
           334513,
           334515,
           334515,
@@ -4242,6 +4241,7 @@ window.BENCHMARK_DATA = {
           332913,
           332913,
           332913,
+          332915,
           332915
         ],
         "borderColor": "#A052B0",
@@ -4257,12 +4257,6 @@ window.BENCHMARK_DATA = {
   },
   "Inspect": {
     "commits": [
-      {
-        "sha": "8d5c18b466d819898ff8e2c1c73e65f1f98dfd89",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 07:25:26 2026 \u002B0100",
-        "message": "fix: refuse an exclusive stream on Linux and macOS while the file is open (#1262)"
-      },
       {
         "sha": "3079559aebf326e0c0d226a2d6a37b97c0d45c92",
         "author": "Valentin Breu\u00DF",
@@ -4556,10 +4550,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 12:32:23 2026 \u002B0100",
         "message": "fix: name the first missing directory when creating directories below a dangling link on Unix (#1314)"
+      },
+      {
+        "sha": "3d94e89c9e6e90a327a40b8443f2b0448a378a57",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 12 16:28:09 2026 \u002B0100",
+        "message": "ci: exclude .github from code coverage (#1317)"
       }
     ],
     "labels": [
-      "8d5c18b4",
       "3079559a",
       "122b203f",
       "31962d6b",
@@ -4608,14 +4607,14 @@ window.BENCHMARK_DATA = {
       "a15525f4",
       "194a5064",
       "83d97c67",
-      "3dace894"
+      "3dace894",
+      "3d94e89c"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          2059.662282307943,
           2577.579823811849,
           2385.9879216512045,
           2251.4211523873464,
@@ -4664,7 +4663,8 @@ window.BENCHMARK_DATA = {
           1122.709480872521,
           1311.9906899588448,
           1881.1465759277344,
-          1183.0684180626502
+          1183.0684180626502,
+          1394.901048787435
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4680,11 +4680,11 @@ window.BENCHMARK_DATA = {
           1800,
           1800,
           1800,
-          1800,
           1720,
           1720,
           1648,
           1648,
+          1552,
           1552,
           1552,
           1552,
@@ -4740,7 +4740,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          1437.0707041422527,
           1387.7786451067243,
           1371.6072474888392,
           1356.097392155574,
@@ -4789,7 +4788,8 @@ window.BENCHMARK_DATA = {
           1696.8981689453126,
           1372.3328211857722,
           1929.3913362943208,
-          1154.9227259709285
+          1154.9227259709285,
+          1416.6721719595103
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4866,12 +4866,6 @@ window.BENCHMARK_DATA = {
   "RoundTrip (Size=1024)": {
     "commits": [
       {
-        "sha": "8d5c18b466d819898ff8e2c1c73e65f1f98dfd89",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 07:25:26 2026 \u002B0100",
-        "message": "fix: refuse an exclusive stream on Linux and macOS while the file is open (#1262)"
-      },
-      {
         "sha": "3079559aebf326e0c0d226a2d6a37b97c0d45c92",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:39:16 2026 \u002B0100",
@@ -5164,10 +5158,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 12:32:23 2026 \u002B0100",
         "message": "fix: name the first missing directory when creating directories below a dangling link on Unix (#1314)"
+      },
+      {
+        "sha": "3d94e89c9e6e90a327a40b8443f2b0448a378a57",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 12 16:28:09 2026 \u002B0100",
+        "message": "ci: exclude .github from code coverage (#1317)"
       }
     ],
     "labels": [
-      "8d5c18b4",
       "3079559a",
       "122b203f",
       "31962d6b",
@@ -5216,14 +5215,14 @@ window.BENCHMARK_DATA = {
       "a15525f4",
       "194a5064",
       "83d97c67",
-      "3dace894"
+      "3dace894",
+      "3d94e89c"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          7635.512141927084,
           10023.253759765625,
           5694.222998046875,
           7328.8393961588545,
@@ -5272,7 +5271,8 @@ window.BENCHMARK_DATA = {
           11918.086995442709,
           8161.876936848958,
           6153.591910807291,
-          8179.999576822916
+          8179.999576822916,
+          6002.469051106771
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5284,7 +5284,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          5873,
           5873,
           5873,
           5873,
@@ -5333,6 +5332,7 @@ window.BENCHMARK_DATA = {
           4361,
           4361,
           4361,
+          4361,
           4361
         ],
         "borderColor": "#63A2AC",
@@ -5348,7 +5348,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          11518.332779947918,
           6653.677095853365,
           11000.516292317709,
           4334.378275553386,
@@ -5397,7 +5396,8 @@ window.BENCHMARK_DATA = {
           9986.502598353794,
           7928.607808430989,
           6294.004036458334,
-          8167.0666910807295
+          8167.0666910807295,
+          6157.167131696428
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5409,7 +5409,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          16937,
           17465,
           17257,
           17513,
@@ -5458,6 +5457,7 @@ window.BENCHMARK_DATA = {
           16936,
           16937,
           16936,
+          16937,
           16937
         ],
         "borderColor": "#A052B0",
@@ -5473,12 +5473,6 @@ window.BENCHMARK_DATA = {
   },
   "RoundTrip (Size=65536)": {
     "commits": [
-      {
-        "sha": "8d5c18b466d819898ff8e2c1c73e65f1f98dfd89",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 07:25:26 2026 \u002B0100",
-        "message": "fix: refuse an exclusive stream on Linux and macOS while the file is open (#1262)"
-      },
       {
         "sha": "3079559aebf326e0c0d226a2d6a37b97c0d45c92",
         "author": "Valentin Breu\u00DF",
@@ -5772,10 +5766,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 12:32:23 2026 \u002B0100",
         "message": "fix: name the first missing directory when creating directories below a dangling link on Unix (#1314)"
+      },
+      {
+        "sha": "3d94e89c9e6e90a327a40b8443f2b0448a378a57",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 12 16:28:09 2026 \u002B0100",
+        "message": "ci: exclude .github from code coverage (#1317)"
       }
     ],
     "labels": [
-      "8d5c18b4",
       "3079559a",
       "122b203f",
       "31962d6b",
@@ -5824,14 +5823,14 @@ window.BENCHMARK_DATA = {
       "a15525f4",
       "194a5064",
       "83d97c67",
-      "3dace894"
+      "3dace894",
+      "3d94e89c"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          125755.60393880209,
           101196.07709209736,
           78873.31378580729,
           77816.65520368304,
@@ -5880,7 +5879,8 @@ window.BENCHMARK_DATA = {
           113121.27568359375,
           78089.22045898438,
           91469.53428141277,
-          91967.60607910156
+          91967.60607910156,
+          71727.94427083334
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5892,7 +5892,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          263999,
           263998,
           263997,
           263988,
@@ -5941,6 +5940,7 @@ window.BENCHMARK_DATA = {
           198029,
           198028,
           198029,
+          198029,
           198029
         ],
         "borderColor": "#63A2AC",
@@ -5956,7 +5956,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          73695.96166992188,
           61413.79165039062,
           56434.30522460937,
           40227.2967703683,
@@ -6005,7 +6004,8 @@ window.BENCHMARK_DATA = {
           75468.69152018228,
           44072.41466471354,
           59575.42032877604,
-          67130.58579101562
+          67130.58579101562,
+          56913.546311598555
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6018,7 +6018,6 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           418292,
-          418292,
           418291,
           418291,
           418291,
@@ -6056,6 +6055,7 @@ window.BENCHMARK_DATA = {
           418292,
           418291,
           418291,
+          418292,
           418292,
           418292,
           418292,
@@ -6081,12 +6081,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=10)": {
     "commits": [
-      {
-        "sha": "8d5c18b466d819898ff8e2c1c73e65f1f98dfd89",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 07:25:26 2026 \u002B0100",
-        "message": "fix: refuse an exclusive stream on Linux and macOS while the file is open (#1262)"
-      },
       {
         "sha": "3079559aebf326e0c0d226a2d6a37b97c0d45c92",
         "author": "Valentin Breu\u00DF",
@@ -6380,10 +6374,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 12:32:23 2026 \u002B0100",
         "message": "fix: name the first missing directory when creating directories below a dangling link on Unix (#1314)"
+      },
+      {
+        "sha": "3d94e89c9e6e90a327a40b8443f2b0448a378a57",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 12 16:28:09 2026 \u002B0100",
+        "message": "ci: exclude .github from code coverage (#1317)"
       }
     ],
     "labels": [
-      "8d5c18b4",
       "3079559a",
       "122b203f",
       "31962d6b",
@@ -6432,14 +6431,14 @@ window.BENCHMARK_DATA = {
       "a15525f4",
       "194a5064",
       "83d97c67",
-      "3dace894"
+      "3dace894",
+      "3d94e89c"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          34671.40150334285,
           42882.76402994792,
           33471.64412144252,
           25740.822581699915,
@@ -6488,7 +6487,8 @@ window.BENCHMARK_DATA = {
           27886.185056413924,
           22669.393253871374,
           19055.383943684898,
-          25263.174181111655
+          25263.174181111655,
+          28274.41948038737
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6500,7 +6500,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          52369,
           51713,
           51713,
           51712,
@@ -6549,6 +6548,7 @@ window.BENCHMARK_DATA = {
           43440,
           43440,
           43440,
+          43536,
           43536
         ],
         "borderColor": "#63A2AC",
@@ -6564,7 +6564,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          21973.543763224283,
           28048.346868896486,
           21479.945914713542,
           27614.65373433431,
@@ -6613,7 +6612,8 @@ window.BENCHMARK_DATA = {
           34927.11771937779,
           21771.240546090263,
           23994.93279012044,
-          31271.90871320452
+          31271.90871320452,
+          26319.723334757487
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6625,7 +6625,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          49760,
           49760,
           49760,
           49760,
@@ -6674,6 +6673,7 @@ window.BENCHMARK_DATA = {
           49696,
           49696,
           49696,
+          49696,
           49696
         ],
         "borderColor": "#A052B0",
@@ -6689,12 +6689,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=100)": {
     "commits": [
-      {
-        "sha": "8d5c18b466d819898ff8e2c1c73e65f1f98dfd89",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 07:25:26 2026 \u002B0100",
-        "message": "fix: refuse an exclusive stream on Linux and macOS while the file is open (#1262)"
-      },
       {
         "sha": "3079559aebf326e0c0d226a2d6a37b97c0d45c92",
         "author": "Valentin Breu\u00DF",
@@ -6988,10 +6982,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 12:32:23 2026 \u002B0100",
         "message": "fix: name the first missing directory when creating directories below a dangling link on Unix (#1314)"
+      },
+      {
+        "sha": "3d94e89c9e6e90a327a40b8443f2b0448a378a57",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 12 16:28:09 2026 \u002B0100",
+        "message": "ci: exclude .github from code coverage (#1317)"
       }
     ],
     "labels": [
-      "8d5c18b4",
       "3079559a",
       "122b203f",
       "31962d6b",
@@ -7040,14 +7039,14 @@ window.BENCHMARK_DATA = {
       "a15525f4",
       "194a5064",
       "83d97c67",
-      "3dace894"
+      "3dace894",
+      "3d94e89c"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          286750.1679338728,
           346740.9656808036,
           283493.7646158854,
           212072.20567908653,
@@ -7096,7 +7095,8 @@ window.BENCHMARK_DATA = {
           228998.22685895648,
           184272.980859375,
           151780.7159830729,
-          202422.37241210937
+          202422.37241210937,
+          234825.91495186943
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7108,7 +7108,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          417406,
           416696,
           415736,
           415393,
@@ -7157,7 +7156,8 @@ window.BENCHMARK_DATA = {
           351041,
           341897,
           348929,
-          342761
+          342761,
+          351857
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7172,7 +7172,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          175631.88497488838,
           215804.7359375,
           168958.7169189453,
           225439.7198404948,
@@ -7221,7 +7220,8 @@ window.BENCHMARK_DATA = {
           283227.7890950521,
           171725.99129231772,
           192428.05329589843,
-          253101.1967936198
+          253101.1967936198,
+          207168.67239583333
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7236,7 +7236,6 @@ window.BENCHMARK_DATA = {
           402209,
           402209,
           402209,
-          402209,
           402210,
           402209,
           402210,
@@ -7282,7 +7281,8 @@ window.BENCHMARK_DATA = {
           402146,
           402145,
           402145,
-          402146
+          402146,
+          402145
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7297,12 +7297,6 @@ window.BENCHMARK_DATA = {
   },
   "MoveTree": {
     "commits": [
-      {
-        "sha": "8d5c18b466d819898ff8e2c1c73e65f1f98dfd89",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 07:25:26 2026 \u002B0100",
-        "message": "fix: refuse an exclusive stream on Linux and macOS while the file is open (#1262)"
-      },
       {
         "sha": "3079559aebf326e0c0d226a2d6a37b97c0d45c92",
         "author": "Valentin Breu\u00DF",
@@ -7596,10 +7590,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 12:32:23 2026 \u002B0100",
         "message": "fix: name the first missing directory when creating directories below a dangling link on Unix (#1314)"
+      },
+      {
+        "sha": "3d94e89c9e6e90a327a40b8443f2b0448a378a57",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 12 16:28:09 2026 \u002B0100",
+        "message": "ci: exclude .github from code coverage (#1317)"
       }
     ],
     "labels": [
-      "8d5c18b4",
       "3079559a",
       "122b203f",
       "31962d6b",
@@ -7648,14 +7647,14 @@ window.BENCHMARK_DATA = {
       "a15525f4",
       "194a5064",
       "83d97c67",
-      "3dace894"
+      "3dace894",
+      "3d94e89c"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          253193.5171875,
           261901.076953125,
           304941.78782552085,
           266158.9329427083,
@@ -7704,7 +7703,8 @@ window.BENCHMARK_DATA = {
           201783.8207310268,
           121665.310546875,
           171091.40985576922,
-          154685.29407552083
+          154685.29407552083,
+          144315.19733072916
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7716,7 +7716,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          170102,
           170102,
           139334,
           139332,
@@ -7765,6 +7764,7 @@ window.BENCHMARK_DATA = {
           125609,
           125628,
           125628,
+          125609,
           125609
         ],
         "borderColor": "#63A2AC",
@@ -7780,7 +7780,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          46832.411946614586,
           53526.6845703125,
           79144.1765625,
           61682.696965144234,
@@ -7829,7 +7828,8 @@ window.BENCHMARK_DATA = {
           66185.57707331731,
           46371.821875,
           61895.67047991072,
-          46318.840294471156
+          46318.840294471156,
+          51778.78561197917
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7841,7 +7841,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          109177,
           109177,
           109177,
           109177,
@@ -7889,6 +7888,7 @@ window.BENCHMARK_DATA = {
           109175,
           109177,
           109176,
+          109177,
           109177,
           109177
         ],
