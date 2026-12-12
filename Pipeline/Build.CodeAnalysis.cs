@@ -25,6 +25,7 @@ partial class Build
 				// Sonar counts default parameter values that reference a member as executable lines, but interfaces
 				// produce no code that a test could cover. Polyfills only replace framework APIs on older targets.
 				.AddCoverageExclusions(
+					".github/**",
 					"Source/**/Polyfills/**",
 					"Source/Testably.Abstractions.FileSystem.Interface/IFile.cs",
 					"Source/Testably.Abstractions.Testing/RandomSystem/IRandomProvider.cs",
