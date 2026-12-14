@@ -347,6 +347,10 @@ internal static class ExceptionFactory
 		=> new($"The source '{sourcePath}' and destination '{destinationPath}' are the same file.",
 			-2146232800);
 
+	internal static IOException ReplaceUnableToMoveReplacement()
+		=> new("Unable to move the replacement file to the file to be replaced. The file to be replaced has retained its original name.",
+			-2147023720);
+
 	internal static IOException ReplaceUnableToRemoveReplaced()
 		=> new("Unable to remove the file to be replaced.", -2147023721);
 

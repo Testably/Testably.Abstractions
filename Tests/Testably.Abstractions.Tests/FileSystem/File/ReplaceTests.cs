@@ -1,4 +1,5 @@
 using System.IO;
+using System.Threading;
 
 namespace Testably.Abstractions.Tests.FileSystem.File;
 
@@ -654,5 +655,200 @@ public class ReplaceTests(FileSystemTestData testData) : FileSystemTestBase(test
 
 		await That(FileSystem.File.Exists(sourceName)).IsFalse();
 		await That(FileSystem).HasFile(destinationName).WhoseContent(it => it.IsEquivalentTo(sourceContents));
+	}
+
+	[Test]
+	[Arguments(false)]
+	[Arguments(true)]
+	public async Task Replace_ShouldNeverShowAHalfDoneStateOnUnix(bool withBackup)
+	{
+		(int destinationMissing, int both, int sourceGoneWithOldDestination, int neither) =
+			await ObserveReplaces(withBackup);
+
+		await That(both).IsEqualTo(0)
+			.Because("the source never exists next to the replaced destination");
+		await That(sourceGoneWithOldDestination).IsEqualTo(0)
+			.Because("the source only disappears when it replaces the destination");
+		await That(neither).IsEqualTo(0)
+			.Because("the source is renamed to the destination in one step");
+		if (!Test.RunsOnWindows)
+		{
+			await That(destinationMissing).IsEqualTo(0)
+				.Because("Unix renames the source over the destination in one step");
+		}
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task Replace_SourceOnOtherVolume_ShouldThrowIOException(
+		string sourceName, string destinationName, string backupName)
+	{
+		string source = FileSystem.Path.Combine(CreateDirectoryOnOtherVolume(), sourceName);
+		FileSystem.File.WriteAllText(source, "new");
+		FileSystem.File.WriteAllText(destinationName, "old");
+
+		void Act()
+		{
+			RetryWhileLocked(() => FileSystem.File.Replace(source, destinationName, backupName));
+		}
+
+		await That(Act).Throws<IOException>().WithHResult(Test.RunsOnWindows ? -2147023720 : 18);
+		await That(FileSystem).HasFile(source).WithContent("new");
+		await That(FileSystem).HasFile(destinationName).WithContent("old");
+		if (Test.RunsOnWindows)
+		{
+			await That(FileSystem.File.Exists(backupName)).IsFalse()
+				.Because("Windows checks the volumes before it changes anything");
+		}
+		else
+		{
+			await That(FileSystem).HasFile(backupName).WithContent("old")
+				.Because("Unix creates the backup before the rename fails");
+		}
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task Replace_DestinationOnOtherVolume_ShouldThrowIOException(
+		string sourceName, string destinationName)
+	{
+		string destination = FileSystem.Path.Combine(CreateDirectoryOnOtherVolume(), destinationName);
+		FileSystem.File.WriteAllText(sourceName, "new");
+		FileSystem.File.WriteAllText(destination, "old");
+
+		void Act()
+		{
+			RetryWhileLocked(() => FileSystem.File.Replace(sourceName, destination, null));
+		}
+
+		await That(Act).Throws<IOException>().WithHResult(Test.RunsOnWindows ? -2147023720 : 18);
+		await That(FileSystem).HasFile(sourceName).WithContent("new");
+		await That(FileSystem).HasFile(destination).WithContent("old");
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task Replace_BackupOnOtherVolume_ShouldThrowIOExceptionOnlyOnWindows(
+		string sourceName, string destinationName, string backupName)
+	{
+		string backup = FileSystem.Path.Combine(CreateDirectoryOnOtherVolume(), backupName);
+		FileSystem.File.WriteAllText(sourceName, "new");
+		FileSystem.File.WriteAllText(destinationName, "old");
+
+		void Act()
+		{
+			RetryWhileLocked(() => FileSystem.File.Replace(sourceName, destinationName, backup));
+		}
+
+		if (Test.RunsOnWindows)
+		{
+			await That(Act).Throws<IOException>().WithHResult(-2147023721);
+			await That(FileSystem).HasFile(sourceName).WithContent("new");
+			await That(FileSystem).HasFile(destinationName).WithContent("old");
+			await That(FileSystem.File.Exists(backup)).IsFalse();
+		}
+		else
+		{
+			await That(Act).DoesNotThrow()
+				.Because("Unix copies the destination to the backup, when it cannot link it");
+			await That(FileSystem.File.Exists(sourceName)).IsFalse();
+			await That(FileSystem).HasFile(destinationName).WithContent("new");
+			await That(FileSystem).HasFile(backup).WithContent("old");
+		}
+	}
+
+	/// <summary>
+	///     Replaces fresh files while a concurrent reader counts how often it sees the destination missing, the source
+	///     next to the new destination ("both"), the source gone while the destination still has the old content, or
+	///     the source gone while the destination is missing ("neither").
+	/// </summary>
+	private async Task<(int DestinationMissing, int Both, int SourceGoneWithOldDestination, int Neither)>
+		ObserveReplaces(bool withBackup)
+	{
+		const int replaces = 1000;
+		const string newContent = "new";
+		const string oldContent = "o";
+		using CancellationTokenSource stopReader = new();
+		CancellationToken stopToken = stopReader.Token;
+		int current = -1;
+		int checks = 0;
+		int destinationMissing = 0;
+		int both = 0;
+		int sourceGoneWithOldDestination = 0;
+		int neither = 0;
+
+		// Every replace uses fresh names: the source only disappears and the destination only changes from the old
+		// to the new content. Reading them in this order therefore only counts states that really existed at the
+		// second read.
+		Task reader = Task.Run(() =>
+		{
+			while (!stopToken.IsCancellationRequested)
+			{
+				int i = Volatile.Read(ref current);
+				if (i < 0)
+				{
+					continue;
+				}
+
+				checks++;
+				if (!FileSystem.File.Exists(GetDestinationPath(i)))
+				{
+					Interlocked.Increment(ref destinationMissing);
+				}
+
+				if (HasContent(GetDestinationPath(i), newContent) && FileSystem.File.Exists(GetSourcePath(i)))
+				{
+					Interlocked.Increment(ref both);
+				}
+
+				if (!FileSystem.File.Exists(GetSourcePath(i)) && HasContent(GetDestinationPath(i), oldContent))
+				{
+					Interlocked.Increment(ref sourceGoneWithOldDestination);
+				}
+
+				if (!FileSystem.File.Exists(GetSourcePath(i)) && !FileSystem.File.Exists(GetDestinationPath(i)))
+				{
+					Interlocked.Increment(ref neither);
+				}
+			}
+		}, CancellationToken);
+
+		try
+		{
+			for (int i = 0; i < replaces; i++)
+			{
+				FileSystem.File.WriteAllText(GetSourcePath(i), newContent);
+				FileSystem.File.WriteAllText(GetDestinationPath(i), oldContent);
+				Volatile.Write(ref current, i);
+				int index = i;
+				RetryWhileLocked(() => FileSystem.File.Replace(GetSourcePath(index), GetDestinationPath(index),
+					withBackup ? $"backup-{index}" : null));
+			}
+		}
+		finally
+		{
+			stopReader.Cancel();
+			await reader;
+		}
+
+		await That(checks).IsGreaterThan(0);
+		return (destinationMissing, both, sourceGoneWithOldDestination, neither);
+
+		static string GetSourcePath(int i)
+		{
+			return $"source-{i}";
+		}
+
+		static string GetDestinationPath(int i)
+		{
+			return $"destination-{i}";
+		}
+
+		// The destination always exists before and after the replace, so only the length tells the contents apart.
+		bool HasContent(string path, string content)
+		{
+			IFileInfo fileInfo = FileSystem.FileInfo.New(path);
+			return fileInfo.Exists && fileInfo.Length == content.Length;
+		}
 	}
 }

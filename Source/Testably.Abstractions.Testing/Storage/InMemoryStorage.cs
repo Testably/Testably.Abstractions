@@ -786,6 +786,8 @@ internal sealed class InMemoryStorage : IStorage
 			ThrowIfUnreachable(backup, () => ReplaceBackupIsUnreachable(backup));
 		}
 
+		ThrowIfReplaceCrossesDrives(source, destination, backup);
+
 		using (_ = sourceContainer.RequestAccess(
 			FileAccess.ReadWrite,
 			FileShare.None,
@@ -798,37 +800,123 @@ internal sealed class InMemoryStorage : IStorage
 				ignoreMetadataErrors: ignoreMetadataErrors,
 				ignoreFileShare: true))
 			{
-				return ReplaceInSteps(source, destination, backup, sourceContainer)
-					? givenDestination
-					: null;
+				bool isReplaced = _fileSystem.Execute.IsWindows
+					? ReplaceInSteps(source, destination, backup, sourceContainer)
+					: ReplaceAtOnce(source, destination, backup, sourceContainer);
+				return isReplaced ? givenDestination : null;
 			}
 		}
 	}
 
+	/// <summary>
+	///     Windows renames the destination away (to the backup) before it renames the source to its place, so concurrent
+	///     readers see the destination missing for a short time, but never the source and the destination missing at once.
+	/// </summary>
 	private bool ReplaceInSteps(IStorageLocation source, IStorageLocation destination,
 		IStorageLocation? backup, IStorageContainer sourceContainer)
 	{
-		if (!_containers.TryRemove(destination,
-			out IStorageContainer? existingDestinationContainer))
+		(IStorageContainer? replacedDestination, bool isBackedUp) =
+			_containers.ChangeWithState((destination, backup), static (containers, locations) =>
+			{
+				if (!containers.TryGetValue(locations.destination,
+					out IStorageContainer? existingDestinationContainer))
+				{
+					return (null, false);
+				}
+
+				containers.Remove(locations.destination);
+				bool isBackedUp = locations.backup != null &&
+				                  containers.TryAdd(locations.backup, existingDestinationContainer);
+				return ((IStorageContainer?)existingDestinationContainer, isBackedUp);
+			});
+
+		if (replacedDestination is not { } existingDestination)
 		{
 			return false;
 		}
 
-		bool isBackedUp = backup != null &&
-		                  _containers.TryAdd(backup, existingDestinationContainer);
 		CompleteReplacedDestination(destination, isBackedUp ? backup : null, sourceContainer,
-			existingDestinationContainer);
+			existingDestination);
 
-		if (!_containers.TryRemove(source,
-			out IStorageContainer? existingSourceContainer))
+		IStorageContainer? replacingSource =
+			_containers.ChangeWithState((source, destination), static (containers, locations) =>
+			{
+				if (!containers.TryGetValue(locations.source,
+					out IStorageContainer? existingSourceContainer))
+				{
+					return null;
+				}
+
+				containers.Remove(locations.source);
+				containers.TryAdd(locations.destination, existingSourceContainer);
+				return (IStorageContainer?)existingSourceContainer;
+			});
+
+		if (replacingSource is not { } existingSource)
 		{
 			return false;
 		}
 
-		CompleteReplacingSource(source, destination, sourceContainer, existingSourceContainer,
-			existingDestinationContainer);
-		_containers.TryAdd(destination, existingSourceContainer);
+		CompleteReplacingSource(source, destination, sourceContainer, existingSource, existingDestination);
 		return true;
+	}
+
+	/// <summary>
+	///     Unix links the destination to the backup and renames the source over the destination, so concurrent readers
+	///     never see the destination missing.
+	/// </summary>
+	private bool ReplaceAtOnce(IStorageLocation source, IStorageLocation destination,
+		IStorageLocation? backup, IStorageContainer sourceContainer)
+	{
+		(IStorageContainer? replacedDestination, IStorageContainer? replacingSource, bool isBackedUp) =
+			_containers.ChangeWithState((source, destination, backup), static (containers, locations) =>
+			{
+				if (!containers.TryGetValue(locations.destination,
+					    out IStorageContainer? existingDestinationContainer) ||
+				    !containers.TryGetValue(locations.source, out IStorageContainer? existingSourceContainer))
+				{
+					return (null, null, false);
+				}
+
+				containers.Remove(locations.destination);
+				containers.Remove(locations.source);
+				bool isBackedUp = locations.backup != null &&
+				                  containers.TryAdd(locations.backup, existingDestinationContainer);
+				containers.TryAdd(locations.destination, existingSourceContainer);
+				return ((IStorageContainer?)existingDestinationContainer,
+					(IStorageContainer?)existingSourceContainer, isBackedUp);
+			});
+
+		if (replacedDestination is not { } existingDestination || replacingSource is not { } existingSource)
+		{
+			return false;
+		}
+
+		CompleteReplacedDestination(destination, isBackedUp ? backup : null, sourceContainer, existingDestination);
+		CompleteReplacingSource(source, destination, sourceContainer, existingSource, existingDestination);
+		return true;
+	}
+
+	/// <summary>
+	///     Windows cannot move the replacing file or the replaced file to another drive and changes nothing.
+	/// </summary>
+	private void ThrowIfReplaceCrossesDrives(IStorageLocation source, IStorageLocation destination,
+		IStorageLocation? backup)
+	{
+		if (!_fileSystem.Execute.IsWindows)
+		{
+			return;
+		}
+
+		if (backup != null && backup.Drive != destination.Drive)
+		{
+			throw ExceptionFactory.ReplaceUnableToRemoveReplaced();
+		}
+
+		if (source.Drive != destination.Drive)
+		{
+			throw ExceptionFactory.ReplaceUnableToMoveReplacement();
+		}
 	}
 
 	/// <summary>
