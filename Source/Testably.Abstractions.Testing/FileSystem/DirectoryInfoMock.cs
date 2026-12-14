@@ -425,11 +425,19 @@ internal sealed class DirectoryInfoMock
 			.DirectoryInfo.RegisterPathMethod(Location.FullPath, nameof(MoveTo),
 				destDirName);
 
-		Location = _fileSystem.Storage.Move(
-			           _fileSystem.Storage.GetLocation(FullName),
-			           _fileSystem.Storage.GetLocation(destDirName
-				           .EnsureValidFormat(_fileSystem, nameof(destDirName))),
-			           recursive: true)
+		IStorageLocation source = _fileSystem.Storage.GetLocation(FullName);
+		IStorageLocation destination = _fileSystem.Storage.GetLocation(destDirName
+			.EnsureValidFormat(_fileSystem, nameof(destDirName)));
+
+		// .NET compares the roots before it checks that the source exists, so that a directory never moves to another drive.
+		string? sourceRoot = _fileSystem.Execute.Path.GetPathRoot(source.FullPath);
+		string? destinationRoot = _fileSystem.Execute.Path.GetPathRoot(destination.FullPath);
+		if (!string.Equals(sourceRoot, destinationRoot, StringComparison.OrdinalIgnoreCase))
+		{
+			throw ExceptionFactory.MoveSourceAndDestinationMustHaveIdenticalRoots();
+		}
+
+		Location = _fileSystem.Storage.Move(source, destination, recursive: true)
 		           ?? throw ExceptionFactory.DirectoryNotFound(FullName);
 		ResetCache(true);
 	}

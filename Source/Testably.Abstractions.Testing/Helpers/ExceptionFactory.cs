@@ -208,6 +208,10 @@ internal static class ExceptionFactory
 	internal static IOException MoveSourceMustBeDifferentThanDestination()
 		=> new("Source and destination path must be different.", -2146232800);
 
+	internal static IOException MoveSourceAndDestinationMustHaveIdenticalRoots()
+		=> new("Source and destination path must have identical roots. Move will not work across volumes.",
+			-2146232800);
+
 	internal static IOException MoveDestinationBelowFile()
 		=> new("The parameter is incorrect.", -2147024809);
 

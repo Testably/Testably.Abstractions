@@ -1,4 +1,6 @@
 using System.IO;
+using System.Linq;
+using System.Threading;
 using Testably.Abstractions.Testing.Initializer;
 
 namespace Testably.Abstractions.Tests.FileSystem.Directory;
@@ -520,4 +522,142 @@ public class MoveTests(FileSystemTestData testData) : FileSystemTestBase(testDat
 			FileSystem.Path.Combine(targetDirectory, destination, fileName))).IsTrue();
 	}
 #endif
+
+	[Test]
+	[AutoArguments]
+	public async Task Move_ToOtherDirectory_ShouldNeverShowChildrenHalfMoved(
+		string sourceParent, string destinationParent)
+	{
+		FileSystem.Directory.CreateDirectory(sourceParent);
+		FileSystem.Directory.CreateDirectory(destinationParent);
+
+		(int both, int neither) = await ObserveMoves(sourceParent, destinationParent);
+
+		await That(both).IsEqualTo(0)
+			.Because("the children move with their directory in a single rename");
+		await That(neither).IsEqualTo(0)
+			.Because("the children move with their directory in a single rename");
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task Move_ToOtherVolume_ShouldThrowIOException_AndNotMoveAnything(
+		string name, string fileName)
+	{
+		string otherVolume = CreateDirectoryOnOtherVolume();
+		string destination = FileSystem.Path.Combine(otherVolume, name);
+		FileSystem.Initialize()
+			.WithSubdirectory(name).Initialized(s => s
+				.WithFile(fileName));
+
+		void Act()
+		{
+			FileSystem.Directory.Move(name, destination);
+		}
+
+		await That(Act).Throws<IOException>()
+			.WithHResult(Test.RunsOnWindows ? -2146232800 : 18);
+		await That(FileSystem).HasFile(FileSystem.Path.Combine(name, fileName));
+		await That(FileSystem.Directory.Exists(destination)).IsFalse();
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task Move_WithinDirectory_ShouldNeverShowChildrenHalfMoved(string parent)
+	{
+		FileSystem.Directory.CreateDirectory(parent);
+
+		(int both, int neither) = await ObserveMoves(parent, parent);
+
+		await That(both).IsEqualTo(0)
+			.Because("the children move with their directory in a single rename");
+		await That(neither).IsEqualTo(0)
+			.Because("the children move with their directory in a single rename");
+	}
+
+	/// <summary>
+	///     Moves fresh directories with children from <paramref name="sourceParent" /> to
+	///     <paramref name="destinationParent" /> while a concurrent reader counts how often it sees some children at the old
+	///     and some at the new place ("both"), or a child at neither place, and stops early once it saw one of them.
+	/// </summary>
+	private async Task<(int Both, int Neither)> ObserveMoves(string sourceParent,
+		string destinationParent)
+	{
+		const int moves = 300;
+		const int children = 10;
+		using CancellationTokenSource stopReader = new();
+		CancellationToken stopToken = stopReader.Token;
+		int current = -1;
+		int checks = 0;
+		int both = 0;
+		int neither = 0;
+
+		// Every move uses fresh names, so a child never comes back to the old place and never leaves the new one.
+		// Reading them in this order therefore only counts states that really existed at the second read.
+		Task reader = Task.Run(() =>
+		{
+			while (!stopToken.IsCancellationRequested)
+			{
+				int i = Volatile.Read(ref current);
+				if (i < 0)
+				{
+					continue;
+				}
+
+				checks++;
+				if (CountChildren(GetDestinationPath(i)) > 0 && CountChildren(GetSourcePath(i)) > 0)
+				{
+					Interlocked.Increment(ref both);
+				}
+
+				if (CountChildren(GetSourcePath(i)) == 0 && CountChildren(GetDestinationPath(i)) < children)
+				{
+					Interlocked.Increment(ref neither);
+				}
+			}
+		}, CancellationToken);
+
+		try
+		{
+			for (int i = 0;
+			     i < moves && Volatile.Read(ref both) == 0 && Volatile.Read(ref neither) == 0;
+			     i++)
+			{
+				FileSystem.Directory.CreateDirectory(GetSourcePath(i));
+				for (int c = 0; c < children; c++)
+				{
+					FileSystem.File.WriteAllText(FileSystem.Path.Combine(GetSourcePath(i), $"child-{c}"), "x");
+				}
+
+				Volatile.Write(ref current, i);
+				int index = i;
+				RetryWhileLocked(() => FileSystem.Directory.Move(GetSourcePath(index), GetDestinationPath(index)));
+			}
+		}
+		finally
+		{
+			stopReader.Cancel();
+			await reader;
+		}
+
+		await That(checks).IsGreaterThan(0);
+		return (both, neither);
+
+		string GetSourcePath(int i)
+		{
+			return FileSystem.Path.Combine(sourceParent, $"source-{i}");
+		}
+
+		string GetDestinationPath(int i)
+		{
+			return FileSystem.Path.Combine(destinationParent, $"destination-{i}");
+		}
+
+		int CountChildren(string directory)
+		{
+			return Enumerable.Range(0, children)
+				.Count(c => FileSystem.File.Exists(FileSystem.Path.Combine(directory, $"child-{c}"))
+				);
+		}
+	}
 }

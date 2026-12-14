@@ -146,6 +146,32 @@ public class DriveInfoMockTests
 	}
 
 	[Test]
+	[AutoArguments]
+	public async Task AvailableFreeSpace_WhenMovingFileToFullDrive_ShouldThrowIOExceptionAndNotMove(
+		string name)
+	{
+		Skip.IfNot(Test.RunsOnWindows, "Linux does not support different drives.");
+		byte[] bytes = new byte[32];
+		FileSystem.WithDrive("D", d => d.SetTotalSize(bytes.Length - 1));
+		IDriveInfo mainDrive = FileSystem.GetDefaultDrive();
+		IDriveInfo otherDrive = FileSystem.DriveInfo.New("D");
+		FileSystem.File.WriteAllBytes(name, bytes);
+		long mainFreeSpace = mainDrive.AvailableFreeSpace;
+		string destination = FileSystem.Path.Combine(@"D:\", name);
+
+		void Act()
+		{
+			FileSystem.File.Move(name, destination);
+		}
+
+		await That(Act).ThrowsExactly<IOException>().WithMessage($"*'{otherDrive.Name}'*").AsWildcard();
+		await That(FileSystem).HasFile(name).WithContent(bytes);
+		await That(FileSystem.File.Exists(destination)).IsFalse();
+		await That(mainDrive).HasAvailableFreeSpace(mainFreeSpace);
+		await That(otherDrive).HasAvailableFreeSpace(bytes.Length - 1);
+	}
+
+	[Test]
 	[Arguments(@"//foo", @"//foo")]
 	[Arguments(@"//foo/bar", @"//foo")]
 	[Arguments(@"//foo/bar/xyz", @"//foo")]
