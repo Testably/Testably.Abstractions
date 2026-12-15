@@ -1629,12 +1629,24 @@ internal sealed class InMemoryStorage : IStorage
 
 		ThrowIfDirectoryIsMovedOntoItself(container, source, destination);
 
-		List<PendingMove> moves = [];
-		List<IStorageAccessHandle> accessHandles = [];
+		Dictionary<string, List<IStorageLocation>>? descendantsByParent = null;
+		int entryCount = 1;
+		// A file has no children, and enumerating them would scan all containers once per moved file.
+		if (container.Type != FileSystemTypes.File)
+		{
+			descendantsByParent = GetDescendantsByParent(source);
+			foreach (List<IStorageLocation> descendants in descendantsByParent.Values)
+			{
+				entryCount += descendants.Count;
+			}
+		}
+
+		List<PendingMove> moves = new(entryCount);
+		List<IStorageAccessHandle> accessHandles = new(entryCount);
 		try
 		{
 			CollectMoves(source, destination, container, recursive, container.Type,
-				moves, accessHandles, null, isMovedWithAncestor: false);
+				moves, accessHandles, descendantsByParent, isMovedWithAncestor: false);
 			bool isMoved = container.Type == FileSystemTypes.File && source.Drive != destination.Drive
 				? MoveFileToOtherDrive(source, destination, container, overwrite)
 				: MoveAll(source, moves, overwrite, container.Type);
@@ -1674,13 +1686,13 @@ internal sealed class InMemoryStorage : IStorage
 		Dictionary<string, List<IStorageLocation>>? descendantsByParent,
 		bool isMovedWithAncestor)
 	{
-		// A file has no children, and enumerating them would scan all containers once per moved file.
 		List<IStorageLocation> children = [];
 		if (container.Type != FileSystemTypes.File)
 		{
 			// Change callbacks run during the collection and could create entries beneath a directory that is not
 			// collected yet.
-			if (descendantsByParent == null || _fileSystem.ChangeHandler.HasChangeCallbacks)
+			if (descendantsByParent == null ||
+			    (isMovedWithAncestor && _fileSystem.ChangeHandler.HasChangeCallbacks))
 			{
 				descendantsByParent = GetDescendantsByParent(source);
 			}
@@ -1726,8 +1738,7 @@ internal sealed class InMemoryStorage : IStorage
 	private bool MoveAll(IStorageLocation source, List<PendingMove> moves, bool overwrite,
 		FileSystemTypes sourceType)
 	{
-		List<(IStorageLocation Source, IStorageLocation Destination, IStorageContainer Container)> moved = [];
-		List<IStorageContainer> replaced = [];
+		List<IStorageContainer>? replaced = null;
 		bool isMoved = _containers.Change(containers =>
 		{
 			if (!containers.ContainsKey(source))
@@ -1735,25 +1746,36 @@ internal sealed class InMemoryStorage : IStorage
 				return false;
 			}
 
-			foreach (PendingMove move in moves)
+			// A move whose source no longer exists keeps no container and is skipped.
+			for (int i = 0; i < moves.Count; i++)
 			{
+				PendingMove move = moves[i];
 				if (containers.TryGetValue(move.Source, out IStorageContainer? container))
 				{
-					moved.Add((move.Source, move.Destination, container));
+					moves[i] = move.WithContainer(move.Destination, container);
 				}
 			}
 
 			// Throws before the first modification, as the containers are modified in place.
-			ThrowIfMoveDestinationExists(containers, moved, overwrite, sourceType);
+			ThrowIfMoveDestinationExists(containers, moves, overwrite, sourceType);
 
-			foreach ((IStorageLocation movedSource, _, _) in moved)
+			foreach (PendingMove move in moves)
 			{
-				containers.Remove(movedSource);
+				if (move.Container != null)
+				{
+					containers.Remove(move.Source);
+				}
 			}
 
-			for (int i = 0; i < moved.Count; i++)
+			for (int i = 0; i < moves.Count; i++)
 			{
-				(IStorageLocation movedSource, IStorageLocation destination, IStorageContainer container) = moved[i];
+				PendingMove move = moves[i];
+				if (move.Container == null)
+				{
+					continue;
+				}
+
+				IStorageLocation destination = move.Destination;
 				if (containers.TryGetValue(destination, out IStorageContainer? existingContainer))
 				{
 					// macOS keeps the name of the replaced file, while Windows stores the name of the moved one.
@@ -1761,14 +1783,14 @@ internal sealed class InMemoryStorage : IStorage
 					    containers.TryGetKey(destination, out IStorageLocation? existingKey))
 					{
 						destination = existingKey;
-						moved[i] = (movedSource, destination, container);
+						moves[i] = move.WithContainer(destination, move.Container);
 					}
 
-					replaced.Add(existingContainer);
+					(replaced ??= []).Add(existingContainer);
 					containers.Remove(destination);
 				}
 
-				containers.TryAdd(destination, container);
+				containers.TryAdd(destination, move.Container);
 			}
 
 			return true;
@@ -1779,14 +1801,20 @@ internal sealed class InMemoryStorage : IStorage
 			return false;
 		}
 
-		foreach (IStorageContainer replacedContainer in replaced)
+		if (replaced != null)
 		{
-			replacedContainer.Unlink();
+			foreach (IStorageContainer replacedContainer in replaced)
+			{
+				replacedContainer.Unlink();
+			}
 		}
 
-		foreach ((IStorageLocation movedSource, IStorageLocation destination, IStorageContainer container) in moved)
+		foreach (PendingMove move in moves)
 		{
-			CompleteMove(movedSource, destination, container);
+			if (move.Container != null)
+			{
+				CompleteMove(move.Source, move.Destination, move.Container);
+			}
 		}
 
 		return true;
@@ -1797,8 +1825,7 @@ internal sealed class InMemoryStorage : IStorage
 	///     on a case-insensitive file system.
 	/// </summary>
 	private void ThrowIfMoveDestinationExists(ContainerDictionary.Editor containers,
-		List<(IStorageLocation Source, IStorageLocation Destination, IStorageContainer Container)> moved,
-		bool overwrite, FileSystemTypes sourceType)
+		List<PendingMove> moves, bool overwrite, FileSystemTypes sourceType)
 	{
 		if (overwrite)
 		{
@@ -1806,15 +1833,15 @@ internal sealed class InMemoryStorage : IStorage
 		}
 
 		HashSet<IStorageLocation>? movedSources = null;
-		foreach ((_, IStorageLocation destination, _) in moved)
+		foreach (PendingMove move in moves)
 		{
-			if (!containers.ContainsKey(destination))
+			if (move.Container == null || !containers.ContainsKey(move.Destination))
 			{
 				continue;
 			}
 
-			movedSources ??= [..moved.Select(m => m.Source)];
-			if (!movedSources.Contains(destination))
+			movedSources ??= [..moves.Where(m => m.Container != null).Select(m => m.Source)];
+			if (!movedSources.Contains(move.Destination))
 			{
 				throw CannotMoveOntoExistingEntry(sourceType);
 			}
@@ -2399,15 +2426,25 @@ internal sealed class InMemoryStorage : IStorage
 	private readonly struct PendingMove
 	{
 		public PendingMove(IStorageLocation source, IStorageLocation destination,
-			ChangeDescription change)
+			ChangeDescription change, IStorageContainer? container = null)
 		{
 			Source = source;
 			Destination = destination;
 			Change = change;
+			Container = container;
 		}
 
 		public ChangeDescription Change { get; }
+
+		/// <summary>
+		///     The moved container, once <see cref="MoveAll" /> found it at the <see cref="Source" />.
+		/// </summary>
+		public IStorageContainer? Container { get; }
+
 		public IStorageLocation Destination { get; }
 		public IStorageLocation Source { get; }
+
+		public PendingMove WithContainer(IStorageLocation destination, IStorageContainer container)
+			=> new(Source, destination, Change, container);
 	}
 }
