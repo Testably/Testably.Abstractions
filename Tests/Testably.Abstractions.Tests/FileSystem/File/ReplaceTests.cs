@@ -769,6 +769,7 @@ public class ReplaceTests(FileSystemTestData testData) : FileSystemTestBase(test
 		const string newContent = "new";
 		const string oldContent = "o";
 		using CancellationTokenSource stopReader = new();
+		using ManualResetEventSlim readerStarted = new();
 		CancellationToken stopToken = stopReader.Token;
 		int current = -1;
 		int checks = 0;
@@ -782,6 +783,7 @@ public class ReplaceTests(FileSystemTestData testData) : FileSystemTestBase(test
 		// second read.
 		Task reader = Task.Run(() =>
 		{
+			readerStarted.Set();
 			while (!stopToken.IsCancellationRequested)
 			{
 				int i = Volatile.Read(ref current);
@@ -815,6 +817,8 @@ public class ReplaceTests(FileSystemTestData testData) : FileSystemTestBase(test
 
 		try
 		{
+			// On a busy thread pool the mock can finish all replaces before the reader ran once.
+			readerStarted.Wait(CancellationToken);
 			for (int i = 0; i < replaces; i++)
 			{
 				FileSystem.File.WriteAllText(GetSourcePath(i), newContent);

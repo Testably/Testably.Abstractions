@@ -586,6 +586,7 @@ public class MoveTests(FileSystemTestData testData) : FileSystemTestBase(testDat
 		const int moves = 300;
 		const int children = 10;
 		using CancellationTokenSource stopReader = new();
+		using ManualResetEventSlim readerStarted = new();
 		CancellationToken stopToken = stopReader.Token;
 		int current = -1;
 		int checks = 0;
@@ -596,6 +597,7 @@ public class MoveTests(FileSystemTestData testData) : FileSystemTestBase(testDat
 		// Reading them in this order therefore only counts states that really existed at the second read.
 		Task reader = Task.Run(() =>
 		{
+			readerStarted.Set();
 			while (!stopToken.IsCancellationRequested)
 			{
 				int i = Volatile.Read(ref current);
@@ -619,6 +621,8 @@ public class MoveTests(FileSystemTestData testData) : FileSystemTestBase(testDat
 
 		try
 		{
+			// On a busy thread pool the mock can finish all moves before the reader ran once.
+			readerStarted.Wait(CancellationToken);
 			for (int i = 0;
 			     i < moves && Volatile.Read(ref both) == 0 && Volatile.Read(ref neither) == 0;
 			     i++)
