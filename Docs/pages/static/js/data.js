@@ -420,6 +420,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
         "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
+      },
+      {
+        "sha": "67af94495bc560fb8f245d50c0760fedc9d14f80",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:46:53 2026 \u002B0000",
+        "message": "chore: Bump Meziantou.Analyzer from 3.0.347 to 3.0.357 (#1323)"
       }
     ],
     "labels": [
@@ -492,7 +498,8 @@ window.BENCHMARK_DATA = {
       "3d94e89c",
       "4c596637",
       "9674f479",
-      "942b4f36"
+      "942b4f36",
+      "67af9449"
     ],
     "datasets": [
       {
@@ -568,7 +575,8 @@ window.BENCHMARK_DATA = {
           28991.087630208334,
           14451.162345377605,
           23278.2880859375,
-          34232.830859375
+          34232.830859375,
+          34103.40012904576
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -649,7 +657,8 @@ window.BENCHMARK_DATA = {
           40976,
           40977,
           40977,
-          40976
+          40976,
+          40977
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -733,7 +742,8 @@ window.BENCHMARK_DATA = {
           113439.01220703125,
           51304.40244954427,
           73028.55040564903,
-          104379.61471354167
+          104379.61471354167,
+          107454.47513834636
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -814,7 +824,8 @@ window.BENCHMARK_DATA = {
           168387,
           168385,
           168387,
-          168387
+          168387,
+          168385
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1248,6 +1259,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
         "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
+      },
+      {
+        "sha": "67af94495bc560fb8f245d50c0760fedc9d14f80",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:46:53 2026 \u002B0000",
+        "message": "chore: Bump Meziantou.Analyzer from 3.0.347 to 3.0.357 (#1323)"
       }
     ],
     "labels": [
@@ -1320,7 +1337,8 @@ window.BENCHMARK_DATA = {
       "3d94e89c",
       "4c596637",
       "9674f479",
-      "942b4f36"
+      "942b4f36",
+      "67af9449"
     ],
     "datasets": [
       {
@@ -1396,7 +1414,8 @@ window.BENCHMARK_DATA = {
           4273.469710129958,
           4157.176574707031,
           4080.4620314378003,
-          4259.205937312199
+          4259.205937312199,
+          6464.523183186849
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1473,6 +1492,7 @@ window.BENCHMARK_DATA = {
           4408,
           4408,
           4408,
+          4424,
           4424,
           4424,
           4424,
@@ -1561,7 +1581,8 @@ window.BENCHMARK_DATA = {
           4030.9192810058594,
           3965.909218924386,
           3966.7002563476562,
-          3938.7576337541855
+          3938.7576337541855,
+          5729.582679161658
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1573,6 +1594,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4024,
           4024,
           4024,
           4024,
@@ -2076,6 +2098,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
         "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
+      },
+      {
+        "sha": "67af94495bc560fb8f245d50c0760fedc9d14f80",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:46:53 2026 \u002B0000",
+        "message": "chore: Bump Meziantou.Analyzer from 3.0.347 to 3.0.357 (#1323)"
       }
     ],
     "labels": [
@@ -2148,7 +2176,8 @@ window.BENCHMARK_DATA = {
       "3d94e89c",
       "4c596637",
       "9674f479",
-      "942b4f36"
+      "942b4f36",
+      "67af9449"
     ],
     "datasets": [
       {
@@ -2224,7 +2253,8 @@ window.BENCHMARK_DATA = {
           3863.8281766451323,
           4001.360591343471,
           3713.8226130558896,
-          3879.081298828125
+          3879.081298828125,
+          5841.2870526994975
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2301,6 +2331,7 @@ window.BENCHMARK_DATA = {
           3960,
           3960,
           3960,
+          3976,
           3976,
           3976,
           3976,
@@ -2389,7 +2420,8 @@ window.BENCHMARK_DATA = {
           4481.718043736049,
           4459.553823617788,
           4746.013994489397,
-          4405.246786934988
+          4405.246786934988,
+          6497.06064077524
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2446,6 +2478,7 @@ window.BENCHMARK_DATA = {
           4344,
           4344,
           4344,
+          4136,
           4136,
           4136,
           4136,
@@ -2904,6 +2937,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
         "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
+      },
+      {
+        "sha": "67af94495bc560fb8f245d50c0760fedc9d14f80",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:46:53 2026 \u002B0000",
+        "message": "chore: Bump Meziantou.Analyzer from 3.0.347 to 3.0.357 (#1323)"
       }
     ],
     "labels": [
@@ -2976,7 +3015,8 @@ window.BENCHMARK_DATA = {
       "3d94e89c",
       "4c596637",
       "9674f479",
-      "942b4f36"
+      "942b4f36",
+      "67af9449"
     ],
     "datasets": [
       {
@@ -3052,7 +3092,8 @@ window.BENCHMARK_DATA = {
           660155.5366586539,
           487421.6315104167,
           827091.7101004465,
-          783236.9087890625
+          783236.9087890625,
+          511001.9979166667
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3129,6 +3170,7 @@ window.BENCHMARK_DATA = {
           269865,
           269865,
           269865,
+          269881,
           269881,
           269881,
           269881,
@@ -3217,7 +3259,8 @@ window.BENCHMARK_DATA = {
           228276.89280348556,
           166888.71158854166,
           246007.51787860578,
-          235645.29965444712
+          235645.29965444712,
+          166947.06710379463
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3298,7 +3341,8 @@ window.BENCHMARK_DATA = {
           72114,
           72111,
           72114,
-          72110
+          72110,
+          72104
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3732,6 +3776,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
         "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
+      },
+      {
+        "sha": "67af94495bc560fb8f245d50c0760fedc9d14f80",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:46:53 2026 \u002B0000",
+        "message": "chore: Bump Meziantou.Analyzer from 3.0.347 to 3.0.357 (#1323)"
       }
     ],
     "labels": [
@@ -3804,7 +3854,8 @@ window.BENCHMARK_DATA = {
       "3d94e89c",
       "4c596637",
       "9674f479",
-      "942b4f36"
+      "942b4f36",
+      "67af9449"
     ],
     "datasets": [
       {
@@ -3880,7 +3931,8 @@ window.BENCHMARK_DATA = {
           636666.4713541666,
           486004.203125,
           808304.2482096354,
-          762812.3178335336
+          762812.3178335336,
+          496041.09983473556
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3961,7 +4013,8 @@ window.BENCHMARK_DATA = {
           218323,
           218313,
           218321,
-          218322
+          218322,
+          218313
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4045,7 +4098,8 @@ window.BENCHMARK_DATA = {
           270009.2089092548,
           186968.9181315104,
           295109.7360026042,
-          275034.99386160716
+          275034.99386160716,
+          191352.37179129463
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4126,6 +4180,7 @@ window.BENCHMARK_DATA = {
           68266,
           68259,
           68262,
+          68263,
           68263
         ],
         "borderColor": "#A052B0",
@@ -4560,6 +4615,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
         "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
+      },
+      {
+        "sha": "67af94495bc560fb8f245d50c0760fedc9d14f80",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:46:53 2026 \u002B0000",
+        "message": "chore: Bump Meziantou.Analyzer from 3.0.347 to 3.0.357 (#1323)"
       }
     ],
     "labels": [
@@ -4632,7 +4693,8 @@ window.BENCHMARK_DATA = {
       "3d94e89c",
       "4c596637",
       "9674f479",
-      "942b4f36"
+      "942b4f36",
+      "67af9449"
     ],
     "datasets": [
       {
@@ -4708,7 +4770,8 @@ window.BENCHMARK_DATA = {
           1128.8575822194418,
           1490.374273300171,
           1638.8470567556528,
-          2142.245256169637
+          2142.245256169637,
+          2257.8506551889272
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4746,6 +4809,7 @@ window.BENCHMARK_DATA = {
           6088,
           6088,
           6088,
+          5336,
           5336,
           5336,
           5336,
@@ -4873,7 +4937,8 @@ window.BENCHMARK_DATA = {
           3996.5444788251602,
           3551.924402364095,
           5903.580007112943,
-          5085.150400015024
+          5085.150400015024,
+          5639.816964830671
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4930,6 +4995,7 @@ window.BENCHMARK_DATA = {
           8344,
           8344,
           8344,
+          8280,
           8280,
           8280,
           8280,
@@ -5358,6 +5424,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
         "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
+      },
+      {
+        "sha": "67af94495bc560fb8f245d50c0760fedc9d14f80",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:46:53 2026 \u002B0000",
+        "message": "chore: Bump Meziantou.Analyzer from 3.0.347 to 3.0.357 (#1323)"
       }
     ],
     "labels": [
@@ -5425,7 +5497,8 @@ window.BENCHMARK_DATA = {
       "3d94e89c",
       "4c596637",
       "9674f479",
-      "942b4f36"
+      "942b4f36",
+      "67af9449"
     ],
     "datasets": [
       {
@@ -5496,7 +5569,8 @@ window.BENCHMARK_DATA = {
           37198.129638671875,
           31781.00966796875,
           49829.449397786455,
-          43211.010044642855
+          43211.010044642855,
+          44749.23995267428
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5564,6 +5638,7 @@ window.BENCHMARK_DATA = {
           206347,
           206347,
           206347,
+          206363,
           206363,
           206363,
           206363,
@@ -5651,7 +5726,8 @@ window.BENCHMARK_DATA = {
           59869.26946614583,
           52305.03229166667,
           78803.57840401786,
-          89662.81370192308
+          89662.81370192308,
+          80883.18142903646
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5727,7 +5803,8 @@ window.BENCHMARK_DATA = {
           332915,
           332913,
           332915,
-          332915
+          332915,
+          332913
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6131,6 +6208,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
         "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
+      },
+      {
+        "sha": "67af94495bc560fb8f245d50c0760fedc9d14f80",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:46:53 2026 \u002B0000",
+        "message": "chore: Bump Meziantou.Analyzer from 3.0.347 to 3.0.357 (#1323)"
       }
     ],
     "labels": [
@@ -6198,7 +6281,8 @@ window.BENCHMARK_DATA = {
       "3d94e89c",
       "4c596637",
       "9674f479",
-      "942b4f36"
+      "942b4f36",
+      "67af9449"
     ],
     "datasets": [
       {
@@ -6269,7 +6353,8 @@ window.BENCHMARK_DATA = {
           1394.901048787435,
           973.5482248942058,
           1889.6385258265905,
-          1777.281635538737
+          1777.281635538737,
+          944.0150909423828
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6301,6 +6386,7 @@ window.BENCHMARK_DATA = {
           1720,
           1648,
           1648,
+          1552,
           1552,
           1552,
           1552,
@@ -6424,7 +6510,8 @@ window.BENCHMARK_DATA = {
           1416.6721719595103,
           1397.76745060512,
           1818.815633646647,
-          1915.945785522461
+          1915.945785522461,
+          1467.8224095662436
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6436,6 +6523,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          2616,
           2616,
           2616,
           2616,
@@ -6904,6 +6992,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
         "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
+      },
+      {
+        "sha": "67af94495bc560fb8f245d50c0760fedc9d14f80",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:46:53 2026 \u002B0000",
+        "message": "chore: Bump Meziantou.Analyzer from 3.0.347 to 3.0.357 (#1323)"
       }
     ],
     "labels": [
@@ -6971,7 +7065,8 @@ window.BENCHMARK_DATA = {
       "3d94e89c",
       "4c596637",
       "9674f479",
-      "942b4f36"
+      "942b4f36",
+      "67af9449"
     ],
     "datasets": [
       {
@@ -7042,7 +7137,8 @@ window.BENCHMARK_DATA = {
           6002.469051106771,
           10166.690447126117,
           9177.071858723959,
-          10699.654630533854
+          10699.654630533854,
+          5233.6556396484375
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7118,7 +7214,8 @@ window.BENCHMARK_DATA = {
           4361,
           4649,
           4313,
-          4361
+          4361,
+          4313
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7197,7 +7294,8 @@ window.BENCHMARK_DATA = {
           6157.167131696428,
           6910.074988731971,
           8591.184448242188,
-          8647.856013997396
+          8647.856013997396,
+          5856.4251708984375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7273,7 +7371,8 @@ window.BENCHMARK_DATA = {
           16937,
           16936,
           16937,
-          16937
+          16937,
+          16936
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7677,6 +7776,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
         "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
+      },
+      {
+        "sha": "67af94495bc560fb8f245d50c0760fedc9d14f80",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:46:53 2026 \u002B0000",
+        "message": "chore: Bump Meziantou.Analyzer from 3.0.347 to 3.0.357 (#1323)"
       }
     ],
     "labels": [
@@ -7744,7 +7849,8 @@ window.BENCHMARK_DATA = {
       "3d94e89c",
       "4c596637",
       "9674f479",
-      "942b4f36"
+      "942b4f36",
+      "67af9449"
     ],
     "datasets": [
       {
@@ -7815,7 +7921,8 @@ window.BENCHMARK_DATA = {
           71727.94427083334,
           93450.38718261718,
           114119.8896484375,
-          96356.84217122397
+          96356.84217122397,
+          72045.76612955729
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7886,6 +7993,7 @@ window.BENCHMARK_DATA = {
           198029,
           198029,
           198028,
+          198029,
           198029,
           198029,
           198029,
@@ -7970,7 +8078,8 @@ window.BENCHMARK_DATA = {
           56913.546311598555,
           60063.65616861979,
           75955.0839029948,
-          81293.85154622396
+          81293.85154622396,
+          56322.76416015625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -8032,6 +8141,7 @@ window.BENCHMARK_DATA = {
           418292,
           418291,
           418291,
+          418292,
           418292,
           418292,
           418292,
@@ -8450,6 +8560,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
         "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
+      },
+      {
+        "sha": "67af94495bc560fb8f245d50c0760fedc9d14f80",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:46:53 2026 \u002B0000",
+        "message": "chore: Bump Meziantou.Analyzer from 3.0.347 to 3.0.357 (#1323)"
       }
     ],
     "labels": [
@@ -8517,7 +8633,8 @@ window.BENCHMARK_DATA = {
       "3d94e89c",
       "4c596637",
       "9674f479",
-      "942b4f36"
+      "942b4f36",
+      "67af9449"
     ],
     "datasets": [
       {
@@ -8588,7 +8705,8 @@ window.BENCHMARK_DATA = {
           28274.41948038737,
           34026.81701660156,
           31801.33740234375,
-          33036.04604492187
+          33036.04604492187,
+          27438.18858924279
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -8660,6 +8778,7 @@ window.BENCHMARK_DATA = {
           43440,
           43440,
           43440,
+          43536,
           43536,
           43536,
           43536,
@@ -8743,7 +8862,8 @@ window.BENCHMARK_DATA = {
           26319.723334757487,
           30565.764428710936,
           31598.201071602958,
-          33082.58029581706
+          33082.58029581706,
+          33194.247275216236
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -8805,6 +8925,7 @@ window.BENCHMARK_DATA = {
           49696,
           49696,
           49697,
+          49696,
           49696,
           49696,
           49696,
@@ -9223,6 +9344,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
         "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
+      },
+      {
+        "sha": "67af94495bc560fb8f245d50c0760fedc9d14f80",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:46:53 2026 \u002B0000",
+        "message": "chore: Bump Meziantou.Analyzer from 3.0.347 to 3.0.357 (#1323)"
       }
     ],
     "labels": [
@@ -9290,7 +9417,8 @@ window.BENCHMARK_DATA = {
       "3d94e89c",
       "4c596637",
       "9674f479",
-      "942b4f36"
+      "942b4f36",
+      "67af9449"
     ],
     "datasets": [
       {
@@ -9361,7 +9489,8 @@ window.BENCHMARK_DATA = {
           234825.91495186943,
           261895.7872140067,
           256113.27263532366,
-          272679.7564453125
+          272679.7564453125,
+          213902.7239641462
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -9437,7 +9566,8 @@ window.BENCHMARK_DATA = {
           351857,
           342570,
           351330,
-          350994
+          350994,
+          342569
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -9516,7 +9646,8 @@ window.BENCHMARK_DATA = {
           207168.67239583333,
           241906.205078125,
           249043.16925920759,
-          258868.54213867188
+          258868.54213867188,
+          267944.8744741586
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -9591,6 +9722,7 @@ window.BENCHMARK_DATA = {
           402146,
           402145,
           402145,
+          402146,
           402146,
           402146
         ],
@@ -9996,6 +10128,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
         "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
+      },
+      {
+        "sha": "67af94495bc560fb8f245d50c0760fedc9d14f80",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:46:53 2026 \u002B0000",
+        "message": "chore: Bump Meziantou.Analyzer from 3.0.347 to 3.0.357 (#1323)"
       }
     ],
     "labels": [
@@ -10063,7 +10201,8 @@ window.BENCHMARK_DATA = {
       "3d94e89c",
       "4c596637",
       "9674f479",
-      "942b4f36"
+      "942b4f36",
+      "67af9449"
     ],
     "datasets": [
       {
@@ -10134,7 +10273,8 @@ window.BENCHMARK_DATA = {
           144315.19733072916,
           135347.2762044271,
           89662.77790178571,
-          175524.2158203125
+          175524.2158203125,
+          73581.37877604166
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -10210,7 +10350,8 @@ window.BENCHMARK_DATA = {
           125609,
           125628,
           125628,
-          125628
+          125628,
+          125609
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -10289,7 +10430,8 @@ window.BENCHMARK_DATA = {
           51778.78561197917,
           45521.964680989586,
           43252.364453125,
-          63180.579176682695
+          63180.579176682695,
+          45790.6416015625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -10365,7 +10507,8 @@ window.BENCHMARK_DATA = {
           109177,
           109177,
           109174,
-          109177
+          109177,
+          109176
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
