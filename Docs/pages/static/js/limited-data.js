@@ -2,12 +2,6 @@ window.BENCHMARK_DATA = {
   "Complete": {
     "commits": [
       {
-        "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
-        "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
-      },
-      {
         "sha": "1fae172f80b5a3f046122d1fb9846f19c01e5994",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 10:08:27 2026 \u002B0100",
@@ -300,10 +294,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1320)"
+      },
+      {
+        "sha": "942b4f36a3b4bdec0048e1d8971c7082c125c334",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
+        "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
       }
     ],
     "labels": [
-      "31962d6b",
       "1fae172f",
       "6570ec40",
       "f80be137",
@@ -352,14 +351,14 @@ window.BENCHMARK_DATA = {
       "3dace894",
       "3d94e89c",
       "4c596637",
-      "9674f479"
+      "9674f479",
+      "942b4f36"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          37193.49668666295,
           31379.767643229166,
           34946.02021484375,
           32549.880769856773,
@@ -408,7 +407,8 @@ window.BENCHMARK_DATA = {
           20317.406005859375,
           28991.087630208334,
           14451.162345377605,
-          23278.2880859375
+          23278.2880859375,
+          34232.830859375
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -420,7 +420,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          47489,
           47232,
           44000,
           43025,
@@ -469,7 +468,8 @@ window.BENCHMARK_DATA = {
           40977,
           40976,
           40977,
-          40977
+          40977,
+          40976
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -484,7 +484,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          108562.04222005208,
           114198.99098307292,
           115365.59695870536,
           106481.60741373697,
@@ -533,7 +532,8 @@ window.BENCHMARK_DATA = {
           72622.21468098958,
           113439.01220703125,
           51304.40244954427,
-          73028.55040564903
+          73028.55040564903,
+          104379.61471354167
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -550,7 +550,6 @@ window.BENCHMARK_DATA = {
           170699,
           170699,
           170699,
-          170699,
           170700,
           170699,
           170699,
@@ -594,6 +593,7 @@ window.BENCHMARK_DATA = {
           168386,
           168387,
           168385,
+          168387,
           168387
         ],
         "borderColor": "#A052B0",
@@ -609,12 +609,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=10\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
-        "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
-      },
       {
         "sha": "1fae172f80b5a3f046122d1fb9846f19c01e5994",
         "author": "Valentin Breu\u00DF",
@@ -908,10 +902,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1320)"
+      },
+      {
+        "sha": "942b4f36a3b4bdec0048e1d8971c7082c125c334",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
+        "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
       }
     ],
     "labels": [
-      "31962d6b",
       "1fae172f",
       "6570ec40",
       "f80be137",
@@ -960,14 +959,14 @@ window.BENCHMARK_DATA = {
       "3dace894",
       "3d94e89c",
       "4c596637",
-      "9674f479"
+      "9674f479",
+      "942b4f36"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          4027.8762868245444,
           4335.60923414964,
           5964.152328491211,
           4496.441680908203,
@@ -1016,7 +1015,8 @@ window.BENCHMARK_DATA = {
           3667.955801827567,
           4273.469710129958,
           4157.176574707031,
-          4080.4620314378003
+          4080.4620314378003,
+          4259.205937312199
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1028,7 +1028,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          4976,
           4976,
           4832,
           4488,
@@ -1077,6 +1076,7 @@ window.BENCHMARK_DATA = {
           4424,
           4424,
           4424,
+          4424,
           4424
         ],
         "borderColor": "#63A2AC",
@@ -1092,7 +1092,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          4145.700256347656,
           4073.7250225360576,
           5785.510427621694,
           4098.2916015625,
@@ -1141,7 +1140,8 @@ window.BENCHMARK_DATA = {
           3580.518123081752,
           4030.9192810058594,
           3965.909218924386,
-          3966.7002563476562
+          3966.7002563476562,
+          3938.7576337541855
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1218,12 +1218,6 @@ window.BENCHMARK_DATA = {
   "Enumerate (N=10\u0026Pattern=*.txt)": {
     "commits": [
       {
-        "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
-        "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
-      },
-      {
         "sha": "1fae172f80b5a3f046122d1fb9846f19c01e5994",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 10:08:27 2026 \u002B0100",
@@ -1516,10 +1510,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1320)"
+      },
+      {
+        "sha": "942b4f36a3b4bdec0048e1d8971c7082c125c334",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
+        "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
       }
     ],
     "labels": [
-      "31962d6b",
       "1fae172f",
       "6570ec40",
       "f80be137",
@@ -1568,14 +1567,14 @@ window.BENCHMARK_DATA = {
       "3dace894",
       "3d94e89c",
       "4c596637",
-      "9674f479"
+      "9674f479",
+      "942b4f36"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          4218.34368460519,
           4573.236598423549,
           6195.0357032189,
           4207.531780536358,
@@ -1624,7 +1623,8 @@ window.BENCHMARK_DATA = {
           3326.5349477132163,
           3863.8281766451323,
           4001.360591343471,
-          3713.8226130558896
+          3713.8226130558896,
+          3879.081298828125
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1636,7 +1636,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          4656,
           4656,
           4512,
           4040,
@@ -1685,6 +1684,7 @@ window.BENCHMARK_DATA = {
           3976,
           3976,
           3976,
+          3976,
           3976
         ],
         "borderColor": "#63A2AC",
@@ -1700,7 +1700,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          6526.3597462972,
           6598.064644949777,
           9801.028240497295,
           6711.696313476563,
@@ -1749,7 +1748,8 @@ window.BENCHMARK_DATA = {
           3886.532937186105,
           4481.718043736049,
           4459.553823617788,
-          4746.013994489397
+          4746.013994489397,
+          4405.246786934988
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1786,7 +1786,7 @@ window.BENCHMARK_DATA = {
           4344,
           4344,
           4344,
-          4344,
+          4136,
           4136,
           4136,
           4136,
@@ -1825,12 +1825,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
-        "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
-      },
       {
         "sha": "1fae172f80b5a3f046122d1fb9846f19c01e5994",
         "author": "Valentin Breu\u00DF",
@@ -2124,10 +2118,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1320)"
+      },
+      {
+        "sha": "942b4f36a3b4bdec0048e1d8971c7082c125c334",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
+        "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
       }
     ],
     "labels": [
-      "31962d6b",
       "1fae172f",
       "6570ec40",
       "f80be137",
@@ -2176,14 +2175,14 @@ window.BENCHMARK_DATA = {
       "3dace894",
       "3d94e89c",
       "4c596637",
-      "9674f479"
+      "9674f479",
+      "942b4f36"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          634275.990234375,
           562785.6125837053,
           676099.0417131697,
           866701.5188337053,
@@ -2232,7 +2231,8 @@ window.BENCHMARK_DATA = {
           618446.5921875,
           660155.5366586539,
           487421.6315104167,
-          827091.7101004465
+          827091.7101004465,
+          783236.9087890625
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2244,7 +2244,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          315577,
           315577,
           309889,
           274697,
@@ -2293,6 +2292,7 @@ window.BENCHMARK_DATA = {
           269881,
           269881,
           269881,
+          269881,
           269881
         ],
         "borderColor": "#63A2AC",
@@ -2308,7 +2308,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          187606.4418247768,
           164262.78483072916,
           229693.60911458332,
           327720.11944110575,
@@ -2357,7 +2356,8 @@ window.BENCHMARK_DATA = {
           190430.47611177884,
           228276.89280348556,
           166888.71158854166,
-          246007.51787860578
+          246007.51787860578,
+          235645.29965444712
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2369,7 +2369,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          72114,
           72106,
           72112,
           72114,
@@ -2418,7 +2417,8 @@ window.BENCHMARK_DATA = {
           72111,
           72114,
           72111,
-          72114
+          72114,
+          72110
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2433,12 +2433,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*.txt)": {
     "commits": [
-      {
-        "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
-        "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
-      },
       {
         "sha": "1fae172f80b5a3f046122d1fb9846f19c01e5994",
         "author": "Valentin Breu\u00DF",
@@ -2732,10 +2726,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1320)"
+      },
+      {
+        "sha": "942b4f36a3b4bdec0048e1d8971c7082c125c334",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
+        "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
       }
     ],
     "labels": [
-      "31962d6b",
       "1fae172f",
       "6570ec40",
       "f80be137",
@@ -2784,14 +2783,14 @@ window.BENCHMARK_DATA = {
       "3dace894",
       "3d94e89c",
       "4c596637",
-      "9674f479"
+      "9674f479",
+      "942b4f36"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          645510.9989483173,
           566892.4735677083,
           673750.7804129465,
           823689.1897135417,
@@ -2840,7 +2839,8 @@ window.BENCHMARK_DATA = {
           607914.7326822917,
           636666.4713541666,
           486004.203125,
-          808304.2482096354
+          808304.2482096354,
+          762812.3178335336
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2852,7 +2852,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          279987,
           279987,
           274298,
           223139,
@@ -2901,7 +2900,8 @@ window.BENCHMARK_DATA = {
           218323,
           218323,
           218313,
-          218321
+          218321,
+          218322
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2916,7 +2916,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          388603.2978515625,
           355272.90973772324,
           469222.357421875,
           679933.9761117789,
@@ -2965,7 +2964,8 @@ window.BENCHMARK_DATA = {
           224846.79702524038,
           270009.2089092548,
           186968.9181315104,
-          295109.7360026042
+          295109.7360026042,
+          275034.99386160716
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2977,7 +2977,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          68474,
           68467,
           68474,
           68474,
@@ -3026,7 +3025,8 @@ window.BENCHMARK_DATA = {
           68266,
           68266,
           68259,
-          68262
+          68262,
+          68263
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3041,12 +3041,6 @@ window.BENCHMARK_DATA = {
   },
   "CreateMock": {
     "commits": [
-      {
-        "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
-        "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
-      },
       {
         "sha": "1fae172f80b5a3f046122d1fb9846f19c01e5994",
         "author": "Valentin Breu\u00DF",
@@ -3340,10 +3334,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1320)"
+      },
+      {
+        "sha": "942b4f36a3b4bdec0048e1d8971c7082c125c334",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
+        "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
       }
     ],
     "labels": [
-      "31962d6b",
       "1fae172f",
       "6570ec40",
       "f80be137",
@@ -3392,14 +3391,14 @@ window.BENCHMARK_DATA = {
       "3dace894",
       "3d94e89c",
       "4c596637",
-      "9674f479"
+      "9674f479",
+      "942b4f36"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          1488.1727155049641,
           1513.2558199564617,
           840.0977745056152,
           1497.660494486491,
@@ -3448,7 +3447,8 @@ window.BENCHMARK_DATA = {
           1068.1743861607142,
           1128.8575822194418,
           1490.374273300171,
-          1638.8470567556528
+          1638.8470567556528,
+          2142.245256169637
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3461,12 +3461,12 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           6144,
-          6144,
           6088,
           6088,
           6088,
           6088,
           6088,
+          5336,
           5336,
           5336,
           5336,
@@ -3524,7 +3524,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          5057.932474772136,
           5323.679370625814,
           3060.9971256256104,
           5300.32666179112,
@@ -3573,7 +3572,8 @@ window.BENCHMARK_DATA = {
           3836.82390158517,
           3996.5444788251602,
           3551.924402364095,
-          5903.580007112943
+          5903.580007112943,
+          5085.150400015024
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3610,7 +3610,7 @@ window.BENCHMARK_DATA = {
           8344,
           8344,
           8344,
-          8344,
+          8280,
           8280,
           8280,
           8280,
@@ -3649,12 +3649,6 @@ window.BENCHMARK_DATA = {
   },
   "Chunks": {
     "commits": [
-      {
-        "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
-        "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
-      },
       {
         "sha": "1fae172f80b5a3f046122d1fb9846f19c01e5994",
         "author": "Valentin Breu\u00DF",
@@ -3948,10 +3942,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1320)"
+      },
+      {
+        "sha": "942b4f36a3b4bdec0048e1d8971c7082c125c334",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
+        "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
       }
     ],
     "labels": [
-      "31962d6b",
       "1fae172f",
       "6570ec40",
       "f80be137",
@@ -4000,14 +3999,14 @@ window.BENCHMARK_DATA = {
       "3dace894",
       "3d94e89c",
       "4c596637",
-      "9674f479"
+      "9674f479",
+      "942b4f36"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          32967.83802083333,
           49144.73102213542,
           46352.31201171875,
           44262.86880258413,
@@ -4056,7 +4055,8 @@ window.BENCHMARK_DATA = {
           34241.275146484375,
           37198.129638671875,
           31781.00966796875,
-          49829.449397786455
+          49829.449397786455,
+          43211.010044642855
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4069,7 +4069,6 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           206507,
-          206507,
           206395,
           206395,
           206395,
@@ -4110,6 +4109,7 @@ window.BENCHMARK_DATA = {
           206347,
           206347,
           206347,
+          206363,
           206363,
           206363,
           206363,
@@ -4132,7 +4132,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          54008.2578125,
           80207.25406901042,
           121667.60579427083,
           89255.35017903645,
@@ -4181,7 +4180,8 @@ window.BENCHMARK_DATA = {
           70341.29938151041,
           59869.26946614583,
           52305.03229166667,
-          78803.57840401786
+          78803.57840401786,
+          89662.81370192308
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4196,7 +4196,6 @@ window.BENCHMARK_DATA = {
           334515,
           334515,
           334515,
-          334515,
           334514,
           334515,
           334515,
@@ -4242,6 +4241,7 @@ window.BENCHMARK_DATA = {
           332915,
           332915,
           332913,
+          332915,
           332915
         ],
         "borderColor": "#A052B0",
@@ -4257,12 +4257,6 @@ window.BENCHMARK_DATA = {
   },
   "Inspect": {
     "commits": [
-      {
-        "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
-        "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
-      },
       {
         "sha": "1fae172f80b5a3f046122d1fb9846f19c01e5994",
         "author": "Valentin Breu\u00DF",
@@ -4556,10 +4550,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1320)"
+      },
+      {
+        "sha": "942b4f36a3b4bdec0048e1d8971c7082c125c334",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
+        "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
       }
     ],
     "labels": [
-      "31962d6b",
       "1fae172f",
       "6570ec40",
       "f80be137",
@@ -4608,14 +4607,14 @@ window.BENCHMARK_DATA = {
       "3dace894",
       "3d94e89c",
       "4c596637",
-      "9674f479"
+      "9674f479",
+      "942b4f36"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          2251.4211523873464,
           2793.067389351981,
           1864.189117940267,
           2065.744534301758,
@@ -4664,7 +4663,8 @@ window.BENCHMARK_DATA = {
           1183.0684180626502,
           1394.901048787435,
           973.5482248942058,
-          1889.6385258265905
+          1889.6385258265905,
+          1777.281635538737
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4677,11 +4677,11 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           1800,
-          1800,
           1720,
           1720,
           1648,
           1648,
+          1552,
           1552,
           1552,
           1552,
@@ -4740,7 +4740,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          1356.097392155574,
           1997.070111955915,
           1506.275827026367,
           1425.3048945835658,
@@ -4789,7 +4788,8 @@ window.BENCHMARK_DATA = {
           1154.9227259709285,
           1416.6721719595103,
           1397.76745060512,
-          1818.815633646647
+          1818.815633646647,
+          1915.945785522461
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4866,12 +4866,6 @@ window.BENCHMARK_DATA = {
   "RoundTrip (Size=1024)": {
     "commits": [
       {
-        "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
-        "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
-      },
-      {
         "sha": "1fae172f80b5a3f046122d1fb9846f19c01e5994",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 10:08:27 2026 \u002B0100",
@@ -5164,10 +5158,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1320)"
+      },
+      {
+        "sha": "942b4f36a3b4bdec0048e1d8971c7082c125c334",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
+        "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
       }
     ],
     "labels": [
-      "31962d6b",
       "1fae172f",
       "6570ec40",
       "f80be137",
@@ -5216,14 +5215,14 @@ window.BENCHMARK_DATA = {
       "3dace894",
       "3d94e89c",
       "4c596637",
-      "9674f479"
+      "9674f479",
+      "942b4f36"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          7328.8393961588545,
           7883.174853515625,
           7443.914290364583,
           9364.806982421875,
@@ -5272,7 +5271,8 @@ window.BENCHMARK_DATA = {
           8179.999576822916,
           6002.469051106771,
           10166.690447126117,
-          9177.071858723959
+          9177.071858723959,
+          10699.654630533854
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5284,7 +5284,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          5873,
           4825,
           4529,
           4529,
@@ -5333,7 +5332,8 @@ window.BENCHMARK_DATA = {
           4361,
           4361,
           4649,
-          4313
+          4313,
+          4361
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5348,7 +5348,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          4334.378275553386,
           8335.454996744791,
           7695.156070963541,
           6464.861226399739,
@@ -5397,7 +5396,8 @@ window.BENCHMARK_DATA = {
           8167.0666910807295,
           6157.167131696428,
           6910.074988731971,
-          8591.184448242188
+          8591.184448242188,
+          8647.856013997396
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5409,7 +5409,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          17513,
           16937,
           16937,
           16937,
@@ -5458,6 +5457,7 @@ window.BENCHMARK_DATA = {
           16937,
           16937,
           16936,
+          16937,
           16937
         ],
         "borderColor": "#A052B0",
@@ -5473,12 +5473,6 @@ window.BENCHMARK_DATA = {
   },
   "RoundTrip (Size=65536)": {
     "commits": [
-      {
-        "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
-        "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
-      },
       {
         "sha": "1fae172f80b5a3f046122d1fb9846f19c01e5994",
         "author": "Valentin Breu\u00DF",
@@ -5772,10 +5766,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1320)"
+      },
+      {
+        "sha": "942b4f36a3b4bdec0048e1d8971c7082c125c334",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
+        "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
       }
     ],
     "labels": [
-      "31962d6b",
       "1fae172f",
       "6570ec40",
       "f80be137",
@@ -5824,14 +5823,14 @@ window.BENCHMARK_DATA = {
       "3dace894",
       "3d94e89c",
       "4c596637",
-      "9674f479"
+      "9674f479",
+      "942b4f36"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          77816.65520368304,
           96843.56740025112,
           96389.49268391928,
           116681.0487467448,
@@ -5880,7 +5879,8 @@ window.BENCHMARK_DATA = {
           91967.60607910156,
           71727.94427083334,
           93450.38718261718,
-          114119.8896484375
+          114119.8896484375,
+          96356.84217122397
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5892,7 +5892,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          263988,
           198429,
           198197,
           198197,
@@ -5941,6 +5940,7 @@ window.BENCHMARK_DATA = {
           198029,
           198029,
           198029,
+          198029,
           198029
         ],
         "borderColor": "#63A2AC",
@@ -5956,7 +5956,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          40227.2967703683,
           60677.243383789064,
           58008.13960148738,
           71393.23671875,
@@ -6005,7 +6004,8 @@ window.BENCHMARK_DATA = {
           67130.58579101562,
           56913.546311598555,
           60063.65616861979,
-          75955.0839029948
+          75955.0839029948,
+          81293.85154622396
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6018,7 +6018,6 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           418291,
-          418291,
           418292,
           418292,
           418292,
@@ -6053,6 +6052,7 @@ window.BENCHMARK_DATA = {
           418292,
           418291,
           418291,
+          418292,
           418292,
           418292,
           418292,
@@ -6081,12 +6081,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=10)": {
     "commits": [
-      {
-        "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
-        "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
-      },
       {
         "sha": "1fae172f80b5a3f046122d1fb9846f19c01e5994",
         "author": "Valentin Breu\u00DF",
@@ -6380,10 +6374,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1320)"
+      },
+      {
+        "sha": "942b4f36a3b4bdec0048e1d8971c7082c125c334",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
+        "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
       }
     ],
     "labels": [
-      "31962d6b",
       "1fae172f",
       "6570ec40",
       "f80be137",
@@ -6432,14 +6431,14 @@ window.BENCHMARK_DATA = {
       "3dace894",
       "3d94e89c",
       "4c596637",
-      "9674f479"
+      "9674f479",
+      "942b4f36"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          25740.822581699915,
           36632.2361731896,
           32955.64161464146,
           35587.812526157926,
@@ -6488,7 +6487,8 @@ window.BENCHMARK_DATA = {
           25263.174181111655,
           28274.41948038737,
           34026.81701660156,
-          31801.33740234375
+          31801.33740234375,
+          33036.04604492187
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6500,7 +6500,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          51712,
           51232,
           45072,
           45072,
@@ -6549,6 +6548,7 @@ window.BENCHMARK_DATA = {
           43536,
           43536,
           43536,
+          43536,
           43536
         ],
         "borderColor": "#63A2AC",
@@ -6564,7 +6564,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          27614.65373433431,
           31063.998077392578,
           30889.9495980399,
           33800.77888590495,
@@ -6613,7 +6612,8 @@ window.BENCHMARK_DATA = {
           31271.90871320452,
           26319.723334757487,
           30565.764428710936,
-          31598.201071602958
+          31598.201071602958,
+          33082.58029581706
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6625,7 +6625,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          49760,
           49760,
           49760,
           49760,
@@ -6674,6 +6673,7 @@ window.BENCHMARK_DATA = {
           49696,
           49696,
           49696,
+          49696,
           49696
         ],
         "borderColor": "#A052B0",
@@ -6689,12 +6689,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=100)": {
     "commits": [
-      {
-        "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
-        "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
-      },
       {
         "sha": "1fae172f80b5a3f046122d1fb9846f19c01e5994",
         "author": "Valentin Breu\u00DF",
@@ -6988,10 +6982,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1320)"
+      },
+      {
+        "sha": "942b4f36a3b4bdec0048e1d8971c7082c125c334",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
+        "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
       }
     ],
     "labels": [
-      "31962d6b",
       "1fae172f",
       "6570ec40",
       "f80be137",
@@ -7040,14 +7039,14 @@ window.BENCHMARK_DATA = {
       "3dace894",
       "3d94e89c",
       "4c596637",
-      "9674f479"
+      "9674f479",
+      "942b4f36"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          212072.20567908653,
           301030.9025390625,
           262278.9300292969,
           281582.0123046875,
@@ -7096,7 +7095,8 @@ window.BENCHMARK_DATA = {
           202422.37241210937,
           234825.91495186943,
           261895.7872140067,
-          256113.27263532366
+          256113.27263532366,
+          272679.7564453125
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7108,7 +7108,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          415393,
           411698,
           355042,
           355186,
@@ -7157,7 +7156,8 @@ window.BENCHMARK_DATA = {
           342761,
           351857,
           342570,
-          351330
+          351330,
+          350994
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7172,7 +7172,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          225439.7198404948,
           243580.7861328125,
           243447.0541294643,
           264213.1951032366,
@@ -7221,7 +7220,8 @@ window.BENCHMARK_DATA = {
           253101.1967936198,
           207168.67239583333,
           241906.205078125,
-          249043.16925920759
+          249043.16925920759,
+          258868.54213867188
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7233,7 +7233,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          402209,
           402210,
           402209,
           402210,
@@ -7282,6 +7281,7 @@ window.BENCHMARK_DATA = {
           402146,
           402145,
           402145,
+          402146,
           402146
         ],
         "borderColor": "#A052B0",
@@ -7297,12 +7297,6 @@ window.BENCHMARK_DATA = {
   },
   "MoveTree": {
     "commits": [
-      {
-        "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
-        "message": "perf: remove the drive letter on Linux and macOS without a regex (#1259)"
-      },
       {
         "sha": "1fae172f80b5a3f046122d1fb9846f19c01e5994",
         "author": "Valentin Breu\u00DF",
@@ -7596,10 +7590,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1320)"
+      },
+      {
+        "sha": "942b4f36a3b4bdec0048e1d8971c7082c125c334",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
+        "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
       }
     ],
     "labels": [
-      "31962d6b",
       "1fae172f",
       "6570ec40",
       "f80be137",
@@ -7648,14 +7647,14 @@ window.BENCHMARK_DATA = {
       "3dace894",
       "3d94e89c",
       "4c596637",
-      "9674f479"
+      "9674f479",
+      "942b4f36"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          266158.9329427083,
           211209.46707589287,
           119693.724609375,
           133816.90924479166,
@@ -7704,7 +7703,8 @@ window.BENCHMARK_DATA = {
           154685.29407552083,
           144315.19733072916,
           135347.2762044271,
-          89662.77790178571
+          89662.77790178571,
+          175524.2158203125
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7716,7 +7716,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          139332,
           139332,
           133585,
           133604,
@@ -7765,6 +7764,7 @@ window.BENCHMARK_DATA = {
           125609,
           125609,
           125628,
+          125628,
           125628
         ],
         "borderColor": "#63A2AC",
@@ -7780,7 +7780,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          61682.696965144234,
           45884.2314453125,
           56593.947916666664,
           48836.384765625,
@@ -7829,7 +7828,8 @@ window.BENCHMARK_DATA = {
           46318.840294471156,
           51778.78561197917,
           45521.964680989586,
-          43252.364453125
+          43252.364453125,
+          63180.579176682695
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7841,7 +7841,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          109177,
           109177,
           109177,
           109177,
@@ -7890,7 +7889,8 @@ window.BENCHMARK_DATA = {
           109177,
           109177,
           109177,
-          109174
+          109174,
+          109177
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
