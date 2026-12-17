@@ -2,12 +2,6 @@ window.BENCHMARK_DATA = {
   "Complete": {
     "commits": [
       {
-        "sha": "122b203f3c39cd5f419e4f8e885c6ce55ccb114f",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
-        "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
-      },
-      {
         "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
@@ -300,10 +294,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:06:35 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.5 to 3.0.6 (#1319)"
+      },
+      {
+        "sha": "9674f47976288fbb0461c6ecef291d1c484ac28e",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1320)"
       }
     ],
     "labels": [
-      "122b203f",
       "31962d6b",
       "1fae172f",
       "6570ec40",
@@ -352,14 +351,14 @@ window.BENCHMARK_DATA = {
       "83d97c67",
       "3dace894",
       "3d94e89c",
-      "4c596637"
+      "4c596637",
+      "9674f479"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          19645.400597205527,
           37193.49668666295,
           31379.767643229166,
           34946.02021484375,
@@ -408,7 +407,8 @@ window.BENCHMARK_DATA = {
           19352.62936604818,
           20317.406005859375,
           28991.087630208334,
-          14451.162345377605
+          14451.162345377605,
+          23278.2880859375
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -420,7 +420,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          47425,
           47489,
           47232,
           44000,
@@ -469,6 +468,7 @@ window.BENCHMARK_DATA = {
           40872,
           40977,
           40976,
+          40977,
           40977
         ],
         "borderColor": "#63A2AC",
@@ -484,7 +484,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          50714.55106608073,
           108562.04222005208,
           114198.99098307292,
           115365.59695870536,
@@ -533,7 +532,8 @@ window.BENCHMARK_DATA = {
           85250.59596604567,
           72622.21468098958,
           113439.01220703125,
-          51304.40244954427
+          51304.40244954427,
+          73028.55040564903
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -545,7 +545,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          170698,
           170699,
           170699,
           170699,
@@ -594,7 +593,8 @@ window.BENCHMARK_DATA = {
           168385,
           168386,
           168387,
-          168385
+          168385,
+          168387
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -609,12 +609,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=10\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "122b203f3c39cd5f419e4f8e885c6ce55ccb114f",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
-        "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
-      },
       {
         "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
         "author": "Valentin Breu\u00DF",
@@ -908,10 +902,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:06:35 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.5 to 3.0.6 (#1319)"
+      },
+      {
+        "sha": "9674f47976288fbb0461c6ecef291d1c484ac28e",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1320)"
       }
     ],
     "labels": [
-      "122b203f",
       "31962d6b",
       "1fae172f",
       "6570ec40",
@@ -960,14 +959,14 @@ window.BENCHMARK_DATA = {
       "83d97c67",
       "3dace894",
       "3d94e89c",
-      "4c596637"
+      "4c596637",
+      "9674f479"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          3850.0262189592636,
           4027.8762868245444,
           4335.60923414964,
           5964.152328491211,
@@ -1016,7 +1015,8 @@ window.BENCHMARK_DATA = {
           5776.8996988932295,
           3667.955801827567,
           4273.469710129958,
-          4157.176574707031
+          4157.176574707031,
+          4080.4620314378003
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1028,7 +1028,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          4976,
           4976,
           4976,
           4832,
@@ -1077,6 +1076,7 @@ window.BENCHMARK_DATA = {
           4408,
           4424,
           4424,
+          4424,
           4424
         ],
         "borderColor": "#63A2AC",
@@ -1092,7 +1092,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          4229.158559945913,
           4145.700256347656,
           4073.7250225360576,
           5785.510427621694,
@@ -1141,7 +1140,8 @@ window.BENCHMARK_DATA = {
           5981.517272949219,
           3580.518123081752,
           4030.9192810058594,
-          3965.909218924386
+          3965.909218924386,
+          3966.7002563476562
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1218,12 +1218,6 @@ window.BENCHMARK_DATA = {
   "Enumerate (N=10\u0026Pattern=*.txt)": {
     "commits": [
       {
-        "sha": "122b203f3c39cd5f419e4f8e885c6ce55ccb114f",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
-        "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
-      },
-      {
         "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
@@ -1516,10 +1510,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:06:35 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.5 to 3.0.6 (#1319)"
+      },
+      {
+        "sha": "9674f47976288fbb0461c6ecef291d1c484ac28e",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1320)"
       }
     ],
     "labels": [
-      "122b203f",
       "31962d6b",
       "1fae172f",
       "6570ec40",
@@ -1568,14 +1567,14 @@ window.BENCHMARK_DATA = {
       "83d97c67",
       "3dace894",
       "3d94e89c",
-      "4c596637"
+      "4c596637",
+      "9674f479"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          3808.3729945591517,
           4218.34368460519,
           4573.236598423549,
           6195.0357032189,
@@ -1624,7 +1623,8 @@ window.BENCHMARK_DATA = {
           5182.086517333984,
           3326.5349477132163,
           3863.8281766451323,
-          4001.360591343471
+          4001.360591343471,
+          3713.8226130558896
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1636,7 +1636,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          4656,
           4656,
           4656,
           4512,
@@ -1685,6 +1684,7 @@ window.BENCHMARK_DATA = {
           3960,
           3976,
           3976,
+          3976,
           3976
         ],
         "borderColor": "#63A2AC",
@@ -1700,7 +1700,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          6494.2589765276225,
           6526.3597462972,
           6598.064644949777,
           9801.028240497295,
@@ -1749,7 +1748,8 @@ window.BENCHMARK_DATA = {
           6713.098055013021,
           3886.532937186105,
           4481.718043736049,
-          4459.553823617788
+          4459.553823617788,
+          4746.013994489397
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1787,7 +1787,7 @@ window.BENCHMARK_DATA = {
           4344,
           4344,
           4344,
-          4344,
+          4136,
           4136,
           4136,
           4136,
@@ -1825,12 +1825,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "122b203f3c39cd5f419e4f8e885c6ce55ccb114f",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
-        "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
-      },
       {
         "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
         "author": "Valentin Breu\u00DF",
@@ -2124,10 +2118,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:06:35 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.5 to 3.0.6 (#1319)"
+      },
+      {
+        "sha": "9674f47976288fbb0461c6ecef291d1c484ac28e",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1320)"
       }
     ],
     "labels": [
-      "122b203f",
       "31962d6b",
       "1fae172f",
       "6570ec40",
@@ -2176,14 +2175,14 @@ window.BENCHMARK_DATA = {
       "83d97c67",
       "3dace894",
       "3d94e89c",
-      "4c596637"
+      "4c596637",
+      "9674f479"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          888916.5775240385,
           634275.990234375,
           562785.6125837053,
           676099.0417131697,
@@ -2232,7 +2231,8 @@ window.BENCHMARK_DATA = {
           668223.1201822917,
           618446.5921875,
           660155.5366586539,
-          487421.6315104167
+          487421.6315104167,
+          827091.7101004465
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2244,7 +2244,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          315581,
           315577,
           315577,
           309889,
@@ -2293,6 +2292,7 @@ window.BENCHMARK_DATA = {
           269865,
           269881,
           269881,
+          269881,
           269881
         ],
         "borderColor": "#63A2AC",
@@ -2308,7 +2308,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          428196.55572916666,
           187606.4418247768,
           164262.78483072916,
           229693.60911458332,
@@ -2357,7 +2356,8 @@ window.BENCHMARK_DATA = {
           194507.4677734375,
           190430.47611177884,
           228276.89280348556,
-          166888.71158854166
+          166888.71158854166,
+          246007.51787860578
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2369,7 +2369,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          72114,
           72114,
           72106,
           72112,
@@ -2418,7 +2417,8 @@ window.BENCHMARK_DATA = {
           72114,
           72111,
           72114,
-          72111
+          72111,
+          72114
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2433,12 +2433,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*.txt)": {
     "commits": [
-      {
-        "sha": "122b203f3c39cd5f419e4f8e885c6ce55ccb114f",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
-        "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
-      },
       {
         "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
         "author": "Valentin Breu\u00DF",
@@ -2732,10 +2726,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:06:35 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.5 to 3.0.6 (#1319)"
+      },
+      {
+        "sha": "9674f47976288fbb0461c6ecef291d1c484ac28e",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1320)"
       }
     ],
     "labels": [
-      "122b203f",
       "31962d6b",
       "1fae172f",
       "6570ec40",
@@ -2784,14 +2783,14 @@ window.BENCHMARK_DATA = {
       "83d97c67",
       "3dace894",
       "3d94e89c",
-      "4c596637"
+      "4c596637",
+      "9674f479"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          888275.3220402644,
           645510.9989483173,
           566892.4735677083,
           673750.7804129465,
@@ -2840,7 +2839,8 @@ window.BENCHMARK_DATA = {
           660596.2940104167,
           607914.7326822917,
           636666.4713541666,
-          486004.203125
+          486004.203125,
+          808304.2482096354
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2852,7 +2852,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          279991,
           279987,
           279987,
           274298,
@@ -2901,7 +2900,8 @@ window.BENCHMARK_DATA = {
           218307,
           218323,
           218323,
-          218313
+          218313,
+          218321
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2916,7 +2916,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          738012.4827473959,
           388603.2978515625,
           355272.90973772324,
           469222.357421875,
@@ -2965,7 +2964,8 @@ window.BENCHMARK_DATA = {
           228313.34915865384,
           224846.79702524038,
           270009.2089092548,
-          186968.9181315104
+          186968.9181315104,
+          295109.7360026042
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2977,7 +2977,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          68474,
           68474,
           68467,
           68474,
@@ -3026,7 +3025,8 @@ window.BENCHMARK_DATA = {
           68266,
           68266,
           68266,
-          68259
+          68259,
+          68262
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3041,12 +3041,6 @@ window.BENCHMARK_DATA = {
   },
   "CreateMock": {
     "commits": [
-      {
-        "sha": "122b203f3c39cd5f419e4f8e885c6ce55ccb114f",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
-        "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
-      },
       {
         "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
         "author": "Valentin Breu\u00DF",
@@ -3340,10 +3334,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:06:35 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.5 to 3.0.6 (#1319)"
+      },
+      {
+        "sha": "9674f47976288fbb0461c6ecef291d1c484ac28e",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1320)"
       }
     ],
     "labels": [
-      "122b203f",
       "31962d6b",
       "1fae172f",
       "6570ec40",
@@ -3392,14 +3391,14 @@ window.BENCHMARK_DATA = {
       "83d97c67",
       "3dace894",
       "3d94e89c",
-      "4c596637"
+      "4c596637",
+      "9674f479"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          1606.9934069315593,
           1488.1727155049641,
           1513.2558199564617,
           840.0977745056152,
@@ -3448,7 +3447,8 @@ window.BENCHMARK_DATA = {
           1274.2838307698569,
           1068.1743861607142,
           1128.8575822194418,
-          1490.374273300171
+          1490.374273300171,
+          1638.8470567556528
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3462,12 +3462,12 @@ window.BENCHMARK_DATA = {
         "data": [
           6144,
           6144,
-          6144,
           6088,
           6088,
           6088,
           6088,
           6088,
+          5336,
           5336,
           5336,
           5336,
@@ -3524,7 +3524,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          5804.513086591448,
           5057.932474772136,
           5323.679370625814,
           3060.9971256256104,
@@ -3573,7 +3572,8 @@ window.BENCHMARK_DATA = {
           4577.994430796305,
           3836.82390158517,
           3996.5444788251602,
-          3551.924402364095
+          3551.924402364095,
+          5903.580007112943
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3611,7 +3611,7 @@ window.BENCHMARK_DATA = {
           8344,
           8344,
           8344,
-          8344,
+          8280,
           8280,
           8280,
           8280,
@@ -3649,12 +3649,6 @@ window.BENCHMARK_DATA = {
   },
   "Chunks": {
     "commits": [
-      {
-        "sha": "122b203f3c39cd5f419e4f8e885c6ce55ccb114f",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
-        "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
-      },
       {
         "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
         "author": "Valentin Breu\u00DF",
@@ -3948,10 +3942,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:06:35 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.5 to 3.0.6 (#1319)"
+      },
+      {
+        "sha": "9674f47976288fbb0461c6ecef291d1c484ac28e",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1320)"
       }
     ],
     "labels": [
-      "122b203f",
       "31962d6b",
       "1fae172f",
       "6570ec40",
@@ -4000,14 +3999,14 @@ window.BENCHMARK_DATA = {
       "83d97c67",
       "3dace894",
       "3d94e89c",
-      "4c596637"
+      "4c596637",
+      "9674f479"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          29993.291080729166,
           32967.83802083333,
           49144.73102213542,
           46352.31201171875,
@@ -4056,7 +4055,8 @@ window.BENCHMARK_DATA = {
           37330.98646763393,
           34241.275146484375,
           37198.129638671875,
-          31781.00966796875
+          31781.00966796875,
+          49829.449397786455
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4068,7 +4068,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          206510,
           206507,
           206507,
           206395,
@@ -4111,6 +4110,7 @@ window.BENCHMARK_DATA = {
           206347,
           206347,
           206347,
+          206363,
           206363,
           206363,
           206363,
@@ -4132,7 +4132,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          49877.96009114583,
           54008.2578125,
           80207.25406901042,
           121667.60579427083,
@@ -4181,7 +4180,8 @@ window.BENCHMARK_DATA = {
           53451.3849609375,
           70341.29938151041,
           59869.26946614583,
-          52305.03229166667
+          52305.03229166667,
+          78803.57840401786
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4193,7 +4193,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          334513,
           334515,
           334515,
           334515,
@@ -4242,7 +4241,8 @@ window.BENCHMARK_DATA = {
           332913,
           332915,
           332915,
-          332913
+          332913,
+          332915
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4257,12 +4257,6 @@ window.BENCHMARK_DATA = {
   },
   "Inspect": {
     "commits": [
-      {
-        "sha": "122b203f3c39cd5f419e4f8e885c6ce55ccb114f",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
-        "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
-      },
       {
         "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
         "author": "Valentin Breu\u00DF",
@@ -4556,10 +4550,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:06:35 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.5 to 3.0.6 (#1319)"
+      },
+      {
+        "sha": "9674f47976288fbb0461c6ecef291d1c484ac28e",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1320)"
       }
     ],
     "labels": [
-      "122b203f",
       "31962d6b",
       "1fae172f",
       "6570ec40",
@@ -4608,14 +4607,14 @@ window.BENCHMARK_DATA = {
       "83d97c67",
       "3dace894",
       "3d94e89c",
-      "4c596637"
+      "4c596637",
+      "9674f479"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          2385.9879216512045,
           2251.4211523873464,
           2793.067389351981,
           1864.189117940267,
@@ -4664,7 +4663,8 @@ window.BENCHMARK_DATA = {
           1881.1465759277344,
           1183.0684180626502,
           1394.901048787435,
-          973.5482248942058
+          973.5482248942058,
+          1889.6385258265905
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4678,11 +4678,11 @@ window.BENCHMARK_DATA = {
         "data": [
           1800,
           1800,
-          1800,
           1720,
           1720,
           1648,
           1648,
+          1552,
           1552,
           1552,
           1552,
@@ -4740,7 +4740,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          1371.6072474888392,
           1356.097392155574,
           1997.070111955915,
           1506.275827026367,
@@ -4789,7 +4788,8 @@ window.BENCHMARK_DATA = {
           1929.3913362943208,
           1154.9227259709285,
           1416.6721719595103,
-          1397.76745060512
+          1397.76745060512,
+          1818.815633646647
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4866,12 +4866,6 @@ window.BENCHMARK_DATA = {
   "RoundTrip (Size=1024)": {
     "commits": [
       {
-        "sha": "122b203f3c39cd5f419e4f8e885c6ce55ccb114f",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
-        "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
-      },
-      {
         "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 08:44:27 2026 \u002B0100",
@@ -5164,10 +5158,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:06:35 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.5 to 3.0.6 (#1319)"
+      },
+      {
+        "sha": "9674f47976288fbb0461c6ecef291d1c484ac28e",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1320)"
       }
     ],
     "labels": [
-      "122b203f",
       "31962d6b",
       "1fae172f",
       "6570ec40",
@@ -5216,14 +5215,14 @@ window.BENCHMARK_DATA = {
       "83d97c67",
       "3dace894",
       "3d94e89c",
-      "4c596637"
+      "4c596637",
+      "9674f479"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          5694.222998046875,
           7328.8393961588545,
           7883.174853515625,
           7443.914290364583,
@@ -5272,7 +5271,8 @@ window.BENCHMARK_DATA = {
           6153.591910807291,
           8179.999576822916,
           6002.469051106771,
-          10166.690447126117
+          10166.690447126117,
+          9177.071858723959
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5284,7 +5284,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          5873,
           5873,
           4825,
           4529,
@@ -5333,7 +5332,8 @@ window.BENCHMARK_DATA = {
           4361,
           4361,
           4361,
-          4649
+          4649,
+          4313
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5348,7 +5348,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          11000.516292317709,
           4334.378275553386,
           8335.454996744791,
           7695.156070963541,
@@ -5397,7 +5396,8 @@ window.BENCHMARK_DATA = {
           6294.004036458334,
           8167.0666910807295,
           6157.167131696428,
-          6910.074988731971
+          6910.074988731971,
+          8591.184448242188
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5409,7 +5409,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          17257,
           17513,
           16937,
           16937,
@@ -5458,7 +5457,8 @@ window.BENCHMARK_DATA = {
           16936,
           16937,
           16937,
-          16936
+          16936,
+          16937
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5473,12 +5473,6 @@ window.BENCHMARK_DATA = {
   },
   "RoundTrip (Size=65536)": {
     "commits": [
-      {
-        "sha": "122b203f3c39cd5f419e4f8e885c6ce55ccb114f",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
-        "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
-      },
       {
         "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
         "author": "Valentin Breu\u00DF",
@@ -5772,10 +5766,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:06:35 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.5 to 3.0.6 (#1319)"
+      },
+      {
+        "sha": "9674f47976288fbb0461c6ecef291d1c484ac28e",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1320)"
       }
     ],
     "labels": [
-      "122b203f",
       "31962d6b",
       "1fae172f",
       "6570ec40",
@@ -5824,14 +5823,14 @@ window.BENCHMARK_DATA = {
       "83d97c67",
       "3dace894",
       "3d94e89c",
-      "4c596637"
+      "4c596637",
+      "9674f479"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          78873.31378580729,
           77816.65520368304,
           96843.56740025112,
           96389.49268391928,
@@ -5880,7 +5879,8 @@ window.BENCHMARK_DATA = {
           91469.53428141277,
           91967.60607910156,
           71727.94427083334,
-          93450.38718261718
+          93450.38718261718,
+          114119.8896484375
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5892,7 +5892,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          263997,
           263988,
           198429,
           198197,
@@ -5941,6 +5940,7 @@ window.BENCHMARK_DATA = {
           198029,
           198029,
           198029,
+          198029,
           198029
         ],
         "borderColor": "#63A2AC",
@@ -5956,7 +5956,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          56434.30522460937,
           40227.2967703683,
           60677.243383789064,
           58008.13960148738,
@@ -6005,7 +6004,8 @@ window.BENCHMARK_DATA = {
           59575.42032877604,
           67130.58579101562,
           56913.546311598555,
-          60063.65616861979
+          60063.65616861979,
+          75955.0839029948
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6019,7 +6019,6 @@ window.BENCHMARK_DATA = {
         "data": [
           418291,
           418291,
-          418291,
           418292,
           418292,
           418292,
@@ -6054,6 +6053,7 @@ window.BENCHMARK_DATA = {
           418292,
           418291,
           418291,
+          418292,
           418292,
           418292,
           418292,
@@ -6081,12 +6081,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=10)": {
     "commits": [
-      {
-        "sha": "122b203f3c39cd5f419e4f8e885c6ce55ccb114f",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
-        "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
-      },
       {
         "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
         "author": "Valentin Breu\u00DF",
@@ -6380,10 +6374,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:06:35 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.5 to 3.0.6 (#1319)"
+      },
+      {
+        "sha": "9674f47976288fbb0461c6ecef291d1c484ac28e",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1320)"
       }
     ],
     "labels": [
-      "122b203f",
       "31962d6b",
       "1fae172f",
       "6570ec40",
@@ -6432,14 +6431,14 @@ window.BENCHMARK_DATA = {
       "83d97c67",
       "3dace894",
       "3d94e89c",
-      "4c596637"
+      "4c596637",
+      "9674f479"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          33471.64412144252,
           25740.822581699915,
           36632.2361731896,
           32955.64161464146,
@@ -6488,7 +6487,8 @@ window.BENCHMARK_DATA = {
           19055.383943684898,
           25263.174181111655,
           28274.41948038737,
-          34026.81701660156
+          34026.81701660156,
+          31801.33740234375
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6500,7 +6500,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          51713,
           51712,
           51232,
           45072,
@@ -6549,6 +6548,7 @@ window.BENCHMARK_DATA = {
           43440,
           43536,
           43536,
+          43536,
           43536
         ],
         "borderColor": "#63A2AC",
@@ -6564,7 +6564,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          21479.945914713542,
           27614.65373433431,
           31063.998077392578,
           30889.9495980399,
@@ -6613,7 +6612,8 @@ window.BENCHMARK_DATA = {
           23994.93279012044,
           31271.90871320452,
           26319.723334757487,
-          30565.764428710936
+          30565.764428710936,
+          31598.201071602958
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6625,7 +6625,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          49760,
           49760,
           49760,
           49760,
@@ -6674,6 +6673,7 @@ window.BENCHMARK_DATA = {
           49696,
           49696,
           49696,
+          49696,
           49696
         ],
         "borderColor": "#A052B0",
@@ -6689,12 +6689,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=100)": {
     "commits": [
-      {
-        "sha": "122b203f3c39cd5f419e4f8e885c6ce55ccb114f",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
-        "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
-      },
       {
         "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
         "author": "Valentin Breu\u00DF",
@@ -6988,10 +6982,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:06:35 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.5 to 3.0.6 (#1319)"
+      },
+      {
+        "sha": "9674f47976288fbb0461c6ecef291d1c484ac28e",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1320)"
       }
     ],
     "labels": [
-      "122b203f",
       "31962d6b",
       "1fae172f",
       "6570ec40",
@@ -7040,14 +7039,14 @@ window.BENCHMARK_DATA = {
       "83d97c67",
       "3dace894",
       "3d94e89c",
-      "4c596637"
+      "4c596637",
+      "9674f479"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          283493.7646158854,
           212072.20567908653,
           301030.9025390625,
           262278.9300292969,
@@ -7096,7 +7095,8 @@ window.BENCHMARK_DATA = {
           151780.7159830729,
           202422.37241210937,
           234825.91495186943,
-          261895.7872140067
+          261895.7872140067,
+          256113.27263532366
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7108,7 +7108,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          415736,
           415393,
           411698,
           355042,
@@ -7157,7 +7156,8 @@ window.BENCHMARK_DATA = {
           348929,
           342761,
           351857,
-          342570
+          342570,
+          351330
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7172,7 +7172,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          168958.7169189453,
           225439.7198404948,
           243580.7861328125,
           243447.0541294643,
@@ -7221,7 +7220,8 @@ window.BENCHMARK_DATA = {
           192428.05329589843,
           253101.1967936198,
           207168.67239583333,
-          241906.205078125
+          241906.205078125,
+          249043.16925920759
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7234,7 +7234,6 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           402209,
-          402209,
           402210,
           402209,
           402210,
@@ -7282,7 +7281,8 @@ window.BENCHMARK_DATA = {
           402145,
           402146,
           402145,
-          402145
+          402145,
+          402146
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7297,12 +7297,6 @@ window.BENCHMARK_DATA = {
   },
   "MoveTree": {
     "commits": [
-      {
-        "sha": "122b203f3c39cd5f419e4f8e885c6ce55ccb114f",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 08:39:58 2026 \u002B0100",
-        "message": "perf: move entries without allocating a closure, a rollback object and a substring per entry (#1265)"
-      },
       {
         "sha": "31962d6b465987f6061c82df64bdbd005e567ff5",
         "author": "Valentin Breu\u00DF",
@@ -7596,10 +7590,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:06:35 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.5 to 3.0.6 (#1319)"
+      },
+      {
+        "sha": "9674f47976288fbb0461c6ecef291d1c484ac28e",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1320)"
       }
     ],
     "labels": [
-      "122b203f",
       "31962d6b",
       "1fae172f",
       "6570ec40",
@@ -7648,14 +7647,14 @@ window.BENCHMARK_DATA = {
       "83d97c67",
       "3dace894",
       "3d94e89c",
-      "4c596637"
+      "4c596637",
+      "9674f479"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          304941.78782552085,
           266158.9329427083,
           211209.46707589287,
           119693.724609375,
@@ -7704,7 +7703,8 @@ window.BENCHMARK_DATA = {
           171091.40985576922,
           154685.29407552083,
           144315.19733072916,
-          135347.2762044271
+          135347.2762044271,
+          89662.77790178571
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7716,7 +7716,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          139334,
           139332,
           139332,
           133585,
@@ -7765,6 +7764,7 @@ window.BENCHMARK_DATA = {
           125628,
           125609,
           125609,
+          125628,
           125628
         ],
         "borderColor": "#63A2AC",
@@ -7780,7 +7780,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          79144.1765625,
           61682.696965144234,
           45884.2314453125,
           56593.947916666664,
@@ -7829,7 +7828,8 @@ window.BENCHMARK_DATA = {
           61895.67047991072,
           46318.840294471156,
           51778.78561197917,
-          45521.964680989586
+          45521.964680989586,
+          43252.364453125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7841,7 +7841,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          109177,
           109177,
           109177,
           109177,
@@ -7890,7 +7889,8 @@ window.BENCHMARK_DATA = {
           109177,
           109177,
           109177,
-          109177
+          109177,
+          109174
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
