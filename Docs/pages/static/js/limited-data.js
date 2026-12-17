@@ -2,12 +2,6 @@ window.BENCHMARK_DATA = {
   "Complete": {
     "commits": [
       {
-        "sha": "6570ec40928dee681f2c51261e965b9ad264a858",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 16:03:24 2026 \u002B0100",
-        "message": "perf: create fewer strings and closures when resolving locations (#1266)"
-      },
-      {
         "sha": "f80be13739325a682f1a8a8303d5a6cf17c58113",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:14:40 2026 \u002B0100",
@@ -300,10 +294,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:46:53 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.347 to 3.0.357 (#1323)"
+      },
+      {
+        "sha": "3323ee010151ac4017df1cfd77e4e47ebaede384",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 17 00:56:51 2026 \u002B0000",
+        "message": "chore: Bump TUnit.Engine from 1.90.6 to 1.95.0 (#1321)"
       }
     ],
     "labels": [
-      "6570ec40",
       "f80be137",
       "709ecbd2",
       "2bcdf922",
@@ -352,14 +351,14 @@ window.BENCHMARK_DATA = {
       "4c596637",
       "9674f479",
       "942b4f36",
-      "67af9449"
+      "67af9449",
+      "3323ee01"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          34946.02021484375,
           32549.880769856773,
           21187.82990722656,
           21767.322910853796,
@@ -408,7 +407,8 @@ window.BENCHMARK_DATA = {
           14451.162345377605,
           23278.2880859375,
           34232.830859375,
-          34103.40012904576
+          34103.40012904576,
+          23104.014095052084
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -420,7 +420,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          44000,
           43025,
           43025,
           42496,
@@ -469,6 +468,7 @@ window.BENCHMARK_DATA = {
           40977,
           40977,
           40976,
+          40977,
           40977
         ],
         "borderColor": "#63A2AC",
@@ -484,7 +484,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          115365.59695870536,
           106481.60741373697,
           74198.19776204428,
           95311.07585797991,
@@ -533,7 +532,8 @@ window.BENCHMARK_DATA = {
           51304.40244954427,
           73028.55040564903,
           104379.61471354167,
-          107454.47513834636
+          107454.47513834636,
+          68939.26298014323
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -548,7 +548,6 @@ window.BENCHMARK_DATA = {
           170699,
           170699,
           170699,
-          170699,
           170700,
           170699,
           170699,
@@ -594,7 +593,8 @@ window.BENCHMARK_DATA = {
           168385,
           168387,
           168387,
-          168385
+          168385,
+          168386
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -609,12 +609,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=10\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "6570ec40928dee681f2c51261e965b9ad264a858",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 16:03:24 2026 \u002B0100",
-        "message": "perf: create fewer strings and closures when resolving locations (#1266)"
-      },
       {
         "sha": "f80be13739325a682f1a8a8303d5a6cf17c58113",
         "author": "Valentin Breu\u00DF",
@@ -908,10 +902,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:46:53 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.347 to 3.0.357 (#1323)"
+      },
+      {
+        "sha": "3323ee010151ac4017df1cfd77e4e47ebaede384",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 17 00:56:51 2026 \u002B0000",
+        "message": "chore: Bump TUnit.Engine from 1.90.6 to 1.95.0 (#1321)"
       }
     ],
     "labels": [
-      "6570ec40",
       "f80be137",
       "709ecbd2",
       "2bcdf922",
@@ -960,14 +959,14 @@ window.BENCHMARK_DATA = {
       "4c596637",
       "9674f479",
       "942b4f36",
-      "67af9449"
+      "67af9449",
+      "3323ee01"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          5964.152328491211,
           4496.441680908203,
           3376.952662876674,
           5118.036198933919,
@@ -1016,7 +1015,8 @@ window.BENCHMARK_DATA = {
           4157.176574707031,
           4080.4620314378003,
           4259.205937312199,
-          6464.523183186849
+          6464.523183186849,
+          3750.5058797200522
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1028,7 +1028,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          4832,
           4488,
           4488,
           4488,
@@ -1072,6 +1071,7 @@ window.BENCHMARK_DATA = {
           4408,
           4408,
           4408,
+          4424,
           4424,
           4424,
           4424,
@@ -1092,7 +1092,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          5785.510427621694,
           4098.2916015625,
           3107.892830403646,
           5723.4682050432475,
@@ -1141,7 +1140,8 @@ window.BENCHMARK_DATA = {
           3965.909218924386,
           3966.7002563476562,
           3938.7576337541855,
-          5729.582679161658
+          5729.582679161658,
+          4089.4885609944663
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1218,12 +1218,6 @@ window.BENCHMARK_DATA = {
   "Enumerate (N=10\u0026Pattern=*.txt)": {
     "commits": [
       {
-        "sha": "6570ec40928dee681f2c51261e965b9ad264a858",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 16:03:24 2026 \u002B0100",
-        "message": "perf: create fewer strings and closures when resolving locations (#1266)"
-      },
-      {
         "sha": "f80be13739325a682f1a8a8303d5a6cf17c58113",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:14:40 2026 \u002B0100",
@@ -1516,10 +1510,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:46:53 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.347 to 3.0.357 (#1323)"
+      },
+      {
+        "sha": "3323ee010151ac4017df1cfd77e4e47ebaede384",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 17 00:56:51 2026 \u002B0000",
+        "message": "chore: Bump TUnit.Engine from 1.90.6 to 1.95.0 (#1321)"
       }
     ],
     "labels": [
-      "6570ec40",
       "f80be137",
       "709ecbd2",
       "2bcdf922",
@@ -1568,14 +1567,14 @@ window.BENCHMARK_DATA = {
       "4c596637",
       "9674f479",
       "942b4f36",
-      "67af9449"
+      "67af9449",
+      "3323ee01"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          6195.0357032189,
           4207.531780536358,
           3318.75051007952,
           5057.129856989934,
@@ -1624,7 +1623,8 @@ window.BENCHMARK_DATA = {
           4001.360591343471,
           3713.8226130558896,
           3879.081298828125,
-          5841.2870526994975
+          5841.2870526994975,
+          3516.4445292154946
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1636,7 +1636,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          4512,
           4040,
           4040,
           4040,
@@ -1680,6 +1679,7 @@ window.BENCHMARK_DATA = {
           3960,
           3960,
           3960,
+          3976,
           3976,
           3976,
           3976,
@@ -1700,7 +1700,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          9801.028240497295,
           6711.696313476563,
           4815.63177054269,
           9344.01366780599,
@@ -1749,7 +1748,8 @@ window.BENCHMARK_DATA = {
           4459.553823617788,
           4746.013994489397,
           4405.246786934988,
-          6497.06064077524
+          6497.06064077524,
+          4461.216344197591
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1784,7 +1784,7 @@ window.BENCHMARK_DATA = {
           4344,
           4344,
           4344,
-          4344,
+          4136,
           4136,
           4136,
           4136,
@@ -1825,12 +1825,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "6570ec40928dee681f2c51261e965b9ad264a858",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 16:03:24 2026 \u002B0100",
-        "message": "perf: create fewer strings and closures when resolving locations (#1266)"
-      },
       {
         "sha": "f80be13739325a682f1a8a8303d5a6cf17c58113",
         "author": "Valentin Breu\u00DF",
@@ -2124,10 +2118,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:46:53 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.347 to 3.0.357 (#1323)"
+      },
+      {
+        "sha": "3323ee010151ac4017df1cfd77e4e47ebaede384",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 17 00:56:51 2026 \u002B0000",
+        "message": "chore: Bump TUnit.Engine from 1.90.6 to 1.95.0 (#1321)"
       }
     ],
     "labels": [
-      "6570ec40",
       "f80be137",
       "709ecbd2",
       "2bcdf922",
@@ -2176,14 +2175,14 @@ window.BENCHMARK_DATA = {
       "4c596637",
       "9674f479",
       "942b4f36",
-      "67af9449"
+      "67af9449",
+      "3323ee01"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          676099.0417131697,
           866701.5188337053,
           877866.0052734375,
           496497.2950520833,
@@ -2232,7 +2231,8 @@ window.BENCHMARK_DATA = {
           487421.6315104167,
           827091.7101004465,
           783236.9087890625,
-          511001.9979166667
+          511001.9979166667,
+          632529.595842634
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2244,7 +2244,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          309889,
           274697,
           274697,
           274697,
@@ -2288,6 +2287,7 @@ window.BENCHMARK_DATA = {
           269865,
           269865,
           269865,
+          269881,
           269881,
           269881,
           269881,
@@ -2308,7 +2308,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          229693.60911458332,
           327720.11944110575,
           320345.6317608173,
           153582.60638020834,
@@ -2357,7 +2356,8 @@ window.BENCHMARK_DATA = {
           166888.71158854166,
           246007.51787860578,
           235645.29965444712,
-          166947.06710379463
+          166947.06710379463,
+          191085.3452845982
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2369,7 +2369,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          72112,
           72114,
           72112,
           72104,
@@ -2418,7 +2417,8 @@ window.BENCHMARK_DATA = {
           72111,
           72114,
           72110,
-          72104
+          72104,
+          72114
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2433,12 +2433,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*.txt)": {
     "commits": [
-      {
-        "sha": "6570ec40928dee681f2c51261e965b9ad264a858",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 16:03:24 2026 \u002B0100",
-        "message": "perf: create fewer strings and closures when resolving locations (#1266)"
-      },
       {
         "sha": "f80be13739325a682f1a8a8303d5a6cf17c58113",
         "author": "Valentin Breu\u00DF",
@@ -2732,10 +2726,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:46:53 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.347 to 3.0.357 (#1323)"
+      },
+      {
+        "sha": "3323ee010151ac4017df1cfd77e4e47ebaede384",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 17 00:56:51 2026 \u002B0000",
+        "message": "chore: Bump TUnit.Engine from 1.90.6 to 1.95.0 (#1321)"
       }
     ],
     "labels": [
-      "6570ec40",
       "f80be137",
       "709ecbd2",
       "2bcdf922",
@@ -2784,14 +2783,14 @@ window.BENCHMARK_DATA = {
       "4c596637",
       "9674f479",
       "942b4f36",
-      "67af9449"
+      "67af9449",
+      "3323ee01"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          673750.7804129465,
           823689.1897135417,
           856945.4383138021,
           480534.578515625,
@@ -2840,7 +2839,8 @@ window.BENCHMARK_DATA = {
           486004.203125,
           808304.2482096354,
           762812.3178335336,
-          496041.09983473556
+          496041.09983473556,
+          623917.0783854167
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2852,7 +2852,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          274298,
           223139,
           223139,
           223138,
@@ -2901,7 +2900,8 @@ window.BENCHMARK_DATA = {
           218313,
           218321,
           218322,
-          218313
+          218313,
+          218323
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2916,7 +2916,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          469222.357421875,
           679933.9761117789,
           659880.1121651785,
           313851.26682692306,
@@ -2965,7 +2964,8 @@ window.BENCHMARK_DATA = {
           186968.9181315104,
           295109.7360026042,
           275034.99386160716,
-          191352.37179129463
+          191352.37179129463,
+          224435.5892857143
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2977,7 +2977,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          68474,
           68474,
           68474,
           68467,
@@ -3026,7 +3025,8 @@ window.BENCHMARK_DATA = {
           68259,
           68262,
           68263,
-          68263
+          68263,
+          68266
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3041,12 +3041,6 @@ window.BENCHMARK_DATA = {
   },
   "CreateMock": {
     "commits": [
-      {
-        "sha": "6570ec40928dee681f2c51261e965b9ad264a858",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 16:03:24 2026 \u002B0100",
-        "message": "perf: create fewer strings and closures when resolving locations (#1266)"
-      },
       {
         "sha": "f80be13739325a682f1a8a8303d5a6cf17c58113",
         "author": "Valentin Breu\u00DF",
@@ -3340,10 +3334,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:46:53 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.347 to 3.0.357 (#1323)"
+      },
+      {
+        "sha": "3323ee010151ac4017df1cfd77e4e47ebaede384",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 17 00:56:51 2026 \u002B0000",
+        "message": "chore: Bump TUnit.Engine from 1.90.6 to 1.95.0 (#1321)"
       }
     ],
     "labels": [
-      "6570ec40",
       "f80be137",
       "709ecbd2",
       "2bcdf922",
@@ -3392,14 +3391,14 @@ window.BENCHMARK_DATA = {
       "4c596637",
       "9674f479",
       "942b4f36",
-      "67af9449"
+      "67af9449",
+      "3323ee01"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          840.0977745056152,
           1497.660494486491,
           1166.6768140157064,
           1442.6878023783365,
@@ -3448,7 +3447,8 @@ window.BENCHMARK_DATA = {
           1490.374273300171,
           1638.8470567556528,
           2142.245256169637,
-          2257.8506551889272
+          2257.8506551889272,
+          924.5832061131795
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3464,7 +3464,7 @@ window.BENCHMARK_DATA = {
           6088,
           6088,
           6088,
-          6088,
+          5336,
           5336,
           5336,
           5336,
@@ -3524,7 +3524,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          3060.9971256256104,
           5300.32666179112,
           3954.768149784633,
           5441.258261460524,
@@ -3573,7 +3572,8 @@ window.BENCHMARK_DATA = {
           3551.924402364095,
           5903.580007112943,
           5085.150400015024,
-          5639.816964830671
+          5639.816964830671,
+          3590.8385228474936
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3608,7 +3608,7 @@ window.BENCHMARK_DATA = {
           8344,
           8344,
           8344,
-          8344,
+          8280,
           8280,
           8280,
           8280,
@@ -3649,12 +3649,6 @@ window.BENCHMARK_DATA = {
   },
   "Chunks": {
     "commits": [
-      {
-        "sha": "6570ec40928dee681f2c51261e965b9ad264a858",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 16:03:24 2026 \u002B0100",
-        "message": "perf: create fewer strings and closures when resolving locations (#1266)"
-      },
       {
         "sha": "f80be13739325a682f1a8a8303d5a6cf17c58113",
         "author": "Valentin Breu\u00DF",
@@ -3948,10 +3942,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:46:53 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.347 to 3.0.357 (#1323)"
+      },
+      {
+        "sha": "3323ee010151ac4017df1cfd77e4e47ebaede384",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 17 00:56:51 2026 \u002B0000",
+        "message": "chore: Bump TUnit.Engine from 1.90.6 to 1.95.0 (#1321)"
       }
     ],
     "labels": [
-      "6570ec40",
       "f80be137",
       "709ecbd2",
       "2bcdf922",
@@ -4000,14 +3999,14 @@ window.BENCHMARK_DATA = {
       "4c596637",
       "9674f479",
       "942b4f36",
-      "67af9449"
+      "67af9449",
+      "3323ee01"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          46352.31201171875,
           44262.86880258413,
           33816.83760579427,
           55406.753580729164,
@@ -4056,7 +4055,8 @@ window.BENCHMARK_DATA = {
           31781.00966796875,
           49829.449397786455,
           43211.010044642855,
-          44749.23995267428
+          44749.23995267428,
+          39618.91126302083
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4074,7 +4074,6 @@ window.BENCHMARK_DATA = {
           206395,
           206395,
           206395,
-          206395,
           206347,
           206347,
           206347,
@@ -4108,6 +4107,7 @@ window.BENCHMARK_DATA = {
           206347,
           206347,
           206347,
+          206363,
           206363,
           206363,
           206363,
@@ -4132,7 +4132,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          121667.60579427083,
           89255.35017903645,
           71142.72021484375,
           98389.69737025669,
@@ -4181,7 +4180,8 @@ window.BENCHMARK_DATA = {
           52305.03229166667,
           78803.57840401786,
           89662.81370192308,
-          80883.18142903646
+          80883.18142903646,
+          76138.10397135417
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4194,7 +4194,6 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           334515,
-          334515,
           334514,
           334515,
           334515,
@@ -4242,7 +4241,8 @@ window.BENCHMARK_DATA = {
           332913,
           332915,
           332915,
-          332913
+          332913,
+          332915
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4257,12 +4257,6 @@ window.BENCHMARK_DATA = {
   },
   "Inspect": {
     "commits": [
-      {
-        "sha": "6570ec40928dee681f2c51261e965b9ad264a858",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 16:03:24 2026 \u002B0100",
-        "message": "perf: create fewer strings and closures when resolving locations (#1266)"
-      },
       {
         "sha": "f80be13739325a682f1a8a8303d5a6cf17c58113",
         "author": "Valentin Breu\u00DF",
@@ -4556,10 +4550,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:46:53 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.347 to 3.0.357 (#1323)"
+      },
+      {
+        "sha": "3323ee010151ac4017df1cfd77e4e47ebaede384",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 17 00:56:51 2026 \u002B0000",
+        "message": "chore: Bump TUnit.Engine from 1.90.6 to 1.95.0 (#1321)"
       }
     ],
     "labels": [
-      "6570ec40",
       "f80be137",
       "709ecbd2",
       "2bcdf922",
@@ -4608,14 +4607,14 @@ window.BENCHMARK_DATA = {
       "4c596637",
       "9674f479",
       "942b4f36",
-      "67af9449"
+      "67af9449",
+      "3323ee01"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          1864.189117940267,
           2065.744534301758,
           2328.238880411784,
           2440.356969393217,
@@ -4664,7 +4663,8 @@ window.BENCHMARK_DATA = {
           973.5482248942058,
           1889.6385258265905,
           1777.281635538737,
-          944.0150909423828
+          944.0150909423828,
+          1284.4899433680944
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4677,9 +4677,9 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           1720,
-          1720,
           1648,
           1648,
+          1552,
           1552,
           1552,
           1552,
@@ -4740,7 +4740,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          1506.275827026367,
           1425.3048945835658,
           1488.0313885028545,
           1919.1144175211589,
@@ -4789,7 +4788,8 @@ window.BENCHMARK_DATA = {
           1397.76745060512,
           1818.815633646647,
           1915.945785522461,
-          1467.8224095662436
+          1467.8224095662436,
+          1435.3264966692243
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4866,12 +4866,6 @@ window.BENCHMARK_DATA = {
   "RoundTrip (Size=1024)": {
     "commits": [
       {
-        "sha": "6570ec40928dee681f2c51261e965b9ad264a858",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 16:03:24 2026 \u002B0100",
-        "message": "perf: create fewer strings and closures when resolving locations (#1266)"
-      },
-      {
         "sha": "f80be13739325a682f1a8a8303d5a6cf17c58113",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:14:40 2026 \u002B0100",
@@ -5164,10 +5158,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:46:53 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.347 to 3.0.357 (#1323)"
+      },
+      {
+        "sha": "3323ee010151ac4017df1cfd77e4e47ebaede384",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 17 00:56:51 2026 \u002B0000",
+        "message": "chore: Bump TUnit.Engine from 1.90.6 to 1.95.0 (#1321)"
       }
     ],
     "labels": [
-      "6570ec40",
       "f80be137",
       "709ecbd2",
       "2bcdf922",
@@ -5216,14 +5215,14 @@ window.BENCHMARK_DATA = {
       "4c596637",
       "9674f479",
       "942b4f36",
-      "67af9449"
+      "67af9449",
+      "3323ee01"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          7443.914290364583,
           9364.806982421875,
           9612.169368489584,
           10892.806111653646,
@@ -5272,7 +5271,8 @@ window.BENCHMARK_DATA = {
           10166.690447126117,
           9177.071858723959,
           10699.654630533854,
-          5233.6556396484375
+          5233.6556396484375,
+          9115.04560546875
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5284,7 +5284,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          4529,
           4529,
           4529,
           4409,
@@ -5333,6 +5332,7 @@ window.BENCHMARK_DATA = {
           4649,
           4313,
           4361,
+          4313,
           4313
         ],
         "borderColor": "#63A2AC",
@@ -5348,7 +5348,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          7695.156070963541,
           6464.861226399739,
           5755.9603271484375,
           8399.095735677083,
@@ -5397,7 +5396,8 @@ window.BENCHMARK_DATA = {
           6910.074988731971,
           8591.184448242188,
           8647.856013997396,
-          5856.4251708984375
+          5856.4251708984375,
+          8441.400748697917
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5409,7 +5409,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          16937,
           16937,
           17465,
           16937,
@@ -5458,7 +5457,8 @@ window.BENCHMARK_DATA = {
           16936,
           16937,
           16937,
-          16936
+          16936,
+          16937
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5473,12 +5473,6 @@ window.BENCHMARK_DATA = {
   },
   "RoundTrip (Size=65536)": {
     "commits": [
-      {
-        "sha": "6570ec40928dee681f2c51261e965b9ad264a858",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 16:03:24 2026 \u002B0100",
-        "message": "perf: create fewer strings and closures when resolving locations (#1266)"
-      },
       {
         "sha": "f80be13739325a682f1a8a8303d5a6cf17c58113",
         "author": "Valentin Breu\u00DF",
@@ -5772,10 +5766,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:46:53 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.347 to 3.0.357 (#1323)"
+      },
+      {
+        "sha": "3323ee010151ac4017df1cfd77e4e47ebaede384",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 17 00:56:51 2026 \u002B0000",
+        "message": "chore: Bump TUnit.Engine from 1.90.6 to 1.95.0 (#1321)"
       }
     ],
     "labels": [
-      "6570ec40",
       "f80be137",
       "709ecbd2",
       "2bcdf922",
@@ -5824,14 +5823,14 @@ window.BENCHMARK_DATA = {
       "4c596637",
       "9674f479",
       "942b4f36",
-      "67af9449"
+      "67af9449",
+      "3323ee01"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          96389.49268391928,
           116681.0487467448,
           94733.07599283854,
           114198.22814941406,
@@ -5880,7 +5879,8 @@ window.BENCHMARK_DATA = {
           93450.38718261718,
           114119.8896484375,
           96356.84217122397,
-          72045.76612955729
+          72045.76612955729,
+          113832.44857584636
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5894,7 +5894,6 @@ window.BENCHMARK_DATA = {
         "data": [
           198197,
           198197,
-          198197,
           198077,
           198077,
           198077,
@@ -5941,7 +5940,8 @@ window.BENCHMARK_DATA = {
           198029,
           198029,
           198029,
-          198029
+          198029,
+          198028
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5956,7 +5956,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          58008.13960148738,
           71393.23671875,
           56436.42396647135,
           75062.06154087612,
@@ -6005,7 +6004,8 @@ window.BENCHMARK_DATA = {
           60063.65616861979,
           75955.0839029948,
           81293.85154622396,
-          56322.76416015625
+          56322.76416015625,
+          76740.52323091947
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6024,7 +6024,6 @@ window.BENCHMARK_DATA = {
           418292,
           418292,
           418292,
-          418292,
           418291,
           418291,
           418291,
@@ -6051,6 +6050,7 @@ window.BENCHMARK_DATA = {
           418292,
           418291,
           418291,
+          418292,
           418292,
           418292,
           418292,
@@ -6081,12 +6081,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=10)": {
     "commits": [
-      {
-        "sha": "6570ec40928dee681f2c51261e965b9ad264a858",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 16:03:24 2026 \u002B0100",
-        "message": "perf: create fewer strings and closures when resolving locations (#1266)"
-      },
       {
         "sha": "f80be13739325a682f1a8a8303d5a6cf17c58113",
         "author": "Valentin Breu\u00DF",
@@ -6380,10 +6374,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:46:53 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.347 to 3.0.357 (#1323)"
+      },
+      {
+        "sha": "3323ee010151ac4017df1cfd77e4e47ebaede384",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 17 00:56:51 2026 \u002B0000",
+        "message": "chore: Bump TUnit.Engine from 1.90.6 to 1.95.0 (#1321)"
       }
     ],
     "labels": [
-      "6570ec40",
       "f80be137",
       "709ecbd2",
       "2bcdf922",
@@ -6432,14 +6431,14 @@ window.BENCHMARK_DATA = {
       "4c596637",
       "9674f479",
       "942b4f36",
-      "67af9449"
+      "67af9449",
+      "3323ee01"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          32955.64161464146,
           35587.812526157926,
           19494.515454973494,
           18053.528505765476,
@@ -6488,7 +6487,8 @@ window.BENCHMARK_DATA = {
           34026.81701660156,
           31801.33740234375,
           33036.04604492187,
-          27438.18858924279
+          27438.18858924279,
+          23768.770212026742
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6500,7 +6500,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          45072,
           45072,
           45072,
           44192,
@@ -6549,6 +6548,7 @@ window.BENCHMARK_DATA = {
           43536,
           43536,
           43536,
+          43536,
           43536
         ],
         "borderColor": "#63A2AC",
@@ -6564,7 +6564,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          30889.9495980399,
           33800.77888590495,
           18284.338813194863,
           17240.70937347412,
@@ -6613,7 +6612,8 @@ window.BENCHMARK_DATA = {
           30565.764428710936,
           31598.201071602958,
           33082.58029581706,
-          33194.247275216236
+          33194.247275216236,
+          23229.860001784105
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6625,7 +6625,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          49760,
           49760,
           49760,
           49760,
@@ -6674,6 +6673,7 @@ window.BENCHMARK_DATA = {
           49696,
           49696,
           49696,
+          49696,
           49696
         ],
         "borderColor": "#A052B0",
@@ -6689,12 +6689,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=100)": {
     "commits": [
-      {
-        "sha": "6570ec40928dee681f2c51261e965b9ad264a858",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 16:03:24 2026 \u002B0100",
-        "message": "perf: create fewer strings and closures when resolving locations (#1266)"
-      },
       {
         "sha": "f80be13739325a682f1a8a8303d5a6cf17c58113",
         "author": "Valentin Breu\u00DF",
@@ -6988,10 +6982,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:46:53 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.347 to 3.0.357 (#1323)"
+      },
+      {
+        "sha": "3323ee010151ac4017df1cfd77e4e47ebaede384",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 17 00:56:51 2026 \u002B0000",
+        "message": "chore: Bump TUnit.Engine from 1.90.6 to 1.95.0 (#1321)"
       }
     ],
     "labels": [
-      "6570ec40",
       "f80be137",
       "709ecbd2",
       "2bcdf922",
@@ -7040,14 +7039,14 @@ window.BENCHMARK_DATA = {
       "4c596637",
       "9674f479",
       "942b4f36",
-      "67af9449"
+      "67af9449",
+      "3323ee01"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          262278.9300292969,
           281582.0123046875,
           161062.60510253906,
           148500.36748395648,
@@ -7096,7 +7095,8 @@ window.BENCHMARK_DATA = {
           261895.7872140067,
           256113.27263532366,
           272679.7564453125,
-          213902.7239641462
+          213902.7239641462,
+          193202.4318002554
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7108,7 +7108,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          355042,
           355186,
           355185,
           341353,
@@ -7157,7 +7156,8 @@ window.BENCHMARK_DATA = {
           342570,
           351330,
           350994,
-          342569
+          342569,
+          342281
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7172,7 +7172,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          243447.0541294643,
           264213.1951032366,
           140902.36341271034,
           131891.36563546318,
@@ -7221,7 +7220,8 @@ window.BENCHMARK_DATA = {
           241906.205078125,
           249043.16925920759,
           258868.54213867188,
-          267944.8744741586
+          267944.8744741586,
+          185495.9702671596
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7233,7 +7233,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          402209,
           402210,
           402209,
           402209,
@@ -7282,7 +7281,8 @@ window.BENCHMARK_DATA = {
           402145,
           402146,
           402146,
-          402146
+          402146,
+          402145
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7297,12 +7297,6 @@ window.BENCHMARK_DATA = {
   },
   "MoveTree": {
     "commits": [
-      {
-        "sha": "6570ec40928dee681f2c51261e965b9ad264a858",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 16:03:24 2026 \u002B0100",
-        "message": "perf: create fewer strings and closures when resolving locations (#1266)"
-      },
       {
         "sha": "f80be13739325a682f1a8a8303d5a6cf17c58113",
         "author": "Valentin Breu\u00DF",
@@ -7596,10 +7590,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:46:53 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.347 to 3.0.357 (#1323)"
+      },
+      {
+        "sha": "3323ee010151ac4017df1cfd77e4e47ebaede384",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 17 00:56:51 2026 \u002B0000",
+        "message": "chore: Bump TUnit.Engine from 1.90.6 to 1.95.0 (#1321)"
       }
     ],
     "labels": [
-      "6570ec40",
       "f80be137",
       "709ecbd2",
       "2bcdf922",
@@ -7648,14 +7647,14 @@ window.BENCHMARK_DATA = {
       "4c596637",
       "9674f479",
       "942b4f36",
-      "67af9449"
+      "67af9449",
+      "3323ee01"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          119693.724609375,
           133816.90924479166,
           118308.873046875,
           134148.8046875,
@@ -7704,7 +7703,8 @@ window.BENCHMARK_DATA = {
           135347.2762044271,
           89662.77790178571,
           175524.2158203125,
-          73581.37877604166
+          73581.37877604166,
+          139190.36704799108
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7716,7 +7716,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          133585,
           133604,
           133585,
           133612,
@@ -7765,6 +7764,7 @@ window.BENCHMARK_DATA = {
           125628,
           125628,
           125628,
+          125609,
           125609
         ],
         "borderColor": "#63A2AC",
@@ -7780,7 +7780,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          56593.947916666664,
           48836.384765625,
           46740.65087890625,
           46699.42565104167,
@@ -7829,7 +7828,8 @@ window.BENCHMARK_DATA = {
           45521.964680989586,
           43252.364453125,
           63180.579176682695,
-          45790.6416015625
+          45790.6416015625,
+          49309.1328125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7841,7 +7841,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          109177,
           109177,
           109177,
           109176,
@@ -7890,7 +7889,8 @@ window.BENCHMARK_DATA = {
           109177,
           109174,
           109177,
-          109176
+          109176,
+          109175
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
