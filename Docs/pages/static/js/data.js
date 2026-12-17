@@ -414,6 +414,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1320)"
+      },
+      {
+        "sha": "942b4f36a3b4bdec0048e1d8971c7082c125c334",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
+        "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
       }
     ],
     "labels": [
@@ -485,7 +491,8 @@ window.BENCHMARK_DATA = {
       "3dace894",
       "3d94e89c",
       "4c596637",
-      "9674f479"
+      "9674f479",
+      "942b4f36"
     ],
     "datasets": [
       {
@@ -560,7 +567,8 @@ window.BENCHMARK_DATA = {
           20317.406005859375,
           28991.087630208334,
           14451.162345377605,
-          23278.2880859375
+          23278.2880859375,
+          34232.830859375
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -640,7 +648,8 @@ window.BENCHMARK_DATA = {
           40977,
           40976,
           40977,
-          40977
+          40977,
+          40976
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -723,7 +732,8 @@ window.BENCHMARK_DATA = {
           72622.21468098958,
           113439.01220703125,
           51304.40244954427,
-          73028.55040564903
+          73028.55040564903,
+          104379.61471354167
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -803,6 +813,7 @@ window.BENCHMARK_DATA = {
           168386,
           168387,
           168385,
+          168387,
           168387
         ],
         "borderColor": "#A052B0",
@@ -1231,6 +1242,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1320)"
+      },
+      {
+        "sha": "942b4f36a3b4bdec0048e1d8971c7082c125c334",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
+        "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
       }
     ],
     "labels": [
@@ -1302,7 +1319,8 @@ window.BENCHMARK_DATA = {
       "3dace894",
       "3d94e89c",
       "4c596637",
-      "9674f479"
+      "9674f479",
+      "942b4f36"
     ],
     "datasets": [
       {
@@ -1377,7 +1395,8 @@ window.BENCHMARK_DATA = {
           3667.955801827567,
           4273.469710129958,
           4157.176574707031,
-          4080.4620314378003
+          4080.4620314378003,
+          4259.205937312199
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1454,6 +1473,7 @@ window.BENCHMARK_DATA = {
           4408,
           4408,
           4408,
+          4424,
           4424,
           4424,
           4424,
@@ -1540,7 +1560,8 @@ window.BENCHMARK_DATA = {
           3580.518123081752,
           4030.9192810058594,
           3965.909218924386,
-          3966.7002563476562
+          3966.7002563476562,
+          3938.7576337541855
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1552,6 +1573,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4024,
           4024,
           4024,
           4024,
@@ -2048,6 +2070,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1320)"
+      },
+      {
+        "sha": "942b4f36a3b4bdec0048e1d8971c7082c125c334",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
+        "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
       }
     ],
     "labels": [
@@ -2119,7 +2147,8 @@ window.BENCHMARK_DATA = {
       "3dace894",
       "3d94e89c",
       "4c596637",
-      "9674f479"
+      "9674f479",
+      "942b4f36"
     ],
     "datasets": [
       {
@@ -2194,7 +2223,8 @@ window.BENCHMARK_DATA = {
           3326.5349477132163,
           3863.8281766451323,
           4001.360591343471,
-          3713.8226130558896
+          3713.8226130558896,
+          3879.081298828125
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2271,6 +2301,7 @@ window.BENCHMARK_DATA = {
           3960,
           3960,
           3960,
+          3976,
           3976,
           3976,
           3976,
@@ -2357,7 +2388,8 @@ window.BENCHMARK_DATA = {
           3886.532937186105,
           4481.718043736049,
           4459.553823617788,
-          4746.013994489397
+          4746.013994489397,
+          4405.246786934988
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2414,6 +2446,7 @@ window.BENCHMARK_DATA = {
           4344,
           4344,
           4344,
+          4136,
           4136,
           4136,
           4136,
@@ -2865,6 +2898,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1320)"
+      },
+      {
+        "sha": "942b4f36a3b4bdec0048e1d8971c7082c125c334",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
+        "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
       }
     ],
     "labels": [
@@ -2936,7 +2975,8 @@ window.BENCHMARK_DATA = {
       "3dace894",
       "3d94e89c",
       "4c596637",
-      "9674f479"
+      "9674f479",
+      "942b4f36"
     ],
     "datasets": [
       {
@@ -3011,7 +3051,8 @@ window.BENCHMARK_DATA = {
           618446.5921875,
           660155.5366586539,
           487421.6315104167,
-          827091.7101004465
+          827091.7101004465,
+          783236.9087890625
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3088,6 +3129,7 @@ window.BENCHMARK_DATA = {
           269865,
           269865,
           269865,
+          269881,
           269881,
           269881,
           269881,
@@ -3174,7 +3216,8 @@ window.BENCHMARK_DATA = {
           190430.47611177884,
           228276.89280348556,
           166888.71158854166,
-          246007.51787860578
+          246007.51787860578,
+          235645.29965444712
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3254,7 +3297,8 @@ window.BENCHMARK_DATA = {
           72111,
           72114,
           72111,
-          72114
+          72114,
+          72110
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3682,6 +3726,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1320)"
+      },
+      {
+        "sha": "942b4f36a3b4bdec0048e1d8971c7082c125c334",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
+        "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
       }
     ],
     "labels": [
@@ -3753,7 +3803,8 @@ window.BENCHMARK_DATA = {
       "3dace894",
       "3d94e89c",
       "4c596637",
-      "9674f479"
+      "9674f479",
+      "942b4f36"
     ],
     "datasets": [
       {
@@ -3828,7 +3879,8 @@ window.BENCHMARK_DATA = {
           607914.7326822917,
           636666.4713541666,
           486004.203125,
-          808304.2482096354
+          808304.2482096354,
+          762812.3178335336
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3908,7 +3960,8 @@ window.BENCHMARK_DATA = {
           218323,
           218323,
           218313,
-          218321
+          218321,
+          218322
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3991,7 +4044,8 @@ window.BENCHMARK_DATA = {
           224846.79702524038,
           270009.2089092548,
           186968.9181315104,
-          295109.7360026042
+          295109.7360026042,
+          275034.99386160716
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4071,7 +4125,8 @@ window.BENCHMARK_DATA = {
           68266,
           68266,
           68259,
-          68262
+          68262,
+          68263
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4499,6 +4554,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1320)"
+      },
+      {
+        "sha": "942b4f36a3b4bdec0048e1d8971c7082c125c334",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
+        "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
       }
     ],
     "labels": [
@@ -4570,7 +4631,8 @@ window.BENCHMARK_DATA = {
       "3dace894",
       "3d94e89c",
       "4c596637",
-      "9674f479"
+      "9674f479",
+      "942b4f36"
     ],
     "datasets": [
       {
@@ -4645,7 +4707,8 @@ window.BENCHMARK_DATA = {
           1068.1743861607142,
           1128.8575822194418,
           1490.374273300171,
-          1638.8470567556528
+          1638.8470567556528,
+          2142.245256169637
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4683,6 +4746,7 @@ window.BENCHMARK_DATA = {
           6088,
           6088,
           6088,
+          5336,
           5336,
           5336,
           5336,
@@ -4808,7 +4872,8 @@ window.BENCHMARK_DATA = {
           3836.82390158517,
           3996.5444788251602,
           3551.924402364095,
-          5903.580007112943
+          5903.580007112943,
+          5085.150400015024
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4865,6 +4930,7 @@ window.BENCHMARK_DATA = {
           8344,
           8344,
           8344,
+          8280,
           8280,
           8280,
           8280,
@@ -5286,6 +5352,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1320)"
+      },
+      {
+        "sha": "942b4f36a3b4bdec0048e1d8971c7082c125c334",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
+        "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
       }
     ],
     "labels": [
@@ -5352,7 +5424,8 @@ window.BENCHMARK_DATA = {
       "3dace894",
       "3d94e89c",
       "4c596637",
-      "9674f479"
+      "9674f479",
+      "942b4f36"
     ],
     "datasets": [
       {
@@ -5422,7 +5495,8 @@ window.BENCHMARK_DATA = {
           34241.275146484375,
           37198.129638671875,
           31781.00966796875,
-          49829.449397786455
+          49829.449397786455,
+          43211.010044642855
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5490,6 +5564,7 @@ window.BENCHMARK_DATA = {
           206347,
           206347,
           206347,
+          206363,
           206363,
           206363,
           206363,
@@ -5575,7 +5650,8 @@ window.BENCHMARK_DATA = {
           70341.29938151041,
           59869.26946614583,
           52305.03229166667,
-          78803.57840401786
+          78803.57840401786,
+          89662.81370192308
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5650,6 +5726,7 @@ window.BENCHMARK_DATA = {
           332915,
           332915,
           332913,
+          332915,
           332915
         ],
         "borderColor": "#A052B0",
@@ -6048,6 +6125,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1320)"
+      },
+      {
+        "sha": "942b4f36a3b4bdec0048e1d8971c7082c125c334",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
+        "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
       }
     ],
     "labels": [
@@ -6114,7 +6197,8 @@ window.BENCHMARK_DATA = {
       "3dace894",
       "3d94e89c",
       "4c596637",
-      "9674f479"
+      "9674f479",
+      "942b4f36"
     ],
     "datasets": [
       {
@@ -6184,7 +6268,8 @@ window.BENCHMARK_DATA = {
           1183.0684180626502,
           1394.901048787435,
           973.5482248942058,
-          1889.6385258265905
+          1889.6385258265905,
+          1777.281635538737
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6216,6 +6301,7 @@ window.BENCHMARK_DATA = {
           1720,
           1648,
           1648,
+          1552,
           1552,
           1552,
           1552,
@@ -6337,7 +6423,8 @@ window.BENCHMARK_DATA = {
           1154.9227259709285,
           1416.6721719595103,
           1397.76745060512,
-          1818.815633646647
+          1818.815633646647,
+          1915.945785522461
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6349,6 +6436,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          2616,
           2616,
           2616,
           2616,
@@ -6810,6 +6898,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1320)"
+      },
+      {
+        "sha": "942b4f36a3b4bdec0048e1d8971c7082c125c334",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
+        "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
       }
     ],
     "labels": [
@@ -6876,7 +6970,8 @@ window.BENCHMARK_DATA = {
       "3dace894",
       "3d94e89c",
       "4c596637",
-      "9674f479"
+      "9674f479",
+      "942b4f36"
     ],
     "datasets": [
       {
@@ -6946,7 +7041,8 @@ window.BENCHMARK_DATA = {
           8179.999576822916,
           6002.469051106771,
           10166.690447126117,
-          9177.071858723959
+          9177.071858723959,
+          10699.654630533854
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7021,7 +7117,8 @@ window.BENCHMARK_DATA = {
           4361,
           4361,
           4649,
-          4313
+          4313,
+          4361
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7099,7 +7196,8 @@ window.BENCHMARK_DATA = {
           8167.0666910807295,
           6157.167131696428,
           6910.074988731971,
-          8591.184448242188
+          8591.184448242188,
+          8647.856013997396
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7174,6 +7272,7 @@ window.BENCHMARK_DATA = {
           16937,
           16937,
           16936,
+          16937,
           16937
         ],
         "borderColor": "#A052B0",
@@ -7572,6 +7671,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1320)"
+      },
+      {
+        "sha": "942b4f36a3b4bdec0048e1d8971c7082c125c334",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
+        "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
       }
     ],
     "labels": [
@@ -7638,7 +7743,8 @@ window.BENCHMARK_DATA = {
       "3dace894",
       "3d94e89c",
       "4c596637",
-      "9674f479"
+      "9674f479",
+      "942b4f36"
     ],
     "datasets": [
       {
@@ -7708,7 +7814,8 @@ window.BENCHMARK_DATA = {
           91967.60607910156,
           71727.94427083334,
           93450.38718261718,
-          114119.8896484375
+          114119.8896484375,
+          96356.84217122397
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7779,6 +7886,7 @@ window.BENCHMARK_DATA = {
           198029,
           198029,
           198028,
+          198029,
           198029,
           198029,
           198029,
@@ -7861,7 +7969,8 @@ window.BENCHMARK_DATA = {
           67130.58579101562,
           56913.546311598555,
           60063.65616861979,
-          75955.0839029948
+          75955.0839029948,
+          81293.85154622396
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7923,6 +8032,7 @@ window.BENCHMARK_DATA = {
           418292,
           418291,
           418291,
+          418292,
           418292,
           418292,
           418292,
@@ -8334,6 +8444,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1320)"
+      },
+      {
+        "sha": "942b4f36a3b4bdec0048e1d8971c7082c125c334",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
+        "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
       }
     ],
     "labels": [
@@ -8400,7 +8516,8 @@ window.BENCHMARK_DATA = {
       "3dace894",
       "3d94e89c",
       "4c596637",
-      "9674f479"
+      "9674f479",
+      "942b4f36"
     ],
     "datasets": [
       {
@@ -8470,7 +8587,8 @@ window.BENCHMARK_DATA = {
           25263.174181111655,
           28274.41948038737,
           34026.81701660156,
-          31801.33740234375
+          31801.33740234375,
+          33036.04604492187
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -8542,6 +8660,7 @@ window.BENCHMARK_DATA = {
           43440,
           43440,
           43440,
+          43536,
           43536,
           43536,
           43536,
@@ -8623,7 +8742,8 @@ window.BENCHMARK_DATA = {
           31271.90871320452,
           26319.723334757487,
           30565.764428710936,
-          31598.201071602958
+          31598.201071602958,
+          33082.58029581706
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -8685,6 +8805,7 @@ window.BENCHMARK_DATA = {
           49696,
           49696,
           49697,
+          49696,
           49696,
           49696,
           49696,
@@ -9096,6 +9217,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1320)"
+      },
+      {
+        "sha": "942b4f36a3b4bdec0048e1d8971c7082c125c334",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
+        "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
       }
     ],
     "labels": [
@@ -9162,7 +9289,8 @@ window.BENCHMARK_DATA = {
       "3dace894",
       "3d94e89c",
       "4c596637",
-      "9674f479"
+      "9674f479",
+      "942b4f36"
     ],
     "datasets": [
       {
@@ -9232,7 +9360,8 @@ window.BENCHMARK_DATA = {
           202422.37241210937,
           234825.91495186943,
           261895.7872140067,
-          256113.27263532366
+          256113.27263532366,
+          272679.7564453125
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -9307,7 +9436,8 @@ window.BENCHMARK_DATA = {
           342761,
           351857,
           342570,
-          351330
+          351330,
+          350994
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -9385,7 +9515,8 @@ window.BENCHMARK_DATA = {
           253101.1967936198,
           207168.67239583333,
           241906.205078125,
-          249043.16925920759
+          249043.16925920759,
+          258868.54213867188
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -9460,6 +9591,7 @@ window.BENCHMARK_DATA = {
           402146,
           402145,
           402145,
+          402146,
           402146
         ],
         "borderColor": "#A052B0",
@@ -9858,6 +9990,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 16 23:11:20 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1320)"
+      },
+      {
+        "sha": "942b4f36a3b4bdec0048e1d8971c7082c125c334",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 16 23:45:53 2026 \u002B0000",
+        "message": "chore: Bump Mockolate from 4.3.0 to 4.3.1 (#1324)"
       }
     ],
     "labels": [
@@ -9924,7 +10062,8 @@ window.BENCHMARK_DATA = {
       "3dace894",
       "3d94e89c",
       "4c596637",
-      "9674f479"
+      "9674f479",
+      "942b4f36"
     ],
     "datasets": [
       {
@@ -9994,7 +10133,8 @@ window.BENCHMARK_DATA = {
           154685.29407552083,
           144315.19733072916,
           135347.2762044271,
-          89662.77790178571
+          89662.77790178571,
+          175524.2158203125
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -10068,6 +10208,7 @@ window.BENCHMARK_DATA = {
           125628,
           125609,
           125609,
+          125628,
           125628,
           125628
         ],
@@ -10147,7 +10288,8 @@ window.BENCHMARK_DATA = {
           46318.840294471156,
           51778.78561197917,
           45521.964680989586,
-          43252.364453125
+          43252.364453125,
+          63180.579176682695
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -10222,7 +10364,8 @@ window.BENCHMARK_DATA = {
           109177,
           109177,
           109177,
-          109174
+          109174,
+          109177
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
