@@ -43,6 +43,12 @@ public class ChangeDescription
 	/// </summary>
 	public string Path { get; }
 
+	/// <summary>
+	///     The storage reports the move of each descendant of a moved directory, but the operating system only reports
+	///     the rename of the directory itself.
+	/// </summary>
+	internal bool IsMovedWithAncestor { get; set; }
+
 	internal ChangeDescription(WatcherChangeTypes changeType,
 		FileSystemTypes fileSystemType,
 		NotifyFilters notifyFilters,
@@ -67,6 +73,7 @@ public class ChangeDescription
 		ChangeType = source.ChangeType;
 		FileSystemType = source.FileSystemType;
 		NotifyFilters = source.NotifyFilters;
+		IsMovedWithAncestor = source.IsMovedWithAncestor;
 	}
 
 	/// <inheritdoc cref="object.ToString()" />

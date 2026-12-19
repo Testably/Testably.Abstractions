@@ -1,4 +1,6 @@
 using System.IO;
+using System.Linq;
+using System.Threading;
 
 namespace Testably.Abstractions.Tests.FileSystem.File;
 
@@ -82,6 +84,41 @@ public class MoveTests(FileSystemTestData testData) : FileSystemTestBase(testDat
 		FileSystem.File.Move(sourceName, destinationName, true);
 
 		await That(FileSystem.File.Exists(sourceName)).IsFalse();
+		await That(FileSystem).HasFile(destinationName).WithContent(sourceContents);
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task Move_DestinationExistsWithOtherCasing_WithOverwrite_ShouldKeepTheSpellingOfThePlatform(
+		string sourceName,
+		string name,
+		string sourceContents,
+		string destinationContents)
+	{
+		string existingName = name.ToUpperInvariant();
+		string destinationName = name.ToLowerInvariant();
+		FileSystem.File.WriteAllText(sourceName, sourceContents);
+		FileSystem.File.WriteAllText(existingName, destinationContents);
+
+		RetryWhileLocked(() => FileSystem.File.Move(sourceName, destinationName, true));
+
+		string?[] files = FileSystem.Directory.GetFiles(".").Select(FileSystem.Path.GetFileName).ToArray();
+		if (Test.RunsOnLinux)
+		{
+			await That(files).IsEqualTo([existingName, destinationName]).InAnyOrder()
+				.Because("Linux compares names case-sensitively, so the moved file is stored next to the existing one");
+		}
+		else if (Test.RunsOnMac)
+		{
+			await That(files).IsEqualTo([existingName])
+				.Because("macOS keeps the name of the replaced file");
+		}
+		else
+		{
+			await That(files).IsEqualTo([destinationName])
+				.Because("Windows stores the name of the moved file");
+		}
+
 		await That(FileSystem).HasFile(destinationName).WithContent(sourceContents);
 	}
 #endif
@@ -404,4 +441,204 @@ public class MoveTests(FileSystemTestData testData) : FileSystemTestBase(testDat
 			.IsEqualTo("foo");
 	}
 #endif
+
+	[Test]
+	[AutoArguments]
+	public async Task Move_ToOtherDirectory_ShouldNeverShowBothOrNeitherFile(
+		string sourceDirectory, string destinationDirectory)
+	{
+		FileSystem.Directory.CreateDirectory(sourceDirectory);
+		FileSystem.Directory.CreateDirectory(destinationDirectory);
+
+		(int both, int neither) = await ObserveMoves(sourceDirectory, destinationDirectory, false, 2000);
+
+		await That(both).IsEqualTo(0).Because("a move on one volume is a single rename");
+		await That(neither).IsEqualTo(0).Because("a move on one volume is a single rename");
+	}
+
+#if FEATURE_FILE_MOVETO_OVERWRITE
+	[Test]
+	[AutoArguments]
+	public async Task Move_ToOtherDirectory_WithOverwrite_ShouldNeverShowBothOrNeitherFile(
+		string sourceDirectory, string destinationDirectory)
+	{
+		FileSystem.Directory.CreateDirectory(sourceDirectory);
+		FileSystem.Directory.CreateDirectory(destinationDirectory);
+
+		(int both, int neither) = await ObserveMoves(sourceDirectory, destinationDirectory, true, 2000);
+
+		await That(both).IsEqualTo(0).Because("a move on one volume is a single rename");
+		await That(neither).IsEqualTo(0)
+			.Because("a rename replaces the destination in one step");
+	}
+#endif
+
+	[Test]
+	[AutoArguments]
+	public async Task Move_ToOtherVolume_ShouldMoveFileWithContent(string name, string contents)
+	{
+		string otherVolume = CreateDirectoryOnOtherVolume();
+		string destination = FileSystem.Path.Combine(otherVolume, name);
+		FileSystem.File.WriteAllText(name, contents);
+
+		RetryWhileLocked(() => FileSystem.File.Move(name, destination));
+
+		await That(FileSystem.File.Exists(name)).IsFalse();
+		await That(FileSystem).HasFile(destination).WithContent(contents);
+	}
+
+	[Test]
+	[AutoArguments]
+	public async Task Move_ToOtherVolume_ShouldNeverShowNeitherFile(string sourceDirectory)
+	{
+		string otherVolume = CreateDirectoryOnOtherVolume();
+		FileSystem.Directory.CreateDirectory(sourceDirectory);
+
+		(_, int neither) = await ObserveMoves(sourceDirectory, otherVolume, false, 200);
+
+		await That(neither).IsEqualTo(0)
+			.Because("a move between volumes copies the file and only then deletes the source");
+	}
+
+#if FEATURE_FILE_MOVETO_OVERWRITE
+	[Test]
+	[AutoArguments]
+	public async Task Move_ToOtherVolume_WithOverwrite_ShouldNeverShowNeitherFile(
+		string sourceDirectory)
+	{
+		string otherVolume = CreateDirectoryOnOtherVolume();
+		FileSystem.Directory.CreateDirectory(sourceDirectory);
+
+		(_, int neither) = await ObserveMoves(sourceDirectory, otherVolume, true, 200);
+
+		await That(neither).IsEqualTo(0)
+			.Because("a move between volumes copies the file and only then deletes the source");
+	}
+#endif
+
+	[Test]
+	[AutoArguments]
+	public async Task Move_WithinDirectory_ShouldNeverShowBothOrNeitherFile(string directory)
+	{
+		FileSystem.Directory.CreateDirectory(directory);
+
+		(int both, int neither) = await ObserveMoves(directory, directory, false, 2000);
+
+		await That(both).IsEqualTo(0).Because("a rename is a single step");
+		await That(neither).IsEqualTo(0).Because("a rename is a single step");
+	}
+
+#if FEATURE_FILE_MOVETO_OVERWRITE
+	[Test]
+	[AutoArguments]
+	public async Task Move_WithinDirectory_WithOverwrite_ShouldNeverShowBothOrNeitherFile(
+		string directory)
+	{
+		FileSystem.Directory.CreateDirectory(directory);
+
+		(int both, int neither) = await ObserveMoves(directory, directory, true, 2000);
+
+		await That(both).IsEqualTo(0).Because("a rename is a single step");
+		await That(neither).IsEqualTo(0)
+			.Because("a rename replaces the destination in one step");
+	}
+#endif
+
+	/// <summary>
+	///     Moves fresh files from <paramref name="sourceDirectory" /> to <paramref name="destinationDirectory" /> while a
+	///     concurrent reader counts how often it sees the source and the moved file at the same time ("both") or neither of
+	///     them, and stops early once it saw neither.
+	/// </summary>
+	private async Task<(int Both, int Neither)> ObserveMoves(string sourceDirectory,
+		string destinationDirectory, bool overwrite, int moves)
+	{
+		const string movedContent = "new";
+		const string replacedContent = "o";
+		using CancellationTokenSource stopReader = new();
+		using ManualResetEventSlim readerStarted = new();
+		CancellationToken stopToken = stopReader.Token;
+		int current = -1;
+		int checks = 0;
+		int both = 0;
+		int neither = 0;
+
+		// Every move uses fresh names, so the source never comes back and the moved file never leaves. Reading them in
+		// this order therefore only counts states that really existed at the second read.
+		Task reader = Task.Run(() =>
+		{
+			readerStarted.Set();
+			while (!stopToken.IsCancellationRequested)
+			{
+				int i = Volatile.Read(ref current);
+				if (i < 0)
+				{
+					continue;
+				}
+
+				checks++;
+				if (HasMovedFile(i) && FileSystem.File.Exists(GetSourcePath(i)))
+				{
+					both++;
+				}
+
+				if (!FileSystem.File.Exists(GetSourcePath(i)) && !HasMovedFile(i))
+				{
+					Interlocked.Increment(ref neither);
+				}
+			}
+		}, CancellationToken);
+
+		try
+		{
+			// On a busy thread pool the mock can finish all moves before the reader ran once.
+			readerStarted.Wait(CancellationToken);
+			for (int i = 0; i < moves && Volatile.Read(ref neither) == 0; i++)
+			{
+				FileSystem.File.WriteAllText(GetSourcePath(i), movedContent);
+				if (overwrite)
+				{
+					FileSystem.File.WriteAllText(GetDestinationPath(i), replacedContent);
+				}
+
+				Volatile.Write(ref current, i);
+				int index = i;
+				RetryWhileLocked(() => MoveFile(GetSourcePath(index), GetDestinationPath(index), overwrite));
+			}
+		}
+		finally
+		{
+			stopReader.Cancel();
+			await reader;
+		}
+
+		await That(checks).IsGreaterThan(0);
+		return (both, neither);
+
+		string GetSourcePath(int i)
+		{
+			return FileSystem.Path.Combine(sourceDirectory, $"source-{i}");
+		}
+
+		string GetDestinationPath(int i)
+		{
+			return FileSystem.Path.Combine(destinationDirectory, $"destination-{i}");
+		}
+
+		// With overwrite the destination always exists, so only the length tells the moved file from the replaced one.
+		bool HasMovedFile(int i)
+		{
+			IFileInfo destination = FileSystem.FileInfo.New(GetDestinationPath(i));
+			return destination.Exists && destination.Length == movedContent.Length;
+		}
+	}
+
+	private void MoveFile(string source, string destination, bool overwrite)
+	{
+#if FEATURE_FILE_MOVETO_OVERWRITE
+		FileSystem.File.Move(source, destination, overwrite);
+#else
+		// Without the overload, only the tests that pass overwrite = false are compiled.
+		FileSystem.File.Move(source, destination);
+#endif
+	}
 }

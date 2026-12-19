@@ -16,8 +16,7 @@ namespace Testably.Abstractions.Testing.Storage;
 /// </summary>
 internal sealed class InMemoryStorage : IStorage
 {
-	private readonly ConcurrentDictionary<IStorageLocation, IStorageContainer>
-		_containers = new();
+	private readonly ContainerDictionary _containers = new();
 
 	/// <summary>
 	///     The first open file handle (linked via <see cref="FileHandle.Next" />), keyed by the file instead of its path,
@@ -736,23 +735,8 @@ internal sealed class InMemoryStorage : IStorage
 		ThrowIfMoveDestinationIsBelowFile(givenSource, source, destination, givenDestination, overwrite);
 		ThrowIfDirectoryIsMovedIntoItself(source, destination);
 
-		List<Rollback> rollbacks = [];
-		try
-		{
-			IStorageLocation? movedLocation = MoveInternal(source, destination, overwrite, recursive, null,
-				rollbacks);
-			return ReferenceEquals(movedLocation, destination) ? givenDestination : movedLocation;
-		}
-		catch (Exception)
-		{
-			foreach (Rollback rollback in rollbacks)
-			{
-				MoveInternal(rollback.Destination, rollback.Source, true, false,
-					rollback.SourceType);
-			}
-
-			throw;
-		}
+		IStorageLocation? movedLocation = MoveInternal(source, destination, overwrite, recursive);
+		return ReferenceEquals(movedLocation, destination) ? givenDestination : movedLocation;
 	}
 
 	/// <inheritdoc cref="IStorage.Replace(IStorageLocation, IStorageLocation, IStorageLocation?, bool)" />
@@ -802,6 +786,8 @@ internal sealed class InMemoryStorage : IStorage
 			ThrowIfUnreachable(backup, () => ReplaceBackupIsUnreachable(backup));
 		}
 
+		ThrowIfReplaceCrossesDrives(source, destination, backup);
+
 		using (_ = sourceContainer.RequestAccess(
 			FileAccess.ReadWrite,
 			FileShare.None,
@@ -814,28 +800,122 @@ internal sealed class InMemoryStorage : IStorage
 				ignoreMetadataErrors: ignoreMetadataErrors,
 				ignoreFileShare: true))
 			{
-				if (_containers.TryRemove(destination,
+				bool isReplaced = _fileSystem.Execute.IsWindows
+					? ReplaceInSteps(source, destination, backup, sourceContainer)
+					: ReplaceAtOnce(source, destination, backup, sourceContainer);
+				return isReplaced ? givenDestination : null;
+			}
+		}
+	}
+
+	/// <summary>
+	///     Windows renames the destination away (to the backup) before it renames the source to its place, so concurrent
+	///     readers see the destination missing for a short time, but never the source and the destination missing at once.
+	/// </summary>
+	private bool ReplaceInSteps(IStorageLocation source, IStorageLocation destination,
+		IStorageLocation? backup, IStorageContainer sourceContainer)
+	{
+		(IStorageContainer? replacedDestination, bool isBackedUp) =
+			_containers.ChangeWithState((destination, backup), static (containers, locations) =>
+			{
+				if (!containers.TryGetValue(locations.destination,
 					out IStorageContainer? existingDestinationContainer))
 				{
-					BackupOrUnlinkReplacedDestination(destination, backup,
-						sourceContainer, existingDestinationContainer);
-
-					if (_containers.TryRemove(source,
-						out IStorageContainer? existingSourceContainer))
-					{
-						int sourceBytesLength = existingSourceContainer.GetBytes().Length;
-						source.Drive?.ChangeUsedBytes(-1 * sourceBytesLength);
-						destination.Drive?.ChangeUsedBytes(sourceBytesLength);
-						ApplyReplacedDestinationMetadata(sourceContainer,
-							existingSourceContainer, existingDestinationContainer);
-
-						_containers.TryAdd(destination, existingSourceContainer.UpdateLocation(destination));
-						return givenDestination;
-					}
+					return (null, false);
 				}
 
-				return null;
-			}
+				containers.Remove(locations.destination);
+				bool isBackedUp = locations.backup != null &&
+				                  containers.TryAdd(locations.backup, existingDestinationContainer);
+				return ((IStorageContainer?)existingDestinationContainer, isBackedUp);
+			});
+
+		if (replacedDestination is not { } existingDestination)
+		{
+			return false;
+		}
+
+		CompleteReplacedDestination(destination, isBackedUp ? backup : null, sourceContainer,
+			existingDestination);
+
+		IStorageContainer? replacingSource =
+			_containers.ChangeWithState((source, destination), static (containers, locations) =>
+			{
+				if (!containers.TryGetValue(locations.source,
+					out IStorageContainer? existingSourceContainer))
+				{
+					return null;
+				}
+
+				containers.Remove(locations.source);
+				containers.TryAdd(locations.destination, existingSourceContainer);
+				return (IStorageContainer?)existingSourceContainer;
+			});
+
+		if (replacingSource is not { } existingSource)
+		{
+			return false;
+		}
+
+		CompleteReplacingSource(source, destination, sourceContainer, existingSource, existingDestination);
+		return true;
+	}
+
+	/// <summary>
+	///     Unix links the destination to the backup and renames the source over the destination, so concurrent readers
+	///     never see the destination missing.
+	/// </summary>
+	private bool ReplaceAtOnce(IStorageLocation source, IStorageLocation destination,
+		IStorageLocation? backup, IStorageContainer sourceContainer)
+	{
+		(IStorageContainer? replacedDestination, IStorageContainer? replacingSource, bool isBackedUp) =
+			_containers.ChangeWithState((source, destination, backup), static (containers, locations) =>
+			{
+				if (!containers.TryGetValue(locations.destination,
+					    out IStorageContainer? existingDestinationContainer) ||
+				    !containers.TryGetValue(locations.source, out IStorageContainer? existingSourceContainer))
+				{
+					return (null, null, false);
+				}
+
+				containers.Remove(locations.destination);
+				containers.Remove(locations.source);
+				bool isBackedUp = locations.backup != null &&
+				                  containers.TryAdd(locations.backup, existingDestinationContainer);
+				containers.TryAdd(locations.destination, existingSourceContainer);
+				return ((IStorageContainer?)existingDestinationContainer,
+					(IStorageContainer?)existingSourceContainer, isBackedUp);
+			});
+
+		if (replacedDestination is not { } existingDestination || replacingSource is not { } existingSource)
+		{
+			return false;
+		}
+
+		CompleteReplacedDestination(destination, isBackedUp ? backup : null, sourceContainer, existingDestination);
+		CompleteReplacingSource(source, destination, sourceContainer, existingSource, existingDestination);
+		return true;
+	}
+
+	/// <summary>
+	///     Windows cannot move the replacing file or the replaced file to another drive and changes nothing.
+	/// </summary>
+	private void ThrowIfReplaceCrossesDrives(IStorageLocation source, IStorageLocation destination,
+		IStorageLocation? backup)
+	{
+		if (!_fileSystem.Execute.IsWindows)
+		{
+			return;
+		}
+
+		if (backup != null && backup.Drive != destination.Drive)
+		{
+			throw ExceptionFactory.ReplaceUnableToRemoveReplaced();
+		}
+
+		if (source.Drive != destination.Drive)
+		{
+			throw ExceptionFactory.ReplaceUnableToMoveReplacement();
 		}
 	}
 
@@ -863,14 +943,18 @@ internal sealed class InMemoryStorage : IStorage
 		}
 	}
 
-	private void BackupOrUnlinkReplacedDestination(IStorageLocation destination,
+	/// <summary>
+	///     The replaced destination was stored at the <paramref name="backup" />, or removed when it is
+	///     <see langword="null" />.
+	/// </summary>
+	private void CompleteReplacedDestination(IStorageLocation destination,
 		IStorageLocation? backup,
 		IStorageContainer sourceContainer,
 		IStorageContainer existingDestinationContainer)
 	{
-		if (backup != null &&
-		    _containers.TryAdd(backup, existingDestinationContainer.UpdateLocation(backup)))
+		if (backup != null)
 		{
+			existingDestinationContainer.UpdateLocation(backup);
 			if (_fileSystem.Execute.IsWindows &&
 			    sourceContainer.Type == FileSystemTypes.File)
 			{
@@ -886,6 +970,20 @@ internal sealed class InMemoryStorage : IStorage
 		{
 			existingDestinationContainer.Unlink();
 		}
+	}
+
+	private void CompleteReplacingSource(IStorageLocation source,
+		IStorageLocation destination,
+		IStorageContainer sourceContainer,
+		IStorageContainer existingSourceContainer,
+		IStorageContainer existingDestinationContainer)
+	{
+		int sourceBytesLength = existingSourceContainer.GetBytes().Length;
+		source.Drive?.ChangeUsedBytes(-1 * sourceBytesLength);
+		destination.Drive?.ChangeUsedBytes(sourceBytesLength);
+		ApplyReplacedDestinationMetadata(sourceContainer,
+			existingSourceContainer, existingDestinationContainer);
+		existingSourceContainer.UpdateLocation(destination);
 	}
 
 	private void ApplyReplacedDestinationMetadata(IStorageContainer sourceContainer,
@@ -987,8 +1085,7 @@ internal sealed class InMemoryStorage : IStorage
 
 		ChangeDescription? fileSystemChange = null;
 
-		container = _containers.GetOrAdd(
-			location,
+		container = _containers.GetOrAdd(location,
 			_ =>
 			{
 				IStorageContainer container =
@@ -1201,8 +1298,7 @@ internal sealed class InMemoryStorage : IStorage
 				ChangeDescription? fileSystemChange = null;
 				IStorageLocation parentLocation =
 					_fileSystem.Storage.GetLocation(parentPath);
-				IStorageContainer parentContainer = _containers.AddOrUpdate(
-					parentLocation,
+				IStorageContainer parentContainer = _containers.GetOrAdd(parentLocation,
 					loc =>
 					{
 						IStorageContainer container =
@@ -1217,8 +1313,7 @@ internal sealed class InMemoryStorage : IStorage
 								ToNotifyFilters(container.Type),
 								parentLocation);
 						return container;
-					},
-					(_, f) => f);
+					});
 				fileSystem.ChangeHandler.NotifyCompletedChange(fileSystemChange);
 				if (parentContainer is { Type: FileSystemTypes.File, LinkTarget: null, })
 				{
@@ -1444,7 +1539,6 @@ internal sealed class InMemoryStorage : IStorage
 			_fileSystem.Execute.StringComparisonMode == StringComparison.Ordinal
 				? StringComparer.Ordinal
 				: StringComparer.OrdinalIgnoreCase);
-		// Enumerating the dictionary itself avoids the snapshot of all keys that `Keys` would allocate.
 		foreach (KeyValuePair<IStorageLocation, IStorageContainer> item in _containers)
 		{
 			IStorageLocation key = item.Key;
@@ -1510,10 +1604,7 @@ internal sealed class InMemoryStorage : IStorage
 	private IStorageLocation? MoveInternal(IStorageLocation source,
 		IStorageLocation destination,
 		bool overwrite,
-		bool recursive,
-		FileSystemTypes? sourceType,
-		List<Rollback>? rollbacks = null,
-		Dictionary<string, List<IStorageLocation>>? descendantsByParent = null)
+		bool recursive)
 	{
 		if (!_containers.TryGetValue(source,
 			out IStorageContainer? container))
@@ -1523,8 +1614,7 @@ internal sealed class InMemoryStorage : IStorage
 
 		ValidateMoveHandle(container, source.FullPath);
 
-		if (sourceType == null &&
-		    _containers.TryGetValue(destination, out IStorageContainer? destinationContainer) &&
+		if (_containers.TryGetValue(destination, out IStorageContainer? destinationContainer) &&
 		    !ReferenceEquals(destinationContainer, container) &&
 		    ReferenceEquals(GetAccessKey(destinationContainer), GetAccessKey(container)))
 		{
@@ -1539,14 +1629,70 @@ internal sealed class InMemoryStorage : IStorage
 
 		ThrowIfDirectoryIsMovedOntoItself(container, source, destination);
 
-		sourceType ??= container.Type;
-
+		Dictionary<string, List<IStorageLocation>>? descendantsByParent = null;
+		int entryCount = 1;
 		// A file has no children, and enumerating them would scan all containers once per moved file.
+		if (container.Type != FileSystemTypes.File)
+		{
+			descendantsByParent = GetDescendantsByParent(source);
+			foreach (List<IStorageLocation> descendants in descendantsByParent.Values)
+			{
+				entryCount += descendants.Count;
+			}
+		}
+
+		List<PendingMove> moves = new(entryCount);
+		List<IStorageAccessHandle> accessHandles = new(entryCount);
+		try
+		{
+			CollectMoves(source, destination, container, recursive, container.Type,
+				moves, accessHandles, descendantsByParent, isMovedWithAncestor: false);
+			bool isMoved = container.Type == FileSystemTypes.File && source.Drive != destination.Drive
+				? MoveFileToOtherDrive(source, destination, container, overwrite)
+				: MoveAll(source, moves, overwrite, container.Type);
+			if (!isMoved)
+			{
+				return source;
+			}
+
+			foreach (PendingMove move in moves)
+			{
+				_fileSystem.ChangeHandler.NotifyCompletedChange(move.Change);
+			}
+
+			return destination;
+		}
+		finally
+		{
+			for (int i = accessHandles.Count - 1; i >= 0; i--)
+			{
+				accessHandles[i].Dispose();
+			}
+		}
+	}
+
+	/// <summary>
+	///     Requests the access to the <paramref name="source" /> and all its descendants and notifies their pending moves,
+	///     children before their directory, so that a held handle or a throwing callback stops the move before anything
+	///     is moved.
+	/// </summary>
+	private void CollectMoves(IStorageLocation source,
+		IStorageLocation destination,
+		IStorageContainer container,
+		bool recursive,
+		FileSystemTypes sourceType,
+		List<PendingMove> moves,
+		List<IStorageAccessHandle> accessHandles,
+		Dictionary<string, List<IStorageLocation>>? descendantsByParent,
+		bool isMovedWithAncestor)
+	{
 		List<IStorageLocation> children = [];
 		if (container.Type != FileSystemTypes.File)
 		{
-			// Change callbacks run during the move and could create entries beneath a directory that is not moved yet.
-			if (descendantsByParent == null || _fileSystem.ChangeHandler.HasChangeCallbacks)
+			// Change callbacks run during the collection and could create entries beneath a directory that is not
+			// collected yet.
+			if (descendantsByParent == null ||
+			    (isMovedWithAncestor && _fileSystem.ChangeHandler.HasChangeCallbacks))
 			{
 				descendantsByParent = GetDescendantsByParent(source);
 			}
@@ -1554,34 +1700,224 @@ internal sealed class InMemoryStorage : IStorage
 			children = GetDirectChildren(source, descendantsByParent,
 				_fileSystem.Execute.Path.DirectorySeparatorChar);
 		}
+
 		if (children.Count > 0 && !recursive)
 		{
 			throw ExceptionFactory.DirectoryNotEmpty(_fileSystem.Execute, source.FullPath);
 		}
 
-		using (container.RequestAccess(FileAccess.Write, FileShare.None,
+		accessHandles.Add(container.RequestAccess(FileAccess.Write, FileShare.None,
 			ignoreFileShare: true,
-			hResult: sourceType == FileSystemTypes.Directory ? -2147024891 : -2147024864))
+			hResult: sourceType == FileSystemTypes.Directory ? -2147024891 : -2147024864));
+
+		foreach (IStorageLocation child in children)
 		{
-			foreach (IStorageLocation child in children)
+			if (_containers.TryGetValue(child, out IStorageContainer? childContainer))
 			{
-				IStorageLocation childDestination = _fileSystem
-					.GetMoveLocation(child, source, destination);
-				MoveInternal(child, childDestination, overwrite, recursive: true,
-					sourceType,
-					rollbacks,
-					descendantsByParent);
+				ValidateMoveHandle(childContainer, child.FullPath);
+				CollectMoves(child, _fileSystem.GetMoveLocation(child, source, destination),
+					childContainer, recursive: true, sourceType, moves, accessHandles,
+					descendantsByParent, isMovedWithAncestor: true);
+			}
+		}
+
+		ChangeDescription change = _fileSystem.ChangeHandler.NotifyPendingChange(WatcherChangeTypes.Renamed,
+			container.Type,
+			ToNotifyFilters(container.Type),
+			destination,
+			source);
+		change.IsMovedWithAncestor = isMovedWithAncestor;
+		moves.Add(new PendingMove(source, destination, change));
+	}
+
+	/// <summary>
+	///     Publishes all <paramref name="moves" /> in a single step, so that concurrent readers see either none or all of
+	///     them, like a rename on the real file system.
+	/// </summary>
+	/// <returns><see langword="false" />, when the <paramref name="source" /> no longer exists.</returns>
+	private bool MoveAll(IStorageLocation source, List<PendingMove> moves, bool overwrite,
+		FileSystemTypes sourceType)
+	{
+		List<IStorageContainer>? replaced = null;
+		bool isMoved = _containers.Change(containers =>
+		{
+			if (!containers.ContainsKey(source))
+			{
+				return false;
 			}
 
-			ChangeDescription fileSystemChange =
-				_fileSystem.ChangeHandler.NotifyPendingChange(WatcherChangeTypes.Renamed,
-					container.Type,
-					ToNotifyFilters(container.Type),
-					destination,
-					source);
-			return MoveContainer(source, destination, overwrite, sourceType.Value,
-				fileSystemChange, rollbacks) ?? source;
+			// A move whose source no longer exists keeps no container and is skipped.
+			for (int i = 0; i < moves.Count; i++)
+			{
+				PendingMove move = moves[i];
+				if (containers.TryGetValue(move.Source, out IStorageContainer? container))
+				{
+					moves[i] = move.WithContainer(move.Destination, container);
+				}
+			}
+
+			// Throws before the first modification, as the containers are modified in place.
+			ThrowIfMoveDestinationExists(containers, moves, overwrite, sourceType);
+
+			foreach (PendingMove move in moves)
+			{
+				if (move.Container != null)
+				{
+					containers.Remove(move.Source);
+				}
+			}
+
+			for (int i = 0; i < moves.Count; i++)
+			{
+				PendingMove move = moves[i];
+				if (move.Container == null)
+				{
+					continue;
+				}
+
+				IStorageLocation destination = move.Destination;
+				if (containers.TryGetValue(destination, out IStorageContainer? existingContainer))
+				{
+					// macOS keeps the name of the replaced file, while Windows stores the name of the moved one.
+					if (_fileSystem.Execute.IsMac &&
+					    containers.TryGetKey(destination, out IStorageLocation? existingKey))
+					{
+						destination = existingKey;
+						moves[i] = move.WithContainer(destination, move.Container);
+					}
+
+					(replaced ??= []).Add(existingContainer);
+					containers.Remove(destination);
+				}
+
+				containers.TryAdd(destination, move.Container);
+			}
+
+			return true;
+		});
+
+		if (!isMoved)
+		{
+			return false;
 		}
+
+		if (replaced != null)
+		{
+			foreach (IStorageContainer replacedContainer in replaced)
+			{
+				replacedContainer.Unlink();
+			}
+		}
+
+		foreach (PendingMove move in moves)
+		{
+			if (move.Container != null)
+			{
+				CompleteMove(move.Source, move.Destination, move.Container);
+			}
+		}
+
+		return true;
+	}
+
+	/// <summary>
+	///     A destination only blocks the move when it is not moved away itself, e.g. when only the casing of a name changes
+	///     on a case-insensitive file system.
+	/// </summary>
+	private void ThrowIfMoveDestinationExists(ContainerDictionary.Editor containers,
+		List<PendingMove> moves, bool overwrite, FileSystemTypes sourceType)
+	{
+		if (overwrite)
+		{
+			return;
+		}
+
+		HashSet<IStorageLocation>? movedSources = null;
+		foreach (PendingMove move in moves)
+		{
+			if (move.Container == null || !containers.ContainsKey(move.Destination))
+			{
+				continue;
+			}
+
+			movedSources ??= [..moves.Where(m => m.Container != null).Select(m => m.Source)];
+			if (!movedSources.Contains(move.Destination))
+			{
+				throw CannotMoveOntoExistingEntry(sourceType);
+			}
+		}
+	}
+
+	/// <summary>
+	///     A move to another drive copies the file and only deletes the source afterwards, so concurrent readers see both
+	///     files for a short time, but never neither.
+	/// </summary>
+	private bool MoveFileToOtherDrive(IStorageLocation source, IStorageLocation destination,
+		IStorageContainer container, bool overwrite)
+	{
+		// The copy fails on a full drive before anything is moved, so the space is reserved before the move.
+		int bytesLength = container.GetBytes().Length;
+		destination.Drive?.ChangeUsedBytes(bytesLength);
+		IStorageContainer? replaced;
+		try
+		{
+			replaced = _containers.Change(containers =>
+			{
+				if (!containers.TryGetValue(destination, out IStorageContainer? existingContainer))
+				{
+					containers.TryAdd(destination, container);
+					return null;
+				}
+
+				if (!overwrite)
+				{
+					throw CannotMoveOntoExistingEntry(FileSystemTypes.File);
+				}
+
+				containers.Remove(destination);
+				containers.TryAdd(destination, container);
+				return existingContainer;
+			});
+		}
+		catch (Exception)
+		{
+			destination.Drive?.ChangeUsedBytes(-1 * bytesLength);
+			throw;
+		}
+
+		replaced?.Unlink();
+		_containers.TryRemove(source, out _);
+		CompleteMove(source, destination, container, isDestinationSpaceReserved: true);
+		return true;
+	}
+
+	private void CompleteMove(IStorageLocation source, IStorageLocation destination,
+		IStorageContainer container, bool isDestinationSpaceReserved = false)
+	{
+		container.UpdateLocation(destination);
+		int bytesLength = container.GetBytes().Length;
+		source.Drive?.ChangeUsedBytes(-1 * bytesLength);
+		if (!isDestinationSpaceReserved)
+		{
+			destination.Drive?.ChangeUsedBytes(bytesLength);
+		}
+
+		if (_fileSystem.Execute.IsWindows &&
+		    container.Type == FileSystemTypes.File)
+		{
+			container.Attributes |= FileAttributes.Archive;
+		}
+	}
+
+	private IOException CannotMoveOntoExistingEntry(FileSystemTypes sourceType)
+	{
+		int hResult = -2147024891;
+		if (sourceType != FileSystemTypes.Directory)
+		{
+			hResult = _fileSystem.Execute.IsWindows ? -2147024713 : 17;
+		}
+
+		return ExceptionFactory.CannotCreateFileWhenAlreadyExists(hResult);
 	}
 
 	private void ThrowIfDirectoryIsMovedOntoItself(IStorageContainer container,
@@ -1595,51 +1931,6 @@ internal sealed class InMemoryStorage : IStorage
 		{
 			throw ExceptionFactory.MoveSourceMustBeDifferentThanDestination();
 		}
-	}
-
-	private IStorageLocation? MoveContainer(IStorageLocation source,
-		IStorageLocation destination,
-		bool overwrite,
-		FileSystemTypes sourceType,
-		ChangeDescription fileSystemChange,
-		List<Rollback>? rollbacks)
-	{
-		if (!_containers.TryRemove(source, out IStorageContainer? sourceContainer))
-		{
-			return null;
-		}
-
-		if (overwrite &&
-		    _containers.TryRemove(destination,
-			    out IStorageContainer? existingContainer))
-		{
-			existingContainer.Unlink();
-		}
-
-		if (_containers.TryAdd(destination, sourceContainer.UpdateLocation(destination)))
-		{
-			int bytesLength = sourceContainer.GetBytes().Length;
-			source.Drive?.ChangeUsedBytes(-1 * bytesLength);
-			destination.Drive?.ChangeUsedBytes(bytesLength);
-			if (_fileSystem.Execute.IsWindows &&
-			    sourceContainer.Type == FileSystemTypes.File)
-			{
-				sourceContainer.Attributes |= FileAttributes.Archive;
-			}
-
-			rollbacks?.Add(new Rollback(destination, source, sourceType));
-			_fileSystem.ChangeHandler.NotifyCompletedChange(fileSystemChange);
-			return destination;
-		}
-
-		_containers.TryAdd(source, sourceContainer);
-		int hResult = -2147024891;
-		if (sourceType != FileSystemTypes.Directory)
-		{
-			hResult = _fileSystem.Execute.IsWindows ? -2147024713 : 17;
-		}
-
-		throw ExceptionFactory.CannotCreateFileWhenAlreadyExists(hResult);
 	}
 
 #if FEATURE_FILESYSTEM_LINK
@@ -2132,22 +2423,28 @@ internal sealed class InMemoryStorage : IStorage
 		}
 	}
 
-	/// <summary>
-	///     A struct instead of a closure, as capturing the parameters would allocate on every call of
-	///     <see cref="MoveInternal" />, even when nothing is moved.
-	/// </summary>
-	private readonly struct Rollback
+	private readonly struct PendingMove
 	{
-		public Rollback(IStorageLocation destination, IStorageLocation source,
-			FileSystemTypes? sourceType)
+		public PendingMove(IStorageLocation source, IStorageLocation destination,
+			ChangeDescription change, IStorageContainer? container = null)
 		{
-			Destination = destination;
 			Source = source;
-			SourceType = sourceType;
+			Destination = destination;
+			Change = change;
+			Container = container;
 		}
+
+		public ChangeDescription Change { get; }
+
+		/// <summary>
+		///     The moved container, once <see cref="MoveAll" /> found it at the <see cref="Source" />.
+		/// </summary>
+		public IStorageContainer? Container { get; }
 
 		public IStorageLocation Destination { get; }
 		public IStorageLocation Source { get; }
-		public FileSystemTypes? SourceType { get; }
+
+		public PendingMove WithContainer(IStorageLocation destination, IStorageContainer container)
+			=> new(Source, destination, Change, container);
 	}
 }

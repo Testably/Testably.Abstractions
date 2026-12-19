@@ -1,6 +1,9 @@
 ﻿using System;
+using System.IO;
 using System.IO.Abstractions;
+using System.Linq;
 using System.Threading;
+using Testably.Abstractions.Testing;
 using Testably.Abstractions.Testing.Initializer;
 
 namespace Testably.Abstractions.TestHelpers;
@@ -55,6 +58,8 @@ public abstract class FileSystemTestBase : IDisposable
 	public ITimeSystem TimeSystem { get; }
 
 	private readonly IDirectoryCleaner _directoryCleaner;
+	private string? _otherVolumeDirectory;
+	private string? _otherVolumeRootToRemove;
 
 	protected FileSystemTestBase(FileSystemTestData testData)
 	{
@@ -75,6 +80,77 @@ public abstract class FileSystemTestBase : IDisposable
 	}
 
 	#endregion
+
+	/// <summary>
+	///     Creates an empty directory on another volume than <see cref="BasePath" />, which is removed after the test, and
+	///     skips the test when the file system has no other volume.
+	/// </summary>
+	/// <remarks>
+	///     The real file system uses <see cref="Settings.OtherVolumePath" />, see <see cref="Settings.OtherVolumeTests" />.
+	///     The Windows mocks use a mock drive; the Linux and macOS mocks have a single volume and skip the test.
+	/// </remarks>
+	public string CreateDirectoryOnOtherVolume()
+	{
+		string? root;
+		if (FileSystem is MockFileSystem mockFileSystem)
+		{
+			Skip.IfNot(Test.RunsOnWindows,
+				"The mock cannot simulate mount points on Linux and macOS yet, see https://github.com/Testably/Testably.Abstractions/issues/1234.");
+			root = "Y:\\";
+			mockFileSystem.WithDrive(root);
+		}
+		else
+		{
+#if DEBUG
+			Skip.If(Settings.OtherVolumeTests != Settings.TestSettingStatus.AlwaysEnabled
+			        || Settings.OtherVolumePath == null,
+				$"Tests on another volume are {Settings.OtherVolumeTests}. You can enable them by setting the corresponding settings and a directory on another volume in Testably.Abstractions.TestHelpers.Settings.");
+			root = Settings.OtherVolumePath;
+#else
+			Skip.If(Settings.OtherVolumeTests == Settings.TestSettingStatus.AlwaysDisabled,
+				$"Tests on another volume are {Settings.OtherVolumeTests}. You can enable them by setting the corresponding settings in Testably.Abstractions.TestHelpers.Settings.");
+			root = Settings.OtherVolumePath ?? OtherVolume.Root;
+			Skip.If(root == null, "No writable second volume found.");
+#endif
+		}
+
+		if (!FileSystem.Directory.Exists(root!))
+		{
+			_otherVolumeRootToRemove = root;
+		}
+
+		_otherVolumeDirectory = FileSystem.Path.Combine(root!, "Testably-" + Guid.NewGuid().ToString("N"));
+		FileSystem.Directory.CreateDirectory(_otherVolumeDirectory);
+		return _otherVolumeDirectory;
+	}
+
+	/// <summary>
+	///     Runs the <paramref name="action" /> again while a virus scanner holds a file open, which makes moves on the real
+	///     file system on Windows fail for a short time.
+	/// </summary>
+	public static void RetryWhileLocked(Action action)
+	{
+		const int maxAttempts = 50;
+		for (int attempt = 1; attempt <= maxAttempts; attempt++)
+		{
+			try
+			{
+				action();
+				return;
+			}
+			catch (Exception exception) when (attempt < maxAttempts && IsLocked(exception))
+			{
+				Thread.Sleep(10);
+			}
+		}
+	}
+
+	private static bool IsLocked(Exception exception)
+		=> exception is UnauthorizedAccessException ||
+		   (exception is IOException &&
+		    exception.HResult is unchecked((int)0x80070005) // access denied
+			    or unchecked((int)0x80070020) // sharing violation
+			    or unchecked((int)0x80070021)); // lock violation
 
 	/// <summary>
 	///     Specifies, if brittle tests should be skipped on the real file system.
@@ -119,6 +195,15 @@ public abstract class FileSystemTestBase : IDisposable
 		if (disposing)
 		{
 			_directoryCleaner.Dispose();
+			if (_otherVolumeDirectory != null)
+			{
+				FileSystem.Directory.Delete(_otherVolumeDirectory, true);
+				if (_otherVolumeRootToRemove != null &&
+				    !FileSystem.Directory.EnumerateFileSystemEntries(_otherVolumeRootToRemove).Any())
+				{
+					FileSystem.Directory.Delete(_otherVolumeRootToRemove);
+				}
+			}
 		}
 	}
 }
