@@ -438,6 +438,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Sat Dec 19 07:18:44 2026 \u002B0000",
         "message": "chore: Bump aweXpect and 2 others (#1322)"
+      },
+      {
+        "sha": "a313f78da1f02905cc29f38ffee366125016a63a",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 19 12:31:08 2026 \u002B0100",
+        "message": "ci: ignore memory changes below 8 B in the benchmark comparison (#1325)"
       }
     ],
     "labels": [
@@ -513,7 +519,8 @@ window.BENCHMARK_DATA = {
       "942b4f36",
       "67af9449",
       "3323ee01",
-      "e0ce7717"
+      "e0ce7717",
+      "a313f78d"
     ],
     "datasets": [
       {
@@ -592,7 +599,8 @@ window.BENCHMARK_DATA = {
           34232.830859375,
           34103.40012904576,
           23104.014095052084,
-          20871.921651204426
+          20871.921651204426,
+          20192.167291259764
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -674,6 +682,7 @@ window.BENCHMARK_DATA = {
           40977,
           40977,
           40976,
+          40977,
           40977,
           40977,
           40977
@@ -763,7 +772,8 @@ window.BENCHMARK_DATA = {
           104379.61471354167,
           107454.47513834636,
           68939.26298014323,
-          75076.26407296317
+          75076.26407296317,
+          72010.20668945313
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -847,6 +857,7 @@ window.BENCHMARK_DATA = {
           168387,
           168385,
           168386,
+          168385,
           168385
         ],
         "borderColor": "#A052B0",
@@ -1299,6 +1310,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Sat Dec 19 07:18:44 2026 \u002B0000",
         "message": "chore: Bump aweXpect and 2 others (#1322)"
+      },
+      {
+        "sha": "a313f78da1f02905cc29f38ffee366125016a63a",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 19 12:31:08 2026 \u002B0100",
+        "message": "ci: ignore memory changes below 8 B in the benchmark comparison (#1325)"
       }
     ],
     "labels": [
@@ -1374,7 +1391,8 @@ window.BENCHMARK_DATA = {
       "942b4f36",
       "67af9449",
       "3323ee01",
-      "e0ce7717"
+      "e0ce7717",
+      "a313f78d"
     ],
     "datasets": [
       {
@@ -1453,7 +1471,8 @@ window.BENCHMARK_DATA = {
           4259.205937312199,
           6464.523183186849,
           3750.5058797200522,
-          5733.302365816557
+          5733.302365816557,
+          3762.5208994547525
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1530,6 +1549,7 @@ window.BENCHMARK_DATA = {
           4408,
           4408,
           4408,
+          4424,
           4424,
           4424,
           4424,
@@ -1624,7 +1644,8 @@ window.BENCHMARK_DATA = {
           3938.7576337541855,
           5729.582679161658,
           4089.4885609944663,
-          6077.92519906851
+          6077.92519906851,
+          3725.226416015625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1636,6 +1657,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4024,
           4024,
           4024,
           4024,
@@ -2160,6 +2182,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Sat Dec 19 07:18:44 2026 \u002B0000",
         "message": "chore: Bump aweXpect and 2 others (#1322)"
+      },
+      {
+        "sha": "a313f78da1f02905cc29f38ffee366125016a63a",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 19 12:31:08 2026 \u002B0100",
+        "message": "ci: ignore memory changes below 8 B in the benchmark comparison (#1325)"
       }
     ],
     "labels": [
@@ -2235,7 +2263,8 @@ window.BENCHMARK_DATA = {
       "942b4f36",
       "67af9449",
       "3323ee01",
-      "e0ce7717"
+      "e0ce7717",
+      "a313f78d"
     ],
     "datasets": [
       {
@@ -2314,7 +2343,8 @@ window.BENCHMARK_DATA = {
           3879.081298828125,
           5841.2870526994975,
           3516.4445292154946,
-          5437.775841346154
+          5437.775841346154,
+          3222.084690974309
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2391,6 +2421,7 @@ window.BENCHMARK_DATA = {
           3960,
           3960,
           3960,
+          3976,
           3976,
           3976,
           3976,
@@ -2485,7 +2516,8 @@ window.BENCHMARK_DATA = {
           4405.246786934988,
           6497.06064077524,
           4461.216344197591,
-          6775.47516305106
+          6775.47516305106,
+          3726.6480428059895
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2542,6 +2574,7 @@ window.BENCHMARK_DATA = {
           4344,
           4344,
           4344,
+          4136,
           4136,
           4136,
           4136,
@@ -3021,6 +3054,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Sat Dec 19 07:18:44 2026 \u002B0000",
         "message": "chore: Bump aweXpect and 2 others (#1322)"
+      },
+      {
+        "sha": "a313f78da1f02905cc29f38ffee366125016a63a",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 19 12:31:08 2026 \u002B0100",
+        "message": "ci: ignore memory changes below 8 B in the benchmark comparison (#1325)"
       }
     ],
     "labels": [
@@ -3096,7 +3135,8 @@ window.BENCHMARK_DATA = {
       "942b4f36",
       "67af9449",
       "3323ee01",
-      "e0ce7717"
+      "e0ce7717",
+      "a313f78d"
     ],
     "datasets": [
       {
@@ -3175,7 +3215,8 @@ window.BENCHMARK_DATA = {
           783236.9087890625,
           511001.9979166667,
           632529.595842634,
-          625022.8856770833
+          625022.8856770833,
+          843591.0534319197
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3252,6 +3293,7 @@ window.BENCHMARK_DATA = {
           269865,
           269865,
           269865,
+          269881,
           269881,
           269881,
           269881,
@@ -3346,7 +3388,8 @@ window.BENCHMARK_DATA = {
           235645.29965444712,
           166947.06710379463,
           191085.3452845982,
-          188170.52162388392
+          188170.52162388392,
+          323093.2313701923
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3430,7 +3473,8 @@ window.BENCHMARK_DATA = {
           72110,
           72104,
           72114,
-          72114
+          72114,
+          72113
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3882,6 +3926,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Sat Dec 19 07:18:44 2026 \u002B0000",
         "message": "chore: Bump aweXpect and 2 others (#1322)"
+      },
+      {
+        "sha": "a313f78da1f02905cc29f38ffee366125016a63a",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 19 12:31:08 2026 \u002B0100",
+        "message": "ci: ignore memory changes below 8 B in the benchmark comparison (#1325)"
       }
     ],
     "labels": [
@@ -3957,7 +4007,8 @@ window.BENCHMARK_DATA = {
       "942b4f36",
       "67af9449",
       "3323ee01",
-      "e0ce7717"
+      "e0ce7717",
+      "a313f78d"
     ],
     "datasets": [
       {
@@ -4036,7 +4087,8 @@ window.BENCHMARK_DATA = {
           762812.3178335336,
           496041.09983473556,
           623917.0783854167,
-          612887.2789963942
+          612887.2789963942,
+          821580.1979631697
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4119,6 +4171,7 @@ window.BENCHMARK_DATA = {
           218321,
           218322,
           218313,
+          218323,
           218323,
           218323
         ],
@@ -4207,7 +4260,8 @@ window.BENCHMARK_DATA = {
           275034.99386160716,
           191352.37179129463,
           224435.5892857143,
-          216412.43885216347
+          216412.43885216347,
+          392572.115234375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4290,6 +4344,7 @@ window.BENCHMARK_DATA = {
           68262,
           68263,
           68263,
+          68266,
           68266,
           68266
         ],
@@ -4743,6 +4798,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Sat Dec 19 07:18:44 2026 \u002B0000",
         "message": "chore: Bump aweXpect and 2 others (#1322)"
+      },
+      {
+        "sha": "a313f78da1f02905cc29f38ffee366125016a63a",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 19 12:31:08 2026 \u002B0100",
+        "message": "ci: ignore memory changes below 8 B in the benchmark comparison (#1325)"
       }
     ],
     "labels": [
@@ -4818,7 +4879,8 @@ window.BENCHMARK_DATA = {
       "942b4f36",
       "67af9449",
       "3323ee01",
-      "e0ce7717"
+      "e0ce7717",
+      "a313f78d"
     ],
     "datasets": [
       {
@@ -4897,7 +4959,8 @@ window.BENCHMARK_DATA = {
           2142.245256169637,
           2257.8506551889272,
           924.5832061131795,
-          1420.09125734965
+          1420.09125734965,
+          1324.9219771703085
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4935,6 +4998,7 @@ window.BENCHMARK_DATA = {
           6088,
           6088,
           6088,
+          5336,
           5336,
           5336,
           5336,
@@ -5068,7 +5132,8 @@ window.BENCHMARK_DATA = {
           5085.150400015024,
           5639.816964830671,
           3590.8385228474936,
-          4651.859725952148
+          4651.859725952148,
+          5165.233624267578
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5125,6 +5190,7 @@ window.BENCHMARK_DATA = {
           8344,
           8344,
           8344,
+          8280,
           8280,
           8280,
           8280,
@@ -5574,6 +5640,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Sat Dec 19 07:18:44 2026 \u002B0000",
         "message": "chore: Bump aweXpect and 2 others (#1322)"
+      },
+      {
+        "sha": "a313f78da1f02905cc29f38ffee366125016a63a",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 19 12:31:08 2026 \u002B0100",
+        "message": "ci: ignore memory changes below 8 B in the benchmark comparison (#1325)"
       }
     ],
     "labels": [
@@ -5644,7 +5716,8 @@ window.BENCHMARK_DATA = {
       "942b4f36",
       "67af9449",
       "3323ee01",
-      "e0ce7717"
+      "e0ce7717",
+      "a313f78d"
     ],
     "datasets": [
       {
@@ -5718,7 +5791,8 @@ window.BENCHMARK_DATA = {
           43211.010044642855,
           44749.23995267428,
           39618.91126302083,
-          33111.9258858817
+          33111.9258858817,
+          27157.07160295759
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5786,6 +5860,7 @@ window.BENCHMARK_DATA = {
           206347,
           206347,
           206347,
+          206363,
           206363,
           206363,
           206363,
@@ -5879,7 +5954,8 @@ window.BENCHMARK_DATA = {
           89662.81370192308,
           80883.18142903646,
           76138.10397135417,
-          70963.62802734374
+          70963.62802734374,
+          55013.58541666667
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5958,7 +6034,8 @@ window.BENCHMARK_DATA = {
           332915,
           332913,
           332915,
-          332915
+          332915,
+          332914
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6380,6 +6457,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Sat Dec 19 07:18:44 2026 \u002B0000",
         "message": "chore: Bump aweXpect and 2 others (#1322)"
+      },
+      {
+        "sha": "a313f78da1f02905cc29f38ffee366125016a63a",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 19 12:31:08 2026 \u002B0100",
+        "message": "ci: ignore memory changes below 8 B in the benchmark comparison (#1325)"
       }
     ],
     "labels": [
@@ -6450,7 +6533,8 @@ window.BENCHMARK_DATA = {
       "942b4f36",
       "67af9449",
       "3323ee01",
-      "e0ce7717"
+      "e0ce7717",
+      "a313f78d"
     ],
     "datasets": [
       {
@@ -6524,7 +6608,8 @@ window.BENCHMARK_DATA = {
           1777.281635538737,
           944.0150909423828,
           1284.4899433680944,
-          1300.7053189958845
+          1300.7053189958845,
+          1283.145514855018
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6556,6 +6641,7 @@ window.BENCHMARK_DATA = {
           1720,
           1648,
           1648,
+          1552,
           1552,
           1552,
           1552,
@@ -6685,7 +6771,8 @@ window.BENCHMARK_DATA = {
           1915.945785522461,
           1467.8224095662436,
           1435.3264966692243,
-          1328.4906056722004
+          1328.4906056722004,
+          1360.0582163492838
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6697,6 +6784,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          2616,
           2616,
           2616,
           2616,
@@ -7186,6 +7274,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Sat Dec 19 07:18:44 2026 \u002B0000",
         "message": "chore: Bump aweXpect and 2 others (#1322)"
+      },
+      {
+        "sha": "a313f78da1f02905cc29f38ffee366125016a63a",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 19 12:31:08 2026 \u002B0100",
+        "message": "ci: ignore memory changes below 8 B in the benchmark comparison (#1325)"
       }
     ],
     "labels": [
@@ -7256,7 +7350,8 @@ window.BENCHMARK_DATA = {
       "942b4f36",
       "67af9449",
       "3323ee01",
-      "e0ce7717"
+      "e0ce7717",
+      "a313f78d"
     ],
     "datasets": [
       {
@@ -7330,7 +7425,8 @@ window.BENCHMARK_DATA = {
           10699.654630533854,
           5233.6556396484375,
           9115.04560546875,
-          7368.858178710938
+          7368.858178710938,
+          6650.700358072917
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7409,6 +7505,7 @@ window.BENCHMARK_DATA = {
           4361,
           4313,
           4313,
+          4361,
           4361
         ],
         "borderColor": "#63A2AC",
@@ -7491,7 +7588,8 @@ window.BENCHMARK_DATA = {
           8647.856013997396,
           5856.4251708984375,
           8441.400748697917,
-          7585.639347330729
+          7585.639347330729,
+          10895.469775390626
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7569,6 +7667,7 @@ window.BENCHMARK_DATA = {
           16937,
           16937,
           16936,
+          16937,
           16937,
           16937
         ],
@@ -7992,6 +8091,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Sat Dec 19 07:18:44 2026 \u002B0000",
         "message": "chore: Bump aweXpect and 2 others (#1322)"
+      },
+      {
+        "sha": "a313f78da1f02905cc29f38ffee366125016a63a",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 19 12:31:08 2026 \u002B0100",
+        "message": "ci: ignore memory changes below 8 B in the benchmark comparison (#1325)"
       }
     ],
     "labels": [
@@ -8062,7 +8167,8 @@ window.BENCHMARK_DATA = {
       "942b4f36",
       "67af9449",
       "3323ee01",
-      "e0ce7717"
+      "e0ce7717",
+      "a313f78d"
     ],
     "datasets": [
       {
@@ -8136,7 +8242,8 @@ window.BENCHMARK_DATA = {
           96356.84217122397,
           72045.76612955729,
           113832.44857584636,
-          78573.3478922526
+          78573.3478922526,
+          114405.16845703125
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -8215,6 +8322,7 @@ window.BENCHMARK_DATA = {
           198029,
           198029,
           198028,
+          198029,
           198029
         ],
         "borderColor": "#63A2AC",
@@ -8297,7 +8405,8 @@ window.BENCHMARK_DATA = {
           81293.85154622396,
           56322.76416015625,
           76740.52323091947,
-          67631.28186035156
+          67631.28186035156,
+          77289.98580729167
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -8359,6 +8468,7 @@ window.BENCHMARK_DATA = {
           418292,
           418291,
           418291,
+          418292,
           418292,
           418292,
           418292,
@@ -8798,6 +8908,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Sat Dec 19 07:18:44 2026 \u002B0000",
         "message": "chore: Bump aweXpect and 2 others (#1322)"
+      },
+      {
+        "sha": "a313f78da1f02905cc29f38ffee366125016a63a",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 19 12:31:08 2026 \u002B0100",
+        "message": "ci: ignore memory changes below 8 B in the benchmark comparison (#1325)"
       }
     ],
     "labels": [
@@ -8868,7 +8984,8 @@ window.BENCHMARK_DATA = {
       "942b4f36",
       "67af9449",
       "3323ee01",
-      "e0ce7717"
+      "e0ce7717",
+      "a313f78d"
     ],
     "datasets": [
       {
@@ -8942,7 +9059,8 @@ window.BENCHMARK_DATA = {
           33036.04604492187,
           27438.18858924279,
           23768.770212026742,
-          26728.33064856896
+          26728.33064856896,
+          33366.76841227213
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -9014,6 +9132,7 @@ window.BENCHMARK_DATA = {
           43440,
           43440,
           43440,
+          43536,
           43536,
           43536,
           43536,
@@ -9103,7 +9222,8 @@ window.BENCHMARK_DATA = {
           33082.58029581706,
           33194.247275216236,
           23229.860001784105,
-          33818.09635271345
+          33818.09635271345,
+          31731.723005022322
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -9165,6 +9285,7 @@ window.BENCHMARK_DATA = {
           49696,
           49696,
           49697,
+          49696,
           49696,
           49696,
           49696,
@@ -9604,6 +9725,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Sat Dec 19 07:18:44 2026 \u002B0000",
         "message": "chore: Bump aweXpect and 2 others (#1322)"
+      },
+      {
+        "sha": "a313f78da1f02905cc29f38ffee366125016a63a",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 19 12:31:08 2026 \u002B0100",
+        "message": "ci: ignore memory changes below 8 B in the benchmark comparison (#1325)"
       }
     ],
     "labels": [
@@ -9674,7 +9801,8 @@ window.BENCHMARK_DATA = {
       "942b4f36",
       "67af9449",
       "3323ee01",
-      "e0ce7717"
+      "e0ce7717",
+      "a313f78d"
     ],
     "datasets": [
       {
@@ -9748,7 +9876,8 @@ window.BENCHMARK_DATA = {
           272679.7564453125,
           213902.7239641462,
           193202.4318002554,
-          215425.74366173378
+          215425.74366173378,
+          267402.498046875
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -9827,7 +9956,8 @@ window.BENCHMARK_DATA = {
           350994,
           342569,
           342281,
-          341705
+          341705,
+          342138
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -9909,7 +10039,8 @@ window.BENCHMARK_DATA = {
           258868.54213867188,
           267944.8744741586,
           185495.9702671596,
-          274335.6199776786
+          274335.6199776786,
+          255465.84884207588
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -9988,6 +10119,7 @@ window.BENCHMARK_DATA = {
           402146,
           402146,
           402145,
+          402146,
           402146
         ],
         "borderColor": "#A052B0",
@@ -10410,6 +10542,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Sat Dec 19 07:18:44 2026 \u002B0000",
         "message": "chore: Bump aweXpect and 2 others (#1322)"
+      },
+      {
+        "sha": "a313f78da1f02905cc29f38ffee366125016a63a",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 19 12:31:08 2026 \u002B0100",
+        "message": "ci: ignore memory changes below 8 B in the benchmark comparison (#1325)"
       }
     ],
     "labels": [
@@ -10480,7 +10618,8 @@ window.BENCHMARK_DATA = {
       "942b4f36",
       "67af9449",
       "3323ee01",
-      "e0ce7717"
+      "e0ce7717",
+      "a313f78d"
     ],
     "datasets": [
       {
@@ -10554,7 +10693,8 @@ window.BENCHMARK_DATA = {
           175524.2158203125,
           73581.37877604166,
           139190.36704799108,
-          67116.27268629808
+          67116.27268629808,
+          171557.310546875
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -10633,6 +10773,7 @@ window.BENCHMARK_DATA = {
           125628,
           125609,
           125609,
+          125628,
           125628
         ],
         "borderColor": "#63A2AC",
@@ -10715,7 +10856,8 @@ window.BENCHMARK_DATA = {
           63180.579176682695,
           45790.6416015625,
           49309.1328125,
-          41956.835774739586
+          41956.835774739586,
+          59901.1724609375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -10794,6 +10936,7 @@ window.BENCHMARK_DATA = {
           109177,
           109176,
           109175,
+          109177,
           109177
         ],
         "borderColor": "#A052B0",
