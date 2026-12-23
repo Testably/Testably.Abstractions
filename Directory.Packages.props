@@ -59,7 +59,7 @@
 		<PackageVersion Include="Testably.Abstractions.Testing" Version="6.6.0"/>
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="Meziantou.Analyzer" Version="3.0.357"/>
+		<PackageVersion Include="Meziantou.Analyzer" Version="3.0.362"/>
 	</ItemGroup>
 	<ItemGroup>
 		<PackageVersion Include="BenchmarkDotNet" Version="0.15.8"/>
