@@ -2,12 +2,6 @@ window.BENCHMARK_DATA = {
   "Complete": {
     "commits": [
       {
-        "sha": "2bcdf9223e3d2f4f6b0ad63968fe4caa235f8c8b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
-        "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
-      },
-      {
         "sha": "5f68db4be40115beab8a308d14694c28f2c87c14",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
@@ -300,10 +294,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 19 12:31:08 2026 \u002B0100",
         "message": "ci: ignore memory changes below 8 B in the benchmark comparison (#1325)"
+      },
+      {
+        "sha": "711ff3c1d11465c254b9f867f7bd0c68a031051f",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 24 04:03:53 2026 \u002B0000",
+        "message": "chore: Bump softprops/action-gh-release from 3.0.6 to 3.1.0 (#1326)"
       }
     ],
     "labels": [
-      "2bcdf922",
       "5f68db4b",
       "4a34d2ff",
       "3d3f65dc",
@@ -352,14 +351,14 @@ window.BENCHMARK_DATA = {
       "67af9449",
       "3323ee01",
       "e0ce7717",
-      "a313f78d"
+      "a313f78d",
+      "711ff3c1"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          21767.322910853796,
           32687.614510091145,
           35797.09047154018,
           20024.17647705078,
@@ -408,7 +407,8 @@ window.BENCHMARK_DATA = {
           34103.40012904576,
           23104.014095052084,
           20871.921651204426,
-          20192.167291259764
+          20192.167291259764,
+          20175.312076822916
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -420,7 +420,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          42496,
           42497,
           41744,
           41745,
@@ -469,7 +468,8 @@ window.BENCHMARK_DATA = {
           40977,
           40977,
           40977,
-          40977
+          40977,
+          40976
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -484,7 +484,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          95311.07585797991,
           112987.68293108259,
           118425.38895089286,
           71919.82463785807,
@@ -533,7 +532,8 @@ window.BENCHMARK_DATA = {
           107454.47513834636,
           68939.26298014323,
           75076.26407296317,
-          72010.20668945313
+          72010.20668945313,
+          86362.88523763021
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -545,7 +545,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          170699,
           170700,
           170699,
           170699,
@@ -593,6 +592,7 @@ window.BENCHMARK_DATA = {
           168387,
           168385,
           168386,
+          168385,
           168385,
           168385
         ],
@@ -609,12 +609,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=10\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "2bcdf9223e3d2f4f6b0ad63968fe4caa235f8c8b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
-        "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
-      },
       {
         "sha": "5f68db4be40115beab8a308d14694c28f2c87c14",
         "author": "Valentin Breu\u00DF",
@@ -908,10 +902,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 19 12:31:08 2026 \u002B0100",
         "message": "ci: ignore memory changes below 8 B in the benchmark comparison (#1325)"
+      },
+      {
+        "sha": "711ff3c1d11465c254b9f867f7bd0c68a031051f",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 24 04:03:53 2026 \u002B0000",
+        "message": "chore: Bump softprops/action-gh-release from 3.0.6 to 3.1.0 (#1326)"
       }
     ],
     "labels": [
-      "2bcdf922",
       "5f68db4b",
       "4a34d2ff",
       "3d3f65dc",
@@ -960,14 +959,14 @@ window.BENCHMARK_DATA = {
       "67af9449",
       "3323ee01",
       "e0ce7717",
-      "a313f78d"
+      "a313f78d",
+      "711ff3c1"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          5118.036198933919,
           4823.082503255208,
           5675.743225097656,
           2967.0702362060547,
@@ -1016,7 +1015,8 @@ window.BENCHMARK_DATA = {
           6464.523183186849,
           3750.5058797200522,
           5733.302365816557,
-          3762.5208994547525
+          3762.5208994547525,
+          4274.884084848257
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1031,7 +1031,6 @@ window.BENCHMARK_DATA = {
           4488,
           4488,
           4488,
-          4488,
           4416,
           4416,
           4416,
@@ -1069,6 +1068,7 @@ window.BENCHMARK_DATA = {
           4408,
           4408,
           4408,
+          4424,
           4424,
           4424,
           4424,
@@ -1092,7 +1092,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          5723.4682050432475,
           3554.3106219951924,
           5769.6480058942525,
           2848.768477376302,
@@ -1141,7 +1140,8 @@ window.BENCHMARK_DATA = {
           5729.582679161658,
           4089.4885609944663,
           6077.92519906851,
-          3725.226416015625
+          3725.226416015625,
+          4011.8243361253003
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1218,12 +1218,6 @@ window.BENCHMARK_DATA = {
   "Enumerate (N=10\u0026Pattern=*.txt)": {
     "commits": [
       {
-        "sha": "2bcdf9223e3d2f4f6b0ad63968fe4caa235f8c8b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
-        "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
-      },
-      {
         "sha": "5f68db4be40115beab8a308d14694c28f2c87c14",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
@@ -1516,10 +1510,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 19 12:31:08 2026 \u002B0100",
         "message": "ci: ignore memory changes below 8 B in the benchmark comparison (#1325)"
+      },
+      {
+        "sha": "711ff3c1d11465c254b9f867f7bd0c68a031051f",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 24 04:03:53 2026 \u002B0000",
+        "message": "chore: Bump softprops/action-gh-release from 3.0.6 to 3.1.0 (#1326)"
       }
     ],
     "labels": [
-      "2bcdf922",
       "5f68db4b",
       "4a34d2ff",
       "3d3f65dc",
@@ -1568,14 +1567,14 @@ window.BENCHMARK_DATA = {
       "67af9449",
       "3323ee01",
       "e0ce7717",
-      "a313f78d"
+      "a313f78d",
+      "711ff3c1"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          5057.129856989934,
           4002.3312639508927,
           5291.998862130301,
           2906.778153483073,
@@ -1624,7 +1623,8 @@ window.BENCHMARK_DATA = {
           5841.2870526994975,
           3516.4445292154946,
           5437.775841346154,
-          3222.084690974309
+          3222.084690974309,
+          3815.3815755208334
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1639,7 +1639,6 @@ window.BENCHMARK_DATA = {
           4040,
           4040,
           4040,
-          4040,
           3968,
           3968,
           3968,
@@ -1677,6 +1676,7 @@ window.BENCHMARK_DATA = {
           3960,
           3960,
           3960,
+          3976,
           3976,
           3976,
           3976,
@@ -1700,7 +1700,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          9344.01366780599,
           5738.231039864676,
           9591.07717191256,
           4374.048213413784,
@@ -1749,7 +1748,8 @@ window.BENCHMARK_DATA = {
           6497.06064077524,
           4461.216344197591,
           6775.47516305106,
-          3726.6480428059895
+          3726.6480428059895,
+          4433.153268667368
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1781,7 +1781,7 @@ window.BENCHMARK_DATA = {
           4344,
           4344,
           4344,
-          4344,
+          4136,
           4136,
           4136,
           4136,
@@ -1825,12 +1825,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "2bcdf9223e3d2f4f6b0ad63968fe4caa235f8c8b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
-        "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
-      },
       {
         "sha": "5f68db4be40115beab8a308d14694c28f2c87c14",
         "author": "Valentin Breu\u00DF",
@@ -2124,10 +2118,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 19 12:31:08 2026 \u002B0100",
         "message": "ci: ignore memory changes below 8 B in the benchmark comparison (#1325)"
+      },
+      {
+        "sha": "711ff3c1d11465c254b9f867f7bd0c68a031051f",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 24 04:03:53 2026 \u002B0000",
+        "message": "chore: Bump softprops/action-gh-release from 3.0.6 to 3.1.0 (#1326)"
       }
     ],
     "labels": [
-      "2bcdf922",
       "5f68db4b",
       "4a34d2ff",
       "3d3f65dc",
@@ -2176,14 +2175,14 @@ window.BENCHMARK_DATA = {
       "67af9449",
       "3323ee01",
       "e0ce7717",
-      "a313f78d"
+      "a313f78d",
+      "711ff3c1"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          496497.2950520833,
           873561.7243088942,
           475186.8641183036,
           855442.9185267857,
@@ -2232,7 +2231,8 @@ window.BENCHMARK_DATA = {
           511001.9979166667,
           632529.595842634,
           625022.8856770833,
-          843591.0534319197
+          843591.0534319197,
+          830755.70859375
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2247,7 +2247,6 @@ window.BENCHMARK_DATA = {
           274697,
           274697,
           274697,
-          274697,
           269873,
           269873,
           269873,
@@ -2285,6 +2284,7 @@ window.BENCHMARK_DATA = {
           269865,
           269865,
           269865,
+          269881,
           269881,
           269881,
           269881,
@@ -2308,7 +2308,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          153582.60638020834,
           314974.00615985575,
           159111.2880108173,
           249766.74038461538,
@@ -2357,7 +2356,8 @@ window.BENCHMARK_DATA = {
           166947.06710379463,
           191085.3452845982,
           188170.52162388392,
-          323093.2313701923
+          323093.2313701923,
+          321919.4474609375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2369,7 +2369,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          72104,
           72114,
           72107,
           72111,
@@ -2418,7 +2417,8 @@ window.BENCHMARK_DATA = {
           72104,
           72114,
           72114,
-          72113
+          72113,
+          72114
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2433,12 +2433,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*.txt)": {
     "commits": [
-      {
-        "sha": "2bcdf9223e3d2f4f6b0ad63968fe4caa235f8c8b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
-        "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
-      },
       {
         "sha": "5f68db4be40115beab8a308d14694c28f2c87c14",
         "author": "Valentin Breu\u00DF",
@@ -2732,10 +2726,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 19 12:31:08 2026 \u002B0100",
         "message": "ci: ignore memory changes below 8 B in the benchmark comparison (#1325)"
+      },
+      {
+        "sha": "711ff3c1d11465c254b9f867f7bd0c68a031051f",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 24 04:03:53 2026 \u002B0000",
+        "message": "chore: Bump softprops/action-gh-release from 3.0.6 to 3.1.0 (#1326)"
       }
     ],
     "labels": [
-      "2bcdf922",
       "5f68db4b",
       "4a34d2ff",
       "3d3f65dc",
@@ -2784,14 +2783,14 @@ window.BENCHMARK_DATA = {
       "67af9449",
       "3323ee01",
       "e0ce7717",
-      "a313f78d"
+      "a313f78d",
+      "711ff3c1"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          480534.578515625,
           860897.6379743303,
           468249.959375,
           835283.3127604167,
@@ -2840,7 +2839,8 @@ window.BENCHMARK_DATA = {
           496041.09983473556,
           623917.0783854167,
           612887.2789963942,
-          821580.1979631697
+          821580.1979631697,
+          808003.7351888021
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2852,7 +2852,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          223138,
           223139,
           223139,
           223139,
@@ -2901,6 +2900,7 @@ window.BENCHMARK_DATA = {
           218313,
           218323,
           218323,
+          218323,
           218323
         ],
         "borderColor": "#63A2AC",
@@ -2916,7 +2916,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          313851.26682692306,
           662423.3586774553,
           335167.4662109375,
           532278.2465444711,
@@ -2965,7 +2964,8 @@ window.BENCHMARK_DATA = {
           191352.37179129463,
           224435.5892857143,
           216412.43885216347,
-          392572.115234375
+          392572.115234375,
+          404543.32200520835
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2977,7 +2977,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          68467,
           68474,
           68464,
           68473,
@@ -3026,6 +3025,7 @@ window.BENCHMARK_DATA = {
           68263,
           68266,
           68266,
+          68266,
           68266
         ],
         "borderColor": "#A052B0",
@@ -3041,12 +3041,6 @@ window.BENCHMARK_DATA = {
   },
   "CreateMock": {
     "commits": [
-      {
-        "sha": "2bcdf9223e3d2f4f6b0ad63968fe4caa235f8c8b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
-        "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
-      },
       {
         "sha": "5f68db4be40115beab8a308d14694c28f2c87c14",
         "author": "Valentin Breu\u00DF",
@@ -3340,10 +3334,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 19 12:31:08 2026 \u002B0100",
         "message": "ci: ignore memory changes below 8 B in the benchmark comparison (#1325)"
+      },
+      {
+        "sha": "711ff3c1d11465c254b9f867f7bd0c68a031051f",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 24 04:03:53 2026 \u002B0000",
+        "message": "chore: Bump softprops/action-gh-release from 3.0.6 to 3.1.0 (#1326)"
       }
     ],
     "labels": [
-      "2bcdf922",
       "5f68db4b",
       "4a34d2ff",
       "3d3f65dc",
@@ -3392,14 +3391,14 @@ window.BENCHMARK_DATA = {
       "67af9449",
       "3323ee01",
       "e0ce7717",
-      "a313f78d"
+      "a313f78d",
+      "711ff3c1"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          1442.6878023783365,
           1413.983209101359,
           1989.6943702697754,
           699.3484979629517,
@@ -3448,7 +3447,8 @@ window.BENCHMARK_DATA = {
           2257.8506551889272,
           924.5832061131795,
           1420.09125734965,
-          1324.9219771703085
+          1324.9219771703085,
+          762.5174198150635
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3461,7 +3461,7 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           6088,
-          6088,
+          5336,
           5336,
           5336,
           5336,
@@ -3524,7 +3524,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          5441.258261460524,
           5311.877397664388,
           4124.148174830845,
           2686.576725769043,
@@ -3573,7 +3572,8 @@ window.BENCHMARK_DATA = {
           5639.816964830671,
           3590.8385228474936,
           4651.859725952148,
-          5165.233624267578
+          5165.233624267578,
+          2761.701703898112
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3605,7 +3605,7 @@ window.BENCHMARK_DATA = {
           8344,
           8344,
           8344,
-          8344,
+          8280,
           8280,
           8280,
           8280,
@@ -3649,12 +3649,6 @@ window.BENCHMARK_DATA = {
   },
   "Chunks": {
     "commits": [
-      {
-        "sha": "2bcdf9223e3d2f4f6b0ad63968fe4caa235f8c8b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
-        "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
-      },
       {
         "sha": "5f68db4be40115beab8a308d14694c28f2c87c14",
         "author": "Valentin Breu\u00DF",
@@ -3948,10 +3942,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 19 12:31:08 2026 \u002B0100",
         "message": "ci: ignore memory changes below 8 B in the benchmark comparison (#1325)"
+      },
+      {
+        "sha": "711ff3c1d11465c254b9f867f7bd0c68a031051f",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 24 04:03:53 2026 \u002B0000",
+        "message": "chore: Bump softprops/action-gh-release from 3.0.6 to 3.1.0 (#1326)"
       }
     ],
     "labels": [
-      "2bcdf922",
       "5f68db4b",
       "4a34d2ff",
       "3d3f65dc",
@@ -4000,14 +3999,14 @@ window.BENCHMARK_DATA = {
       "67af9449",
       "3323ee01",
       "e0ce7717",
-      "a313f78d"
+      "a313f78d",
+      "711ff3c1"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          55406.753580729164,
           45225.253743489586,
           48800.05465494792,
           24410.448880709133,
@@ -4056,7 +4055,8 @@ window.BENCHMARK_DATA = {
           44749.23995267428,
           39618.91126302083,
           33111.9258858817,
-          27157.07160295759
+          27157.07160295759,
+          46162.49222005208
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4071,7 +4071,6 @@ window.BENCHMARK_DATA = {
           206395,
           206395,
           206395,
-          206395,
           206347,
           206347,
           206347,
@@ -4105,6 +4104,7 @@ window.BENCHMARK_DATA = {
           206347,
           206347,
           206347,
+          206363,
           206363,
           206363,
           206363,
@@ -4132,7 +4132,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          98389.69737025669,
           114887.35180664062,
           82287.25022786458,
           50715.55377604167,
@@ -4181,7 +4180,8 @@ window.BENCHMARK_DATA = {
           80883.18142903646,
           76138.10397135417,
           70963.62802734374,
-          55013.58541666667
+          55013.58541666667,
+          74112.95084635417
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4195,7 +4195,6 @@ window.BENCHMARK_DATA = {
         "data": [
           334515,
           334515,
-          334515,
           334514,
           334515,
           334514,
@@ -4242,7 +4241,8 @@ window.BENCHMARK_DATA = {
           332913,
           332915,
           332915,
-          332914
+          332914,
+          332915
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4257,12 +4257,6 @@ window.BENCHMARK_DATA = {
   },
   "Inspect": {
     "commits": [
-      {
-        "sha": "2bcdf9223e3d2f4f6b0ad63968fe4caa235f8c8b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
-        "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
-      },
       {
         "sha": "5f68db4be40115beab8a308d14694c28f2c87c14",
         "author": "Valentin Breu\u00DF",
@@ -4556,10 +4550,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 19 12:31:08 2026 \u002B0100",
         "message": "ci: ignore memory changes below 8 B in the benchmark comparison (#1325)"
+      },
+      {
+        "sha": "711ff3c1d11465c254b9f867f7bd0c68a031051f",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 24 04:03:53 2026 \u002B0000",
+        "message": "chore: Bump softprops/action-gh-release from 3.0.6 to 3.1.0 (#1326)"
       }
     ],
     "labels": [
-      "2bcdf922",
       "5f68db4b",
       "4a34d2ff",
       "3d3f65dc",
@@ -4608,14 +4607,14 @@ window.BENCHMARK_DATA = {
       "67af9449",
       "3323ee01",
       "e0ce7717",
-      "a313f78d"
+      "a313f78d",
+      "711ff3c1"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          2440.356969393217,
           1259.7991808377778,
           1149.2732489449638,
           1266.1950416564941,
@@ -4664,7 +4663,8 @@ window.BENCHMARK_DATA = {
           944.0150909423828,
           1284.4899433680944,
           1300.7053189958845,
-          1283.145514855018
+          1283.145514855018,
+          1852.491647338867
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4676,7 +4676,7 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          1648,
+          1552,
           1552,
           1552,
           1552,
@@ -4740,7 +4740,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          1919.1144175211589,
           1434.682856968471,
           1118.1563354492187,
           1350.145952664889,
@@ -4789,7 +4788,8 @@ window.BENCHMARK_DATA = {
           1467.8224095662436,
           1435.3264966692243,
           1328.4906056722004,
-          1360.0582163492838
+          1360.0582163492838,
+          1804.6964378356934
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4866,12 +4866,6 @@ window.BENCHMARK_DATA = {
   "RoundTrip (Size=1024)": {
     "commits": [
       {
-        "sha": "2bcdf9223e3d2f4f6b0ad63968fe4caa235f8c8b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
-        "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
-      },
-      {
         "sha": "5f68db4be40115beab8a308d14694c28f2c87c14",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 16:52:34 2026 \u002B0100",
@@ -5164,10 +5158,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 19 12:31:08 2026 \u002B0100",
         "message": "ci: ignore memory changes below 8 B in the benchmark comparison (#1325)"
+      },
+      {
+        "sha": "711ff3c1d11465c254b9f867f7bd0c68a031051f",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 24 04:03:53 2026 \u002B0000",
+        "message": "chore: Bump softprops/action-gh-release from 3.0.6 to 3.1.0 (#1326)"
       }
     ],
     "labels": [
-      "2bcdf922",
       "5f68db4b",
       "4a34d2ff",
       "3d3f65dc",
@@ -5216,14 +5215,14 @@ window.BENCHMARK_DATA = {
       "67af9449",
       "3323ee01",
       "e0ce7717",
-      "a313f78d"
+      "a313f78d",
+      "711ff3c1"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          10892.806111653646,
           6299.555794270834,
           8595.726318359375,
           6053.193570963542,
@@ -5272,7 +5271,8 @@ window.BENCHMARK_DATA = {
           5233.6556396484375,
           9115.04560546875,
           7368.858178710938,
-          6650.700358072917
+          6650.700358072917,
+          8233.079817708332
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5284,7 +5284,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          4409,
           4409,
           4409,
           4409,
@@ -5333,6 +5332,7 @@ window.BENCHMARK_DATA = {
           4313,
           4313,
           4361,
+          4361,
           4361
         ],
         "borderColor": "#63A2AC",
@@ -5348,7 +5348,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          8399.095735677083,
           8707.46630859375,
           8203.873486328124,
           9528.0861328125,
@@ -5397,7 +5396,8 @@ window.BENCHMARK_DATA = {
           5856.4251708984375,
           8441.400748697917,
           7585.639347330729,
-          10895.469775390626
+          10895.469775390626,
+          8256.403938802083
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5409,7 +5409,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          16937,
           16937,
           16937,
           16937,
@@ -5458,6 +5457,7 @@ window.BENCHMARK_DATA = {
           16936,
           16937,
           16937,
+          16937,
           16937
         ],
         "borderColor": "#A052B0",
@@ -5473,12 +5473,6 @@ window.BENCHMARK_DATA = {
   },
   "RoundTrip (Size=65536)": {
     "commits": [
-      {
-        "sha": "2bcdf9223e3d2f4f6b0ad63968fe4caa235f8c8b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
-        "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
-      },
       {
         "sha": "5f68db4be40115beab8a308d14694c28f2c87c14",
         "author": "Valentin Breu\u00DF",
@@ -5772,10 +5766,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 19 12:31:08 2026 \u002B0100",
         "message": "ci: ignore memory changes below 8 B in the benchmark comparison (#1325)"
+      },
+      {
+        "sha": "711ff3c1d11465c254b9f867f7bd0c68a031051f",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 24 04:03:53 2026 \u002B0000",
+        "message": "chore: Bump softprops/action-gh-release from 3.0.6 to 3.1.0 (#1326)"
       }
     ],
     "labels": [
-      "2bcdf922",
       "5f68db4b",
       "4a34d2ff",
       "3d3f65dc",
@@ -5824,14 +5823,14 @@ window.BENCHMARK_DATA = {
       "67af9449",
       "3323ee01",
       "e0ce7717",
-      "a313f78d"
+      "a313f78d",
+      "711ff3c1"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          114198.22814941406,
           73310.93243815104,
           116784.64875139509,
           92122.83274739583,
@@ -5880,7 +5879,8 @@ window.BENCHMARK_DATA = {
           72045.76612955729,
           113832.44857584636,
           78573.3478922526,
-          114405.16845703125
+          114405.16845703125,
+          113486.94982096353
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5895,7 +5895,6 @@ window.BENCHMARK_DATA = {
           198077,
           198077,
           198077,
-          198077,
           198029,
           198029,
           198028,
@@ -5940,6 +5939,7 @@ window.BENCHMARK_DATA = {
           198029,
           198029,
           198028,
+          198029,
           198029,
           198029
         ],
@@ -5956,7 +5956,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          75062.06154087612,
           64836.68076171875,
           79618.73487955729,
           61352.91368001302,
@@ -6005,7 +6004,8 @@ window.BENCHMARK_DATA = {
           56322.76416015625,
           76740.52323091947,
           67631.28186035156,
-          77289.98580729167
+          77289.98580729167,
+          75162.65658804086
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6021,7 +6021,6 @@ window.BENCHMARK_DATA = {
           418292,
           418292,
           418292,
-          418292,
           418291,
           418291,
           418291,
@@ -6048,6 +6047,7 @@ window.BENCHMARK_DATA = {
           418292,
           418291,
           418291,
+          418292,
           418292,
           418292,
           418292,
@@ -6081,12 +6081,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=10)": {
     "commits": [
-      {
-        "sha": "2bcdf9223e3d2f4f6b0ad63968fe4caa235f8c8b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
-        "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
-      },
       {
         "sha": "5f68db4be40115beab8a308d14694c28f2c87c14",
         "author": "Valentin Breu\u00DF",
@@ -6380,10 +6374,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 19 12:31:08 2026 \u002B0100",
         "message": "ci: ignore memory changes below 8 B in the benchmark comparison (#1325)"
+      },
+      {
+        "sha": "711ff3c1d11465c254b9f867f7bd0c68a031051f",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 24 04:03:53 2026 \u002B0000",
+        "message": "chore: Bump softprops/action-gh-release from 3.0.6 to 3.1.0 (#1326)"
       }
     ],
     "labels": [
-      "2bcdf922",
       "5f68db4b",
       "4a34d2ff",
       "3d3f65dc",
@@ -6432,14 +6431,14 @@ window.BENCHMARK_DATA = {
       "67af9449",
       "3323ee01",
       "e0ce7717",
-      "a313f78d"
+      "a313f78d",
+      "711ff3c1"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          18053.528505765476,
           28242.637958233172,
           18139.050935872398,
           17999.862866210937,
@@ -6488,7 +6487,8 @@ window.BENCHMARK_DATA = {
           27438.18858924279,
           23768.770212026742,
           26728.33064856896,
-          33366.76841227213
+          33366.76841227213,
+          18660.729529747598
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6500,7 +6500,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          44192,
           44192,
           43440,
           43440,
@@ -6549,6 +6548,7 @@ window.BENCHMARK_DATA = {
           43536,
           43536,
           43536,
+          43536,
           43536
         ],
         "borderColor": "#63A2AC",
@@ -6564,7 +6564,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          17240.70937347412,
           34886.195024762834,
           17605.56149902344,
           17164.718880208333,
@@ -6613,7 +6612,8 @@ window.BENCHMARK_DATA = {
           33194.247275216236,
           23229.860001784105,
           33818.09635271345,
-          31731.723005022322
+          31731.723005022322,
+          18186.953589303153
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6625,7 +6625,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          49760,
           49760,
           49760,
           49760,
@@ -6674,6 +6673,7 @@ window.BENCHMARK_DATA = {
           49696,
           49696,
           49696,
+          49696,
           49696
         ],
         "borderColor": "#A052B0",
@@ -6689,12 +6689,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=100)": {
     "commits": [
-      {
-        "sha": "2bcdf9223e3d2f4f6b0ad63968fe4caa235f8c8b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
-        "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
-      },
       {
         "sha": "5f68db4be40115beab8a308d14694c28f2c87c14",
         "author": "Valentin Breu\u00DF",
@@ -6988,10 +6982,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 19 12:31:08 2026 \u002B0100",
         "message": "ci: ignore memory changes below 8 B in the benchmark comparison (#1325)"
+      },
+      {
+        "sha": "711ff3c1d11465c254b9f867f7bd0c68a031051f",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 24 04:03:53 2026 \u002B0000",
+        "message": "chore: Bump softprops/action-gh-release from 3.0.6 to 3.1.0 (#1326)"
       }
     ],
     "labels": [
-      "2bcdf922",
       "5f68db4b",
       "4a34d2ff",
       "3d3f65dc",
@@ -7040,14 +7039,14 @@ window.BENCHMARK_DATA = {
       "67af9449",
       "3323ee01",
       "e0ce7717",
-      "a313f78d"
+      "a313f78d",
+      "711ff3c1"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          148500.36748395648,
           226282.6029750279,
           152090.44861653645,
           150873.67228190103,
@@ -7096,7 +7095,8 @@ window.BENCHMARK_DATA = {
           213902.7239641462,
           193202.4318002554,
           215425.74366173378,
-          267402.498046875
+          267402.498046875,
+          161061.75730678014
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7108,7 +7108,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          341353,
           343321,
           350369,
           341609,
@@ -7157,7 +7156,8 @@ window.BENCHMARK_DATA = {
           342569,
           342281,
           341705,
-          342138
+          342138,
+          343097
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7172,7 +7172,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          131891.36563546318,
           282376.510811942,
           129298.23301188152,
           133427.1380521334,
@@ -7221,7 +7220,8 @@ window.BENCHMARK_DATA = {
           267944.8744741586,
           185495.9702671596,
           274335.6199776786,
-          255465.84884207588
+          255465.84884207588,
+          145589.2106201172
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7233,7 +7233,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          402209,
           402210,
           402209,
           402209,
@@ -7282,7 +7281,8 @@ window.BENCHMARK_DATA = {
           402146,
           402145,
           402146,
-          402146
+          402146,
+          402145
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7297,12 +7297,6 @@ window.BENCHMARK_DATA = {
   },
   "MoveTree": {
     "commits": [
-      {
-        "sha": "2bcdf9223e3d2f4f6b0ad63968fe4caa235f8c8b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 16:44:08 2026 \u002B0100",
-        "message": "perf: write the content of \u0060WriteAllText\u0060 with a single write (#1269)"
-      },
       {
         "sha": "5f68db4be40115beab8a308d14694c28f2c87c14",
         "author": "Valentin Breu\u00DF",
@@ -7596,10 +7590,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 19 12:31:08 2026 \u002B0100",
         "message": "ci: ignore memory changes below 8 B in the benchmark comparison (#1325)"
+      },
+      {
+        "sha": "711ff3c1d11465c254b9f867f7bd0c68a031051f",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 24 04:03:53 2026 \u002B0000",
+        "message": "chore: Bump softprops/action-gh-release from 3.0.6 to 3.1.0 (#1326)"
       }
     ],
     "labels": [
-      "2bcdf922",
       "5f68db4b",
       "4a34d2ff",
       "3d3f65dc",
@@ -7648,14 +7647,14 @@ window.BENCHMARK_DATA = {
       "67af9449",
       "3323ee01",
       "e0ce7717",
-      "a313f78d"
+      "a313f78d",
+      "711ff3c1"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          134148.8046875,
           148711.9425455729,
           123835.90401785714,
           131089.58815104168,
@@ -7704,7 +7703,8 @@ window.BENCHMARK_DATA = {
           73581.37877604166,
           139190.36704799108,
           67116.27268629808,
-          171557.310546875
+          171557.310546875,
+          104867.0453125
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7716,7 +7716,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          133612,
           133612,
           133612,
           133593,
@@ -7765,6 +7764,7 @@ window.BENCHMARK_DATA = {
           125609,
           125609,
           125628,
+          125628,
           125628
         ],
         "borderColor": "#63A2AC",
@@ -7780,7 +7780,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          46699.42565104167,
           63406.99713541667,
           40748.2802734375,
           53871.469140625,
@@ -7829,7 +7828,8 @@ window.BENCHMARK_DATA = {
           45790.6416015625,
           49309.1328125,
           41956.835774739586,
-          59901.1724609375
+          59901.1724609375,
+          59451.7529296875
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7841,7 +7841,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          109176,
           109173,
           109177,
           109177,
@@ -7889,6 +7888,7 @@ window.BENCHMARK_DATA = {
           109177,
           109176,
           109175,
+          109177,
           109177,
           109177
         ],
