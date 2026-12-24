@@ -2,12 +2,6 @@ window.BENCHMARK_DATA = {
   "Complete": {
     "commits": [
       {
-        "sha": "4a34d2ff0fa370f77fe696d391939ff7c760a7fe",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 17:08:17 2026 \u002B0100",
-        "message": "perf: create the drive and timer dictionaries with a single lock (#1270)"
-      },
-      {
         "sha": "3d3f65dcde90b54ab45e492b607caaa0ffb4706d",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 17:08:37 2026 \u002B0100",
@@ -300,10 +294,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 24 10:28:42 2026 \u002B0000",
         "message": "chore: Bump Polyfill from 12.0.0 to 12.1.0 (#1329)"
+      },
+      {
+        "sha": "415032e9de85d6e75378d0ed880ccc07b2d589a7",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 24 14:03:26 2026 \u002B0000",
+        "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.362 (#1328)"
       }
     ],
     "labels": [
-      "4a34d2ff",
       "3d3f65dc",
       "f3c60397",
       "0c3b5240",
@@ -352,14 +351,14 @@ window.BENCHMARK_DATA = {
       "e0ce7717",
       "a313f78d",
       "711ff3c1",
-      "db387234"
+      "db387234",
+      "415032e9"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          35797.09047154018,
           20024.17647705078,
           27423.0822265625,
           32491.764876302084,
@@ -408,7 +407,8 @@ window.BENCHMARK_DATA = {
           20871.921651204426,
           20192.167291259764,
           20175.312076822916,
-          20457.628077915735
+          20457.628077915735,
+          16844.414778645834
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -420,7 +420,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          41744,
           41745,
           40857,
           40856,
@@ -469,6 +468,7 @@ window.BENCHMARK_DATA = {
           40977,
           40977,
           40976,
+          40977,
           40977
         ],
         "borderColor": "#63A2AC",
@@ -484,7 +484,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          118425.38895089286,
           71919.82463785807,
           70939.25405649039,
           111858.02975260417,
@@ -533,7 +532,8 @@ window.BENCHMARK_DATA = {
           75076.26407296317,
           72010.20668945313,
           86362.88523763021,
-          71454.73444824219
+          71454.73444824219,
+          57951.875179036455
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -546,7 +546,6 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           170699,
-          170699,
           170698,
           170699,
           170699,
@@ -594,7 +593,8 @@ window.BENCHMARK_DATA = {
           168385,
           168385,
           168385,
-          168385
+          168385,
+          168386
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -609,12 +609,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=10\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "4a34d2ff0fa370f77fe696d391939ff7c760a7fe",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 17:08:17 2026 \u002B0100",
-        "message": "perf: create the drive and timer dictionaries with a single lock (#1270)"
-      },
       {
         "sha": "3d3f65dcde90b54ab45e492b607caaa0ffb4706d",
         "author": "Valentin Breu\u00DF",
@@ -908,10 +902,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 24 10:28:42 2026 \u002B0000",
         "message": "chore: Bump Polyfill from 12.0.0 to 12.1.0 (#1329)"
+      },
+      {
+        "sha": "415032e9de85d6e75378d0ed880ccc07b2d589a7",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 24 14:03:26 2026 \u002B0000",
+        "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.362 (#1328)"
       }
     ],
     "labels": [
-      "4a34d2ff",
       "3d3f65dc",
       "f3c60397",
       "0c3b5240",
@@ -960,14 +959,14 @@ window.BENCHMARK_DATA = {
       "e0ce7717",
       "a313f78d",
       "711ff3c1",
-      "db387234"
+      "db387234",
+      "415032e9"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          5675.743225097656,
           2967.0702362060547,
           5812.660341702975,
           5459.182556152344,
@@ -1016,7 +1015,8 @@ window.BENCHMARK_DATA = {
           5733.302365816557,
           3762.5208994547525,
           4274.884084848257,
-          4217.410578801082
+          4217.410578801082,
+          5741.692769368489
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1029,7 +1029,6 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           4488,
-          4488,
           4416,
           4416,
           4416,
@@ -1067,6 +1066,7 @@ window.BENCHMARK_DATA = {
           4408,
           4408,
           4408,
+          4424,
           4424,
           4424,
           4424,
@@ -1092,7 +1092,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          5769.6480058942525,
           2848.768477376302,
           6980.557010904948,
           6017.211111215444,
@@ -1141,7 +1140,8 @@ window.BENCHMARK_DATA = {
           6077.92519906851,
           3725.226416015625,
           4011.8243361253003,
-          4022.900325520833
+          4022.900325520833,
+          5945.195200602214
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1218,12 +1218,6 @@ window.BENCHMARK_DATA = {
   "Enumerate (N=10\u0026Pattern=*.txt)": {
     "commits": [
       {
-        "sha": "4a34d2ff0fa370f77fe696d391939ff7c760a7fe",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 17:08:17 2026 \u002B0100",
-        "message": "perf: create the drive and timer dictionaries with a single lock (#1270)"
-      },
-      {
         "sha": "3d3f65dcde90b54ab45e492b607caaa0ffb4706d",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 17:08:37 2026 \u002B0100",
@@ -1516,10 +1510,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 24 10:28:42 2026 \u002B0000",
         "message": "chore: Bump Polyfill from 12.0.0 to 12.1.0 (#1329)"
+      },
+      {
+        "sha": "415032e9de85d6e75378d0ed880ccc07b2d589a7",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 24 14:03:26 2026 \u002B0000",
+        "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.362 (#1328)"
       }
     ],
     "labels": [
-      "4a34d2ff",
       "3d3f65dc",
       "f3c60397",
       "0c3b5240",
@@ -1568,14 +1567,14 @@ window.BENCHMARK_DATA = {
       "e0ce7717",
       "a313f78d",
       "711ff3c1",
-      "db387234"
+      "db387234",
+      "415032e9"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          5291.998862130301,
           2906.778153483073,
           5259.458142961775,
           5101.707257952009,
@@ -1624,7 +1623,8 @@ window.BENCHMARK_DATA = {
           5437.775841346154,
           3222.084690974309,
           3815.3815755208334,
-          3889.2557416643417
+          3889.2557416643417,
+          5478.175579364483
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1637,7 +1637,6 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           4040,
-          4040,
           3968,
           3968,
           3968,
@@ -1675,6 +1674,7 @@ window.BENCHMARK_DATA = {
           3960,
           3960,
           3960,
+          3976,
           3976,
           3976,
           3976,
@@ -1700,7 +1700,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          9591.07717191256,
           4374.048213413784,
           9662.31982828776,
           9430.503521259014,
@@ -1749,7 +1748,8 @@ window.BENCHMARK_DATA = {
           6775.47516305106,
           3726.6480428059895,
           4433.153268667368,
-          4519.543342003455
+          4519.543342003455,
+          6534.386028583233
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1779,7 +1779,7 @@ window.BENCHMARK_DATA = {
           4344,
           4344,
           4344,
-          4344,
+          4136,
           4136,
           4136,
           4136,
@@ -1825,12 +1825,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "4a34d2ff0fa370f77fe696d391939ff7c760a7fe",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 17:08:17 2026 \u002B0100",
-        "message": "perf: create the drive and timer dictionaries with a single lock (#1270)"
-      },
       {
         "sha": "3d3f65dcde90b54ab45e492b607caaa0ffb4706d",
         "author": "Valentin Breu\u00DF",
@@ -2124,10 +2118,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 24 10:28:42 2026 \u002B0000",
         "message": "chore: Bump Polyfill from 12.0.0 to 12.1.0 (#1329)"
+      },
+      {
+        "sha": "415032e9de85d6e75378d0ed880ccc07b2d589a7",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 24 14:03:26 2026 \u002B0000",
+        "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.362 (#1328)"
       }
     ],
     "labels": [
-      "4a34d2ff",
       "3d3f65dc",
       "f3c60397",
       "0c3b5240",
@@ -2176,14 +2175,14 @@ window.BENCHMARK_DATA = {
       "e0ce7717",
       "a313f78d",
       "711ff3c1",
-      "db387234"
+      "db387234",
+      "415032e9"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          475186.8641183036,
           855442.9185267857,
           636723.1707589285,
           482638.9559151786,
@@ -2232,7 +2231,8 @@ window.BENCHMARK_DATA = {
           625022.8856770833,
           843591.0534319197,
           830755.70859375,
-          851510.828125
+          851510.828125,
+          650520.6762319711
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2245,7 +2245,6 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           274697,
-          274697,
           269873,
           269873,
           269873,
@@ -2283,6 +2282,7 @@ window.BENCHMARK_DATA = {
           269865,
           269865,
           269865,
+          269881,
           269881,
           269881,
           269881,
@@ -2308,7 +2308,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          159111.2880108173,
           249766.74038461538,
           196343.49972098213,
           167302.26438802082,
@@ -2357,7 +2356,8 @@ window.BENCHMARK_DATA = {
           188170.52162388392,
           323093.2313701923,
           321919.4474609375,
-          325631.14176432294
+          325631.14176432294,
+          228811.9893329327
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2369,7 +2369,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          72107,
           72111,
           72114,
           72141,
@@ -2418,6 +2417,7 @@ window.BENCHMARK_DATA = {
           72114,
           72113,
           72114,
+          72114,
           72114
         ],
         "borderColor": "#A052B0",
@@ -2433,12 +2433,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*.txt)": {
     "commits": [
-      {
-        "sha": "4a34d2ff0fa370f77fe696d391939ff7c760a7fe",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 17:08:17 2026 \u002B0100",
-        "message": "perf: create the drive and timer dictionaries with a single lock (#1270)"
-      },
       {
         "sha": "3d3f65dcde90b54ab45e492b607caaa0ffb4706d",
         "author": "Valentin Breu\u00DF",
@@ -2732,10 +2726,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 24 10:28:42 2026 \u002B0000",
         "message": "chore: Bump Polyfill from 12.0.0 to 12.1.0 (#1329)"
+      },
+      {
+        "sha": "415032e9de85d6e75378d0ed880ccc07b2d589a7",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 24 14:03:26 2026 \u002B0000",
+        "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.362 (#1328)"
       }
     ],
     "labels": [
-      "4a34d2ff",
       "3d3f65dc",
       "f3c60397",
       "0c3b5240",
@@ -2784,14 +2783,14 @@ window.BENCHMARK_DATA = {
       "e0ce7717",
       "a313f78d",
       "711ff3c1",
-      "db387234"
+      "db387234",
+      "415032e9"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          468249.959375,
           835283.3127604167,
           630375.7049479167,
           469805.4677734375,
@@ -2840,7 +2839,8 @@ window.BENCHMARK_DATA = {
           612887.2789963942,
           821580.1979631697,
           808003.7351888021,
-          839486.8804408482
+          839486.8804408482,
+          635193.7216145833
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2852,7 +2852,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          223139,
           223139,
           218315,
           218315,
@@ -2901,6 +2900,7 @@ window.BENCHMARK_DATA = {
           218323,
           218323,
           218323,
+          218323,
           218323
         ],
         "borderColor": "#63A2AC",
@@ -2916,7 +2916,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          335167.4662109375,
           532278.2465444711,
           388080.55018028844,
           334470.0242745536,
@@ -2965,7 +2964,8 @@ window.BENCHMARK_DATA = {
           216412.43885216347,
           392572.115234375,
           404543.32200520835,
-          393588.11872209824
+          393588.11872209824,
+          267923.7104867789
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2977,7 +2977,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          68464,
           68473,
           68474,
           68506,
@@ -3026,6 +3025,7 @@ window.BENCHMARK_DATA = {
           68266,
           68266,
           68266,
+          68266,
           68266
         ],
         "borderColor": "#A052B0",
@@ -3041,12 +3041,6 @@ window.BENCHMARK_DATA = {
   },
   "CreateMock": {
     "commits": [
-      {
-        "sha": "4a34d2ff0fa370f77fe696d391939ff7c760a7fe",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 17:08:17 2026 \u002B0100",
-        "message": "perf: create the drive and timer dictionaries with a single lock (#1270)"
-      },
       {
         "sha": "3d3f65dcde90b54ab45e492b607caaa0ffb4706d",
         "author": "Valentin Breu\u00DF",
@@ -3340,10 +3334,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 24 10:28:42 2026 \u002B0000",
         "message": "chore: Bump Polyfill from 12.0.0 to 12.1.0 (#1329)"
+      },
+      {
+        "sha": "415032e9de85d6e75378d0ed880ccc07b2d589a7",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 24 14:03:26 2026 \u002B0000",
+        "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.362 (#1328)"
       }
     ],
     "labels": [
-      "4a34d2ff",
       "3d3f65dc",
       "f3c60397",
       "0c3b5240",
@@ -3392,14 +3391,14 @@ window.BENCHMARK_DATA = {
       "e0ce7717",
       "a313f78d",
       "711ff3c1",
-      "db387234"
+      "db387234",
+      "415032e9"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          1989.6943702697754,
           699.3484979629517,
           953.5737229755947,
           1066.801456451416,
@@ -3448,7 +3447,8 @@ window.BENCHMARK_DATA = {
           1420.09125734965,
           1324.9219771703085,
           762.5174198150635,
-          937.7497750600179
+          937.7497750600179,
+          1323.0399720509847
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3524,7 +3524,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          4124.148174830845,
           2686.576725769043,
           3558.2972804478236,
           3756.1786201477053,
@@ -3573,7 +3572,8 @@ window.BENCHMARK_DATA = {
           4651.859725952148,
           5165.233624267578,
           2761.701703898112,
-          3252.7528263972354
+          3252.7528263972354,
+          3693.88099416097
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3603,7 +3603,7 @@ window.BENCHMARK_DATA = {
           8344,
           8344,
           8344,
-          8344,
+          8280,
           8280,
           8280,
           8280,
@@ -3649,12 +3649,6 @@ window.BENCHMARK_DATA = {
   },
   "Chunks": {
     "commits": [
-      {
-        "sha": "4a34d2ff0fa370f77fe696d391939ff7c760a7fe",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 17:08:17 2026 \u002B0100",
-        "message": "perf: create the drive and timer dictionaries with a single lock (#1270)"
-      },
       {
         "sha": "3d3f65dcde90b54ab45e492b607caaa0ffb4706d",
         "author": "Valentin Breu\u00DF",
@@ -3948,10 +3942,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 24 10:28:42 2026 \u002B0000",
         "message": "chore: Bump Polyfill from 12.0.0 to 12.1.0 (#1329)"
+      },
+      {
+        "sha": "415032e9de85d6e75378d0ed880ccc07b2d589a7",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 24 14:03:26 2026 \u002B0000",
+        "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.362 (#1328)"
       }
     ],
     "labels": [
-      "4a34d2ff",
       "3d3f65dc",
       "f3c60397",
       "0c3b5240",
@@ -4000,14 +3999,14 @@ window.BENCHMARK_DATA = {
       "e0ce7717",
       "a313f78d",
       "711ff3c1",
-      "db387234"
+      "db387234",
+      "415032e9"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          48800.05465494792,
           24410.448880709133,
           47920.37145182292,
           40480.515869140625,
@@ -4056,7 +4055,8 @@ window.BENCHMARK_DATA = {
           33111.9258858817,
           27157.07160295759,
           46162.49222005208,
-          50311.52068219866
+          50311.52068219866,
+          45479.29739583333
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4069,7 +4069,6 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           206395,
-          206395,
           206347,
           206347,
           206347,
@@ -4103,6 +4102,7 @@ window.BENCHMARK_DATA = {
           206347,
           206347,
           206347,
+          206363,
           206363,
           206363,
           206363,
@@ -4132,7 +4132,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          82287.25022786458,
           50715.55377604167,
           92705.8574594351,
           85313.96794782366,
@@ -4181,7 +4180,8 @@ window.BENCHMARK_DATA = {
           70963.62802734374,
           55013.58541666667,
           74112.95084635417,
-          89182.27214704241
+          89182.27214704241,
+          86460.39338030134
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4193,7 +4193,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          334515,
           334514,
           334515,
           334514,
@@ -4241,6 +4240,7 @@ window.BENCHMARK_DATA = {
           332915,
           332915,
           332914,
+          332915,
           332915,
           332915
         ],
@@ -4257,12 +4257,6 @@ window.BENCHMARK_DATA = {
   },
   "Inspect": {
     "commits": [
-      {
-        "sha": "4a34d2ff0fa370f77fe696d391939ff7c760a7fe",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 17:08:17 2026 \u002B0100",
-        "message": "perf: create the drive and timer dictionaries with a single lock (#1270)"
-      },
       {
         "sha": "3d3f65dcde90b54ab45e492b607caaa0ffb4706d",
         "author": "Valentin Breu\u00DF",
@@ -4556,10 +4550,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 24 10:28:42 2026 \u002B0000",
         "message": "chore: Bump Polyfill from 12.0.0 to 12.1.0 (#1329)"
+      },
+      {
+        "sha": "415032e9de85d6e75378d0ed880ccc07b2d589a7",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 24 14:03:26 2026 \u002B0000",
+        "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.362 (#1328)"
       }
     ],
     "labels": [
-      "4a34d2ff",
       "3d3f65dc",
       "f3c60397",
       "0c3b5240",
@@ -4608,14 +4607,14 @@ window.BENCHMARK_DATA = {
       "e0ce7717",
       "a313f78d",
       "711ff3c1",
-      "db387234"
+      "db387234",
+      "415032e9"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          1149.2732489449638,
           1266.1950416564941,
           1462.3367396036783,
           1283.6804758707683,
@@ -4664,7 +4663,8 @@ window.BENCHMARK_DATA = {
           1300.7053189958845,
           1283.145514855018,
           1852.491647338867,
-          1678.6234087262835
+          1678.6234087262835,
+          1008.2619761149089
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4740,7 +4740,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          1118.1563354492187,
           1350.145952664889,
           1364.8760452270508,
           1380.119483947754,
@@ -4789,7 +4788,8 @@ window.BENCHMARK_DATA = {
           1328.4906056722004,
           1360.0582163492838,
           1804.6964378356934,
-          1733.6827023824055
+          1733.6827023824055,
+          1423.9055953979491
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4866,12 +4866,6 @@ window.BENCHMARK_DATA = {
   "RoundTrip (Size=1024)": {
     "commits": [
       {
-        "sha": "4a34d2ff0fa370f77fe696d391939ff7c760a7fe",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 17:08:17 2026 \u002B0100",
-        "message": "perf: create the drive and timer dictionaries with a single lock (#1270)"
-      },
-      {
         "sha": "3d3f65dcde90b54ab45e492b607caaa0ffb4706d",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 17:08:37 2026 \u002B0100",
@@ -5164,10 +5158,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 24 10:28:42 2026 \u002B0000",
         "message": "chore: Bump Polyfill from 12.0.0 to 12.1.0 (#1329)"
+      },
+      {
+        "sha": "415032e9de85d6e75378d0ed880ccc07b2d589a7",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 24 14:03:26 2026 \u002B0000",
+        "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.362 (#1328)"
       }
     ],
     "labels": [
-      "4a34d2ff",
       "3d3f65dc",
       "f3c60397",
       "0c3b5240",
@@ -5216,14 +5215,14 @@ window.BENCHMARK_DATA = {
       "e0ce7717",
       "a313f78d",
       "711ff3c1",
-      "db387234"
+      "db387234",
+      "415032e9"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          8595.726318359375,
           6053.193570963542,
           8712.13662109375,
           2144.9666341145835,
@@ -5272,7 +5271,8 @@ window.BENCHMARK_DATA = {
           7368.858178710938,
           6650.700358072917,
           8233.079817708332,
-          6649.229931640625
+          6649.229931640625,
+          5709.518131510416
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5284,7 +5284,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          4409,
           4409,
           4361,
           4361,
@@ -5333,7 +5332,8 @@ window.BENCHMARK_DATA = {
           4361,
           4361,
           4361,
-          4649
+          4649,
+          4361
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5348,7 +5348,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          8203.873486328124,
           9528.0861328125,
           7925.982470703125,
           10396.669873046874,
@@ -5397,7 +5396,8 @@ window.BENCHMARK_DATA = {
           7585.639347330729,
           10895.469775390626,
           8256.403938802083,
-          8412.245936802456
+          8412.245936802456,
+          7311.963370768229
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5409,7 +5409,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          16937,
           16937,
           16937,
           16937,
@@ -5458,6 +5457,7 @@ window.BENCHMARK_DATA = {
           16937,
           16937,
           16937,
+          16937,
           16937
         ],
         "borderColor": "#A052B0",
@@ -5473,12 +5473,6 @@ window.BENCHMARK_DATA = {
   },
   "RoundTrip (Size=65536)": {
     "commits": [
-      {
-        "sha": "4a34d2ff0fa370f77fe696d391939ff7c760a7fe",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 17:08:17 2026 \u002B0100",
-        "message": "perf: create the drive and timer dictionaries with a single lock (#1270)"
-      },
       {
         "sha": "3d3f65dcde90b54ab45e492b607caaa0ffb4706d",
         "author": "Valentin Breu\u00DF",
@@ -5772,10 +5766,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 24 10:28:42 2026 \u002B0000",
         "message": "chore: Bump Polyfill from 12.0.0 to 12.1.0 (#1329)"
+      },
+      {
+        "sha": "415032e9de85d6e75378d0ed880ccc07b2d589a7",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 24 14:03:26 2026 \u002B0000",
+        "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.362 (#1328)"
       }
     ],
     "labels": [
-      "4a34d2ff",
       "3d3f65dc",
       "f3c60397",
       "0c3b5240",
@@ -5824,14 +5823,14 @@ window.BENCHMARK_DATA = {
       "e0ce7717",
       "a313f78d",
       "711ff3c1",
-      "db387234"
+      "db387234",
+      "415032e9"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          116784.64875139509,
           92122.83274739583,
           91295.12018694196,
           74230.29933268229,
@@ -5880,7 +5879,8 @@ window.BENCHMARK_DATA = {
           78573.3478922526,
           114405.16845703125,
           113486.94982096353,
-          92169.6494140625
+          92169.6494140625,
+          71422.90825946514
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5893,7 +5893,6 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           198077,
-          198077,
           198029,
           198029,
           198028,
@@ -5938,6 +5937,7 @@ window.BENCHMARK_DATA = {
           198029,
           198029,
           198028,
+          198029,
           198029,
           198029,
           198029,
@@ -5956,7 +5956,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          79618.73487955729,
           61352.91368001302,
           60192.68673502604,
           56931.35044508714,
@@ -6005,7 +6004,8 @@ window.BENCHMARK_DATA = {
           67631.28186035156,
           77289.98580729167,
           75162.65658804086,
-          60356.37911783854
+          60356.37911783854,
+          56048.455078125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6019,7 +6019,6 @@ window.BENCHMARK_DATA = {
         "data": [
           418292,
           418292,
-          418292,
           418291,
           418291,
           418291,
@@ -6046,6 +6045,7 @@ window.BENCHMARK_DATA = {
           418292,
           418291,
           418291,
+          418292,
           418292,
           418292,
           418292,
@@ -6081,12 +6081,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=10)": {
     "commits": [
-      {
-        "sha": "4a34d2ff0fa370f77fe696d391939ff7c760a7fe",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 17:08:17 2026 \u002B0100",
-        "message": "perf: create the drive and timer dictionaries with a single lock (#1270)"
-      },
       {
         "sha": "3d3f65dcde90b54ab45e492b607caaa0ffb4706d",
         "author": "Valentin Breu\u00DF",
@@ -6380,10 +6374,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 24 10:28:42 2026 \u002B0000",
         "message": "chore: Bump Polyfill from 12.0.0 to 12.1.0 (#1329)"
+      },
+      {
+        "sha": "415032e9de85d6e75378d0ed880ccc07b2d589a7",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 24 14:03:26 2026 \u002B0000",
+        "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.362 (#1328)"
       }
     ],
     "labels": [
-      "4a34d2ff",
       "3d3f65dc",
       "f3c60397",
       "0c3b5240",
@@ -6432,14 +6431,14 @@ window.BENCHMARK_DATA = {
       "e0ce7717",
       "a313f78d",
       "711ff3c1",
-      "db387234"
+      "db387234",
+      "415032e9"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          18139.050935872398,
           17999.862866210937,
           23954.27492675781,
           32468.179081508093,
@@ -6488,7 +6487,8 @@ window.BENCHMARK_DATA = {
           26728.33064856896,
           33366.76841227213,
           18660.729529747598,
-          23772.495646158855
+          23772.495646158855,
+          27960.217256818498
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6500,7 +6500,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          43440,
           43440,
           43440,
           43440,
@@ -6549,6 +6548,7 @@ window.BENCHMARK_DATA = {
           43536,
           43536,
           43536,
+          43536,
           43536
         ],
         "borderColor": "#63A2AC",
@@ -6564,7 +6564,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          17605.56149902344,
           17164.718880208333,
           23552.970897129602,
           31922.922137920672,
@@ -6613,7 +6612,8 @@ window.BENCHMARK_DATA = {
           33818.09635271345,
           31731.723005022322,
           18186.953589303153,
-          23024.656447347006
+          23024.656447347006,
+          34837.172367350264
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6625,7 +6625,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          49760,
           49760,
           49760,
           49760,
@@ -6674,6 +6673,7 @@ window.BENCHMARK_DATA = {
           49696,
           49696,
           49696,
+          49696,
           49696
         ],
         "borderColor": "#A052B0",
@@ -6689,12 +6689,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=100)": {
     "commits": [
-      {
-        "sha": "4a34d2ff0fa370f77fe696d391939ff7c760a7fe",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 17:08:17 2026 \u002B0100",
-        "message": "perf: create the drive and timer dictionaries with a single lock (#1270)"
-      },
       {
         "sha": "3d3f65dcde90b54ab45e492b607caaa0ffb4706d",
         "author": "Valentin Breu\u00DF",
@@ -6988,10 +6982,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 24 10:28:42 2026 \u002B0000",
         "message": "chore: Bump Polyfill from 12.0.0 to 12.1.0 (#1329)"
+      },
+      {
+        "sha": "415032e9de85d6e75378d0ed880ccc07b2d589a7",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 24 14:03:26 2026 \u002B0000",
+        "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.362 (#1328)"
       }
     ],
     "labels": [
-      "4a34d2ff",
       "3d3f65dc",
       "f3c60397",
       "0c3b5240",
@@ -7040,14 +7039,14 @@ window.BENCHMARK_DATA = {
       "e0ce7717",
       "a313f78d",
       "711ff3c1",
-      "db387234"
+      "db387234",
+      "415032e9"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          152090.44861653645,
           150873.67228190103,
           199429.86206054688,
           260735.90747070312,
@@ -7096,7 +7095,8 @@ window.BENCHMARK_DATA = {
           215425.74366173378,
           267402.498046875,
           161061.75730678014,
-          183488.09073311943
+          183488.09073311943,
+          226133.5131312779
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7108,7 +7108,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          350369,
           341609,
           341417,
           341994,
@@ -7157,7 +7156,8 @@ window.BENCHMARK_DATA = {
           341705,
           342138,
           343097,
-          342041
+          342041,
+          350081
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7172,7 +7172,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          129298.23301188152,
           133427.1380521334,
           187972.9228341239,
           252017.15205078124,
@@ -7221,7 +7220,8 @@ window.BENCHMARK_DATA = {
           274335.6199776786,
           255465.84884207588,
           145589.2106201172,
-          176122.56259765624
+          176122.56259765624,
+          282785.9634440104
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7235,7 +7235,6 @@ window.BENCHMARK_DATA = {
         "data": [
           402209,
           402209,
-          402209,
           402210,
           402209,
           402210,
@@ -7282,7 +7281,8 @@ window.BENCHMARK_DATA = {
           402146,
           402146,
           402145,
-          402145
+          402145,
+          402146
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7297,12 +7297,6 @@ window.BENCHMARK_DATA = {
   },
   "MoveTree": {
     "commits": [
-      {
-        "sha": "4a34d2ff0fa370f77fe696d391939ff7c760a7fe",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 17:08:17 2026 \u002B0100",
-        "message": "perf: create the drive and timer dictionaries with a single lock (#1270)"
-      },
       {
         "sha": "3d3f65dcde90b54ab45e492b607caaa0ffb4706d",
         "author": "Valentin Breu\u00DF",
@@ -7596,10 +7590,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 24 10:28:42 2026 \u002B0000",
         "message": "chore: Bump Polyfill from 12.0.0 to 12.1.0 (#1329)"
+      },
+      {
+        "sha": "415032e9de85d6e75378d0ed880ccc07b2d589a7",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 24 14:03:26 2026 \u002B0000",
+        "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.362 (#1328)"
       }
     ],
     "labels": [
-      "4a34d2ff",
       "3d3f65dc",
       "f3c60397",
       "0c3b5240",
@@ -7648,14 +7647,14 @@ window.BENCHMARK_DATA = {
       "e0ce7717",
       "a313f78d",
       "711ff3c1",
-      "db387234"
+      "db387234",
+      "415032e9"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          123835.90401785714,
           131089.58815104168,
           260284.1730143229,
           175453.58999399038,
@@ -7704,7 +7703,8 @@ window.BENCHMARK_DATA = {
           67116.27268629808,
           171557.310546875,
           104867.0453125,
-          132256.478515625
+          132256.478515625,
+          172018.42884114583
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7716,7 +7716,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          133612,
           133593,
           128284,
           128265,
@@ -7765,6 +7764,7 @@ window.BENCHMARK_DATA = {
           125628,
           125628,
           125628,
+          125609,
           125609
         ],
         "borderColor": "#63A2AC",
@@ -7780,7 +7780,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          40748.2802734375,
           53871.469140625,
           61923.82406850962,
           45253.44651442308,
@@ -7829,7 +7828,8 @@ window.BENCHMARK_DATA = {
           41956.835774739586,
           59901.1724609375,
           59451.7529296875,
-          45905.99212239583
+          45905.99212239583,
+          63833.802455357145
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7841,7 +7841,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          109177,
           109177,
           109177,
           109177,
@@ -7887,6 +7886,7 @@ window.BENCHMARK_DATA = {
           109177,
           109176,
           109175,
+          109177,
           109177,
           109177,
           109177,
