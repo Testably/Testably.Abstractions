@@ -51,13 +51,15 @@ public class ExistsTests(FileSystemTestData testData) : FileSystemTestBase(testD
 
 ## Test settings
 
-`Tests/Helpers/Testably.Abstractions.TestHelpers/Settings.cs` holds three switches with the values `AlwaysEnabled`, `DisabledInDebugMode` and `AlwaysDisabled`:
+`Tests/Helpers/Testably.Abstractions.TestHelpers/Settings.cs` holds four switches with the values `AlwaysEnabled`, `DisabledInDebugMode` and `AlwaysDisabled`, and one path:
 
 | Setting | Default | Effect |
 |---|---|---|
 | `RealFileSystemTests` | `DisabledInDebugMode` | In Debug the `RealFileSystem` instance is only created when set to `AlwaysEnabled`; in Release unless set to `AlwaysDisabled` |
 | `LongRunningTests` | `DisabledInDebugMode` | Read by `SkipIfLongRunningTestsShouldBeSkipped()` |
 | `BrittleTests` | `AlwaysDisabled` | Read by `SkipIfBrittleTestsShouldBeSkipped()` for timing-sensitive real-system tests |
+| `OtherVolumeTests` | `DisabledInDebugMode` | Read by `CreateDirectoryOnOtherVolume()` for moves between volumes on the real file system; in Debug they also need `OtherVolumePath` |
+| `OtherVolumePath` | `null` | A directory on another volume than the temporary directory, e.g. a network drive. When `null` in Release (CI): Linux: `/dev/shm`; Windows: another fixed drive; macOS: skipped |
 
 To check a behaviour against the real file system locally, run in Release (`-c Release`) or change the default temporarily; do not commit that change. Real file system runs are slower and hit OS-specific behaviour, so filter them to the classes you changed.
 
