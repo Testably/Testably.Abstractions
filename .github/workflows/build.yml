@@ -345,7 +345,7 @@ jobs:
                 # The packages are already pushed at this point and cannot be withdrawn, so a failure here does not
                 # fail the run; the next step reports it.
                 continue-on-error: true
-                uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+                uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
                 # Without `name` and `tag_name` the action releases the pushed tag and names the release after it.
                 # The release notes per package come before the generated list of all pull requests.
                 with:
