@@ -2,12 +2,6 @@ window.BENCHMARK_DATA = {
   "Complete": {
     "commits": [
       {
-        "sha": "f3c603972c693e75f144dddce6e52ab5390fcade",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 19:49:24 2026 \u002B0100",
-        "message": "perf: share the access requests instead of creating one per access (#1271)"
-      },
-      {
         "sha": "0c3b5240f0f200ed820b78ffbdd39ba4b87fab54",
         "author": "dependabot[bot]",
         "date": "Thu Dec 3 04:02:08 2026 \u002B0000",
@@ -300,10 +294,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 24 14:46:30 2026 \u002B0000",
         "message": "chore: Bump TUnit.Engine from 1.95.0 to 1.95.10 (#1327)"
+      },
+      {
+        "sha": "700efe31d8ca5748407a14b900fc3a44e1ced242",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:04:33 2026 \u002B0000",
+        "message": "chore: Bump peter-evans/repository-dispatch from 4.0.1 to 4.0.2 (#1330)"
       }
     ],
     "labels": [
-      "f3c60397",
       "0c3b5240",
       "e4cdc1c2",
       "86f0a2a5",
@@ -352,14 +351,14 @@ window.BENCHMARK_DATA = {
       "711ff3c1",
       "db387234",
       "415032e9",
-      "7a8bb66c"
+      "7a8bb66c",
+      "700efe31"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          27423.0822265625,
           32491.764876302084,
           21237.41160888672,
           19961.59051106771,
@@ -408,7 +407,8 @@ window.BENCHMARK_DATA = {
           20175.312076822916,
           20457.628077915735,
           16844.414778645834,
-          31590.80629319411
+          31590.80629319411,
+          16525.024658203125
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -420,7 +420,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          40857,
           40856,
           40857,
           40857,
@@ -469,6 +468,7 @@ window.BENCHMARK_DATA = {
           40976,
           40977,
           40977,
+          40977,
           40977
         ],
         "borderColor": "#63A2AC",
@@ -484,7 +484,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          70939.25405649039,
           111858.02975260417,
           78462.55235188802,
           71528.10960036058,
@@ -533,7 +532,8 @@ window.BENCHMARK_DATA = {
           86362.88523763021,
           71454.73444824219,
           57951.875179036455,
-          102588.89821213942
+          102588.89821213942,
+          56134.89888509115
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -545,7 +545,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          170698,
           170699,
           170699,
           170699,
@@ -594,7 +593,8 @@ window.BENCHMARK_DATA = {
           168385,
           168385,
           168386,
-          168387
+          168387,
+          168386
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -609,12 +609,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=10\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "f3c603972c693e75f144dddce6e52ab5390fcade",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 19:49:24 2026 \u002B0100",
-        "message": "perf: share the access requests instead of creating one per access (#1271)"
-      },
       {
         "sha": "0c3b5240f0f200ed820b78ffbdd39ba4b87fab54",
         "author": "dependabot[bot]",
@@ -908,10 +902,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 24 14:46:30 2026 \u002B0000",
         "message": "chore: Bump TUnit.Engine from 1.95.0 to 1.95.10 (#1327)"
+      },
+      {
+        "sha": "700efe31d8ca5748407a14b900fc3a44e1ced242",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:04:33 2026 \u002B0000",
+        "message": "chore: Bump peter-evans/repository-dispatch from 4.0.1 to 4.0.2 (#1330)"
       }
     ],
     "labels": [
-      "f3c60397",
       "0c3b5240",
       "e4cdc1c2",
       "86f0a2a5",
@@ -960,14 +959,14 @@ window.BENCHMARK_DATA = {
       "711ff3c1",
       "db387234",
       "415032e9",
-      "7a8bb66c"
+      "7a8bb66c",
+      "700efe31"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          5812.660341702975,
           5459.182556152344,
           6185.705909142127,
           6160.314561110276,
@@ -1016,7 +1015,8 @@ window.BENCHMARK_DATA = {
           4274.884084848257,
           4217.410578801082,
           5741.692769368489,
-          4054.782511393229
+          4054.782511393229,
+          4403.475723266602
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1046,7 +1046,6 @@ window.BENCHMARK_DATA = {
           4416,
           4416,
           4416,
-          4416,
           4408,
           4408,
           4408,
@@ -1065,6 +1064,7 @@ window.BENCHMARK_DATA = {
           4408,
           4408,
           4408,
+          4424,
           4424,
           4424,
           4424,
@@ -1092,7 +1092,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          6980.557010904948,
           6017.211111215444,
           6051.9280344645185,
           6039.352900578426,
@@ -1141,7 +1140,8 @@ window.BENCHMARK_DATA = {
           4011.8243361253003,
           4022.900325520833,
           5945.195200602214,
-          2924.267744954427
+          2924.267744954427,
+          4849.416273850661
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1218,12 +1218,6 @@ window.BENCHMARK_DATA = {
   "Enumerate (N=10\u0026Pattern=*.txt)": {
     "commits": [
       {
-        "sha": "f3c603972c693e75f144dddce6e52ab5390fcade",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 19:49:24 2026 \u002B0100",
-        "message": "perf: share the access requests instead of creating one per access (#1271)"
-      },
-      {
         "sha": "0c3b5240f0f200ed820b78ffbdd39ba4b87fab54",
         "author": "dependabot[bot]",
         "date": "Thu Dec 3 04:02:08 2026 \u002B0000",
@@ -1516,10 +1510,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 24 14:46:30 2026 \u002B0000",
         "message": "chore: Bump TUnit.Engine from 1.95.0 to 1.95.10 (#1327)"
+      },
+      {
+        "sha": "700efe31d8ca5748407a14b900fc3a44e1ced242",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:04:33 2026 \u002B0000",
+        "message": "chore: Bump peter-evans/repository-dispatch from 4.0.1 to 4.0.2 (#1330)"
       }
     ],
     "labels": [
-      "f3c60397",
       "0c3b5240",
       "e4cdc1c2",
       "86f0a2a5",
@@ -1568,14 +1567,14 @@ window.BENCHMARK_DATA = {
       "711ff3c1",
       "db387234",
       "415032e9",
-      "7a8bb66c"
+      "7a8bb66c",
+      "700efe31"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          5259.458142961775,
           5101.707257952009,
           5427.043783334585,
           5623.934186662947,
@@ -1624,7 +1623,8 @@ window.BENCHMARK_DATA = {
           3815.3815755208334,
           3889.2557416643417,
           5478.175579364483,
-          3049.610824584961
+          3049.610824584961,
+          4266.005164513221
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1654,7 +1654,6 @@ window.BENCHMARK_DATA = {
           3968,
           3968,
           3968,
-          3968,
           3960,
           3960,
           3960,
@@ -1673,6 +1672,7 @@ window.BENCHMARK_DATA = {
           3960,
           3960,
           3960,
+          3976,
           3976,
           3976,
           3976,
@@ -1700,7 +1700,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          9662.31982828776,
           9430.503521259014,
           9341.092520577567,
           9609.340118408203,
@@ -1749,7 +1748,8 @@ window.BENCHMARK_DATA = {
           4433.153268667368,
           4519.543342003455,
           6534.386028583233,
-          3119.8448110727163
+          3119.8448110727163,
+          5304.782679966518
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1777,7 +1777,7 @@ window.BENCHMARK_DATA = {
           4344,
           4344,
           4344,
-          4344,
+          4136,
           4136,
           4136,
           4136,
@@ -1826,12 +1826,6 @@ window.BENCHMARK_DATA = {
   "Enumerate (N=1000\u0026Pattern=*)": {
     "commits": [
       {
-        "sha": "f3c603972c693e75f144dddce6e52ab5390fcade",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 19:49:24 2026 \u002B0100",
-        "message": "perf: share the access requests instead of creating one per access (#1271)"
-      },
-      {
         "sha": "0c3b5240f0f200ed820b78ffbdd39ba4b87fab54",
         "author": "dependabot[bot]",
         "date": "Thu Dec 3 04:02:08 2026 \u002B0000",
@@ -2124,10 +2118,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 24 14:46:30 2026 \u002B0000",
         "message": "chore: Bump TUnit.Engine from 1.95.0 to 1.95.10 (#1327)"
+      },
+      {
+        "sha": "700efe31d8ca5748407a14b900fc3a44e1ced242",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:04:33 2026 \u002B0000",
+        "message": "chore: Bump peter-evans/repository-dispatch from 4.0.1 to 4.0.2 (#1330)"
       }
     ],
     "labels": [
-      "f3c60397",
       "0c3b5240",
       "e4cdc1c2",
       "86f0a2a5",
@@ -2176,14 +2175,14 @@ window.BENCHMARK_DATA = {
       "711ff3c1",
       "db387234",
       "415032e9",
-      "7a8bb66c"
+      "7a8bb66c",
+      "700efe31"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          636723.1707589285,
           482638.9559151786,
           621323.5130208334,
           739993.2259765625,
@@ -2232,7 +2231,8 @@ window.BENCHMARK_DATA = {
           830755.70859375,
           851510.828125,
           650520.6762319711,
-          817097.1376302083
+          817097.1376302083,
+          862187.5915364583
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2262,7 +2262,6 @@ window.BENCHMARK_DATA = {
           269873,
           269873,
           269873,
-          269873,
           269865,
           269865,
           269865,
@@ -2281,6 +2280,7 @@ window.BENCHMARK_DATA = {
           269865,
           269865,
           269865,
+          269881,
           269881,
           269881,
           269881,
@@ -2308,7 +2308,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          196343.49972098213,
           167302.26438802082,
           187756.94308035713,
           217695.52413504463,
@@ -2357,7 +2356,8 @@ window.BENCHMARK_DATA = {
           321919.4474609375,
           325631.14176432294,
           228811.9893329327,
-          251685.4535435268
+          251685.4535435268,
+          251075.94486177884
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2369,7 +2369,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          72114,
           72141,
           72114,
           72114,
@@ -2418,7 +2417,8 @@ window.BENCHMARK_DATA = {
           72114,
           72114,
           72114,
-          72114
+          72114,
+          72111
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2433,12 +2433,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*.txt)": {
     "commits": [
-      {
-        "sha": "f3c603972c693e75f144dddce6e52ab5390fcade",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 19:49:24 2026 \u002B0100",
-        "message": "perf: share the access requests instead of creating one per access (#1271)"
-      },
       {
         "sha": "0c3b5240f0f200ed820b78ffbdd39ba4b87fab54",
         "author": "dependabot[bot]",
@@ -2732,10 +2726,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 24 14:46:30 2026 \u002B0000",
         "message": "chore: Bump TUnit.Engine from 1.95.0 to 1.95.10 (#1327)"
+      },
+      {
+        "sha": "700efe31d8ca5748407a14b900fc3a44e1ced242",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:04:33 2026 \u002B0000",
+        "message": "chore: Bump peter-evans/repository-dispatch from 4.0.1 to 4.0.2 (#1330)"
       }
     ],
     "labels": [
-      "f3c60397",
       "0c3b5240",
       "e4cdc1c2",
       "86f0a2a5",
@@ -2784,14 +2783,14 @@ window.BENCHMARK_DATA = {
       "711ff3c1",
       "db387234",
       "415032e9",
-      "7a8bb66c"
+      "7a8bb66c",
+      "700efe31"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          630375.7049479167,
           469805.4677734375,
           615066.4693080357,
           734124.2956194197,
@@ -2840,7 +2839,8 @@ window.BENCHMARK_DATA = {
           808003.7351888021,
           839486.8804408482,
           635193.7216145833,
-          799259.2325846354
+          799259.2325846354,
+          847574.08046875
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2852,7 +2852,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          218315,
           218315,
           218315,
           218314,
@@ -2901,7 +2900,8 @@ window.BENCHMARK_DATA = {
           218323,
           218323,
           218323,
-          218321
+          218321,
+          218318
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2916,7 +2916,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          388080.55018028844,
           334470.0242745536,
           393441.44283854164,
           456603.2078683036,
@@ -2965,7 +2964,8 @@ window.BENCHMARK_DATA = {
           404543.32200520835,
           393588.11872209824,
           267923.7104867789,
-          301976.3380408654
+          301976.3380408654,
+          299688.980078125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2977,7 +2977,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          68474,
           68506,
           68474,
           68471,
@@ -3026,7 +3025,8 @@ window.BENCHMARK_DATA = {
           68266,
           68266,
           68266,
-          68264
+          68264,
+          68261
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3041,12 +3041,6 @@ window.BENCHMARK_DATA = {
   },
   "CreateMock": {
     "commits": [
-      {
-        "sha": "f3c603972c693e75f144dddce6e52ab5390fcade",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 19:49:24 2026 \u002B0100",
-        "message": "perf: share the access requests instead of creating one per access (#1271)"
-      },
       {
         "sha": "0c3b5240f0f200ed820b78ffbdd39ba4b87fab54",
         "author": "dependabot[bot]",
@@ -3340,10 +3334,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 24 14:46:30 2026 \u002B0000",
         "message": "chore: Bump TUnit.Engine from 1.95.0 to 1.95.10 (#1327)"
+      },
+      {
+        "sha": "700efe31d8ca5748407a14b900fc3a44e1ced242",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:04:33 2026 \u002B0000",
+        "message": "chore: Bump peter-evans/repository-dispatch from 4.0.1 to 4.0.2 (#1330)"
       }
     ],
     "labels": [
-      "f3c60397",
       "0c3b5240",
       "e4cdc1c2",
       "86f0a2a5",
@@ -3392,14 +3391,14 @@ window.BENCHMARK_DATA = {
       "711ff3c1",
       "db387234",
       "415032e9",
-      "7a8bb66c"
+      "7a8bb66c",
+      "700efe31"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          953.5737229755947,
           1066.801456451416,
           727.2563858032227,
           1454.132357788086,
@@ -3448,7 +3447,8 @@ window.BENCHMARK_DATA = {
           762.5174198150635,
           937.7497750600179,
           1323.0399720509847,
-          852.2072662989299
+          852.2072662989299,
+          1407.2920431409564
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3524,7 +3524,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          3558.2972804478236,
           3756.1786201477053,
           2923.9123009272985,
           5134.103132629394,
@@ -3573,7 +3572,8 @@ window.BENCHMARK_DATA = {
           2761.701703898112,
           3252.7528263972354,
           3693.88099416097,
-          3160.34116897583
+          3160.34116897583,
+          4654.437550471379
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3601,7 +3601,7 @@ window.BENCHMARK_DATA = {
           8344,
           8344,
           8344,
-          8344,
+          8280,
           8280,
           8280,
           8280,
@@ -3650,12 +3650,6 @@ window.BENCHMARK_DATA = {
   "Chunks": {
     "commits": [
       {
-        "sha": "f3c603972c693e75f144dddce6e52ab5390fcade",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 19:49:24 2026 \u002B0100",
-        "message": "perf: share the access requests instead of creating one per access (#1271)"
-      },
-      {
         "sha": "0c3b5240f0f200ed820b78ffbdd39ba4b87fab54",
         "author": "dependabot[bot]",
         "date": "Thu Dec 3 04:02:08 2026 \u002B0000",
@@ -3948,10 +3942,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 24 14:46:30 2026 \u002B0000",
         "message": "chore: Bump TUnit.Engine from 1.95.0 to 1.95.10 (#1327)"
+      },
+      {
+        "sha": "700efe31d8ca5748407a14b900fc3a44e1ced242",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:04:33 2026 \u002B0000",
+        "message": "chore: Bump peter-evans/repository-dispatch from 4.0.1 to 4.0.2 (#1330)"
       }
     ],
     "labels": [
-      "f3c60397",
       "0c3b5240",
       "e4cdc1c2",
       "86f0a2a5",
@@ -4000,14 +3999,14 @@ window.BENCHMARK_DATA = {
       "711ff3c1",
       "db387234",
       "415032e9",
-      "7a8bb66c"
+      "7a8bb66c",
+      "700efe31"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          47920.37145182292,
           40480.515869140625,
           43757.76087239583,
           52846.03486328125,
@@ -4056,7 +4055,8 @@ window.BENCHMARK_DATA = {
           46162.49222005208,
           50311.52068219866,
           45479.29739583333,
-          30347.988807091348
+          30347.988807091348,
+          37801.22075946514
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4100,7 +4100,7 @@ window.BENCHMARK_DATA = {
           206347,
           206347,
           206347,
-          206347,
+          206363,
           206363,
           206363,
           206363,
@@ -4132,7 +4132,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          92705.8574594351,
           85313.96794782366,
           86300.55217633929,
           80565.939453125,
@@ -4181,7 +4180,8 @@ window.BENCHMARK_DATA = {
           74112.95084635417,
           89182.27214704241,
           86460.39338030134,
-          50576.59287109375
+          50576.59287109375,
+          71389.90032087054
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4193,7 +4193,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          334515,
           334514,
           334515,
           334515,
@@ -4242,7 +4241,8 @@ window.BENCHMARK_DATA = {
           332915,
           332915,
           332915,
-          332913
+          332913,
+          332914
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4257,12 +4257,6 @@ window.BENCHMARK_DATA = {
   },
   "Inspect": {
     "commits": [
-      {
-        "sha": "f3c603972c693e75f144dddce6e52ab5390fcade",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 19:49:24 2026 \u002B0100",
-        "message": "perf: share the access requests instead of creating one per access (#1271)"
-      },
       {
         "sha": "0c3b5240f0f200ed820b78ffbdd39ba4b87fab54",
         "author": "dependabot[bot]",
@@ -4556,10 +4550,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 24 14:46:30 2026 \u002B0000",
         "message": "chore: Bump TUnit.Engine from 1.95.0 to 1.95.10 (#1327)"
+      },
+      {
+        "sha": "700efe31d8ca5748407a14b900fc3a44e1ced242",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:04:33 2026 \u002B0000",
+        "message": "chore: Bump peter-evans/repository-dispatch from 4.0.1 to 4.0.2 (#1330)"
       }
     ],
     "labels": [
-      "f3c60397",
       "0c3b5240",
       "e4cdc1c2",
       "86f0a2a5",
@@ -4608,14 +4607,14 @@ window.BENCHMARK_DATA = {
       "711ff3c1",
       "db387234",
       "415032e9",
-      "7a8bb66c"
+      "7a8bb66c",
+      "700efe31"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          1462.3367396036783,
           1283.6804758707683,
           1275.832022530692,
           1299.849447983962,
@@ -4664,7 +4663,8 @@ window.BENCHMARK_DATA = {
           1852.491647338867,
           1678.6234087262835,
           1008.2619761149089,
-          1833.6022120157877
+          1833.6022120157877,
+          1410.9624323527019
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4740,7 +4740,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          1364.8760452270508,
           1380.119483947754,
           1418.747083223783,
           1412.6779556274414,
@@ -4789,7 +4788,8 @@ window.BENCHMARK_DATA = {
           1804.6964378356934,
           1733.6827023824055,
           1423.9055953979491,
-          1835.6948896135602
+          1835.6948896135602,
+          1930.5827351888022
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4866,12 +4866,6 @@ window.BENCHMARK_DATA = {
   "RoundTrip (Size=1024)": {
     "commits": [
       {
-        "sha": "f3c603972c693e75f144dddce6e52ab5390fcade",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 19:49:24 2026 \u002B0100",
-        "message": "perf: share the access requests instead of creating one per access (#1271)"
-      },
-      {
         "sha": "0c3b5240f0f200ed820b78ffbdd39ba4b87fab54",
         "author": "dependabot[bot]",
         "date": "Thu Dec 3 04:02:08 2026 \u002B0000",
@@ -5164,10 +5158,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 24 14:46:30 2026 \u002B0000",
         "message": "chore: Bump TUnit.Engine from 1.95.0 to 1.95.10 (#1327)"
+      },
+      {
+        "sha": "700efe31d8ca5748407a14b900fc3a44e1ced242",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:04:33 2026 \u002B0000",
+        "message": "chore: Bump peter-evans/repository-dispatch from 4.0.1 to 4.0.2 (#1330)"
       }
     ],
     "labels": [
-      "f3c60397",
       "0c3b5240",
       "e4cdc1c2",
       "86f0a2a5",
@@ -5216,14 +5215,14 @@ window.BENCHMARK_DATA = {
       "711ff3c1",
       "db387234",
       "415032e9",
-      "7a8bb66c"
+      "7a8bb66c",
+      "700efe31"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          8712.13662109375,
           2144.9666341145835,
           6648.033121744792,
           3132.224295479911,
@@ -5272,7 +5271,8 @@ window.BENCHMARK_DATA = {
           8233.079817708332,
           6649.229931640625,
           5709.518131510416,
-          7205.431396484375
+          7205.431396484375,
+          9493.36131998698
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5284,7 +5284,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          4361,
           4361,
           4361,
           4361,
@@ -5333,7 +5332,8 @@ window.BENCHMARK_DATA = {
           4361,
           4649,
           4361,
-          4313
+          4313,
+          4649
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5348,7 +5348,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          7925.982470703125,
           10396.669873046874,
           6103.688659667969,
           9152.203515625,
@@ -5397,7 +5396,8 @@ window.BENCHMARK_DATA = {
           8256.403938802083,
           8412.245936802456,
           7311.963370768229,
-          6082.815266927083
+          6082.815266927083,
+          6097.422034630408
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5409,7 +5409,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          16937,
           16937,
           16937,
           16937,
@@ -5458,6 +5457,7 @@ window.BENCHMARK_DATA = {
           16937,
           16937,
           16937,
+          16937,
           16937
         ],
         "borderColor": "#A052B0",
@@ -5473,12 +5473,6 @@ window.BENCHMARK_DATA = {
   },
   "RoundTrip (Size=65536)": {
     "commits": [
-      {
-        "sha": "f3c603972c693e75f144dddce6e52ab5390fcade",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 19:49:24 2026 \u002B0100",
-        "message": "perf: share the access requests instead of creating one per access (#1271)"
-      },
       {
         "sha": "0c3b5240f0f200ed820b78ffbdd39ba4b87fab54",
         "author": "dependabot[bot]",
@@ -5772,10 +5766,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 24 14:46:30 2026 \u002B0000",
         "message": "chore: Bump TUnit.Engine from 1.95.0 to 1.95.10 (#1327)"
+      },
+      {
+        "sha": "700efe31d8ca5748407a14b900fc3a44e1ced242",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:04:33 2026 \u002B0000",
+        "message": "chore: Bump peter-evans/repository-dispatch from 4.0.1 to 4.0.2 (#1330)"
       }
     ],
     "labels": [
-      "f3c60397",
       "0c3b5240",
       "e4cdc1c2",
       "86f0a2a5",
@@ -5824,14 +5823,14 @@ window.BENCHMARK_DATA = {
       "711ff3c1",
       "db387234",
       "415032e9",
-      "7a8bb66c"
+      "7a8bb66c",
+      "700efe31"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          91295.12018694196,
           74230.29933268229,
           78533.58209228516,
           76568.18810221353,
@@ -5880,7 +5879,8 @@ window.BENCHMARK_DATA = {
           113486.94982096353,
           92169.6494140625,
           71422.90825946514,
-          113957.26381138393
+          113957.26381138393,
+          93995.69272460937
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5893,7 +5893,6 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           198029,
-          198029,
           198028,
           198028,
           198029,
@@ -5936,6 +5935,7 @@ window.BENCHMARK_DATA = {
           198029,
           198029,
           198028,
+          198029,
           198029,
           198029,
           198029,
@@ -5956,7 +5956,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          60192.68673502604,
           56931.35044508714,
           45558.29026576451,
           44703.96157226562,
@@ -6005,7 +6004,8 @@ window.BENCHMARK_DATA = {
           75162.65658804086,
           60356.37911783854,
           56048.455078125,
-          76578.44581705729
+          76578.44581705729,
+          78858.73017578125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6017,7 +6017,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          418292,
           418291,
           418291,
           418291,
@@ -6044,6 +6043,7 @@ window.BENCHMARK_DATA = {
           418292,
           418291,
           418291,
+          418292,
           418292,
           418292,
           418292,
@@ -6081,12 +6081,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=10)": {
     "commits": [
-      {
-        "sha": "f3c603972c693e75f144dddce6e52ab5390fcade",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 19:49:24 2026 \u002B0100",
-        "message": "perf: share the access requests instead of creating one per access (#1271)"
-      },
       {
         "sha": "0c3b5240f0f200ed820b78ffbdd39ba4b87fab54",
         "author": "dependabot[bot]",
@@ -6380,10 +6374,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 24 14:46:30 2026 \u002B0000",
         "message": "chore: Bump TUnit.Engine from 1.95.0 to 1.95.10 (#1327)"
+      },
+      {
+        "sha": "700efe31d8ca5748407a14b900fc3a44e1ced242",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:04:33 2026 \u002B0000",
+        "message": "chore: Bump peter-evans/repository-dispatch from 4.0.1 to 4.0.2 (#1330)"
       }
     ],
     "labels": [
-      "f3c60397",
       "0c3b5240",
       "e4cdc1c2",
       "86f0a2a5",
@@ -6432,14 +6431,14 @@ window.BENCHMARK_DATA = {
       "711ff3c1",
       "db387234",
       "415032e9",
-      "7a8bb66c"
+      "7a8bb66c",
+      "700efe31"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          23954.27492675781,
           32468.179081508093,
           17469.999582926434,
           33989.495928083146,
@@ -6488,7 +6487,8 @@ window.BENCHMARK_DATA = {
           18660.729529747598,
           23772.495646158855,
           27960.217256818498,
-          18303.549578857423
+          18303.549578857423,
+          27766.30778808594
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6500,7 +6500,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          43440,
           43440,
           43440,
           43440,
@@ -6549,6 +6548,7 @@ window.BENCHMARK_DATA = {
           43536,
           43536,
           43536,
+          43536,
           43536
         ],
         "borderColor": "#63A2AC",
@@ -6564,7 +6564,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          23552.970897129602,
           31922.922137920672,
           16232.605564371745,
           32223.976384480793,
@@ -6613,7 +6612,8 @@ window.BENCHMARK_DATA = {
           18186.953589303153,
           23024.656447347006,
           34837.172367350264,
-          23928.873272235578
+          23928.873272235578,
+          34413.15379987444
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6625,7 +6625,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          49760,
           49760,
           49760,
           49760,
@@ -6674,6 +6673,7 @@ window.BENCHMARK_DATA = {
           49696,
           49696,
           49696,
+          49696,
           49696
         ],
         "borderColor": "#A052B0",
@@ -6689,12 +6689,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=100)": {
     "commits": [
-      {
-        "sha": "f3c603972c693e75f144dddce6e52ab5390fcade",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 19:49:24 2026 \u002B0100",
-        "message": "perf: share the access requests instead of creating one per access (#1271)"
-      },
       {
         "sha": "0c3b5240f0f200ed820b78ffbdd39ba4b87fab54",
         "author": "dependabot[bot]",
@@ -6988,10 +6982,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 24 14:46:30 2026 \u002B0000",
         "message": "chore: Bump TUnit.Engine from 1.95.0 to 1.95.10 (#1327)"
+      },
+      {
+        "sha": "700efe31d8ca5748407a14b900fc3a44e1ced242",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:04:33 2026 \u002B0000",
+        "message": "chore: Bump peter-evans/repository-dispatch from 4.0.1 to 4.0.2 (#1330)"
       }
     ],
     "labels": [
-      "f3c60397",
       "0c3b5240",
       "e4cdc1c2",
       "86f0a2a5",
@@ -7040,14 +7039,14 @@ window.BENCHMARK_DATA = {
       "711ff3c1",
       "db387234",
       "415032e9",
-      "7a8bb66c"
+      "7a8bb66c",
+      "700efe31"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          199429.86206054688,
           260735.90747070312,
           137297.75428989955,
           270955.979280599,
@@ -7096,7 +7095,8 @@ window.BENCHMARK_DATA = {
           161061.75730678014,
           183488.09073311943,
           226133.5131312779,
-          147209.71974283856
+          147209.71974283856,
+          225866.6185546875
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7108,7 +7108,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          341417,
           341994,
           341993,
           341802,
@@ -7157,7 +7156,8 @@ window.BENCHMARK_DATA = {
           343097,
           342041,
           350081,
-          342617
+          342617,
+          342473
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7172,7 +7172,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          187972.9228341239,
           252017.15205078124,
           126088.22759137835,
           252446.88249860491,
@@ -7221,7 +7220,8 @@ window.BENCHMARK_DATA = {
           145589.2106201172,
           176122.56259765624,
           282785.9634440104,
-          192930.4430501302
+          192930.4430501302,
+          280156.602750651
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7233,7 +7233,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          402209,
           402210,
           402209,
           402210,
@@ -7282,7 +7281,8 @@ window.BENCHMARK_DATA = {
           402145,
           402145,
           402146,
-          402145
+          402145,
+          402146
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7297,12 +7297,6 @@ window.BENCHMARK_DATA = {
   },
   "MoveTree": {
     "commits": [
-      {
-        "sha": "f3c603972c693e75f144dddce6e52ab5390fcade",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 29 19:49:24 2026 \u002B0100",
-        "message": "perf: share the access requests instead of creating one per access (#1271)"
-      },
       {
         "sha": "0c3b5240f0f200ed820b78ffbdd39ba4b87fab54",
         "author": "dependabot[bot]",
@@ -7596,10 +7590,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 24 14:46:30 2026 \u002B0000",
         "message": "chore: Bump TUnit.Engine from 1.95.0 to 1.95.10 (#1327)"
+      },
+      {
+        "sha": "700efe31d8ca5748407a14b900fc3a44e1ced242",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:04:33 2026 \u002B0000",
+        "message": "chore: Bump peter-evans/repository-dispatch from 4.0.1 to 4.0.2 (#1330)"
       }
     ],
     "labels": [
-      "f3c60397",
       "0c3b5240",
       "e4cdc1c2",
       "86f0a2a5",
@@ -7648,14 +7647,14 @@ window.BENCHMARK_DATA = {
       "711ff3c1",
       "db387234",
       "415032e9",
-      "7a8bb66c"
+      "7a8bb66c",
+      "700efe31"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          260284.1730143229,
           175453.58999399038,
           219549.52511160713,
           236208.01590401787,
@@ -7704,7 +7703,8 @@ window.BENCHMARK_DATA = {
           104867.0453125,
           132256.478515625,
           172018.42884114583,
-          78675.96923828125
+          78675.96923828125,
+          71878.57864583333
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7716,7 +7716,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          128284,
           128265,
           128284,
           128284,
@@ -7765,6 +7764,7 @@ window.BENCHMARK_DATA = {
           125628,
           125609,
           125609,
+          125628,
           125628
         ],
         "borderColor": "#63A2AC",
@@ -7780,7 +7780,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          61923.82406850962,
           45253.44651442308,
           62349.14272836538,
           65692.40189302884,
@@ -7829,7 +7828,8 @@ window.BENCHMARK_DATA = {
           59451.7529296875,
           45905.99212239583,
           63833.802455357145,
-          52412.060471754805
+          52412.060471754805,
+          45943.909104567305
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7841,7 +7841,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          109177,
           109177,
           109177,
           109177,
@@ -7890,7 +7889,8 @@ window.BENCHMARK_DATA = {
           109177,
           109177,
           109177,
-          109177
+          109177,
+          109176
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
