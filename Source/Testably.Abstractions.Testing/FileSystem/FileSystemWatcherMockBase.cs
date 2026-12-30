@@ -900,13 +900,12 @@ internal abstract class FileSystemWatcherMockBase : Component, ISupportInitializ
 	}
 
 	/// <summary>
-	///     The storage moves a directory by first moving each child into the not yet existing destination, but the
-	///     operating system only reports the rename of the directory itself.
+	///     The storage reports the move of each descendant of a moved directory, but the operating system only reports
+	///     the rename of the directory itself.
 	/// </summary>
-	protected bool IsMovedWithAncestor(ChangeDescription changeDescription)
+	protected static bool IsMovedWithAncestor(ChangeDescription changeDescription)
 		=> changeDescription.ChangeType == WatcherChangeTypes.Renamed
-		   && _fileSystem.Execute.Path.GetDirectoryName(changeDescription.Path) is { Length: > 0 } parent
-		   && !_fileSystem.Directory.Exists(parent);
+		   && changeDescription.IsMovedWithAncestor;
 
 	protected bool IsSameOrBelow(string normalizedPath, string location)
 		=> normalizedPath.StartsWith(location, _fileSystem.Execute.StringComparisonMode)

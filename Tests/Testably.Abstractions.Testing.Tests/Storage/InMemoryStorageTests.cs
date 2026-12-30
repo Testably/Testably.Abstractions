@@ -197,7 +197,7 @@ public class InMemoryStorageTests
 	}
 
 	[Test]
-	public async Task Move_WhenCallbackCreatesFileInSubdirectoryNotYetMoved_ShouldAlsoMoveIt()
+	public async Task Move_WhenInterceptCreatesFileInSubdirectoryNotYetMoved_ShouldAlsoMoveIt()
 	{
 		MockFileSystem fileSystem = new();
 		fileSystem.Initialize()
@@ -205,7 +205,7 @@ public class InMemoryStorageTests
 				.WithFile("a.txt")
 				.WithSubdirectory("z"));
 		string createdFile = Path.Combine("source", "z", "new.txt");
-		using IDisposable _ = fileSystem.Notify.OnEvent(
+		using IDisposable _ = fileSystem.Intercept.Event(
 			_ => fileSystem.File.WriteAllText(createdFile, "content"),
 			c => c.ChangeType == WatcherChangeTypes.Renamed &&
 			     c.Path.EndsWith("a.txt", StringComparison.Ordinal));
@@ -213,8 +213,29 @@ public class InMemoryStorageTests
 		fileSystem.Directory.Move("source", "destination");
 
 		await That(fileSystem.File.Exists(Path.Combine("destination", "z", "new.txt"))).IsTrue()
-			.Because("the callback runs after 'a.txt' is moved, but before 'z' is moved");
+			.Because("the callback runs before anything is moved, and 'z' is collected after 'a.txt'");
 		await That(fileSystem.File.Exists(createdFile)).IsFalse();
+	}
+
+	[Test]
+	public async Task Move_WhenNotifiedOfMovedChild_ShouldAlreadyHaveMovedTheWholeDirectory()
+	{
+		MockFileSystem fileSystem = new();
+		fileSystem.Initialize()
+			.WithSubdirectory("source").Initialized(s => s
+				.WithFile("a.txt")
+				.WithSubdirectory("z"));
+		bool? isSubdirectoryMoved = null;
+		using IDisposable _ = fileSystem.Notify.OnEvent(
+			_ => isSubdirectoryMoved = fileSystem.Directory.Exists(Path.Combine("destination", "z")) &&
+			                           !fileSystem.Directory.Exists("source"),
+			c => c.ChangeType == WatcherChangeTypes.Renamed &&
+			     c.Path.EndsWith("a.txt", StringComparison.Ordinal));
+
+		fileSystem.Directory.Move("source", "destination");
+
+		await That(isSubdirectoryMoved).IsTrue()
+			.Because("a directory moves with all its children in a single step");
 	}
 
 	[Test]
