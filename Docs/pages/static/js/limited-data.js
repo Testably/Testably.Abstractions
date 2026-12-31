@@ -2,12 +2,6 @@ window.BENCHMARK_DATA = {
   "Complete": {
     "commits": [
       {
-        "sha": "6fbaada25ccaf0bfb863302bf315a3964fda9453",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
-        "message": "chore: Bump Polyfill from 11.4.5 to 12.0.0 (#1278)"
-      },
-      {
         "sha": "435c5fb9d84e3bf78b40316f49b285ab07720d92",
         "author": "Paul Wintrich",
         "date": "Wed Dec 9 13:51:10 2026 \u002B0100",
@@ -300,10 +294,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:12:10 2026 \u002B0000",
         "message": "chore: Bump the tunit group with 1 update (#1333)"
+      },
+      {
+        "sha": "12eaec391be6a94c5cdb4decf5a6408bc4c34739",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 31 00:20:50 2026 \u002B0000",
+        "message": "chore: Bump Polyfill from 12.1.0 to 12.2.0 (#1335)"
       }
     ],
     "labels": [
-      "6fbaada2",
       "435c5fb9",
       "f3268d8e",
       "d00aa728",
@@ -352,14 +351,14 @@ window.BENCHMARK_DATA = {
       "700efe31",
       "49b6ed13",
       "2ef809ff",
-      "ec74ee79"
+      "ec74ee79",
+      "12eaec39"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          19794.583349609376,
           20281.337506975447,
           18525.420961507163,
           16425.600317382814,
@@ -408,7 +407,8 @@ window.BENCHMARK_DATA = {
           16525.024658203125,
           32171.487837727866,
           17327.20502580915,
-          15398.501383463541
+          15398.501383463541,
+          14437.218668619791
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -420,7 +420,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          40857,
           40856,
           40856,
           40857,
@@ -469,6 +468,7 @@ window.BENCHMARK_DATA = {
           40977,
           40977,
           40977,
+          40977,
           40977
         ],
         "borderColor": "#63A2AC",
@@ -484,7 +484,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          74096.07934570312,
           87214.48786808894,
           80764.27512770433,
           60648.37880765475,
@@ -533,7 +532,8 @@ window.BENCHMARK_DATA = {
           56134.89888509115,
           108981.14699009487,
           59701.81819974459,
-          49290.31399972098
+          49290.31399972098,
+          48654.77903529576
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -545,7 +545,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          170699,
           170698,
           170697,
           170698,
@@ -593,6 +592,7 @@ window.BENCHMARK_DATA = {
           168387,
           168386,
           168386,
+          168385,
           168385,
           168385
         ],
@@ -609,12 +609,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=10\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "6fbaada25ccaf0bfb863302bf315a3964fda9453",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
-        "message": "chore: Bump Polyfill from 11.4.5 to 12.0.0 (#1278)"
-      },
       {
         "sha": "435c5fb9d84e3bf78b40316f49b285ab07720d92",
         "author": "Paul Wintrich",
@@ -908,10 +902,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:12:10 2026 \u002B0000",
         "message": "chore: Bump the tunit group with 1 update (#1333)"
+      },
+      {
+        "sha": "12eaec391be6a94c5cdb4decf5a6408bc4c34739",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 31 00:20:50 2026 \u002B0000",
+        "message": "chore: Bump Polyfill from 12.1.0 to 12.2.0 (#1335)"
       }
     ],
     "labels": [
-      "6fbaada2",
       "435c5fb9",
       "f3268d8e",
       "d00aa728",
@@ -960,14 +959,14 @@ window.BENCHMARK_DATA = {
       "700efe31",
       "49b6ed13",
       "2ef809ff",
-      "ec74ee79"
+      "ec74ee79",
+      "12eaec39"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          5878.6915611853965,
           3775.417251586914,
           5137.911722819011,
           4420.180094401042,
@@ -1016,7 +1015,8 @@ window.BENCHMARK_DATA = {
           4403.475723266602,
           6383.255077655499,
           4164.063130696614,
-          3788.8651451697715
+          3788.8651451697715,
+          4333.115854899089
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1042,7 +1042,6 @@ window.BENCHMARK_DATA = {
           4416,
           4416,
           4416,
-          4416,
           4408,
           4408,
           4408,
@@ -1061,6 +1060,7 @@ window.BENCHMARK_DATA = {
           4408,
           4408,
           4408,
+          4424,
           4424,
           4424,
           4424,
@@ -1092,7 +1092,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          5973.83212515024,
           4076.599499511719,
           4118.306648763021,
           3191.5999674479167,
@@ -1141,7 +1140,8 @@ window.BENCHMARK_DATA = {
           4849.416273850661,
           6235.961688701923,
           3541.3829885629507,
-          3936.683972167969
+          3936.683972167969,
+          4123.695805140904
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1218,12 +1218,6 @@ window.BENCHMARK_DATA = {
   "Enumerate (N=10\u0026Pattern=*.txt)": {
     "commits": [
       {
-        "sha": "6fbaada25ccaf0bfb863302bf315a3964fda9453",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
-        "message": "chore: Bump Polyfill from 11.4.5 to 12.0.0 (#1278)"
-      },
-      {
         "sha": "435c5fb9d84e3bf78b40316f49b285ab07720d92",
         "author": "Paul Wintrich",
         "date": "Wed Dec 9 13:51:10 2026 \u002B0100",
@@ -1516,10 +1510,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:12:10 2026 \u002B0000",
         "message": "chore: Bump the tunit group with 1 update (#1333)"
+      },
+      {
+        "sha": "12eaec391be6a94c5cdb4decf5a6408bc4c34739",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 31 00:20:50 2026 \u002B0000",
+        "message": "chore: Bump Polyfill from 12.1.0 to 12.2.0 (#1335)"
       }
     ],
     "labels": [
-      "6fbaada2",
       "435c5fb9",
       "f3268d8e",
       "d00aa728",
@@ -1568,14 +1567,14 @@ window.BENCHMARK_DATA = {
       "700efe31",
       "49b6ed13",
       "2ef809ff",
-      "ec74ee79"
+      "ec74ee79",
+      "12eaec39"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          5193.496483435998,
           3456.7950388590493,
           3836.0806884765625,
           3179.715496826172,
@@ -1624,7 +1623,8 @@ window.BENCHMARK_DATA = {
           4266.005164513221,
           5736.858971228967,
           3568.2354032076323,
-          3552.099862905649
+          3552.099862905649,
+          3876.0903930664062
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1650,7 +1650,6 @@ window.BENCHMARK_DATA = {
           3968,
           3968,
           3968,
-          3968,
           3960,
           3960,
           3960,
@@ -1669,6 +1668,7 @@ window.BENCHMARK_DATA = {
           3960,
           3960,
           3960,
+          3976,
           3976,
           3976,
           3976,
@@ -1700,7 +1700,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          9680.224524864783,
           6672.037061418806,
           6610.573976956881,
           4939.267217000325,
@@ -1749,7 +1748,8 @@ window.BENCHMARK_DATA = {
           5304.782679966518,
           6491.306322370257,
           3928.728299967448,
-          4415.139641394982
+          4415.139641394982,
+          4561.9288991292315
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1773,7 +1773,7 @@ window.BENCHMARK_DATA = {
           4344,
           4344,
           4344,
-          4344,
+          4136,
           4136,
           4136,
           4136,
@@ -1826,12 +1826,6 @@ window.BENCHMARK_DATA = {
   "Enumerate (N=1000\u0026Pattern=*)": {
     "commits": [
       {
-        "sha": "6fbaada25ccaf0bfb863302bf315a3964fda9453",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
-        "message": "chore: Bump Polyfill from 11.4.5 to 12.0.0 (#1278)"
-      },
-      {
         "sha": "435c5fb9d84e3bf78b40316f49b285ab07720d92",
         "author": "Paul Wintrich",
         "date": "Wed Dec 9 13:51:10 2026 \u002B0100",
@@ -2124,10 +2118,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:12:10 2026 \u002B0000",
         "message": "chore: Bump the tunit group with 1 update (#1333)"
+      },
+      {
+        "sha": "12eaec391be6a94c5cdb4decf5a6408bc4c34739",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 31 00:20:50 2026 \u002B0000",
+        "message": "chore: Bump Polyfill from 12.1.0 to 12.2.0 (#1335)"
       }
     ],
     "labels": [
-      "6fbaada2",
       "435c5fb9",
       "f3268d8e",
       "d00aa728",
@@ -2176,14 +2175,14 @@ window.BENCHMARK_DATA = {
       "700efe31",
       "49b6ed13",
       "2ef809ff",
-      "ec74ee79"
+      "ec74ee79",
+      "12eaec39"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          820592.3667689732,
           873775.8362379808,
           675380.287109375,
           681784.9594350961,
@@ -2232,7 +2231,8 @@ window.BENCHMARK_DATA = {
           862187.5915364583,
           641114.6023763021,
           591822.6106305803,
-          728305.4575892857
+          728305.4575892857,
+          794495.0692608173
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2258,7 +2258,6 @@ window.BENCHMARK_DATA = {
           269873,
           269873,
           269873,
-          269873,
           269865,
           269865,
           269865,
@@ -2277,6 +2276,7 @@ window.BENCHMARK_DATA = {
           269865,
           269865,
           269865,
+          269881,
           269881,
           269881,
           269881,
@@ -2308,7 +2308,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          247963.8032924107,
           323044.5936104911,
           231284.94186197917,
           228237.5439453125,
@@ -2357,7 +2356,8 @@ window.BENCHMARK_DATA = {
           251075.94486177884,
           189836.63490513392,
           190704.33619791668,
-          208537.5966796875
+          208537.5966796875,
+          249307.28671875
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2369,7 +2369,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          72113,
           72111,
           72114,
           72111,
@@ -2416,6 +2415,7 @@ window.BENCHMARK_DATA = {
           72114,
           72114,
           72111,
+          72114,
           72114,
           72114,
           72114
@@ -2433,12 +2433,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*.txt)": {
     "commits": [
-      {
-        "sha": "6fbaada25ccaf0bfb863302bf315a3964fda9453",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
-        "message": "chore: Bump Polyfill from 11.4.5 to 12.0.0 (#1278)"
-      },
       {
         "sha": "435c5fb9d84e3bf78b40316f49b285ab07720d92",
         "author": "Paul Wintrich",
@@ -2732,10 +2726,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:12:10 2026 \u002B0000",
         "message": "chore: Bump the tunit group with 1 update (#1333)"
+      },
+      {
+        "sha": "12eaec391be6a94c5cdb4decf5a6408bc4c34739",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 31 00:20:50 2026 \u002B0000",
+        "message": "chore: Bump Polyfill from 12.1.0 to 12.2.0 (#1335)"
       }
     ],
     "labels": [
-      "6fbaada2",
       "435c5fb9",
       "f3268d8e",
       "d00aa728",
@@ -2784,14 +2783,14 @@ window.BENCHMARK_DATA = {
       "700efe31",
       "49b6ed13",
       "2ef809ff",
-      "ec74ee79"
+      "ec74ee79",
+      "12eaec39"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          806569.6564127604,
           845003.3722098215,
           643433.6259765625,
           665148.6932091346,
@@ -2840,7 +2839,8 @@ window.BENCHMARK_DATA = {
           847574.08046875,
           627121.834123884,
           611610.1139973958,
-          714428.0189732143
+          714428.0189732143,
+          784666.9725260417
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2852,7 +2852,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          218311,
           218314,
           218315,
           218312,
@@ -2901,6 +2900,7 @@ window.BENCHMARK_DATA = {
           218318,
           218323,
           218323,
+          218321,
           218321
         ],
         "borderColor": "#63A2AC",
@@ -2916,7 +2916,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          513029.86983816966,
           660147.5825892857,
           483947.96663411456,
           469367.00179036456,
@@ -2965,7 +2964,8 @@ window.BENCHMARK_DATA = {
           299688.980078125,
           223150.2490234375,
           215940.0171595982,
-          246053.52057291666
+          246053.52057291666,
+          284725.2674278846
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2977,7 +2977,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          68473,
           68473,
           68473,
           68469,
@@ -3026,6 +3025,7 @@ window.BENCHMARK_DATA = {
           68261,
           68266,
           68266,
+          68264,
           68264
         ],
         "borderColor": "#A052B0",
@@ -3041,12 +3041,6 @@ window.BENCHMARK_DATA = {
   },
   "CreateMock": {
     "commits": [
-      {
-        "sha": "6fbaada25ccaf0bfb863302bf315a3964fda9453",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
-        "message": "chore: Bump Polyfill from 11.4.5 to 12.0.0 (#1278)"
-      },
       {
         "sha": "435c5fb9d84e3bf78b40316f49b285ab07720d92",
         "author": "Paul Wintrich",
@@ -3340,10 +3334,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:12:10 2026 \u002B0000",
         "message": "chore: Bump the tunit group with 1 update (#1333)"
+      },
+      {
+        "sha": "12eaec391be6a94c5cdb4decf5a6408bc4c34739",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 31 00:20:50 2026 \u002B0000",
+        "message": "chore: Bump Polyfill from 12.1.0 to 12.2.0 (#1335)"
       }
     ],
     "labels": [
-      "6fbaada2",
       "435c5fb9",
       "f3268d8e",
       "d00aa728",
@@ -3392,14 +3391,14 @@ window.BENCHMARK_DATA = {
       "700efe31",
       "49b6ed13",
       "2ef809ff",
-      "ec74ee79"
+      "ec74ee79",
+      "12eaec39"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          2102.0541422526044,
           1505.9604268391927,
           1970.0361281803675,
           1135.4261365618024,
@@ -3448,7 +3447,8 @@ window.BENCHMARK_DATA = {
           1407.2920431409564,
           994.3151546478272,
           1482.6503524780273,
-          1009.033069674174
+          1009.033069674174,
+          1354.012710571289
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3524,7 +3524,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          5143.260781606038,
           4758.292295309214,
           4859.1453241984045,
           3849.155289967855,
@@ -3573,7 +3572,8 @@ window.BENCHMARK_DATA = {
           4654.437550471379,
           3684.2589346078726,
           5251.473184313093,
-          3705.152744565691
+          3705.152744565691,
+          5310.5750864664715
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3597,7 +3597,7 @@ window.BENCHMARK_DATA = {
           8344,
           8344,
           8344,
-          8344,
+          8280,
           8280,
           8280,
           8280,
@@ -3650,12 +3650,6 @@ window.BENCHMARK_DATA = {
   "Chunks": {
     "commits": [
       {
-        "sha": "6fbaada25ccaf0bfb863302bf315a3964fda9453",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
-        "message": "chore: Bump Polyfill from 11.4.5 to 12.0.0 (#1278)"
-      },
-      {
         "sha": "435c5fb9d84e3bf78b40316f49b285ab07720d92",
         "author": "Paul Wintrich",
         "date": "Wed Dec 9 13:51:10 2026 \u002B0100",
@@ -3948,10 +3942,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:12:10 2026 \u002B0000",
         "message": "chore: Bump the tunit group with 1 update (#1333)"
+      },
+      {
+        "sha": "12eaec391be6a94c5cdb4decf5a6408bc4c34739",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 31 00:20:50 2026 \u002B0000",
+        "message": "chore: Bump Polyfill from 12.1.0 to 12.2.0 (#1335)"
       }
     ],
     "labels": [
-      "6fbaada2",
       "435c5fb9",
       "f3268d8e",
       "d00aa728",
@@ -4000,14 +3999,14 @@ window.BENCHMARK_DATA = {
       "700efe31",
       "49b6ed13",
       "2ef809ff",
-      "ec74ee79"
+      "ec74ee79",
+      "12eaec39"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          46457.30092075893,
           45834.769810267855,
           35574.38828125,
           45647.832068810094,
@@ -4056,7 +4055,8 @@ window.BENCHMARK_DATA = {
           37801.22075946514,
           36088.917252604166,
           34759.24136117788,
-          33995.857346754805
+          33995.857346754805,
+          55928.621826171875
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4096,7 +4096,7 @@ window.BENCHMARK_DATA = {
           206347,
           206347,
           206347,
-          206347,
+          206363,
           206363,
           206363,
           206363,
@@ -4132,7 +4132,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          90651.83231608073,
           93731.65380859375,
           63387.279541015625,
           93050.57732282366,
@@ -4181,7 +4180,8 @@ window.BENCHMARK_DATA = {
           71389.90032087054,
           72241.03948102679,
           71472.89493815105,
-          71126.4587751116
+          71126.4587751116,
+          97553.22023111979
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4196,7 +4196,6 @@ window.BENCHMARK_DATA = {
           334515,
           334515,
           334515,
-          334515,
           334514,
           334513,
           334515,
@@ -4240,6 +4239,7 @@ window.BENCHMARK_DATA = {
           332915,
           332913,
           332914,
+          332915,
           332915,
           332915,
           332915
@@ -4257,12 +4257,6 @@ window.BENCHMARK_DATA = {
   },
   "Inspect": {
     "commits": [
-      {
-        "sha": "6fbaada25ccaf0bfb863302bf315a3964fda9453",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
-        "message": "chore: Bump Polyfill from 11.4.5 to 12.0.0 (#1278)"
-      },
       {
         "sha": "435c5fb9d84e3bf78b40316f49b285ab07720d92",
         "author": "Paul Wintrich",
@@ -4556,10 +4550,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:12:10 2026 \u002B0000",
         "message": "chore: Bump the tunit group with 1 update (#1333)"
+      },
+      {
+        "sha": "12eaec391be6a94c5cdb4decf5a6408bc4c34739",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 31 00:20:50 2026 \u002B0000",
+        "message": "chore: Bump Polyfill from 12.1.0 to 12.2.0 (#1335)"
       }
     ],
     "labels": [
-      "6fbaada2",
       "435c5fb9",
       "f3268d8e",
       "d00aa728",
@@ -4608,14 +4607,14 @@ window.BENCHMARK_DATA = {
       "700efe31",
       "49b6ed13",
       "2ef809ff",
-      "ec74ee79"
+      "ec74ee79",
+      "12eaec39"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          1950.9876305716377,
           1495.651324971517,
           1504.0183486938477,
           1699.3801765441895,
@@ -4664,7 +4663,8 @@ window.BENCHMARK_DATA = {
           1410.9624323527019,
           1114.2237771841196,
           1289.5303746541342,
-          1370.6978790283204
+          1370.6978790283204,
+          956.3949061802456
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4740,7 +4740,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          1792.7640715378982,
           1529.3309778849284,
           1487.1026910635142,
           1899.2988962809245,
@@ -4789,7 +4788,8 @@ window.BENCHMARK_DATA = {
           1930.5827351888022,
           1741.412368774414,
           1973.5136586507163,
-          2011.9181500948393
+          2011.9181500948393,
+          1493.0156880696616
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4866,12 +4866,6 @@ window.BENCHMARK_DATA = {
   "RoundTrip (Size=1024)": {
     "commits": [
       {
-        "sha": "6fbaada25ccaf0bfb863302bf315a3964fda9453",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
-        "message": "chore: Bump Polyfill from 11.4.5 to 12.0.0 (#1278)"
-      },
-      {
         "sha": "435c5fb9d84e3bf78b40316f49b285ab07720d92",
         "author": "Paul Wintrich",
         "date": "Wed Dec 9 13:51:10 2026 \u002B0100",
@@ -5164,10 +5158,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:12:10 2026 \u002B0000",
         "message": "chore: Bump the tunit group with 1 update (#1333)"
+      },
+      {
+        "sha": "12eaec391be6a94c5cdb4decf5a6408bc4c34739",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 31 00:20:50 2026 \u002B0000",
+        "message": "chore: Bump Polyfill from 12.1.0 to 12.2.0 (#1335)"
       }
     ],
     "labels": [
-      "6fbaada2",
       "435c5fb9",
       "f3268d8e",
       "d00aa728",
@@ -5216,14 +5215,14 @@ window.BENCHMARK_DATA = {
       "700efe31",
       "49b6ed13",
       "2ef809ff",
-      "ec74ee79"
+      "ec74ee79",
+      "12eaec39"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          8843.37607421875,
           11439.319205729167,
           8953.845441545758,
           9511.04261997768,
@@ -5272,7 +5271,8 @@ window.BENCHMARK_DATA = {
           9493.36131998698,
           5091.845076497396,
           6819.765730794271,
-          7502.983049665178
+          7502.983049665178,
+          6805.494189453125
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5284,7 +5284,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          4361,
           4361,
           4361,
           4361,
@@ -5333,7 +5332,8 @@ window.BENCHMARK_DATA = {
           4649,
           4649,
           4361,
-          4361
+          4361,
+          4649
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5348,7 +5348,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          8882.281575520834,
           9397.409877232143,
           6970.53359375,
           7562.58447265625,
@@ -5397,7 +5396,8 @@ window.BENCHMARK_DATA = {
           6097.422034630408,
           4537.706461588542,
           8839.856427873883,
-          7651.396763392857
+          7651.396763392857,
+          9664.303170340401
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5409,7 +5409,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          16937,
           16937,
           17465,
           16937,
@@ -5458,6 +5457,7 @@ window.BENCHMARK_DATA = {
           16937,
           16937,
           16937,
+          16937,
           16937
         ],
         "borderColor": "#A052B0",
@@ -5473,12 +5473,6 @@ window.BENCHMARK_DATA = {
   },
   "RoundTrip (Size=65536)": {
     "commits": [
-      {
-        "sha": "6fbaada25ccaf0bfb863302bf315a3964fda9453",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
-        "message": "chore: Bump Polyfill from 11.4.5 to 12.0.0 (#1278)"
-      },
       {
         "sha": "435c5fb9d84e3bf78b40316f49b285ab07720d92",
         "author": "Paul Wintrich",
@@ -5772,10 +5766,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:12:10 2026 \u002B0000",
         "message": "chore: Bump the tunit group with 1 update (#1333)"
+      },
+      {
+        "sha": "12eaec391be6a94c5cdb4decf5a6408bc4c34739",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 31 00:20:50 2026 \u002B0000",
+        "message": "chore: Bump Polyfill from 12.1.0 to 12.2.0 (#1335)"
       }
     ],
     "labels": [
-      "6fbaada2",
       "435c5fb9",
       "f3268d8e",
       "d00aa728",
@@ -5824,14 +5823,14 @@ window.BENCHMARK_DATA = {
       "700efe31",
       "49b6ed13",
       "2ef809ff",
-      "ec74ee79"
+      "ec74ee79",
+      "12eaec39"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          112671.04867117746,
           114317.25035807291,
           93957.63696289062,
           96165.99589029948,
@@ -5880,7 +5879,8 @@ window.BENCHMARK_DATA = {
           93995.69272460937,
           72065.63637695313,
           112584.93157087054,
-          120675.51839192708
+          120675.51839192708,
+          77745.74820963542
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5922,7 +5922,6 @@ window.BENCHMARK_DATA = {
           198029,
           198029,
           198029,
-          198029,
           198028,
           198029,
           198029,
@@ -5932,6 +5931,7 @@ window.BENCHMARK_DATA = {
           198029,
           198029,
           198028,
+          198029,
           198029,
           198029,
           198029,
@@ -5956,7 +5956,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          75062.35106482872,
           77647.2912109375,
           65231.61873372396,
           66918.50791015624,
@@ -6005,7 +6004,8 @@ window.BENCHMARK_DATA = {
           78858.73017578125,
           56426.662841796875,
           74862.22763671874,
-          75884.74468524639
+          75884.74468524639,
+          45523.710261418266
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6037,7 +6037,6 @@ window.BENCHMARK_DATA = {
           418292,
           418292,
           418292,
-          418292,
           418291,
           418291,
           418292,
@@ -6066,7 +6065,8 @@ window.BENCHMARK_DATA = {
           418292,
           418291,
           418292,
-          418292
+          418292,
+          418291
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6081,12 +6081,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=10)": {
     "commits": [
-      {
-        "sha": "6fbaada25ccaf0bfb863302bf315a3964fda9453",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
-        "message": "chore: Bump Polyfill from 11.4.5 to 12.0.0 (#1278)"
-      },
       {
         "sha": "435c5fb9d84e3bf78b40316f49b285ab07720d92",
         "author": "Paul Wintrich",
@@ -6380,10 +6374,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:12:10 2026 \u002B0000",
         "message": "chore: Bump the tunit group with 1 update (#1333)"
+      },
+      {
+        "sha": "12eaec391be6a94c5cdb4decf5a6408bc4c34739",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 31 00:20:50 2026 \u002B0000",
+        "message": "chore: Bump Polyfill from 12.1.0 to 12.2.0 (#1335)"
       }
     ],
     "labels": [
-      "6fbaada2",
       "435c5fb9",
       "f3268d8e",
       "d00aa728",
@@ -6432,14 +6431,14 @@ window.BENCHMARK_DATA = {
       "700efe31",
       "49b6ed13",
       "2ef809ff",
-      "ec74ee79"
+      "ec74ee79",
+      "12eaec39"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          32746.763334147134,
           25732.407422746932,
           30634.623112269812,
           33197.04087611607,
@@ -6488,7 +6487,8 @@ window.BENCHMARK_DATA = {
           27766.30778808594,
           23700.591424560545,
           20371.534025065102,
-          23740.810498046874
+          23740.810498046874,
+          17788.591670735677
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6500,7 +6500,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          43440,
           43440,
           43440,
           43440,
@@ -6549,6 +6548,7 @@ window.BENCHMARK_DATA = {
           43536,
           43536,
           43536,
+          43536,
           43536
         ],
         "borderColor": "#63A2AC",
@@ -6564,7 +6564,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          31564.589891706193,
           23825.41880900065,
           30589.995994059245,
           30523.855224609375,
@@ -6613,7 +6612,8 @@ window.BENCHMARK_DATA = {
           34413.15379987444,
           22221.26708330427,
           25753.360225423177,
-          30214.300539143882
+          30214.300539143882,
+          17110.889683314734
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6625,7 +6625,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          49760,
           49760,
           49760,
           49760,
@@ -6674,6 +6673,7 @@ window.BENCHMARK_DATA = {
           49696,
           49696,
           49696,
+          49696,
           49696
         ],
         "borderColor": "#A052B0",
@@ -6689,12 +6689,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=100)": {
     "commits": [
-      {
-        "sha": "6fbaada25ccaf0bfb863302bf315a3964fda9453",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
-        "message": "chore: Bump Polyfill from 11.4.5 to 12.0.0 (#1278)"
-      },
       {
         "sha": "435c5fb9d84e3bf78b40316f49b285ab07720d92",
         "author": "Paul Wintrich",
@@ -6988,10 +6982,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:12:10 2026 \u002B0000",
         "message": "chore: Bump the tunit group with 1 update (#1333)"
+      },
+      {
+        "sha": "12eaec391be6a94c5cdb4decf5a6408bc4c34739",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 31 00:20:50 2026 \u002B0000",
+        "message": "chore: Bump Polyfill from 12.1.0 to 12.2.0 (#1335)"
       }
     ],
     "labels": [
-      "6fbaada2",
       "435c5fb9",
       "f3268d8e",
       "d00aa728",
@@ -7040,14 +7039,14 @@ window.BENCHMARK_DATA = {
       "700efe31",
       "49b6ed13",
       "2ef809ff",
-      "ec74ee79"
+      "ec74ee79",
+      "12eaec39"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          266674.84748186386,
           207682.18081054688,
           247312.56162109374,
           252413.83297293526,
@@ -7096,7 +7095,8 @@ window.BENCHMARK_DATA = {
           225866.6185546875,
           187123.960546875,
           171605.40815429686,
-          188827.13457380023
+          188827.13457380023,
+          152925.37474646934
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7108,7 +7108,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          341226,
           341609,
           342090,
           341034,
@@ -7157,7 +7156,8 @@ window.BENCHMARK_DATA = {
           342473,
           342857,
           350801,
-          351089
+          351089,
+          341945
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7172,7 +7172,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          252626.70607096356,
           188466.73725585936,
           244945.1562674386,
           241035.1949811663,
@@ -7221,7 +7220,8 @@ window.BENCHMARK_DATA = {
           280156.602750651,
           170226.79708658854,
           225296.47942708334,
-          245711.8782063802
+          245711.8782063802,
+          133188.76957820012
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7233,7 +7233,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          402210,
           402209,
           402209,
           402209,
@@ -7280,6 +7279,7 @@ window.BENCHMARK_DATA = {
           402146,
           402145,
           402146,
+          402145,
           402145,
           402145,
           402145
@@ -7297,12 +7297,6 @@ window.BENCHMARK_DATA = {
   },
   "MoveTree": {
     "commits": [
-      {
-        "sha": "6fbaada25ccaf0bfb863302bf315a3964fda9453",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
-        "message": "chore: Bump Polyfill from 11.4.5 to 12.0.0 (#1278)"
-      },
       {
         "sha": "435c5fb9d84e3bf78b40316f49b285ab07720d92",
         "author": "Paul Wintrich",
@@ -7596,10 +7590,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:12:10 2026 \u002B0000",
         "message": "chore: Bump the tunit group with 1 update (#1333)"
+      },
+      {
+        "sha": "12eaec391be6a94c5cdb4decf5a6408bc4c34739",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 31 00:20:50 2026 \u002B0000",
+        "message": "chore: Bump Polyfill from 12.1.0 to 12.2.0 (#1335)"
       }
     ],
     "labels": [
-      "6fbaada2",
       "435c5fb9",
       "f3268d8e",
       "d00aa728",
@@ -7648,14 +7647,14 @@ window.BENCHMARK_DATA = {
       "700efe31",
       "49b6ed13",
       "2ef809ff",
-      "ec74ee79"
+      "ec74ee79",
+      "12eaec39"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          190809.19596354166,
           206661.39388020834,
           115434.75325520833,
           172152.3394252232,
@@ -7704,7 +7703,8 @@ window.BENCHMARK_DATA = {
           71878.57864583333,
           191292.29086538462,
           66932.5712890625,
-          100764.67333984375
+          100764.67333984375,
+          85300.32669270833
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7716,7 +7716,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          128284,
           128265,
           128265,
           128265,
@@ -7765,7 +7764,8 @@ window.BENCHMARK_DATA = {
           125628,
           125609,
           125628,
-          125628
+          125628,
+          125609
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7780,7 +7780,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          46276.512858072914,
           58614.981770833336,
           47173.10426682692,
           45512.163411458336,
@@ -7829,7 +7828,8 @@ window.BENCHMARK_DATA = {
           45943.909104567305,
           74509.07926432292,
           43705.64794921875,
-          49295.108072916664
+          49295.108072916664,
+          44027.544921875
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7841,7 +7841,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          109177,
           109177,
           109171,
           109177,
@@ -7890,7 +7889,8 @@ window.BENCHMARK_DATA = {
           109176,
           109177,
           109177,
-          109176
+          109176,
+          109177
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
