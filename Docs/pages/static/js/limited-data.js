@@ -2,12 +2,6 @@ window.BENCHMARK_DATA = {
   "Complete": {
     "commits": [
       {
-        "sha": "86f0a2a5d595bcccefd2dc8ee1415c3b5f9db016",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 3 04:09:22 2026 \u002B0000",
-        "message": "chore: Bump Meziantou.Analyzer from 3.0.342 to 3.0.344 (#1277)"
-      },
-      {
         "sha": "6fbaada25ccaf0bfb863302bf315a3964fda9453",
         "author": "dependabot[bot]",
         "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
@@ -300,10 +294,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:09:33 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1332)"
+      },
+      {
+        "sha": "ec74ee79dabd4cf873017824d9f43dcfce11c109",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:12:10 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 1 update (#1333)"
       }
     ],
     "labels": [
-      "86f0a2a5",
       "6fbaada2",
       "435c5fb9",
       "f3268d8e",
@@ -352,14 +351,14 @@ window.BENCHMARK_DATA = {
       "7a8bb66c",
       "700efe31",
       "49b6ed13",
-      "2ef809ff"
+      "2ef809ff",
+      "ec74ee79"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          19961.59051106771,
           19794.583349609376,
           20281.337506975447,
           18525.420961507163,
@@ -408,7 +407,8 @@ window.BENCHMARK_DATA = {
           31590.80629319411,
           16525.024658203125,
           32171.487837727866,
-          17327.20502580915
+          17327.20502580915,
+          15398.501383463541
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -420,7 +420,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          40857,
           40857,
           40856,
           40856,
@@ -469,6 +468,7 @@ window.BENCHMARK_DATA = {
           40977,
           40977,
           40977,
+          40977,
           40977
         ],
         "borderColor": "#63A2AC",
@@ -484,7 +484,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          71528.10960036058,
           74096.07934570312,
           87214.48786808894,
           80764.27512770433,
@@ -533,7 +532,8 @@ window.BENCHMARK_DATA = {
           102588.89821213942,
           56134.89888509115,
           108981.14699009487,
-          59701.81819974459
+          59701.81819974459,
+          49290.31399972098
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -546,7 +546,6 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           170699,
-          170699,
           170698,
           170697,
           170698,
@@ -594,6 +593,7 @@ window.BENCHMARK_DATA = {
           168387,
           168386,
           168386,
+          168385,
           168385
         ],
         "borderColor": "#A052B0",
@@ -609,12 +609,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=10\u0026Pattern=*)": {
     "commits": [
-      {
-        "sha": "86f0a2a5d595bcccefd2dc8ee1415c3b5f9db016",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 3 04:09:22 2026 \u002B0000",
-        "message": "chore: Bump Meziantou.Analyzer from 3.0.342 to 3.0.344 (#1277)"
-      },
       {
         "sha": "6fbaada25ccaf0bfb863302bf315a3964fda9453",
         "author": "dependabot[bot]",
@@ -908,10 +902,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:09:33 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1332)"
+      },
+      {
+        "sha": "ec74ee79dabd4cf873017824d9f43dcfce11c109",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:12:10 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 1 update (#1333)"
       }
     ],
     "labels": [
-      "86f0a2a5",
       "6fbaada2",
       "435c5fb9",
       "f3268d8e",
@@ -960,14 +959,14 @@ window.BENCHMARK_DATA = {
       "7a8bb66c",
       "700efe31",
       "49b6ed13",
-      "2ef809ff"
+      "2ef809ff",
+      "ec74ee79"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          6160.314561110276,
           5878.6915611853965,
           3775.417251586914,
           5137.911722819011,
@@ -1016,7 +1015,8 @@ window.BENCHMARK_DATA = {
           4054.782511393229,
           4403.475723266602,
           6383.255077655499,
-          4164.063130696614
+          4164.063130696614,
+          3788.8651451697715
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1043,7 +1043,6 @@ window.BENCHMARK_DATA = {
           4416,
           4416,
           4416,
-          4416,
           4408,
           4408,
           4408,
@@ -1062,6 +1061,7 @@ window.BENCHMARK_DATA = {
           4408,
           4408,
           4408,
+          4424,
           4424,
           4424,
           4424,
@@ -1092,7 +1092,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          6039.352900578426,
           5973.83212515024,
           4076.599499511719,
           4118.306648763021,
@@ -1141,7 +1140,8 @@ window.BENCHMARK_DATA = {
           2924.267744954427,
           4849.416273850661,
           6235.961688701923,
-          3541.3829885629507
+          3541.3829885629507,
+          3936.683972167969
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1218,12 +1218,6 @@ window.BENCHMARK_DATA = {
   "Enumerate (N=10\u0026Pattern=*.txt)": {
     "commits": [
       {
-        "sha": "86f0a2a5d595bcccefd2dc8ee1415c3b5f9db016",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 3 04:09:22 2026 \u002B0000",
-        "message": "chore: Bump Meziantou.Analyzer from 3.0.342 to 3.0.344 (#1277)"
-      },
-      {
         "sha": "6fbaada25ccaf0bfb863302bf315a3964fda9453",
         "author": "dependabot[bot]",
         "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
@@ -1516,10 +1510,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:09:33 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1332)"
+      },
+      {
+        "sha": "ec74ee79dabd4cf873017824d9f43dcfce11c109",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:12:10 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 1 update (#1333)"
       }
     ],
     "labels": [
-      "86f0a2a5",
       "6fbaada2",
       "435c5fb9",
       "f3268d8e",
@@ -1568,14 +1567,14 @@ window.BENCHMARK_DATA = {
       "7a8bb66c",
       "700efe31",
       "49b6ed13",
-      "2ef809ff"
+      "2ef809ff",
+      "ec74ee79"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          5623.934186662947,
           5193.496483435998,
           3456.7950388590493,
           3836.0806884765625,
@@ -1624,7 +1623,8 @@ window.BENCHMARK_DATA = {
           3049.610824584961,
           4266.005164513221,
           5736.858971228967,
-          3568.2354032076323
+          3568.2354032076323,
+          3552.099862905649
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1651,7 +1651,6 @@ window.BENCHMARK_DATA = {
           3968,
           3968,
           3968,
-          3968,
           3960,
           3960,
           3960,
@@ -1670,6 +1669,7 @@ window.BENCHMARK_DATA = {
           3960,
           3960,
           3960,
+          3976,
           3976,
           3976,
           3976,
@@ -1700,7 +1700,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          9609.340118408203,
           9680.224524864783,
           6672.037061418806,
           6610.573976956881,
@@ -1749,7 +1748,8 @@ window.BENCHMARK_DATA = {
           3119.8448110727163,
           5304.782679966518,
           6491.306322370257,
-          3928.728299967448
+          3928.728299967448,
+          4415.139641394982
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1774,7 +1774,7 @@ window.BENCHMARK_DATA = {
           4344,
           4344,
           4344,
-          4344,
+          4136,
           4136,
           4136,
           4136,
@@ -1826,12 +1826,6 @@ window.BENCHMARK_DATA = {
   "Enumerate (N=1000\u0026Pattern=*)": {
     "commits": [
       {
-        "sha": "86f0a2a5d595bcccefd2dc8ee1415c3b5f9db016",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 3 04:09:22 2026 \u002B0000",
-        "message": "chore: Bump Meziantou.Analyzer from 3.0.342 to 3.0.344 (#1277)"
-      },
-      {
         "sha": "6fbaada25ccaf0bfb863302bf315a3964fda9453",
         "author": "dependabot[bot]",
         "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
@@ -2124,10 +2118,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:09:33 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1332)"
+      },
+      {
+        "sha": "ec74ee79dabd4cf873017824d9f43dcfce11c109",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:12:10 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 1 update (#1333)"
       }
     ],
     "labels": [
-      "86f0a2a5",
       "6fbaada2",
       "435c5fb9",
       "f3268d8e",
@@ -2176,14 +2175,14 @@ window.BENCHMARK_DATA = {
       "7a8bb66c",
       "700efe31",
       "49b6ed13",
-      "2ef809ff"
+      "2ef809ff",
+      "ec74ee79"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          739993.2259765625,
           820592.3667689732,
           873775.8362379808,
           675380.287109375,
@@ -2232,7 +2231,8 @@ window.BENCHMARK_DATA = {
           817097.1376302083,
           862187.5915364583,
           641114.6023763021,
-          591822.6106305803
+          591822.6106305803,
+          728305.4575892857
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2259,7 +2259,6 @@ window.BENCHMARK_DATA = {
           269873,
           269873,
           269873,
-          269873,
           269865,
           269865,
           269865,
@@ -2278,6 +2277,7 @@ window.BENCHMARK_DATA = {
           269865,
           269865,
           269865,
+          269881,
           269881,
           269881,
           269881,
@@ -2308,7 +2308,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          217695.52413504463,
           247963.8032924107,
           323044.5936104911,
           231284.94186197917,
@@ -2357,7 +2356,8 @@ window.BENCHMARK_DATA = {
           251685.4535435268,
           251075.94486177884,
           189836.63490513392,
-          190704.33619791668
+          190704.33619791668,
+          208537.5966796875
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2369,7 +2369,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          72114,
           72113,
           72111,
           72114,
@@ -2417,6 +2416,7 @@ window.BENCHMARK_DATA = {
           72114,
           72114,
           72111,
+          72114,
           72114,
           72114
         ],
@@ -2433,12 +2433,6 @@ window.BENCHMARK_DATA = {
   },
   "Enumerate (N=1000\u0026Pattern=*.txt)": {
     "commits": [
-      {
-        "sha": "86f0a2a5d595bcccefd2dc8ee1415c3b5f9db016",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 3 04:09:22 2026 \u002B0000",
-        "message": "chore: Bump Meziantou.Analyzer from 3.0.342 to 3.0.344 (#1277)"
-      },
       {
         "sha": "6fbaada25ccaf0bfb863302bf315a3964fda9453",
         "author": "dependabot[bot]",
@@ -2732,10 +2726,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:09:33 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1332)"
+      },
+      {
+        "sha": "ec74ee79dabd4cf873017824d9f43dcfce11c109",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:12:10 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 1 update (#1333)"
       }
     ],
     "labels": [
-      "86f0a2a5",
       "6fbaada2",
       "435c5fb9",
       "f3268d8e",
@@ -2784,14 +2783,14 @@ window.BENCHMARK_DATA = {
       "7a8bb66c",
       "700efe31",
       "49b6ed13",
-      "2ef809ff"
+      "2ef809ff",
+      "ec74ee79"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          734124.2956194197,
           806569.6564127604,
           845003.3722098215,
           643433.6259765625,
@@ -2840,7 +2839,8 @@ window.BENCHMARK_DATA = {
           799259.2325846354,
           847574.08046875,
           627121.834123884,
-          611610.1139973958
+          611610.1139973958,
+          714428.0189732143
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2852,7 +2852,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          218314,
           218311,
           218314,
           218315,
@@ -2901,7 +2900,8 @@ window.BENCHMARK_DATA = {
           218321,
           218318,
           218323,
-          218323
+          218323,
+          218321
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2916,7 +2916,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          456603.2078683036,
           513029.86983816966,
           660147.5825892857,
           483947.96663411456,
@@ -2965,7 +2964,8 @@ window.BENCHMARK_DATA = {
           301976.3380408654,
           299688.980078125,
           223150.2490234375,
-          215940.0171595982
+          215940.0171595982,
+          246053.52057291666
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2977,7 +2977,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          68471,
           68473,
           68473,
           68473,
@@ -3026,7 +3025,8 @@ window.BENCHMARK_DATA = {
           68264,
           68261,
           68266,
-          68266
+          68266,
+          68264
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3041,12 +3041,6 @@ window.BENCHMARK_DATA = {
   },
   "CreateMock": {
     "commits": [
-      {
-        "sha": "86f0a2a5d595bcccefd2dc8ee1415c3b5f9db016",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 3 04:09:22 2026 \u002B0000",
-        "message": "chore: Bump Meziantou.Analyzer from 3.0.342 to 3.0.344 (#1277)"
-      },
       {
         "sha": "6fbaada25ccaf0bfb863302bf315a3964fda9453",
         "author": "dependabot[bot]",
@@ -3340,10 +3334,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:09:33 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1332)"
+      },
+      {
+        "sha": "ec74ee79dabd4cf873017824d9f43dcfce11c109",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:12:10 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 1 update (#1333)"
       }
     ],
     "labels": [
-      "86f0a2a5",
       "6fbaada2",
       "435c5fb9",
       "f3268d8e",
@@ -3392,14 +3391,14 @@ window.BENCHMARK_DATA = {
       "7a8bb66c",
       "700efe31",
       "49b6ed13",
-      "2ef809ff"
+      "2ef809ff",
+      "ec74ee79"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          1454.132357788086,
           2102.0541422526044,
           1505.9604268391927,
           1970.0361281803675,
@@ -3448,7 +3447,8 @@ window.BENCHMARK_DATA = {
           852.2072662989299,
           1407.2920431409564,
           994.3151546478272,
-          1482.6503524780273
+          1482.6503524780273,
+          1009.033069674174
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3524,7 +3524,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          5134.103132629394,
           5143.260781606038,
           4758.292295309214,
           4859.1453241984045,
@@ -3573,7 +3572,8 @@ window.BENCHMARK_DATA = {
           3160.34116897583,
           4654.437550471379,
           3684.2589346078726,
-          5251.473184313093
+          5251.473184313093,
+          3705.152744565691
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3598,7 +3598,7 @@ window.BENCHMARK_DATA = {
           8344,
           8344,
           8344,
-          8344,
+          8280,
           8280,
           8280,
           8280,
@@ -3650,12 +3650,6 @@ window.BENCHMARK_DATA = {
   "Chunks": {
     "commits": [
       {
-        "sha": "86f0a2a5d595bcccefd2dc8ee1415c3b5f9db016",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 3 04:09:22 2026 \u002B0000",
-        "message": "chore: Bump Meziantou.Analyzer from 3.0.342 to 3.0.344 (#1277)"
-      },
-      {
         "sha": "6fbaada25ccaf0bfb863302bf315a3964fda9453",
         "author": "dependabot[bot]",
         "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
@@ -3948,10 +3942,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:09:33 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1332)"
+      },
+      {
+        "sha": "ec74ee79dabd4cf873017824d9f43dcfce11c109",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:12:10 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 1 update (#1333)"
       }
     ],
     "labels": [
-      "86f0a2a5",
       "6fbaada2",
       "435c5fb9",
       "f3268d8e",
@@ -4000,14 +3999,14 @@ window.BENCHMARK_DATA = {
       "7a8bb66c",
       "700efe31",
       "49b6ed13",
-      "2ef809ff"
+      "2ef809ff",
+      "ec74ee79"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          52846.03486328125,
           46457.30092075893,
           45834.769810267855,
           35574.38828125,
@@ -4056,7 +4055,8 @@ window.BENCHMARK_DATA = {
           30347.988807091348,
           37801.22075946514,
           36088.917252604166,
-          34759.24136117788
+          34759.24136117788,
+          33995.857346754805
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4097,7 +4097,7 @@ window.BENCHMARK_DATA = {
           206347,
           206347,
           206347,
-          206347,
+          206363,
           206363,
           206363,
           206363,
@@ -4132,7 +4132,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          80565.939453125,
           90651.83231608073,
           93731.65380859375,
           63387.279541015625,
@@ -4181,7 +4180,8 @@ window.BENCHMARK_DATA = {
           50576.59287109375,
           71389.90032087054,
           72241.03948102679,
-          71472.89493815105
+          71472.89493815105,
+          71126.4587751116
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4197,7 +4197,6 @@ window.BENCHMARK_DATA = {
           334515,
           334515,
           334515,
-          334515,
           334514,
           334513,
           334515,
@@ -4241,6 +4240,7 @@ window.BENCHMARK_DATA = {
           332915,
           332913,
           332914,
+          332915,
           332915,
           332915
         ],
@@ -4257,12 +4257,6 @@ window.BENCHMARK_DATA = {
   },
   "Inspect": {
     "commits": [
-      {
-        "sha": "86f0a2a5d595bcccefd2dc8ee1415c3b5f9db016",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 3 04:09:22 2026 \u002B0000",
-        "message": "chore: Bump Meziantou.Analyzer from 3.0.342 to 3.0.344 (#1277)"
-      },
       {
         "sha": "6fbaada25ccaf0bfb863302bf315a3964fda9453",
         "author": "dependabot[bot]",
@@ -4556,10 +4550,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:09:33 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1332)"
+      },
+      {
+        "sha": "ec74ee79dabd4cf873017824d9f43dcfce11c109",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:12:10 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 1 update (#1333)"
       }
     ],
     "labels": [
-      "86f0a2a5",
       "6fbaada2",
       "435c5fb9",
       "f3268d8e",
@@ -4608,14 +4607,14 @@ window.BENCHMARK_DATA = {
       "7a8bb66c",
       "700efe31",
       "49b6ed13",
-      "2ef809ff"
+      "2ef809ff",
+      "ec74ee79"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          1299.849447983962,
           1950.9876305716377,
           1495.651324971517,
           1504.0183486938477,
@@ -4664,7 +4663,8 @@ window.BENCHMARK_DATA = {
           1833.6022120157877,
           1410.9624323527019,
           1114.2237771841196,
-          1289.5303746541342
+          1289.5303746541342,
+          1370.6978790283204
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4740,7 +4740,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          1412.6779556274414,
           1792.7640715378982,
           1529.3309778849284,
           1487.1026910635142,
@@ -4789,7 +4788,8 @@ window.BENCHMARK_DATA = {
           1835.6948896135602,
           1930.5827351888022,
           1741.412368774414,
-          1973.5136586507163
+          1973.5136586507163,
+          2011.9181500948393
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4866,12 +4866,6 @@ window.BENCHMARK_DATA = {
   "RoundTrip (Size=1024)": {
     "commits": [
       {
-        "sha": "86f0a2a5d595bcccefd2dc8ee1415c3b5f9db016",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 3 04:09:22 2026 \u002B0000",
-        "message": "chore: Bump Meziantou.Analyzer from 3.0.342 to 3.0.344 (#1277)"
-      },
-      {
         "sha": "6fbaada25ccaf0bfb863302bf315a3964fda9453",
         "author": "dependabot[bot]",
         "date": "Thu Dec 3 05:05:35 2026 \u002B0000",
@@ -5164,10 +5158,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:09:33 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1332)"
+      },
+      {
+        "sha": "ec74ee79dabd4cf873017824d9f43dcfce11c109",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:12:10 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 1 update (#1333)"
       }
     ],
     "labels": [
-      "86f0a2a5",
       "6fbaada2",
       "435c5fb9",
       "f3268d8e",
@@ -5216,14 +5215,14 @@ window.BENCHMARK_DATA = {
       "7a8bb66c",
       "700efe31",
       "49b6ed13",
-      "2ef809ff"
+      "2ef809ff",
+      "ec74ee79"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          3132.224295479911,
           8843.37607421875,
           11439.319205729167,
           8953.845441545758,
@@ -5272,7 +5271,8 @@ window.BENCHMARK_DATA = {
           7205.431396484375,
           9493.36131998698,
           5091.845076497396,
-          6819.765730794271
+          6819.765730794271,
+          7502.983049665178
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5284,7 +5284,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          4361,
           4361,
           4361,
           4361,
@@ -5333,6 +5332,7 @@ window.BENCHMARK_DATA = {
           4313,
           4649,
           4649,
+          4361,
           4361
         ],
         "borderColor": "#63A2AC",
@@ -5348,7 +5348,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          9152.203515625,
           8882.281575520834,
           9397.409877232143,
           6970.53359375,
@@ -5397,7 +5396,8 @@ window.BENCHMARK_DATA = {
           6082.815266927083,
           6097.422034630408,
           4537.706461588542,
-          8839.856427873883
+          8839.856427873883,
+          7651.396763392857
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5409,7 +5409,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          16937,
           16937,
           16937,
           17465,
@@ -5458,6 +5457,7 @@ window.BENCHMARK_DATA = {
           16937,
           16937,
           16937,
+          16937,
           16937
         ],
         "borderColor": "#A052B0",
@@ -5473,12 +5473,6 @@ window.BENCHMARK_DATA = {
   },
   "RoundTrip (Size=65536)": {
     "commits": [
-      {
-        "sha": "86f0a2a5d595bcccefd2dc8ee1415c3b5f9db016",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 3 04:09:22 2026 \u002B0000",
-        "message": "chore: Bump Meziantou.Analyzer from 3.0.342 to 3.0.344 (#1277)"
-      },
       {
         "sha": "6fbaada25ccaf0bfb863302bf315a3964fda9453",
         "author": "dependabot[bot]",
@@ -5772,10 +5766,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:09:33 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1332)"
+      },
+      {
+        "sha": "ec74ee79dabd4cf873017824d9f43dcfce11c109",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:12:10 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 1 update (#1333)"
       }
     ],
     "labels": [
-      "86f0a2a5",
       "6fbaada2",
       "435c5fb9",
       "f3268d8e",
@@ -5824,14 +5823,14 @@ window.BENCHMARK_DATA = {
       "7a8bb66c",
       "700efe31",
       "49b6ed13",
-      "2ef809ff"
+      "2ef809ff",
+      "ec74ee79"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          76568.18810221353,
           112671.04867117746,
           114317.25035807291,
           93957.63696289062,
@@ -5880,7 +5879,8 @@ window.BENCHMARK_DATA = {
           113957.26381138393,
           93995.69272460937,
           72065.63637695313,
-          112584.93157087054
+          112584.93157087054,
+          120675.51839192708
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5892,7 +5892,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          198028,
           198029,
           198029,
           198029,
@@ -5933,6 +5932,7 @@ window.BENCHMARK_DATA = {
           198029,
           198029,
           198028,
+          198029,
           198029,
           198029,
           198029,
@@ -5956,7 +5956,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          44703.96157226562,
           75062.35106482872,
           77647.2912109375,
           65231.61873372396,
@@ -6005,7 +6004,8 @@ window.BENCHMARK_DATA = {
           76578.44581705729,
           78858.73017578125,
           56426.662841796875,
-          74862.22763671874
+          74862.22763671874,
+          75884.74468524639
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6017,7 +6017,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          418291,
           418292,
           418292,
           418292,
@@ -6066,6 +6065,7 @@ window.BENCHMARK_DATA = {
           418292,
           418292,
           418291,
+          418292,
           418292
         ],
         "borderColor": "#A052B0",
@@ -6081,12 +6081,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=10)": {
     "commits": [
-      {
-        "sha": "86f0a2a5d595bcccefd2dc8ee1415c3b5f9db016",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 3 04:09:22 2026 \u002B0000",
-        "message": "chore: Bump Meziantou.Analyzer from 3.0.342 to 3.0.344 (#1277)"
-      },
       {
         "sha": "6fbaada25ccaf0bfb863302bf315a3964fda9453",
         "author": "dependabot[bot]",
@@ -6380,10 +6374,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:09:33 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1332)"
+      },
+      {
+        "sha": "ec74ee79dabd4cf873017824d9f43dcfce11c109",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:12:10 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 1 update (#1333)"
       }
     ],
     "labels": [
-      "86f0a2a5",
       "6fbaada2",
       "435c5fb9",
       "f3268d8e",
@@ -6432,14 +6431,14 @@ window.BENCHMARK_DATA = {
       "7a8bb66c",
       "700efe31",
       "49b6ed13",
-      "2ef809ff"
+      "2ef809ff",
+      "ec74ee79"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          33989.495928083146,
           32746.763334147134,
           25732.407422746932,
           30634.623112269812,
@@ -6488,7 +6487,8 @@ window.BENCHMARK_DATA = {
           18303.549578857423,
           27766.30778808594,
           23700.591424560545,
-          20371.534025065102
+          20371.534025065102,
+          23740.810498046874
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6500,7 +6500,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          43440,
           43440,
           43440,
           43440,
@@ -6549,6 +6548,7 @@ window.BENCHMARK_DATA = {
           43536,
           43536,
           43536,
+          43536,
           43536
         ],
         "borderColor": "#63A2AC",
@@ -6564,7 +6564,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          32223.976384480793,
           31564.589891706193,
           23825.41880900065,
           30589.995994059245,
@@ -6613,7 +6612,8 @@ window.BENCHMARK_DATA = {
           23928.873272235578,
           34413.15379987444,
           22221.26708330427,
-          25753.360225423177
+          25753.360225423177,
+          30214.300539143882
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6625,7 +6625,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          49760,
           49760,
           49760,
           49760,
@@ -6674,6 +6673,7 @@ window.BENCHMARK_DATA = {
           49696,
           49696,
           49696,
+          49696,
           49696
         ],
         "borderColor": "#A052B0",
@@ -6689,12 +6689,6 @@ window.BENCHMARK_DATA = {
   },
   "Initialize (N=100)": {
     "commits": [
-      {
-        "sha": "86f0a2a5d595bcccefd2dc8ee1415c3b5f9db016",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 3 04:09:22 2026 \u002B0000",
-        "message": "chore: Bump Meziantou.Analyzer from 3.0.342 to 3.0.344 (#1277)"
-      },
       {
         "sha": "6fbaada25ccaf0bfb863302bf315a3964fda9453",
         "author": "dependabot[bot]",
@@ -6988,10 +6982,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:09:33 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1332)"
+      },
+      {
+        "sha": "ec74ee79dabd4cf873017824d9f43dcfce11c109",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:12:10 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 1 update (#1333)"
       }
     ],
     "labels": [
-      "86f0a2a5",
       "6fbaada2",
       "435c5fb9",
       "f3268d8e",
@@ -7040,14 +7039,14 @@ window.BENCHMARK_DATA = {
       "7a8bb66c",
       "700efe31",
       "49b6ed13",
-      "2ef809ff"
+      "2ef809ff",
+      "ec74ee79"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          270955.979280599,
           266674.84748186386,
           207682.18081054688,
           247312.56162109374,
@@ -7096,7 +7095,8 @@ window.BENCHMARK_DATA = {
           147209.71974283856,
           225866.6185546875,
           187123.960546875,
-          171605.40815429686
+          171605.40815429686,
+          188827.13457380023
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7108,7 +7108,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          341802,
           341226,
           341609,
           342090,
@@ -7157,7 +7156,8 @@ window.BENCHMARK_DATA = {
           342617,
           342473,
           342857,
-          350801
+          350801,
+          351089
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7172,7 +7172,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          252446.88249860491,
           252626.70607096356,
           188466.73725585936,
           244945.1562674386,
@@ -7221,7 +7220,8 @@ window.BENCHMARK_DATA = {
           192930.4430501302,
           280156.602750651,
           170226.79708658854,
-          225296.47942708334
+          225296.47942708334,
+          245711.8782063802
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7234,7 +7234,6 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           402210,
-          402210,
           402209,
           402209,
           402209,
@@ -7281,6 +7280,7 @@ window.BENCHMARK_DATA = {
           402146,
           402145,
           402146,
+          402145,
           402145,
           402145
         ],
@@ -7297,12 +7297,6 @@ window.BENCHMARK_DATA = {
   },
   "MoveTree": {
     "commits": [
-      {
-        "sha": "86f0a2a5d595bcccefd2dc8ee1415c3b5f9db016",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 3 04:09:22 2026 \u002B0000",
-        "message": "chore: Bump Meziantou.Analyzer from 3.0.342 to 3.0.344 (#1277)"
-      },
       {
         "sha": "6fbaada25ccaf0bfb863302bf315a3964fda9453",
         "author": "dependabot[bot]",
@@ -7596,10 +7590,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:09:33 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1332)"
+      },
+      {
+        "sha": "ec74ee79dabd4cf873017824d9f43dcfce11c109",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:12:10 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 1 update (#1333)"
       }
     ],
     "labels": [
-      "86f0a2a5",
       "6fbaada2",
       "435c5fb9",
       "f3268d8e",
@@ -7648,14 +7647,14 @@ window.BENCHMARK_DATA = {
       "7a8bb66c",
       "700efe31",
       "49b6ed13",
-      "2ef809ff"
+      "2ef809ff",
+      "ec74ee79"
     ],
     "datasets": [
       {
         "label": "Testably time",
         "unit": "ns",
         "data": [
-          236208.01590401787,
           190809.19596354166,
           206661.39388020834,
           115434.75325520833,
@@ -7704,7 +7703,8 @@ window.BENCHMARK_DATA = {
           78675.96923828125,
           71878.57864583333,
           191292.29086538462,
-          66932.5712890625
+          66932.5712890625,
+          100764.67333984375
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7716,7 +7716,6 @@ window.BENCHMARK_DATA = {
         "label": "Testably memory",
         "unit": "b",
         "data": [
-          128284,
           128284,
           128265,
           128265,
@@ -7765,6 +7764,7 @@ window.BENCHMARK_DATA = {
           125628,
           125628,
           125609,
+          125628,
           125628
         ],
         "borderColor": "#63A2AC",
@@ -7780,7 +7780,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions time",
         "unit": "ns",
         "data": [
-          65692.40189302884,
           46276.512858072914,
           58614.981770833336,
           47173.10426682692,
@@ -7829,7 +7828,8 @@ window.BENCHMARK_DATA = {
           52412.060471754805,
           45943.909104567305,
           74509.07926432292,
-          43705.64794921875
+          43705.64794921875,
+          49295.108072916664
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7841,7 +7841,6 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
-          109177,
           109177,
           109177,
           109171,
@@ -7890,7 +7889,8 @@ window.BENCHMARK_DATA = {
           109177,
           109176,
           109177,
-          109177
+          109177,
+          109176
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
