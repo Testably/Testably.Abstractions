@@ -480,6 +480,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:08:55 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.362 to 3.0.367 (#1334)"
+      },
+      {
+        "sha": "2ef809ff265bd68a23750b3eca30c7dc8d018f92",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:09:33 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1332)"
       }
     ],
     "labels": [
@@ -562,7 +568,8 @@ window.BENCHMARK_DATA = {
       "415032e9",
       "7a8bb66c",
       "700efe31",
-      "49b6ed13"
+      "49b6ed13",
+      "2ef809ff"
     ],
     "datasets": [
       {
@@ -648,7 +655,8 @@ window.BENCHMARK_DATA = {
           16844.414778645834,
           31590.80629319411,
           16525.024658203125,
-          32171.487837727866
+          32171.487837727866,
+          17327.20502580915
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -735,6 +743,7 @@ window.BENCHMARK_DATA = {
           40977,
           40977,
           40976,
+          40977,
           40977,
           40977,
           40977,
@@ -833,7 +842,8 @@ window.BENCHMARK_DATA = {
           57951.875179036455,
           102588.89821213942,
           56134.89888509115,
-          108981.14699009487
+          108981.14699009487,
+          59701.81819974459
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -924,7 +934,8 @@ window.BENCHMARK_DATA = {
           168386,
           168387,
           168386,
-          168386
+          168386,
+          168385
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1418,6 +1429,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:08:55 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.362 to 3.0.367 (#1334)"
+      },
+      {
+        "sha": "2ef809ff265bd68a23750b3eca30c7dc8d018f92",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:09:33 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1332)"
       }
     ],
     "labels": [
@@ -1500,7 +1517,8 @@ window.BENCHMARK_DATA = {
       "415032e9",
       "7a8bb66c",
       "700efe31",
-      "49b6ed13"
+      "49b6ed13",
+      "2ef809ff"
     ],
     "datasets": [
       {
@@ -1586,7 +1604,8 @@ window.BENCHMARK_DATA = {
           5741.692769368489,
           4054.782511393229,
           4403.475723266602,
-          6383.255077655499
+          6383.255077655499,
+          4164.063130696614
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1663,6 +1682,7 @@ window.BENCHMARK_DATA = {
           4408,
           4408,
           4408,
+          4424,
           4424,
           4424,
           4424,
@@ -1771,7 +1791,8 @@ window.BENCHMARK_DATA = {
           5945.195200602214,
           2924.267744954427,
           4849.416273850661,
-          6235.961688701923
+          6235.961688701923,
+          3541.3829885629507
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1783,6 +1804,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          4024,
           4024,
           4024,
           4024,
@@ -2356,6 +2378,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:08:55 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.362 to 3.0.367 (#1334)"
+      },
+      {
+        "sha": "2ef809ff265bd68a23750b3eca30c7dc8d018f92",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:09:33 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1332)"
       }
     ],
     "labels": [
@@ -2438,7 +2466,8 @@ window.BENCHMARK_DATA = {
       "415032e9",
       "7a8bb66c",
       "700efe31",
-      "49b6ed13"
+      "49b6ed13",
+      "2ef809ff"
     ],
     "datasets": [
       {
@@ -2524,7 +2553,8 @@ window.BENCHMARK_DATA = {
           5478.175579364483,
           3049.610824584961,
           4266.005164513221,
-          5736.858971228967
+          5736.858971228967,
+          3568.2354032076323
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2601,6 +2631,7 @@ window.BENCHMARK_DATA = {
           3960,
           3960,
           3960,
+          3976,
           3976,
           3976,
           3976,
@@ -2709,7 +2740,8 @@ window.BENCHMARK_DATA = {
           6534.386028583233,
           3119.8448110727163,
           5304.782679966518,
-          6491.306322370257
+          6491.306322370257,
+          3928.728299967448
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2766,6 +2798,7 @@ window.BENCHMARK_DATA = {
           4344,
           4344,
           4344,
+          4136,
           4136,
           4136,
           4136,
@@ -3294,6 +3327,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:08:55 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.362 to 3.0.367 (#1334)"
+      },
+      {
+        "sha": "2ef809ff265bd68a23750b3eca30c7dc8d018f92",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:09:33 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1332)"
       }
     ],
     "labels": [
@@ -3376,7 +3415,8 @@ window.BENCHMARK_DATA = {
       "415032e9",
       "7a8bb66c",
       "700efe31",
-      "49b6ed13"
+      "49b6ed13",
+      "2ef809ff"
     ],
     "datasets": [
       {
@@ -3462,7 +3502,8 @@ window.BENCHMARK_DATA = {
           650520.6762319711,
           817097.1376302083,
           862187.5915364583,
-          641114.6023763021
+          641114.6023763021,
+          591822.6106305803
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3539,6 +3580,7 @@ window.BENCHMARK_DATA = {
           269865,
           269865,
           269865,
+          269881,
           269881,
           269881,
           269881,
@@ -3647,7 +3689,8 @@ window.BENCHMARK_DATA = {
           228811.9893329327,
           251685.4535435268,
           251075.94486177884,
-          189836.63490513392
+          189836.63490513392,
+          190704.33619791668
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3738,6 +3781,7 @@ window.BENCHMARK_DATA = {
           72114,
           72114,
           72111,
+          72114,
           72114
         ],
         "borderColor": "#A052B0",
@@ -4232,6 +4276,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:08:55 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.362 to 3.0.367 (#1334)"
+      },
+      {
+        "sha": "2ef809ff265bd68a23750b3eca30c7dc8d018f92",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:09:33 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1332)"
       }
     ],
     "labels": [
@@ -4314,7 +4364,8 @@ window.BENCHMARK_DATA = {
       "415032e9",
       "7a8bb66c",
       "700efe31",
-      "49b6ed13"
+      "49b6ed13",
+      "2ef809ff"
     ],
     "datasets": [
       {
@@ -4400,7 +4451,8 @@ window.BENCHMARK_DATA = {
           635193.7216145833,
           799259.2325846354,
           847574.08046875,
-          627121.834123884
+          627121.834123884,
+          611610.1139973958
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4491,6 +4543,7 @@ window.BENCHMARK_DATA = {
           218323,
           218321,
           218318,
+          218323,
           218323
         ],
         "borderColor": "#63A2AC",
@@ -4585,7 +4638,8 @@ window.BENCHMARK_DATA = {
           267923.7104867789,
           301976.3380408654,
           299688.980078125,
-          223150.2490234375
+          223150.2490234375,
+          215940.0171595982
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4676,6 +4730,7 @@ window.BENCHMARK_DATA = {
           68266,
           68264,
           68261,
+          68266,
           68266
         ],
         "borderColor": "#A052B0",
@@ -5170,6 +5225,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:08:55 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.362 to 3.0.367 (#1334)"
+      },
+      {
+        "sha": "2ef809ff265bd68a23750b3eca30c7dc8d018f92",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:09:33 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1332)"
       }
     ],
     "labels": [
@@ -5252,7 +5313,8 @@ window.BENCHMARK_DATA = {
       "415032e9",
       "7a8bb66c",
       "700efe31",
-      "49b6ed13"
+      "49b6ed13",
+      "2ef809ff"
     ],
     "datasets": [
       {
@@ -5338,7 +5400,8 @@ window.BENCHMARK_DATA = {
           1323.0399720509847,
           852.2072662989299,
           1407.2920431409564,
-          994.3151546478272
+          994.3151546478272,
+          1482.6503524780273
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -5376,6 +5439,7 @@ window.BENCHMARK_DATA = {
           6088,
           6088,
           6088,
+          5336,
           5336,
           5336,
           5336,
@@ -5523,7 +5587,8 @@ window.BENCHMARK_DATA = {
           3693.88099416097,
           3160.34116897583,
           4654.437550471379,
-          3684.2589346078726
+          3684.2589346078726,
+          5251.473184313093
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5580,6 +5645,7 @@ window.BENCHMARK_DATA = {
           8344,
           8344,
           8344,
+          8280,
           8280,
           8280,
           8280,
@@ -6078,6 +6144,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:08:55 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.362 to 3.0.367 (#1334)"
+      },
+      {
+        "sha": "2ef809ff265bd68a23750b3eca30c7dc8d018f92",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:09:33 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1332)"
       }
     ],
     "labels": [
@@ -6155,7 +6227,8 @@ window.BENCHMARK_DATA = {
       "415032e9",
       "7a8bb66c",
       "700efe31",
-      "49b6ed13"
+      "49b6ed13",
+      "2ef809ff"
     ],
     "datasets": [
       {
@@ -6236,7 +6309,8 @@ window.BENCHMARK_DATA = {
           45479.29739583333,
           30347.988807091348,
           37801.22075946514,
-          36088.917252604166
+          36088.917252604166,
+          34759.24136117788
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6304,6 +6378,7 @@ window.BENCHMARK_DATA = {
           206347,
           206347,
           206347,
+          206363,
           206363,
           206363,
           206363,
@@ -6411,7 +6486,8 @@ window.BENCHMARK_DATA = {
           86460.39338030134,
           50576.59287109375,
           71389.90032087054,
-          72241.03948102679
+          72241.03948102679,
+          71472.89493815105
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6497,6 +6573,7 @@ window.BENCHMARK_DATA = {
           332915,
           332913,
           332914,
+          332915,
           332915
         ],
         "borderColor": "#A052B0",
@@ -6961,6 +7038,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:08:55 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.362 to 3.0.367 (#1334)"
+      },
+      {
+        "sha": "2ef809ff265bd68a23750b3eca30c7dc8d018f92",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:09:33 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1332)"
       }
     ],
     "labels": [
@@ -7038,7 +7121,8 @@ window.BENCHMARK_DATA = {
       "415032e9",
       "7a8bb66c",
       "700efe31",
-      "49b6ed13"
+      "49b6ed13",
+      "2ef809ff"
     ],
     "datasets": [
       {
@@ -7119,7 +7203,8 @@ window.BENCHMARK_DATA = {
           1008.2619761149089,
           1833.6022120157877,
           1410.9624323527019,
-          1114.2237771841196
+          1114.2237771841196,
+          1289.5303746541342
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7151,6 +7236,7 @@ window.BENCHMARK_DATA = {
           1720,
           1648,
           1648,
+          1552,
           1552,
           1552,
           1552,
@@ -7294,7 +7380,8 @@ window.BENCHMARK_DATA = {
           1423.9055953979491,
           1835.6948896135602,
           1930.5827351888022,
-          1741.412368774414
+          1741.412368774414,
+          1973.5136586507163
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7306,6 +7393,7 @@ window.BENCHMARK_DATA = {
         "label": "SystemIOAbstractions memory",
         "unit": "b",
         "data": [
+          2616,
           2616,
           2616,
           2616,
@@ -7844,6 +7932,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:08:55 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.362 to 3.0.367 (#1334)"
+      },
+      {
+        "sha": "2ef809ff265bd68a23750b3eca30c7dc8d018f92",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:09:33 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1332)"
       }
     ],
     "labels": [
@@ -7921,7 +8015,8 @@ window.BENCHMARK_DATA = {
       "415032e9",
       "7a8bb66c",
       "700efe31",
-      "49b6ed13"
+      "49b6ed13",
+      "2ef809ff"
     ],
     "datasets": [
       {
@@ -8002,7 +8097,8 @@ window.BENCHMARK_DATA = {
           5709.518131510416,
           7205.431396484375,
           9493.36131998698,
-          5091.845076497396
+          5091.845076497396,
+          6819.765730794271
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -8088,7 +8184,8 @@ window.BENCHMARK_DATA = {
           4361,
           4313,
           4649,
-          4649
+          4649,
+          4361
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -8177,7 +8274,8 @@ window.BENCHMARK_DATA = {
           7311.963370768229,
           6082.815266927083,
           6097.422034630408,
-          4537.706461588542
+          4537.706461588542,
+          8839.856427873883
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -8255,6 +8353,7 @@ window.BENCHMARK_DATA = {
           16937,
           16937,
           16936,
+          16937,
           16937,
           16937,
           16937,
@@ -8727,6 +8826,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:08:55 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.362 to 3.0.367 (#1334)"
+      },
+      {
+        "sha": "2ef809ff265bd68a23750b3eca30c7dc8d018f92",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:09:33 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1332)"
       }
     ],
     "labels": [
@@ -8804,7 +8909,8 @@ window.BENCHMARK_DATA = {
       "415032e9",
       "7a8bb66c",
       "700efe31",
-      "49b6ed13"
+      "49b6ed13",
+      "2ef809ff"
     ],
     "datasets": [
       {
@@ -8885,7 +8991,8 @@ window.BENCHMARK_DATA = {
           71422.90825946514,
           113957.26381138393,
           93995.69272460937,
-          72065.63637695313
+          72065.63637695313,
+          112584.93157087054
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -8964,6 +9071,7 @@ window.BENCHMARK_DATA = {
           198029,
           198029,
           198028,
+          198029,
           198029,
           198029,
           198029,
@@ -9060,7 +9168,8 @@ window.BENCHMARK_DATA = {
           56048.455078125,
           76578.44581705729,
           78858.73017578125,
-          56426.662841796875
+          56426.662841796875,
+          74862.22763671874
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -9146,7 +9255,8 @@ window.BENCHMARK_DATA = {
           418292,
           418292,
           418292,
-          418291
+          418291,
+          418292
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -9610,6 +9720,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:08:55 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.362 to 3.0.367 (#1334)"
+      },
+      {
+        "sha": "2ef809ff265bd68a23750b3eca30c7dc8d018f92",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:09:33 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1332)"
       }
     ],
     "labels": [
@@ -9687,7 +9803,8 @@ window.BENCHMARK_DATA = {
       "415032e9",
       "7a8bb66c",
       "700efe31",
-      "49b6ed13"
+      "49b6ed13",
+      "2ef809ff"
     ],
     "datasets": [
       {
@@ -9768,7 +9885,8 @@ window.BENCHMARK_DATA = {
           27960.217256818498,
           18303.549578857423,
           27766.30778808594,
-          23700.591424560545
+          23700.591424560545,
+          20371.534025065102
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -9840,6 +9958,7 @@ window.BENCHMARK_DATA = {
           43440,
           43440,
           43440,
+          43536,
           43536,
           43536,
           43536,
@@ -9943,7 +10062,8 @@ window.BENCHMARK_DATA = {
           34837.172367350264,
           23928.873272235578,
           34413.15379987444,
-          22221.26708330427
+          22221.26708330427,
+          25753.360225423177
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -10005,6 +10125,7 @@ window.BENCHMARK_DATA = {
           49696,
           49696,
           49697,
+          49696,
           49696,
           49696,
           49696,
@@ -10493,6 +10614,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:08:55 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.362 to 3.0.367 (#1334)"
+      },
+      {
+        "sha": "2ef809ff265bd68a23750b3eca30c7dc8d018f92",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:09:33 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1332)"
       }
     ],
     "labels": [
@@ -10570,7 +10697,8 @@ window.BENCHMARK_DATA = {
       "415032e9",
       "7a8bb66c",
       "700efe31",
-      "49b6ed13"
+      "49b6ed13",
+      "2ef809ff"
     ],
     "datasets": [
       {
@@ -10651,7 +10779,8 @@ window.BENCHMARK_DATA = {
           226133.5131312779,
           147209.71974283856,
           225866.6185546875,
-          187123.960546875
+          187123.960546875,
+          171605.40815429686
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -10737,7 +10866,8 @@ window.BENCHMARK_DATA = {
           350081,
           342617,
           342473,
-          342857
+          342857,
+          350801
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -10826,7 +10956,8 @@ window.BENCHMARK_DATA = {
           282785.9634440104,
           192930.4430501302,
           280156.602750651,
-          170226.79708658854
+          170226.79708658854,
+          225296.47942708334
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -10912,6 +11043,7 @@ window.BENCHMARK_DATA = {
           402146,
           402145,
           402146,
+          402145,
           402145
         ],
         "borderColor": "#A052B0",
@@ -11376,6 +11508,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 30 23:08:55 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.362 to 3.0.367 (#1334)"
+      },
+      {
+        "sha": "2ef809ff265bd68a23750b3eca30c7dc8d018f92",
+        "author": "dependabot[bot]",
+        "date": "Wed Dec 30 23:09:33 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1332)"
       }
     ],
     "labels": [
@@ -11453,7 +11591,8 @@ window.BENCHMARK_DATA = {
       "415032e9",
       "7a8bb66c",
       "700efe31",
-      "49b6ed13"
+      "49b6ed13",
+      "2ef809ff"
     ],
     "datasets": [
       {
@@ -11534,7 +11673,8 @@ window.BENCHMARK_DATA = {
           172018.42884114583,
           78675.96923828125,
           71878.57864583333,
-          191292.29086538462
+          191292.29086538462,
+          66932.5712890625
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -11620,7 +11760,8 @@ window.BENCHMARK_DATA = {
           125609,
           125628,
           125628,
-          125609
+          125609,
+          125628
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -11709,7 +11850,8 @@ window.BENCHMARK_DATA = {
           63833.802455357145,
           52412.060471754805,
           45943.909104567305,
-          74509.07926432292
+          74509.07926432292,
+          43705.64794921875
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -11795,6 +11937,7 @@ window.BENCHMARK_DATA = {
           109177,
           109177,
           109176,
+          109177,
           109177
         ],
         "borderColor": "#A052B0",
